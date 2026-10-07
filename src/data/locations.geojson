@@ -408,6 +408,21 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
+        "coordinates": [8.742823424899676, 47.47470871925362]
+      },
+      "properties": {
+        "id": "sternwarte_eschenberg",
+        "street": "Burgstallstrasse",
+        "housenumber": null,
+        "status": "manual",
+        "district": "Mattenbach",
+        "neighbourhood": "Deutweg"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
         "coordinates": [8.720779, 47.480835]
       },
       "properties": {
@@ -430,7 +445,8 @@
         "street": null,
         "housenumber": null,
         "status": "manual",
-        "district": "Other"
+        "district": "Other",
+        "neighbourhood": null
       }
     }
   ]

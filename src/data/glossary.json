@@ -3143,6 +3143,7 @@
     "subtitle": "",
     "category": "Verkehr und Infrastruktur",
     "url": "https://www.winterthur-glossar.ch/graben",
+    "street": "Unterer Graben, Oberer Graben",
     "tags": ""
   },
   {
@@ -3164,21 +3165,22 @@
     "subtitle": "Steinbildhauer, *1959",
     "category": "Kunst und Kultur",
     "url": "https://www.winterthur-glossar.ch/gregor-frehner",
-    "tags": ""
+    "tags": "Gregor Frehner",
+    "address": "Unterdorfstrasse 5, Gotzenwilerstrasse 12,"
   },
   {
     "title": "Gruppenbild mit Henry Dunant",
     "subtitle": "",
     "category": "Alle Kategorien",
     "url": "https://www.winterthur-glossar.ch/gruppenbild-mit-henry-dunant",
-    "tags": ""
+    "tags": "Samariter"
   },
   {
     "title": "Grüsse vom Wurstmahl",
     "subtitle": "",
     "category": "Aus dem Bildarchiv",
     "url": "https://www.winterthur-glossar.ch/gruesse-vom-wurstmahl",
-    "tags": ""
+    "address": "Stadthausstrasse 119"
   },
   {
     "title": "Grüze-Garage Emil Frey AG",
@@ -9478,6 +9480,7 @@
     "subtitle": "",
     "category": "Vereine und Verbände",
     "url": "https://www.winterthur-glossar.ch/stadtsaenger-winterthur",
+    "address": "Stadthausstrasse 119, marktgasse_22",
     "tags": ""
   },
   {
@@ -9485,7 +9488,7 @@
     "subtitle": "50-Jahr-Jubiläum",
     "category": "Politik",
     "url": "https://www.winterthur-glossar.ch/stadtvereinigung-50-Jahre",
-    "tags": ""
+    "tags": "Stadtgarten"
   },
   {
     "title": "Stadtwerk Winterthur",
@@ -9550,6 +9553,7 @@
     "subtitle": "",
     "category": "Burgen, Schlösser und Stadtbefestigung",
     "url": "https://www.winterthur-glossar.ch/steigtor",
+    "address": "steinberggasse_47",
     "tags": ""
   },
   {
@@ -9624,6 +9628,7 @@
     "subtitle": "Burgstallstrasse",
     "category": "Öffentliche Bauten",
     "url": "https://www.winterthur-glossar.ch/sternwarte-eschenberg",
+    "street": "Burgstallstrasse",
     "tags": ""
   },
   {
