@@ -84,6 +84,8 @@ export function createSidebar({ domRefs, dataStore, map }) {
     domRefs.yearFromEl.value = "";
     domRefs.yearToEl.value = "";
     domRefs.streetInputEl.value = "";
+    domRefs.streetFromEl.value = "";
+    domRefs.streetToEl.value = "";
     domRefs.districtSelectEl.value = "";
     domRefs.neighbourhoodSelectEl.value = "";
 
@@ -99,6 +101,8 @@ export function createSidebar({ domRefs, dataStore, map }) {
     domRefs.yearFromEl.addEventListener("input", filters.applyFilters);
     domRefs.yearToEl.addEventListener("input", filters.applyFilters);
     domRefs.streetInputEl.addEventListener("change", filters.applyFilters);
+    domRefs.streetFromEl.addEventListener("input", filters.applyFilters);
+    domRefs.streetToEl.addEventListener("input", filters.applyFilters);
     domRefs.districtSelectEl.addEventListener("change", handleDistrictChange);
     domRefs.neighbourhoodSelectEl?.addEventListener(
       "change",
@@ -119,6 +123,8 @@ export function createSidebar({ domRefs, dataStore, map }) {
     domRefs.yearFromEl.removeEventListener("input", filters.applyFilters);
     domRefs.yearToEl.removeEventListener("input", filters.applyFilters);
     domRefs.streetInputEl.removeEventListener("change", filters.applyFilters);
+    domRefs.streetFromEl.removeEventListener("input", filters.applyFilters);
+    domRefs.streetToEl.removeEventListener("input", filters.applyFilters);
     domRefs.districtSelectEl.removeEventListener(
       "change",
       handleDistrictChange,

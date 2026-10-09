@@ -153,12 +153,17 @@
             list="streetOptions"
             placeholder="e.g. Scheideggstrasse"
           />
+          <div class="number-input street-number-input">
+            <input type="text" id="streetFrom" placeholder="From nr." />
+            <span>–</span>
+            <input type="text" id="streetTo" placeholder="To nr." />
+          </div>
           <datalist id="streetOptions"></datalist>
         </div>
 
         <div class="filter-group">
           <label>Year range</label>
-          <div class="year-inputs">
+          <div class="number-input">
             <input type="number" id="yearFrom" placeholder="From" />
             <span>–</span>
             <input type="number" id="yearTo" placeholder="To" />

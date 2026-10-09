@@ -47,6 +47,8 @@ describe("initDomRefs", () => {
       "yearFrom",
       "yearTo",
       "streetInput",
+      "streetFrom",
+      "streetTo",
       "districtSelect",
       "neighbourhoodSelect",
       "streetOptions",
@@ -65,6 +67,8 @@ describe("initDomRefs", () => {
     assert.equal(refs.yearFromEl.id, "yearFrom");
     assert.equal(refs.yearToEl.id, "yearTo");
     assert.equal(refs.streetInputEl.id, "streetInput");
+    assert.equal(refs.streetFromEl.id, "streetFrom");
+    assert.equal(refs.streetToEl.id, "streetTo");
     assert.equal(refs.districtSelectEl.id, "districtSelect");
     assert.equal(refs.neighbourhoodSelectEl.id, "neighbourhoodSelect");
     assert.equal(refs.streetOptionsEl.id, "streetOptions");
@@ -80,6 +84,8 @@ describe("initDomRefs", () => {
     document.body.append(el_with_id("yearFrom"));
     document.body.append(el_with_id("yearTo"));
     document.body.append(el_with_id("streetInput"));
+    document.body.append(el_with_id("streetFrom"));
+    document.body.append(el_with_id("streetTo"));
     document.body.append(el_with_id("districtSelect"));
     document.body.append(el_with_id("neighbourhoodSelect"));
     document.body.append(el_with_id("streetOptions"));

@@ -54,19 +54,23 @@ export function createFilters({ domRefs, dataStore, map, onStatsUpdate }) {
   return { applyFilters, cancelPending };
 }
 
-/** @typedef {{ from: number, to: number, street?: string, district?: string, neighbourhood?: string, title?: string }} FilterCriteria */
+/** @typedef {{ yearFrom: number, yearTo: number, street?: string, houseNumberFrom?: string, houseNumberTo?: string, district?: string, neighbourhood?: string, title?: string }} FilterCriteria */
 
 function createFilterPredicate(criteria) {
   const {
-    from,
-    to,
+    yearFrom,
+    yearTo,
     street = "",
+    houseNumberFrom = "",
+    houseNumberTo = "",
     district = "",
     neighbourhood = "",
     title = "",
   } = criteria;
 
   const normalizedStreet = street.trim().toLocaleLowerCase();
+  const normalizedHouseNumberFrom = houseNumberFrom.trim();
+  const normalizedHouseNumberTo = houseNumberTo.trim();
   const normalizedDistrict = district.trim().toLocaleLowerCase();
   const normalizedNeighbourhood = neighbourhood.trim().toLocaleLowerCase();
   const titleWords = title
@@ -76,8 +80,9 @@ function createFilterPredicate(criteria) {
     .filter(Boolean);
 
   return (props) =>
-    yearInRange(props, from, to) &&
+    yearInRange(props, yearFrom, yearTo) &&
     streetIncludes(props, normalizedStreet) &&
+    houseNumberInRange(props, normalizedHouseNumberFrom, normalizedHouseNumberTo) &&
     districtEquals(props, normalizedDistrict) &&
     neighbourhoodEquals(props, normalizedNeighbourhood) &&
     titleIncludesAllWords(props, titleWords);
@@ -104,7 +109,58 @@ function streetIncludes(props, street) {
   if (!street) return true;
   return String(props.street ?? "")
     .split("/")
-    .some((part) => part.trim().toLocaleLowerCase() === street);
+    .some((part) => streetMatches(part.trim().toLocaleLowerCase(), street));
+}
+
+function streetMatches(candidate, street) {
+  if (candidate === street) return true;
+  return (
+    /^\d+$/u.test(street) &&
+    /^\d+\p{L}$/u.test(candidate) &&
+    candidate.slice(0, -1) === street
+  );
+}
+
+function houseNumberInRange(props, from, to) {
+  if (!from && !to) return true;
+  if (!props.housenumber) return false;
+
+  const hasFrom = from !== "";
+  const hasTo = to !== "";
+  const ranges = extractHouseNumberRanges(props.housenumber);
+  if (ranges.length === 0) return false;
+
+  const fromNumber = Number.parseInt(from, 10);
+  const toNumber = Number.parseInt(to, 10);
+
+  if (hasFrom && !hasTo) {
+    return (
+      Number.isFinite(fromNumber) &&
+      ranges.some(
+        (range) => range.start === fromNumber && range.end === fromNumber,
+      )
+    );
+  }
+  if (!hasFrom && hasTo) {
+    return (
+      Number.isFinite(toNumber) &&
+      ranges.some((range) => range.start === toNumber && range.end === toNumber)
+    );
+  }
+
+  return ranges.some(
+    (range) => range.start <= toNumber && range.end >= fromNumber,
+  );
+}
+
+function extractHouseNumberRanges(value) {
+  return [...String(value).matchAll(/(\d+)(?:\s*-\s*(\d+))?/gu)].map(
+    ([, startValue, endValue]) => {
+      const start = Number.parseInt(startValue, 10);
+      const end = endValue ? Number.parseInt(endValue, 10) : start;
+      return { start: Math.min(start, end), end: Math.max(start, end) };
+    },
+  );
 }
 
 function districtEquals(props, district) {
@@ -139,9 +195,11 @@ function parseYearBound(rawValue, fallback) {
 
 function readFilterFormValues(domRefs) {
   return {
-    from: parseYearBound(domRefs.yearFromEl.value, -Infinity),
-    to: parseYearBound(domRefs.yearToEl.value, Infinity),
+    yearFrom: parseYearBound(domRefs.yearFromEl.value, -Infinity),
+    yearTo: parseYearBound(domRefs.yearToEl.value, Infinity),
     street: domRefs.streetInputEl.value.trim(),
+    houseNumberFrom: domRefs.streetFromEl.value.trim(),
+    houseNumberTo: domRefs.streetToEl.value.trim(),
     district: domRefs.districtSelectEl.value.trim(),
     neighbourhood: domRefs.neighbourhoodSelectEl.value.trim(),
     title: domRefs.titleSearchEl.value.trim(),

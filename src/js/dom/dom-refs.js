@@ -14,6 +14,8 @@ export function initDomRefs() {
     yearFromEl: getRequiredElement("yearFrom"),
     yearToEl: getRequiredElement("yearTo"),
     streetInputEl: getRequiredElement("streetInput"),
+    streetFromEl: getRequiredElement("streetFrom"),
+    streetToEl: getRequiredElement("streetTo"),
     districtSelectEl: getRequiredElement("districtSelect"),
     neighbourhoodSelectEl: getRequiredElement("neighbourhoodSelect"),
     streetOptionsEl: getRequiredElement("streetOptions"),

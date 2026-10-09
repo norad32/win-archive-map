@@ -14,6 +14,8 @@ function buildSetup({ entries, groups, unlocated = [] }) {
     yearFromEl: input(),
     yearToEl: input(),
     streetInputEl: input(),
+    streetFromEl: input(),
+    streetToEl: input(),
     districtSelectEl: input(),
     neighbourhoodSelectEl: input(),
     titleSearchEl: input(),
@@ -258,6 +260,143 @@ describe("createFilters", () => {
     );
   });
 
+  it("createFilters_Should_MatchNumericStreetSuffix_If_StreetTypedWithoutSuffix", async () => {
+    const groups = [
+      {
+        key: "numbered-streets",
+        repCoord: [8.7, 47.5],
+        entries: [
+          { id: "plain", street: "18" },
+          { id: "lettered", street: "18c" },
+          { id: "other-letter", street: "18d" },
+          { id: "longer", street: "180" },
+        ],
+      },
+    ];
+    const { domRefs, runFilterNow, getRendered } = buildSetup({
+      entries: groups[0].entries,
+      groups,
+    });
+    domRefs.streetInputEl.value = "18";
+
+    await runFilterNow();
+
+    assert.deepEqual(
+      getRendered().flatMap((group) => group.entries.map((entry) => entry.id)),
+      ["plain", "lettered", "other-letter"],
+    );
+  });
+
+  it("createFilters_Should_FilterHouseNumbersOnSelectedStreet_If_RangeSet", async () => {
+    const groups = [
+      {
+        key: "tösstalstrasse",
+        repCoord: [8.7, 47.5],
+        entries: [
+          { id: "low", street: "Tösstalstrasse", housenumber: "1" },
+          { id: "inside", street: "Tösstalstrasse", housenumber: "18c" },
+          { id: "upper", street: "Tösstalstrasse", housenumber: "200" },
+          { id: "above", street: "Tösstalstrasse", housenumber: "276" },
+          { id: "other-street", street: "Marktgasse", housenumber: "50" },
+        ],
+      },
+    ];
+    const { domRefs, runFilterNow, getRendered } = buildSetup({
+      entries: groups[0].entries,
+      groups,
+    });
+    domRefs.streetInputEl.value = "Tösstalstrasse";
+    domRefs.streetFromEl.value = "1";
+    domRefs.streetToEl.value = "200";
+
+    await runFilterNow();
+
+    assert.deepEqual(
+      getRendered().flatMap((group) => group.entries.map((entry) => entry.id)),
+      ["low", "inside", "upper"],
+    );
+  });
+
+  it("createFilters_Should_MatchOpenHouseNumberBound_If_OnlyOneBoundSet", async () => {
+    const groups = [
+      {
+        key: "numbered-street",
+        repCoord: [8.7, 47.5],
+        entries: [
+          { id: "below", street: "Street", housenumber: "9" },
+          { id: "at", street: "Street", housenumber: "10" },
+          { id: "above", street: "Street", housenumber: "11b" },
+        ],
+      },
+    ];
+    const { domRefs, runFilterNow, getRendered } = buildSetup({
+      entries: groups[0].entries,
+      groups,
+    });
+    domRefs.streetInputEl.value = "Street";
+    domRefs.streetFromEl.value = "10";
+
+    await runFilterNow();
+
+    assert.deepEqual(
+      getRendered().flatMap((group) => group.entries.map((entry) => entry.id)),
+      ["at"],
+    );
+  });
+
+  it("createFilters_Should_ExactlyMatchHouseNumber_If_OnlyToBoundSet", async () => {
+    const groups = [
+      {
+        key: "numbered-street",
+        repCoord: [8.7, 47.5],
+        entries: [
+          { id: "exact", street: "Street", housenumber: "10" },
+          { id: "higher", street: "Street", housenumber: "11" },
+        ],
+      },
+    ];
+    const { domRefs, runFilterNow, getRendered } = buildSetup({
+      entries: groups[0].entries,
+      groups,
+    });
+    domRefs.streetInputEl.value = "Street";
+    domRefs.streetToEl.value = "10";
+
+    await runFilterNow();
+
+    assert.deepEqual(
+      getRendered().flatMap((group) => group.entries.map((entry) => entry.id)),
+      ["exact"],
+    );
+  });
+
+  it("createFilters_Should_MatchHouseRanges_If_RangeOverlapsFilterBounds", async () => {
+    const groups = [
+      {
+        key: "street",
+        repCoord: [8.7, 47.5],
+        entries: [
+          { id: "overlap", street: "Street", housenumber: "190-210" },
+          { id: "outside", street: "Street", housenumber: "201-220" },
+        ],
+      },
+    ];
+    const { domRefs, runFilterNow, getRendered } = buildSetup({
+      entries: groups[0].entries,
+      groups,
+    });
+    domRefs.streetInputEl.value = "Street";
+    domRefs.streetFromEl.value = "1";
+    domRefs.streetToEl.value = "200";
+
+    await runFilterNow();
+
+    assert.deepEqual(
+      getRendered().flatMap((group) => group.entries.map((entry) => entry.id)),
+      ["overlap"],
+    );
+  });
+
   it("createFilters_Should_MatchStreetComponent_If_EntryHasSlashSeparatedStreetListing", async () => {
     const groups = [
       {
@@ -482,6 +621,8 @@ describe("createFilters", () => {
       yearFromEl: input(),
       yearToEl: input(),
       streetInputEl: input(),
+      streetFromEl: input(),
+      streetToEl: input(),
       districtSelectEl: input(),
       neighbourhoodSelectEl: input(),
       titleSearchEl: input(),
