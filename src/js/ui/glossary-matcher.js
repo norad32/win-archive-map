@@ -14,12 +14,12 @@ export async function loadGlossary() {
 
     glossaryData = data.map((entry) => ({
       ...entry,
+      _locs: toArray(entry.loc).map((loc) => String(loc).trim()).filter(Boolean),
       _districts: splitCommaSeparatedString(entry.district).map(normalize),
       _neighbourhoods: splitCommaSeparatedString(entry.neighbourhood).map(
         normalize,
       ),
       _streets: splitCommaSeparatedString(entry.street).map(normalize),
-      _addresses: parseAddressList(entry.address),
       _tags: splitCommaSeparatedString(entry.tags).map(normalize),
     }));
 
@@ -43,77 +43,21 @@ export function normalize(text) {
     .trim();
 }
 
-function splitCommaSeparatedString(text) {
-  if (!text) return [];
-  return text
-    .split(",")
-    .map((s) => s.trim())
+function toArray(value) {
+  if (Array.isArray(value)) return value;
+  if (value == null || value === "") return [];
+  return [value];
+}
+
+function splitCommaSeparatedString(value) {
+  return toArray(value)
+    .flatMap((item) => (typeof item === "string" ? item.split(",") : []))
+    .map((item) => item.trim())
     .filter(Boolean);
 }
 
-function parseAddressList(text) {
-  const parts = splitCommaSeparatedString(text);
-  const addresses = [];
-
-  for (const part of parts) {
-    const match = part.match(/^(.+?)\s+([\d].*)$/);
-    if (!match) continue;
-    const street = normalize(match[1]);
-    const housenumber = normalize(match[2]);
-    if (street && housenumber) {
-      addresses.push({ street, housenumber });
-    }
-  }
-
-  return addresses;
-}
-
-function parseHousenumbers(token) {
-  if (!token) return [];
-  const numbers = new Set();
-
-  const parts = token.split(/[+/]/);
-
-  for (const part of parts) {
-    const rangeMatch = part.match(/^(\d+)\s*-\s*(\d+)$/);
-    if (rangeMatch) {
-      const start = parseInt(rangeMatch[1], 10);
-      const end = parseInt(rangeMatch[2], 10);
-      const lo = Math.min(start, end);
-      const hi = Math.max(start, end);
-
-      const startParity = start % 2;
-      const endParity = end % 2;
-      // Same parity (e.g. "10-20") => only same-parity numbers in range.
-      // Mixed parity (e.g. "10-11") => treat as a full inclusive range.
-      const sameParity = startParity === endParity;
-
-      for (let n = lo; n <= hi; n++) {
-        if (!sameParity || n % 2 === startParity) numbers.add(n);
-      }
-    } else {
-      const plain = parseInt(part, 10);
-      if (!Number.isNaN(plain)) numbers.add(plain);
-    }
-  }
-
-  return [...numbers];
-}
-
-function matchesAddress(entry, street, housenumber) {
-  if (!street || !housenumber) return false;
-  if (entry._addresses.length === 0) return false;
-
-  const targetNumbers = new Set(parseHousenumbers(housenumber));
-  if (targetNumbers.size === 0) return false;
-
-  for (const addr of entry._addresses) {
-    if (addr.street !== street) continue;
-    const entryNumbers = parseHousenumbers(addr.housenumber);
-    if (entryNumbers.some((n) => targetNumbers.has(n))) return true;
-  }
-
-  return false;
+function matchesLocation(entry, locations) {
+  return locations.some((location) => entry._locs.includes(location));
 }
 
 function matchesStreet(entry, street) {
@@ -146,13 +90,13 @@ export function findGlossaryMatches(props, glossary) {
   if (!glossary || glossary.length === 0) return [];
 
   const normTitle = normalize(props.title);
-  const street = normalize(props.street);
-  const housenumber = normalize(props.housenumber);
+  const locations = toArray(props.loc).map((loc) => String(loc).trim());
+  const streets = toArray(props.street).map(normalize).filter(Boolean);
 
   const results = glossary.filter(
     (entry) =>
-      matchesAddress(entry, street, housenumber) ||
-      matchesStreet(entry, street) ||
+      matchesLocation(entry, locations) ||
+      streets.some((street) => matchesStreet(entry, street)) ||
       matchesTags(entry, normTitle) ||
       matchesDistrictOrNeighbourhood(
         entry,

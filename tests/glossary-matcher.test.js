@@ -15,14 +15,13 @@ describe("loadGlossary", () => {
         title: "Lindengut",
         district: "Winterthur-Stadt",
         neighbourhood: "Altstadt",
-        street: "Römerstrasse",
-        address: "Römerstrasse 8",
-        tags: "Lindengut, Römer",
+        loc: ["romerstrasse_8"],
+        street: ["Römerstrasse"],
+        tags: ["Lindengut", "Römer"],
       },
       {
         title: "Fotofabrik",
-        tags: "Fotografie",
-        address: "keine Nummer",
+        tags: ["Fotografie"],
       },
     ],
   });
@@ -54,17 +53,9 @@ describe("loadGlossary", () => {
     const glossary = await loadGlossary();
 
     assert.equal(glossary.length, 2);
+    assert.deepEqual(glossary[0]._locs, ["romerstrasse_8"]);
     assert.deepEqual(glossary[0]._streets, ["romerstrasse"]);
-    assert.deepEqual(glossary[0]._addresses, [
-      { street: "romerstrasse", housenumber: "8" },
-    ]);
     assert.deepEqual(glossary[0]._tags, ["lindengut", "romer"]);
-  });
-
-  it("loadGlossary_Should_DropAddressesWithoutNumber_If_AddressHasNoDigits", async () => {
-    const glossary = await loadGlossary();
-
-    assert.deepEqual(glossary[1]._addresses, []);
   });
 
   it("loadGlossary_Should_CacheAndReturnSameInstance_If_CalledTwice", async () => {
@@ -81,42 +72,28 @@ describe("glossary matching", () => {
       title: "Lindengut",
       district: "Winterthur-Stadt",
       neighbourhood: "Altstadt",
-      street: "Römerstrasse",
-      address: "Römerstrasse 8",
-      tags: "Lindengut, Römer",
+      loc: ["romerstrasse_8"],
+      street: ["Römerstrasse"],
+      tags: ["Lindengut", "Römer"],
     },
     {
       title: "Tösstal",
       district: "Töss",
-      tags: "",
+      tags: [],
     },
-  ].map((entry) => prepareEntry(entry));
+  ].map(prepareEntry);
 
-  // Mirror of the prepare step in loadGlossary() (split + normalize).
   function prepareEntry(entry) {
     return {
       ...entry,
-      _districts: split(entry.district).map(normalize),
-      _neighbourhoods: split(entry.neighbourhood).map(normalize),
-      _streets: split(entry.street).map(normalize),
-      _addresses: split(entry.address)
-        .map((part) => {
-          const match = part.match(/^(.+?)\s+([\d].*)$/);
-          return match
-            ? { street: normalize(match[1]), housenumber: normalize(match[2]) }
-            : null;
-        })
-        .filter(Boolean),
-      _tags: split(entry.tags).map(normalize),
+      _locs: entry.loc || [],
+      _districts: (entry.district ? [entry.district] : []).map(normalize),
+      _neighbourhoods: (entry.neighbourhood ? [entry.neighbourhood] : []).map(
+        normalize,
+      ),
+      _streets: (entry.street || []).map(normalize),
+      _tags: (entry.tags || []).map(normalize),
     };
-  }
-
-  function split(text) {
-    if (!text) return [];
-    return text
-      .split(",")
-      .map((s) => s.trim())
-      .filter(Boolean);
   }
 
   it("findGlossaryMatches_Should_MatchByTag_If_TitleContainsTag", () => {
@@ -131,9 +108,9 @@ describe("glossary matching", () => {
     );
   });
 
-  it("findGlossaryMatches_Should_MatchByStreetAndHousenumber_If_AddressMatches", () => {
+  it("findGlossaryMatches_Should_MatchByLocation_If_LocationIdsOverlap", () => {
     const matches = findGlossaryMatches(
-      { title: "Ein Foto", street: "Römerstrasse", housenumber: "8" },
+      { title: "Ein Foto", loc: ["anderer_ort", "romerstrasse_8"] },
       glossary,
     );
 
@@ -143,17 +120,13 @@ describe("glossary matching", () => {
     );
   });
 
-  it("findGlossaryMatches_Should_MatchByAddressRange_If_HousenumberIsARange", () => {
-    const rangeGlossary = [
-      prepareEntry({
-        title: "Areal",
-        street: "Bahnstrasse",
-        address: "Bahnstrasse 2-10",
-      }),
+  it("findGlossaryMatches_Should_MatchByStreet_If_StreetIsInArray", () => {
+    const streetGlossary = [
+      prepareEntry({ title: "Areal", street: ["Bahnstrasse", "Marktgasse"] }),
     ];
     const matches = findGlossaryMatches(
-      { title: "Areal", street: "Bahnstrasse", housenumber: "6" },
-      rangeGlossary,
+      { title: "Ein Foto", street: ["Bahnstrasse"] },
+      streetGlossary,
     );
 
     assert.deepEqual(
@@ -162,16 +135,13 @@ describe("glossary matching", () => {
     );
   });
 
-  it("findGlossaryMatches_Should_NotMatchByAddress_If_EntryStreetDiffers", () => {
+  it("findGlossaryMatches_Should_NotMatchByLocation_If_LocationIdsDiffer", () => {
     const matches = findGlossaryMatches(
-      { title: "Ein Foto", street: "Marktgasse", housenumber: "8" },
+      { title: "Ein Foto", loc: ["marktgasse_8"] },
       glossary,
     );
 
-    assert.deepEqual(
-      matches.map((m) => m.title),
-      [],
-    );
+    assert.deepEqual(matches, []);
   });
 
   it("findGlossaryMatches_Should_MatchByNeighbourhood_If_NeighbourhoodEquals", () => {

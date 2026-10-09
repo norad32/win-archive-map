@@ -2,7 +2,7 @@
 """Scrape the Winterthur-Glossar index and add new entries to src/data/glossary.json.
 
 Existing entries (matched by title) are left untouched. New entries get
-`tags` set to "todo" for manual curation.
+empty `loc`, `street` and `tags` arrays for manual curation.
 
 Usage:
     python scripts/update-glossary.py [--dry-run]
@@ -49,7 +49,7 @@ def fetch(url: str) -> str:
     raise AssertionError("unreachable")
 
 
-def parse_entries(html: str) -> list[dict[str, str]]:
+def parse_entries(html: str) -> list[dict]:
     soup = BeautifulSoup(html, "html.parser")
 
     entries: list[dict[str, str]] = []
@@ -84,7 +84,9 @@ def parse_entries(html: str) -> list[dict[str, str]]:
                 "subtitle": subtitle,
                 "category": category,
                 "url": url,
-                "tags": "todo",
+                "loc": [],
+                "street": [],
+                "tags": [],
             }
         )
 
