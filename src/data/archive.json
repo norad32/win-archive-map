@@ -7580,10 +7580,10 @@
     "title": "Katholische Kirche St. Josef Töss",
     "year": "1927 (Poststempel)",
     "district": "Töss",
-    "neighbourhood": null,
+    "neighbourhood": "Schlosstal",
     "street": "Nägelseestrasse",
-    "housenumber": "4",
-    "loc": "nägelseestrasse_4"
+    "housenumber": "46",
+    "loc": "nägelseestrasse_46"
   },
   {
     "id": "913",
@@ -7591,10 +7591,10 @@
     "title": "Katholische Kirche St. Josef Töss mit Umgebung",
     "year": "1916",
     "district": "Töss",
-    "neighbourhood": null,
+    "neighbourhood": "Schlosstal",
     "street": "Nägelseestrasse",
-    "housenumber": "4",
-    "loc": "nägelseestrasse_4"
+    "housenumber": "46",
+    "loc": "nägelseestrasse_46"
   },
   {
     "id": "914",
@@ -7602,10 +7602,10 @@
     "title": "Katholische Kirche St. Josef Töss, Innenansicht mit Hochzeit",
     "year": "1952 (Poststempel)",
     "district": "Töss",
-    "neighbourhood": null,
+    "neighbourhood": "Schlosstal",
     "street": "Nägelseestrasse",
-    "housenumber": "4",
-    "loc": "nägelseestrasse_4"
+    "housenumber": "46",
+    "loc": "nägelseestrasse_46"
   },
   {
     "id": "915",
@@ -7613,10 +7613,10 @@
     "title": "Katholische Kirche St. Josef Töss",
     "year": "1930 (Poststempel)",
     "district": "Töss",
-    "neighbourhood": null,
+    "neighbourhood": "Schlosstal",
     "street": "Nägelseestrasse",
-    "housenumber": "4",
-    "loc": "nägelseestrasse_4"
+    "housenumber": "46",
+    "loc": "nägelseestrasse_46"
   },
   {
     "id": "916",
@@ -7624,10 +7624,10 @@
     "title": "Katholische Kirche St. Josef Töss  im Winter im Schnee",
     "year": "1920er-Jahre",
     "district": "Töss",
-    "neighbourhood": null,
+    "neighbourhood": "Schlosstal",
     "street": "Nägelseestrasse",
-    "housenumber": "4",
-    "loc": "nägelseestrasse_4"
+    "housenumber": "46",
+    "loc": "nägelseestrasse_46"
   },
   {
     "id": "917",
@@ -13162,7 +13162,7 @@
     "neighbourhood": "Altstadt",
     "street": "Marktgasse",
     "housenumber": "2-8",
-    "loc": ["marktgasse_2", "marktgasse_4", "marktgasse_6", "marktgasse_8"]
+    "loc": ["marktgasse_2", "marktgasse_4", "marktgasse_8"]
   },
   {
     "id": "1561",
@@ -16691,8 +16691,6 @@
     "housenumber": "61-71",
     "loc": [
       "technikumstrasse_61",
-      "technikumstrasse_63",
-      "technikumstrasse_65",
       "technikumstrasse_67",
       "technikumstrasse_69",
       "technikumstrasse_71"
@@ -44362,8 +44360,8 @@
     "signature": "031916",
     "title": "Sträuli-Areal, Sträulistrasse 1-3",
     "year": "1971",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Lind",
     "street": "Sträulistrasse",
     "housenumber": "1-3",
     "loc": ["sträulistrasse_1", "sträulistrasse_3"]
@@ -44393,8 +44391,8 @@
     "signature": "031919",
     "title": "Sträuli-Areal, Sträulistrasse 1, ehem. Hospiz Herberge \"zur Heimat\"",
     "year": "1971",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Lind",
     "street": "Sträulistrasse",
     "housenumber": "1",
     "loc": "sträulistrasse_1"
@@ -44415,8 +44413,8 @@
     "signature": "031922",
     "title": "Sträuli-Areal, Sträulistrasse 1",
     "year": "1971",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Lind",
     "street": "Sträulistrasse",
     "housenumber": "1",
     "loc": "sträulistrasse_1"
@@ -44426,8 +44424,8 @@
     "signature": "031923",
     "title": "Sträuli-Areal, Sträulistrasse 1",
     "year": "1971",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Lind",
     "street": "Sträulistrasse",
     "housenumber": "1",
     "loc": "sträulistrasse_1"
@@ -44468,8 +44466,8 @@
     "signature": "031930",
     "title": "Sträuli-Areal vor Abbruch, Sträulistrasse 1-3",
     "year": "1973",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Lind",
     "street": "Sträulistrasse",
     "housenumber": "1-3",
     "loc": ["sträulistrasse_1", "sträulistrasse_3"]
@@ -44509,8 +44507,8 @@
     "signature": "031934",
     "title": "Sträuli-Areal vor Abbruch, Garage hinter Sträulistrasse 3",
     "year": "1973",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Lind",
     "street": "Sträulistrasse",
     "housenumber": "3",
     "loc": "sträulistrasse_3"
@@ -44520,8 +44518,8 @@
     "signature": "031935",
     "title": "Sträuli-Areal vor Abbruch, Sträulistrasse 3",
     "year": "1973",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Lind",
     "street": "Sträulistrasse",
     "housenumber": "3",
     "loc": "sträulistrasse_3"
@@ -53025,8 +53023,8 @@
     "signature": "Sträulistrasse_1_02",
     "title": "Sträuli-Areal, Sträulistrasse 1, ehem. Hospiz Herberge \"zur Heimat\"",
     "year": "1930er-Jahre",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Lind",
     "street": "Sträulistrasse",
     "housenumber": "1",
     "loc": "sträulistrasse_1"
@@ -53149,11 +53147,11 @@
     "signature": "Trollstrasse_15",
     "title": "Gartentor der Villa Rychenberg an der Trollstrasse (heute Karl-Matthaei-Strasse)",
     "year": "1944",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Lind",
     "street": "Karl-Matthaei-Strasse",
-    "housenumber": "34a",
-    "loc": "karl_matthaei_strasse_34a"
+    "housenumber": "5",
+    "loc": "karl_matthaei_strasse_5"
   },
   {
     "id": "5678",
@@ -83130,11 +83128,11 @@
     "signature": "036886",
     "title": "Rychenbergstrasse 135, Trottengebäude",
     "year": "um 1910",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Lind",
     "street": "Rychenbergstrasse",
-    "housenumber": "1935",
-    "loc": "rychenbergstrasse_1935"
+    "housenumber": "135",
+    "loc": "rychenbergstrasse_135"
   },
   {
     "id": "8823",
@@ -88117,9 +88115,7 @@
     "loc": [
       "weberstrasse_21",
       "weberstrasse_22",
-      "weberstrasse_23",
       "weberstrasse_24",
-      "weberstrasse_25",
       "weberstrasse_26"
     ]
   },
@@ -88135,9 +88131,7 @@
     "loc": [
       "weberstrasse_21",
       "weberstrasse_22",
-      "weberstrasse_23",
       "weberstrasse_24",
-      "weberstrasse_25",
       "weberstrasse_26"
     ]
   },
@@ -126320,7 +126314,6 @@
       "untere_vogelsangstrasse_133",
       "untere_vogelsangstrasse_135",
       "untere_vogelsangstrasse_137",
-      "untere_vogelsangstrasse_139",
       "untere_vogelsangstrasse_141",
       "untere_vogelsangstrasse_143",
       "untere_vogelsangstrasse_145",
@@ -126347,7 +126340,6 @@
       "untere_vogelsangstrasse_133",
       "untere_vogelsangstrasse_135",
       "untere_vogelsangstrasse_137",
-      "untere_vogelsangstrasse_139",
       "untere_vogelsangstrasse_141",
       "untere_vogelsangstrasse_143",
       "untere_vogelsangstrasse_145",
@@ -126374,7 +126366,6 @@
       "untere_vogelsangstrasse_133",
       "untere_vogelsangstrasse_135",
       "untere_vogelsangstrasse_137",
-      "untere_vogelsangstrasse_139",
       "untere_vogelsangstrasse_141",
       "untere_vogelsangstrasse_143",
       "untere_vogelsangstrasse_145",
@@ -127001,9 +126992,10 @@
     "title": "Eisweiher mit katholischer Kirche Herz Jesu",
     "year": "um 1935",
     "district": "Mattenbach",
-    "neighbourhood": null,
+    "neighbourhood": "Deutweg",
     "street": "Unterer Deutweg",
-    "loc": null
+    "housenumber": "89",
+    "loc": "unterer_deutweg_89"
   },
   {
     "id": "13203",
@@ -127011,9 +127003,10 @@
     "title": "Eisweiher mit katholischer Kirche Herz Jesu",
     "year": "um 1935",
     "district": "Mattenbach",
-    "neighbourhood": null,
+    "neighbourhood": "Deutweg",
     "street": "Unterer Deutweg",
-    "loc": null
+    "housenumber": "89",
+    "loc": "unterer_deutweg_89"
   },
   {
     "id": "13205",
@@ -127021,9 +127014,10 @@
     "title": "Eisfeld Zelgli mit katholischer Kirche Herz Jesu",
     "year": "um 1945",
     "district": "Mattenbach",
-    "neighbourhood": null,
+    "neighbourhood": "Deutweg",
     "street": "Unterer Deutweg",
-    "loc": null
+    "housenumber": "89",
+    "loc": "unterer_deutweg_89"
   },
   {
     "id": "13206",
@@ -129178,7 +129172,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "13409",
@@ -129189,7 +129183,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "13410",
@@ -129200,7 +129194,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "13411",
@@ -129211,7 +129205,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "13412",
@@ -129222,7 +129216,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "13413",
@@ -129244,7 +129238,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "13415",
@@ -129266,7 +129260,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "13417",
@@ -129277,7 +129271,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "13418",
@@ -129288,7 +129282,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "13419",
@@ -129299,7 +129293,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "13420",
@@ -129310,7 +129304,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "13421",
@@ -129365,7 +129359,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "13426",
@@ -129376,7 +129370,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "13427",
@@ -129387,7 +129381,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "13428",
@@ -129398,7 +129392,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "13429",
@@ -129409,7 +129403,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "13430",
@@ -129453,7 +129447,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "13434",
@@ -129464,7 +129458,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "13435",
@@ -129475,7 +129469,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "13436",
@@ -129486,7 +129480,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "13437",
@@ -129497,7 +129491,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "13438",
@@ -129717,7 +129711,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "13458",
@@ -164779,32 +164773,39 @@
     "signature": "064128",
     "title": "Tössfeldstrasse, Sulzer Areal, SLM Gebäude",
     "year": "17.01.1999",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "street": "Tössfeldstrasse",
-    "loc": null
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Tössfeld",
+    "street": "Lagerplatz",
+    "housenumber": "7-17",
+    "loc": [
+      "lagerplatz_7",
+      "lagerplatz_9",
+      "lagerplatz_11",
+      "lagerplatz_13",
+      "lagerplatz_17"
+    ]
   },
   {
     "id": "17127",
     "signature": "064129",
-    "title": "Tössfeldstrasse 3-7, Sulzer Areal, SLM Gebäude, Sulzerfest",
+    "title": "Lagerplatz 18 (ehemals Tössfeldstrasse 3-7), Sulzer Areal, SLM Gebäude, Sulzerfest",
     "year": "12.09.1999",
     "district": "Winterthur-Stadt",
     "neighbourhood": "Tössfeld",
     "street": "Tössfeldstrasse",
     "housenumber": "3-7",
-    "loc": ["tössfeldstrasse_3", "tössfeldstrasse_5", "tössfeldstrasse_7"]
+    "loc": "lagerplatz_18"
   },
   {
     "id": "17128",
     "signature": "064130",
-    "title": "Tössfeldstrasse 3-7, Sulzer Areal, SLM Gebäude, Sulzerfest",
+    "title": "Lagerplatz 18 (ehemals Tössfeldstrasse 3-7), Sulzer Areal, SLM Gebäude, Sulzerfest",
     "year": "12.09.1999",
     "district": "Winterthur-Stadt",
     "neighbourhood": "Tössfeld",
     "street": "Tössfeldstrasse",
     "housenumber": "3-7",
-    "loc": ["tössfeldstrasse_3", "tössfeldstrasse_5", "tössfeldstrasse_7"]
+    "loc": "lagerplatz_18"
   },
   {
     "id": "17129",
@@ -201734,7 +201735,7 @@
   {
     "id": "20737",
     "signature": "068863",
-    "title": "Kehlhofstrasse, Blick ostwärts",
+    "title": "Kehlhof, Blick ostwärts",
     "year": "1940",
     "district": "Oberwinterthur",
     "neighbourhood": null,
@@ -201744,7 +201745,7 @@
   {
     "id": "20738",
     "signature": "068864",
-    "title": "Kehlhofstrasse 6, Hochwasser in Hegi",
+    "title": "Kehlhof 6, Hochwasser in Hegi",
     "year": "06.1953",
     "district": "Oberwinterthur",
     "neighbourhood": null,
@@ -201754,7 +201755,7 @@
   {
     "id": "20739",
     "signature": "068865",
-    "title": "Kehlhofstrasse, Eulach-Hochwasser",
+    "title": "Kehlhof, Eulach-Hochwasser",
     "year": "1953",
     "district": "Oberwinterthur",
     "neighbourhood": null,
@@ -201764,7 +201765,7 @@
   {
     "id": "20740",
     "signature": "068866",
-    "title": "Kehlhofstrasse, Eulach-Hochwasser",
+    "title": "Kehlhof, Eulach-Hochwasser",
     "year": "1953",
     "district": "Oberwinterthur",
     "neighbourhood": null,
@@ -201774,7 +201775,7 @@
   {
     "id": "20741",
     "signature": "068867",
-    "title": "Kehlhofstrasse, Eulach-Hochwasser",
+    "title": "Kehlhof, Eulach-Hochwasser",
     "year": "1953",
     "district": "Oberwinterthur",
     "neighbourhood": null,
@@ -201784,7 +201785,7 @@
   {
     "id": "20742",
     "signature": "068868",
-    "title": "Kehlhofstrasse 6, Blick ostwärts",
+    "title": "Kehlhof 6, Blick ostwärts",
     "year": "1980",
     "district": "Oberwinterthur",
     "neighbourhood": null,
@@ -201794,7 +201795,7 @@
   {
     "id": "20743",
     "signature": "068869",
-    "title": "Kehlhofstrasse 4/6, Eulach, Blick südöstlich",
+    "title": "Kehlhof 4/6, Eulach, Blick südöstlich",
     "year": "22.11.1972",
     "district": "Oberwinterthur",
     "neighbourhood": null,
@@ -201804,7 +201805,7 @@
   {
     "id": "20744",
     "signature": "068870",
-    "title": "Kehlhofstrasse 4/6, Eulach, Blick südöstlich",
+    "title": "Kehlhof 4/6, Eulach, Blick südöstlich",
     "year": "06.09.1972",
     "district": "Oberwinterthur",
     "neighbourhood": null,
@@ -201814,7 +201815,7 @@
   {
     "id": "20745",
     "signature": "068871",
-    "title": "Kehlhofstrasse 4/6",
+    "title": "Kehlhof 4/6",
     "year": "1980",
     "district": "Oberwinterthur",
     "neighbourhood": null,
@@ -201920,7 +201921,7 @@
   {
     "id": "20755",
     "signature": "068882",
-    "title": "Kehlhofstrasse 12, Blick nordöstlich",
+    "title": "Kehlhof 12, Blick nordöstlich",
     "year": "26.04.1973",
     "district": "Oberwinterthur",
     "neighbourhood": "Hegi",
@@ -201931,7 +201932,7 @@
   {
     "id": "20756",
     "signature": "068883",
-    "title": "Kehlhofstrasse 22, östlicher Dorfausgang",
+    "title": "Kehlhof 22, östlicher Dorfausgang",
     "year": "26.04.1973",
     "district": "Oberwinterthur",
     "neighbourhood": "Hegi",
@@ -201942,7 +201943,7 @@
   {
     "id": "20757",
     "signature": "068884",
-    "title": "Kehlhofstrasse 6 und 7, östlicher Dorfausgang",
+    "title": "Kehlhof 6 und 7, östlicher Dorfausgang",
     "year": "26.04.1973",
     "district": "Oberwinterthur",
     "neighbourhood": "Hegi",
@@ -201953,7 +201954,7 @@
   {
     "id": "20758",
     "signature": "068885",
-    "title": "Kehlhofstrasse 12, Geschwister Leute",
+    "title": "Kehlhof 12, Geschwister Leute",
     "year": "1930",
     "district": "Oberwinterthur",
     "neighbourhood": "Hegi",
@@ -201964,7 +201965,7 @@
   {
     "id": "20759",
     "signature": "068886",
-    "title": "Kehlhofstrasse 12, Haus Leute",
+    "title": "Kehlhof 12, Haus Leute",
     "year": "1940",
     "district": "Oberwinterthur",
     "neighbourhood": "Hegi",
@@ -201975,7 +201976,7 @@
   {
     "id": "20760",
     "signature": "068887",
-    "title": "Kehlhofstrasse 12, alter Teil in Hegi bis 1960",
+    "title": "Kehlhof 12, alter Teil in Hegi bis 1960",
     "year": "1960",
     "district": "Oberwinterthur",
     "neighbourhood": "Hegi",
@@ -201986,7 +201987,7 @@
   {
     "id": "20761",
     "signature": "068888",
-    "title": "Kehlhofstrasse, rechts Nr. 20/22, links Nr. 12, Blick südwestlich",
+    "title": "Kehlhof, rechts Nr. 20/22, links Nr. 12, Blick südwestlich",
     "year": "26.04.1973",
     "district": "Oberwinterthur",
     "neighbourhood": "Hegi",
@@ -201997,7 +201998,7 @@
   {
     "id": "20762",
     "signature": "068889",
-    "title": "Kehlhofstrasse, rechts Nr. 20/22, links Nr. 12, Blick südwestlich",
+    "title": "Kehlhof, rechts Nr. 20/22, links Nr. 12, Blick südwestlich",
     "year": "26.04.1973",
     "district": "Oberwinterthur",
     "neighbourhood": "Hegi",
@@ -202008,7 +202009,7 @@
   {
     "id": "20763",
     "signature": "068890",
-    "title": "Kehlhofstrasse 15, erstes Gebäude von Zehnder Holzbau",
+    "title": "Kehlhof 15, erstes Gebäude von Zehnder Holzbau",
     "year": "1930",
     "district": "Oberwinterthur",
     "neighbourhood": "Hegi",
@@ -202019,7 +202020,7 @@
   {
     "id": "20764",
     "signature": "068891",
-    "title": "Kehlhofstrasse 15, Areal Werkstattgebäude Zehnder Holzbau, abgebrochen 1997",
+    "title": "Kehlhof 15, Areal Werkstattgebäude Zehnder Holzbau, abgebrochen 1997",
     "year": "1940",
     "district": "Oberwinterthur",
     "neighbourhood": "Hegi",
@@ -202030,7 +202031,7 @@
   {
     "id": "20765",
     "signature": "068892",
-    "title": "Kehlhofstrasse 15, Zehnder Holzbau",
+    "title": "Kehlhof 15, Zehnder Holzbau",
     "year": "1930",
     "district": "Oberwinterthur",
     "neighbourhood": "Hegi",
@@ -202041,7 +202042,7 @@
   {
     "id": "20766",
     "signature": "068893",
-    "title": "Kehlhofstrasse 15, Werkstatt Zehnder Holzbau",
+    "title": "Kehlhof 15, Werkstatt Zehnder Holzbau",
     "year": "1980",
     "district": "Oberwinterthur",
     "neighbourhood": "Hegi",
@@ -202052,7 +202053,7 @@
   {
     "id": "20767",
     "signature": "068894",
-    "title": "Kehlhofstrasse 15, Werkstatt Zehnder Holzbau",
+    "title": "Kehlhof 15, Werkstatt Zehnder Holzbau",
     "year": "1980",
     "district": "Oberwinterthur",
     "neighbourhood": "Hegi",
@@ -202063,7 +202064,7 @@
   {
     "id": "20768",
     "signature": "068895",
-    "title": "Kehlhofstrasse 15, Werkstatt Zehnder Holzbau",
+    "title": "Kehlhof 15, Werkstatt Zehnder Holzbau",
     "year": "1980",
     "district": "Oberwinterthur",
     "neighbourhood": "Hegi",
@@ -202074,7 +202075,7 @@
   {
     "id": "20769",
     "signature": "068896",
-    "title": "Kehlhofstrasse 15, Werkstatt Zehnder Holzbau",
+    "title": "Kehlhof 15, Werkstatt Zehnder Holzbau",
     "year": "1980",
     "district": "Oberwinterthur",
     "neighbourhood": "Hegi",
@@ -202085,7 +202086,7 @@
   {
     "id": "20770",
     "signature": "068897",
-    "title": "Kehlhofstrasse 15, Fassade an der Gernstrasse, Blick südwärts",
+    "title": "Kehlhof 15, Fassade an der Gernstrasse, Blick südwärts",
     "year": "08.1995",
     "district": "Oberwinterthur",
     "neighbourhood": "Hegi",
@@ -202096,7 +202097,7 @@
   {
     "id": "20771",
     "signature": "068898",
-    "title": "Kehlhofstrasse, rechts 20/22, links 12, Blick südwestwärts",
+    "title": "Kehlhof, rechts 20/22, links 12, Blick südwestwärts",
     "year": "26.04.1973",
     "district": "Oberwinterthur",
     "neighbourhood": "Hegi",
@@ -202107,7 +202108,7 @@
   {
     "id": "20772",
     "signature": "068900",
-    "title": "Kehlhofstrasse, Blick nordostwärts, links Scheune Gernstrasse 22, dahinter Gernstrasse 35",
+    "title": "Kehlhof, Blick nordostwärts, links Scheune Gernstrasse 22, dahinter Gernstrasse 35",
     "year": "26.04.1973",
     "district": "Oberwinterthur",
     "neighbourhood": null,
@@ -202117,7 +202118,7 @@
   {
     "id": "20773",
     "signature": "068901",
-    "title": "Kehlhofstrasse, links Nr. 12, rechts Gernstrasse 20/22",
+    "title": "Kehlhof, links Nr. 12, rechts Gernstrasse 20/22",
     "year": "26.04.1973",
     "district": "Oberwinterthur",
     "neighbourhood": "Hegi",
@@ -202128,7 +202129,7 @@
   {
     "id": "20774",
     "signature": "068902",
-    "title": "Kehlhofstrasse, Blick aus Gernstrasse südwestwärts",
+    "title": "Kehlhof, Blick aus Gernstrasse südwestwärts",
     "year": "26.04.1973",
     "district": "Oberwinterthur",
     "neighbourhood": null,
@@ -203735,7 +203736,7 @@
   {
     "id": "20927",
     "signature": "069070",
-    "title": "Dorfplatz Hegi, vor Bau der Kehlhofstrasse, rechts Mühle Hegi",
+    "title": "Dorfplatz Hegi, vor Bau der Kehlhof, rechts Mühle Hegi",
     "year": "vor 1934",
     "district": "Oberwinterthur",
     "neighbourhood": null,
@@ -203745,7 +203746,7 @@
   {
     "id": "20928",
     "signature": "069071",
-    "title": "Eulach im Dorf Hegi, vor Bau der Kehlhofstrasse, links Mühle Hegi",
+    "title": "Eulach im Dorf Hegi, vor Bau der Kehlhof, links Mühle Hegi",
     "year": "vor 1934",
     "district": "Oberwinterthur",
     "neighbourhood": null,
@@ -203754,7 +203755,7 @@
   {
     "id": "20929",
     "signature": "069072",
-    "title": "Eulach im Dorf Hegi, vor Bau der Kehlhofstrasse",
+    "title": "Eulach im Dorf Hegi, vor Bau der Kehlhof",
     "year": "vor 1934",
     "district": "Oberwinterthur",
     "neighbourhood": null,
@@ -217974,9 +217975,9 @@
     "year": "09.04.2000",
     "district": "Seen",
     "neighbourhood": "Waldegg",
-    "street": "Im Lerchenbüel",
+    "street": "Waldeggstrasse",
     "housenumber": "31-33",
-    "loc": ["im_lerchenbüel_31", "im_lerchenbüel_33"]
+    "loc": ["waldeggstrasse_31", "waldeggstrasse_33"]
   },
   {
     "id": "22344",
@@ -232673,7 +232674,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4-6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24004",
@@ -232695,7 +232696,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24006",
@@ -232706,7 +232707,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24007",
@@ -232911,7 +232912,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24026",
@@ -232922,7 +232923,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24027",
@@ -232933,7 +232934,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24028",
@@ -232944,7 +232945,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24029",
@@ -232955,7 +232956,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24030",
@@ -232966,7 +232967,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24031",
@@ -232977,7 +232978,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24032",
@@ -232988,7 +232989,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24033",
@@ -232999,7 +233000,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24034",
@@ -233010,7 +233011,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24035",
@@ -233021,7 +233022,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24036",
@@ -233032,7 +233033,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24037",
@@ -233043,7 +233044,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24038",
@@ -233054,7 +233055,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24039",
@@ -233065,7 +233066,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24040",
@@ -233076,7 +233077,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24041",
@@ -233087,7 +233088,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24042",
@@ -233098,7 +233099,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24043",
@@ -233109,7 +233110,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24044",
@@ -233120,7 +233121,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24045",
@@ -233131,7 +233132,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24046",
@@ -233142,7 +233143,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24047",
@@ -233153,7 +233154,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24048",
@@ -233164,7 +233165,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24049",
@@ -233299,7 +233300,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24062",
@@ -233310,7 +233311,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24063",
@@ -233321,7 +233322,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24064",
@@ -233332,7 +233333,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24065",
@@ -233343,7 +233344,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24066",
@@ -233354,7 +233355,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24067",
@@ -233365,7 +233366,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24068",
@@ -233376,7 +233377,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24069",
@@ -233387,7 +233388,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24070",
@@ -233398,7 +233399,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24071",
@@ -233409,7 +233410,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24072",
@@ -233420,7 +233421,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24073",
@@ -233431,7 +233432,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24074",
@@ -233442,7 +233443,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24075",
@@ -233453,7 +233454,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24076",
@@ -233464,7 +233465,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24077",
@@ -233475,7 +233476,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24078",
@@ -233486,7 +233487,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24079",
@@ -233497,7 +233498,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24080",
@@ -233508,7 +233509,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24081",
@@ -233519,7 +233520,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24082",
@@ -233530,7 +233531,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24083",
@@ -233541,7 +233542,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24084",
@@ -233574,7 +233575,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24087",
@@ -233585,7 +233586,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24088",
@@ -233596,7 +233597,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24089",
@@ -233607,7 +233608,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24090",
@@ -233618,7 +233619,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24091",
@@ -233629,7 +233630,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24092",
@@ -233640,7 +233641,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24093",
@@ -233651,7 +233652,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24094",
@@ -233662,7 +233663,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24095",
@@ -233673,7 +233674,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4/6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "24096",
@@ -320307,8 +320308,6 @@
       "wartstrasse_98",
       "wartstrasse_100",
       "wartstrasse_102",
-      "wartstrasse_104",
-      "wartstrasse_106",
       "wartstrasse_108",
       "wartstrasse_110",
       "wartstrasse_112",
@@ -334777,7 +334776,7 @@
     "title": "Oberdorfstrasse 1, Maienriesli, Blick westwärts",
     "year": "08.1967",
     "district": "Wülflingen",
-    "neighbourhood": "Lindenplatz",
+    "neighbourhood": "Weinberg",
     "street": "Oberdorfstrasse",
     "housenumber": "1",
     "loc": "oberdorfstrasse_1"
@@ -334788,7 +334787,7 @@
     "title": "Oberdorfstrasse 1, Kreuzung, Blick vom Schloss Richtung Westen",
     "year": "08.1967",
     "district": "Wülflingen",
-    "neighbourhood": "Lindenplatz",
+    "neighbourhood": "Weinberg",
     "street": "Oberdorfstrasse",
     "housenumber": "1",
     "loc": "oberdorfstrasse_1"
@@ -334810,7 +334809,7 @@
     "title": "Oberdorfstrasse 1, Blick westwärts",
     "year": "08.1967",
     "district": "Wülflingen",
-    "neighbourhood": "Lindenplatz",
+    "neighbourhood": "Weinberg",
     "street": "Oberdorfstrasse",
     "housenumber": "1",
     "loc": "oberdorfstrasse_1"
@@ -334821,7 +334820,7 @@
     "title": "Oberdorfstrasse 1, Blick westwärts",
     "year": "08.1967",
     "district": "Wülflingen",
-    "neighbourhood": "Lindenplatz",
+    "neighbourhood": "Weinberg",
     "street": "Oberdorfstrasse",
     "housenumber": "1",
     "loc": "oberdorfstrasse_1"
@@ -334832,7 +334831,7 @@
     "title": "Oberdorfstrasse 1, Maienriesli, Blick nordwestwärts über die Wülflingerstrasse",
     "year": "08.1967",
     "district": "Wülflingen",
-    "neighbourhood": "Lindenplatz",
+    "neighbourhood": "Weinberg",
     "street": "Oberdorfstrasse",
     "housenumber": "1",
     "loc": "oberdorfstrasse_1"
@@ -334843,7 +334842,7 @@
     "title": "Oberdorfstrasse 1, Maienriesli",
     "year": "08.1967",
     "district": "Wülflingen",
-    "neighbourhood": "Lindenplatz",
+    "neighbourhood": "Weinberg",
     "street": "Oberdorfstrasse",
     "housenumber": "1",
     "loc": "oberdorfstrasse_1"
@@ -334854,7 +334853,7 @@
     "title": "Oberdorfstrasse 1, Maienriesli, Blick westwärts über Wülflingerstrasse",
     "year": "08.1967",
     "district": "Wülflingen",
-    "neighbourhood": "Lindenplatz",
+    "neighbourhood": "Weinberg",
     "street": "Oberdorfstrasse",
     "housenumber": "1",
     "loc": "oberdorfstrasse_1"
@@ -335081,7 +335080,7 @@
     "title": "Oberdorfstrasse 10, Blick von Südosten",
     "year": "08.1967",
     "district": "Wülflingen",
-    "neighbourhood": "Lindenplatz",
+    "neighbourhood": "Weinberg",
     "street": "Oberdorfstrasse",
     "housenumber": "10",
     "loc": "oberdorfstrasse_10"
@@ -335165,7 +335164,6 @@
       "oberdorfstrasse_16",
       "oberdorfstrasse_18",
       "oberdorfstrasse_20",
-      "oberdorfstrasse_22",
       "oberdorfstrasse_24",
       "oberdorfstrasse_26"
     ]
@@ -335183,7 +335181,6 @@
       "oberdorfstrasse_16",
       "oberdorfstrasse_18",
       "oberdorfstrasse_20",
-      "oberdorfstrasse_22",
       "oberdorfstrasse_24",
       "oberdorfstrasse_26"
     ]
@@ -335299,7 +335296,6 @@
     "loc": [
       "oberdorfstrasse_34",
       "oberdorfstrasse_36",
-      "oberdorfstrasse_38",
       "oberdorfstrasse_40",
       "oberdorfstrasse_42",
       "oberdorfstrasse_44",
@@ -361088,7 +361084,7 @@
     "neighbourhood": null,
     "street": "Tösstalstrasse",
     "housenumber": "65",
-    "loc": "tösstalstrasse_65"
+    "loc": "turbenthal_tösstalstrasse_65"
   },
   {
     "id": "36577",
@@ -361529,7 +361525,7 @@
     "neighbourhood": null,
     "street": "Tösstalstrasse",
     "housenumber": "46",
-    "loc": "tösstalstrasse_46"
+    "loc": "turbenthal_tösstalstrasse_46"
   },
   {
     "id": "36638",
@@ -361540,7 +361536,7 @@
     "neighbourhood": null,
     "street": "Tösstalstrasse",
     "housenumber": "46",
-    "loc": "tösstalstrasse_46"
+    "loc": "turbenthal_tösstalstrasse_46"
   },
   {
     "id": "36639",
@@ -361551,7 +361547,7 @@
     "neighbourhood": null,
     "street": "Tösstalstrasse",
     "housenumber": "46",
-    "loc": "tösstalstrasse_46"
+    "loc": "turbenthal_tösstalstrasse_46"
   },
   {
     "id": "36640",
@@ -361562,7 +361558,7 @@
     "neighbourhood": null,
     "street": "Tösstalstrasse",
     "housenumber": "46",
-    "loc": "tösstalstrasse_46"
+    "loc": "turbenthal_tösstalstrasse_46"
   },
   {
     "id": "36641",
@@ -361582,7 +361578,7 @@
     "neighbourhood": null,
     "street": "Tösstalstrasse",
     "housenumber": "65",
-    "loc": "tösstalstrasse_65"
+    "loc": "turbenthal_tösstalstrasse_65"
   },
   {
     "id": "36643",
@@ -363537,169 +363533,13 @@
     "loc": "burg_pfungen"
   },
   {
-    "id": "36911",
-    "signature": "130009",
-    "title": "Blick von unterhalb Kaiserstuhl über den Rhein Richtung Schwarzwasserstelz",
-    "year": "um 1905",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "36913",
-    "signature": "130061",
-    "title": "Leimenstrasse 27, St. Leonhards Apotheke",
-    "year": "1900er",
-    "district": null,
-    "neighbourhood": null,
-    "street": "Leimenstrasse",
-    "housenumber": "27",
-    "loc": "leimenstrasse_27"
-  },
-  {
-    "id": "36914",
-    "signature": "130062",
-    "title": "Marktgasse, Zeitglockenturm, Stereoaufnahme",
-    "year": "um 1905",
-    "district": null,
-    "neighbourhood": null,
-    "street": "Marktgasse",
-    "loc": null
-  },
-  {
-    "id": "36915",
-    "signature": "130063",
-    "title": "Münster und Rudolf von Erlach Denkmal, geschaffen von Joseph Simon Volmar, Stereoaufnahme",
-    "year": "um 1905",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "36921",
-    "signature": "130082",
-    "title": "Bergkirche Hallau",
-    "year": "1930er",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "36923",
     "signature": "130084",
     "title": "Rüdlingen, Luftbild",
     "year": "um 1940",
-    "district": null,
+    "district": "Other",
     "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "36924",
-    "signature": "130086",
-    "title": "Bucht auf Lützelau, Blick über Zürichsee nach Rapperswil",
-    "year": "um 1910",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "36925",
-    "signature": "130093",
-    "title": "Önsingen, Handelsmühle, Stereoaufnahme",
-    "year": "um 1905",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "36926",
-    "signature": "130094",
-    "title": "Önsingen, Mühle, Stereoaufnahme",
-    "year": "um 1905",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "36969",
-    "signature": "130191",
-    "title": "Zug der Jura-Simplon-Strecke",
-    "year": "1902",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "36970",
-    "signature": "130192",
-    "title": "Visp, Bahnhof, Lokomotive der Jura-Simplon-Strecke, B3/4 Nr. 351 der SLM",
-    "year": "1902",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "36971",
-    "signature": "130194",
-    "title": "Lokomotive der Jura-Simplon-Strecke, A3/5 Nr. 232 der SLM",
-    "year": "1902",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "36972",
-    "signature": "130196",
-    "title": "Naters, Café Felsheim",
-    "year": "um 1901",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "36973",
-    "signature": "130199",
-    "title": "Naters, Café Felsheim",
-    "year": "um 1901",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "36974",
-    "signature": "130200",
-    "title": "Brig, Naturtunner bei Altgabi",
-    "year": "um 1903",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "36975",
-    "signature": "130201",
-    "title": "Brig, Hotel Müller, Zimmer, Unterkunft der ingenieure während Simplontunnelbau",
-    "year": "um 1900",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "36976",
-    "signature": "130203",
-    "title": "Brig, Hotel Müller, Zimmer, Unterkunft der ingenieure während Simplontunnelbau",
-    "year": "um 1900",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "36977",
-    "signature": "130204",
-    "title": "Brig, Bankbeamte der Briger Bank",
-    "year": "um 1900",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
+    "loc": "rüdlingen"
   },
   {
     "id": "36978",
@@ -376534,8 +376374,10 @@
     "title": "Katholische Kirche St. Josef Töss, Hochaltar",
     "year": "1954",
     "district": "Töss",
-    "neighbourhood": null,
-    "loc": null
+    "neighbourhood": "Schlosstal",
+    "street": "Nägelseestrasse",
+    "housenumber": "46",
+    "loc": "nägelseestrasse_46"
   },
   {
     "id": "38564",
@@ -376543,8 +376385,10 @@
     "title": "Katholische Kirche St. Josef Töss, während Umbau Innenraum, Orgel",
     "year": "02.06.1976",
     "district": "Töss",
-    "neighbourhood": null,
-    "loc": null
+    "neighbourhood": "Schlosstal",
+    "street": "Nägelseestrasse",
+    "housenumber": "46",
+    "loc": "nägelseestrasse_46"
   },
   {
     "id": "38565",
@@ -376552,8 +376396,10 @@
     "title": "Katholische Kirche St. Josef Töss, Orgel",
     "year": "1987",
     "district": "Töss",
-    "neighbourhood": null,
-    "loc": null
+    "neighbourhood": "Schlosstal",
+    "street": "Nägelseestrasse",
+    "housenumber": "46",
+    "loc": "nägelseestrasse_46"
   },
   {
     "id": "38566",
@@ -376561,8 +376407,10 @@
     "title": "Katholische Kirche St. Josef Töss, Orgel",
     "year": "1987",
     "district": "Töss",
-    "neighbourhood": null,
-    "loc": null
+    "neighbourhood": "Schlosstal",
+    "street": "Nägelseestrasse",
+    "housenumber": "46",
+    "loc": "nägelseestrasse_46"
   },
   {
     "id": "38567",
@@ -376570,8 +376418,10 @@
     "title": "katholische Kirche Herz Jesu, Orgel",
     "year": "1987",
     "district": "Mattenbach",
-    "neighbourhood": null,
-    "loc": null
+    "neighbourhood": "Deutweg",
+    "street": "Unterer Deutweg",
+    "housenumber": "89",
+    "loc": "unterer_deutweg_89"
   },
   {
     "id": "38568",
@@ -376579,8 +376429,10 @@
     "title": "katholische Kirche Herz Jesu, Orgel",
     "year": "1987",
     "district": "Mattenbach",
-    "neighbourhood": null,
-    "loc": null
+    "neighbourhood": "Deutweg",
+    "street": "Unterer Deutweg",
+    "housenumber": "89",
+    "loc": "unterer_deutweg_89"
   },
   {
     "id": "38569",
@@ -384131,7 +383983,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "40694",
@@ -384142,7 +383994,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "40695",
@@ -384153,7 +384005,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "40696",
@@ -384164,7 +384016,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "40697",
@@ -384175,7 +384027,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "40698",
@@ -384186,7 +384038,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "40699",
@@ -384197,7 +384049,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "40700",
@@ -384208,7 +384060,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "40701",
@@ -384219,7 +384071,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "40705",
@@ -384230,7 +384082,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "40764",
@@ -388629,8 +388481,10 @@
     "title": "Blick entlang Bahngleise, rechts katholische Kirche St. Josef Töss (TOES 1.024)",
     "year": "um 1920",
     "district": "Töss",
-    "neighbourhood": null,
-    "loc": null
+    "neighbourhood": "Schlosstal",
+    "street": "Nägelseestrasse",
+    "housenumber": "46",
+    "loc": "nägelseestrasse_46"
   },
   {
     "id": "42316",
@@ -391904,8 +391758,10 @@
     "title": "Mädchen am Glockenaufzug katholische Kirche Herz Jesu",
     "year": "1934",
     "district": "Mattenbach",
-    "neighbourhood": null,
-    "loc": null
+    "neighbourhood": "Deutweg",
+    "street": "Unterer Deutweg",
+    "housenumber": "89",
+    "loc": "unterer_deutweg_89"
   },
   {
     "id": "42718",
@@ -391921,20 +391777,22 @@
     "signature": "FotSch_007-003",
     "title": "Stadthaus, mit Giebelfiguren, von Süden",
     "year": "um 1910",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Altstadt",
     "street": "Stadthausstrasse",
-    "loc": null
+    "housenumber": "4a",
+    "loc": "stadthausstrasse_4a"
   },
   {
     "id": "42720",
     "signature": "FotSch_007-002",
     "title": "Stadthaus, mit Giebelfiguren, von Südosten",
     "year": "um 1910",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Altstadt",
     "street": "Stadthausstrasse",
-    "loc": null
+    "housenumber": "4a",
+    "loc": "stadthausstrasse_4a"
   },
   {
     "id": "42721",
@@ -398355,7 +398213,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "43386",
@@ -400545,9 +400403,11 @@
     "signature": "FotLb_001-050",
     "title": "\"Teich\" vor dem Technikum anlässlich Techumzug 1984",
     "year": "11.10.1984",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Heiligberg",
+    "street": "Technikumstrasse",
+    "housenumber": "9",
+    "loc": "technikumstrasse_9"
   },
   {
     "id": "43622",
@@ -403088,10 +402948,11 @@
     "signature": "FotLb_001-090",
     "title": "Installation vor dem Technikum während der Frack-Woche",
     "year": "10.10.1985",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Heiligberg",
     "street": "Technikumstrasse",
-    "loc": null
+    "housenumber": "9",
+    "loc": "technikumstrasse_9"
   },
   {
     "id": "44067",
@@ -403320,9 +403181,11 @@
     "signature": "FotLb_001-105",
     "title": "Disco am Tech-Fäscht (Technikum)",
     "year": "03.05.1986",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Heiligberg",
+    "street": "Technikumstrasse",
+    "housenumber": "9",
+    "loc": "technikumstrasse_9"
   },
   {
     "id": "44092",
@@ -405016,27 +404879,11 @@
     "signature": "FotLb_001-226",
     "title": "Technikum, Frackwoche: Chemiestudenten kommen mit dem Helikopter zum Unterricht",
     "year": "04.10.1983",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "44293",
-    "signature": "FotFol_002-006",
-    "title": "Mario Venzago, Dirigent Musikkollegium Winterthur",
-    "year": "1980er-Jahre",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "44294",
-    "signature": "FotFol_002-003",
-    "title": "Musikkollegium Winterthur, Orchester mit Dirigent Mario Venzago",
-    "year": "1980er-Jahre",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Heiligberg",
+    "street": "Technikumstrasse",
+    "housenumber": "9",
+    "loc": "technikumstrasse_9"
   },
   {
     "id": "44295",
@@ -405928,13 +405775,13 @@
   {
     "id": "44382",
     "signature": "FotSch_017-264",
-    "title": "Oberseenerstrasse 81",
+    "title": "Im Grüntal 2 (Ehemals Oberseenerstrase 81?)",
     "year": "1980er-Jahre",
     "district": "Seen",
-    "neighbourhood": "Ganzenbühl",
-    "street": "Oberseenerstrasse",
-    "housenumber": "81",
-    "loc": "oberseenerstrasse_81"
+    "neighbourhood": "Oberseen",
+    "street": "Im Grüntal 2",
+    "housenumber": "2",
+    "loc": "im_grüntal_2"
   },
   {
     "id": "44383",
@@ -409630,9 +409477,11 @@
     "signature": "FotSch_019-022",
     "title": "Technikum, Mensa und Bibliotheksgebäude im Bau, Luftbild",
     "year": "1970er-Jahre",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Heiligberg",
+    "street": "Technikumstrasse",
+    "housenumber": "9",
+    "loc": "technikumstrasse_9"
   },
   {
     "id": "46880",
@@ -409681,7 +409530,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4-6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "46886",
@@ -415200,10 +415049,11 @@
     "signature": "FotDig_Lb_002-168",
     "title": "Rosengarten im Winter mit Schnee",
     "year": "05.01.2003",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Heiligberg",
     "street": "Hochwachtstrasse",
-    "loc": null
+    "housenumber": "7",
+    "loc": "hochwachtstrasse_7"
   },
   {
     "id": "49655",
@@ -416498,7 +416348,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "49773",
@@ -416509,7 +416359,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "49774",
@@ -416520,7 +416370,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "49775",
@@ -416531,7 +416381,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "49776",
@@ -416542,7 +416392,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "49777",
@@ -418634,7 +418484,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "50009",
@@ -424598,10 +424448,11 @@
     "signature": "FotSch_019-194",
     "title": "Technikumstrasse, Rechts Hauptgebäude Technikum, im Hintergrund Kaserne",
     "year": "1930er-Jahre",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Heiligberg",
     "street": "Technikumstrasse",
-    "loc": null
+    "housenumber": "9",
+    "loc": "technikumstrasse_9"
   },
   {
     "id": "51411",
@@ -429589,9 +429440,11 @@
     "signature": "FotSpeich_001-034",
     "title": "Frack-Umzug, Technikum",
     "year": "1960er-Jahre",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Heiligberg",
+    "street": "Technikumstrasse",
+    "housenumber": "9",
+    "loc": "technikumstrasse_9"
   },
   {
     "id": "52324",
@@ -429980,15 +429833,6 @@
     "title": "Töss (Fluss) bei Wülflingen, Rechts Areal Hard, Luftbild",
     "year": "1960er-Jahre",
     "district": "Wülflingen",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "52371",
-    "signature": "FotSpeich_002-033",
-    "title": "Landschaft bei Winterthur, wo?, Luftbild",
-    "year": "1960er-Jahre",
-    "district": null,
     "neighbourhood": null,
     "loc": null
   },
@@ -432151,60 +431995,6 @@
     "district": "Seen",
     "neighbourhood": null,
     "street": "Etzbergstrasse",
-    "loc": null
-  },
-  {
-    "id": "52596",
-    "signature": "FotSpeich_007-036",
-    "title": "Brückenbau über die Töss, wo?",
-    "year": "1960er-Jahre",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "52597",
-    "signature": "FotSpeich_007-037",
-    "title": "Brückenbau über die Töss, wo?",
-    "year": "1960er-Jahre",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "52598",
-    "signature": "FotSpeich_007-038",
-    "title": "Brückenbau über die Töss, wo?",
-    "year": "1960er-Jahre",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "52599",
-    "signature": "FotSpeich_007-039",
-    "title": "Brückenbau über die Töss, wo?",
-    "year": "1960er-Jahre",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "52600",
-    "signature": "FotSpeich_007-040",
-    "title": "Brückenbau über die Töss, wo?",
-    "year": "1960er-Jahre",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "52601",
-    "signature": "FotSpeich_007-041",
-    "title": "Brückenbau über die Töss, wo?",
-    "year": "1960er-Jahre",
-    "district": null,
-    "neighbourhood": null,
     "loc": null
   },
   {
@@ -440686,10 +440476,11 @@
     "signature": "FotSpeich_006-010",
     "title": "Chilbi vor Technikum",
     "year": "1960er-Jahre",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Heiligberg",
     "street": "Technikumstrasse",
-    "loc": null
+    "housenumber": "9",
+    "loc": "technikumstrasse_9"
   },
   {
     "id": "53447",
@@ -464519,7 +464310,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "55671",
@@ -477945,9 +477736,11 @@
     "signature": "FotSch_022-023",
     "title": "Rosengarten mit Pferdeskulptur, im Hintergrund Blick über das Neuwiesenqaurtier",
     "year": "1990er-Jahre",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Heiligberg",
+    "street": "Hochwachtstrasse",
+    "housenumber": "7",
+    "loc": "hochwachtstrasse_7"
   },
   {
     "id": "57284",
@@ -480071,7 +479864,7 @@
     "title": "Oberseenerstrasse 18",
     "year": "1992",
     "district": "Seen",
-    "neighbourhood": "Oberseen",
+    "neighbourhood": "Ganzenbühl",
     "street": "Oberseenerstrasse",
     "housenumber": "18",
     "loc": "oberseenerstrasse_18"
@@ -480937,7 +480730,7 @@
     "title": "Oberseenerstrasse 132",
     "year": "1992",
     "district": "Seen",
-    "neighbourhood": "Ganzenbühl",
+    "neighbourhood": "Oberseen",
     "street": "Oberseenerstrasse",
     "housenumber": "132",
     "loc": "oberseenerstrasse_132"
@@ -480948,7 +480741,7 @@
     "title": "Oberseenerstrasse 132",
     "year": "1992",
     "district": "Seen",
-    "neighbourhood": "Ganzenbühl",
+    "neighbourhood": "Oberseen",
     "street": "Oberseenerstrasse",
     "housenumber": "132",
     "loc": "oberseenerstrasse_132"
@@ -480956,13 +480749,13 @@
   {
     "id": "57554",
     "signature": "FotSch_015e-523",
-    "title": "Oberseenerstrasse 523",
+    "title": "Oberseenerstrasse 128",
     "year": "1992",
     "district": "Seen",
-    "neighbourhood": "Ganzenbühl",
+    "neighbourhood": "Oberseen",
     "street": "Oberseenerstrasse",
-    "housenumber": "523",
-    "loc": "oberseenerstrasse_523"
+    "housenumber": "128",
+    "loc": "oberseenerstrasse_128"
   },
   {
     "id": "57555",
@@ -480970,7 +480763,7 @@
     "title": "Oberseenerstrasse 132",
     "year": "1992",
     "district": "Seen",
-    "neighbourhood": "Ganzenbühl",
+    "neighbourhood": "Oberseen",
     "street": "Oberseenerstrasse",
     "housenumber": "132",
     "loc": "oberseenerstrasse_132"
@@ -480981,7 +480774,7 @@
     "title": "Oberseenerstrasse 132",
     "year": "1992",
     "district": "Seen",
-    "neighbourhood": "Ganzenbühl",
+    "neighbourhood": "Oberseen",
     "street": "Oberseenerstrasse",
     "housenumber": "132",
     "loc": "oberseenerstrasse_132"
@@ -480992,7 +480785,7 @@
     "title": "Oberseenerstrasse 132",
     "year": "1992",
     "district": "Seen",
-    "neighbourhood": "Ganzenbühl",
+    "neighbourhood": "Oberseen",
     "street": "Oberseenerstrasse",
     "housenumber": "132",
     "loc": "oberseenerstrasse_132"
@@ -488512,11 +488305,11 @@
     "signature": "FotSch_015f-498",
     "title": "Seenerstrasse 201",
     "year": "1992",
-    "district": "Oberwinterthur",
-    "neighbourhood": "Grüze",
+    "district": "Seen",
+    "neighbourhood": "Waser",
     "street": "Seenerstrasse",
-    "housenumber": "152201",
-    "loc": "seenerstrasse_152201"
+    "housenumber": "201",
+    "loc": "seenerstrasse_201"
   },
   {
     "id": "58385",
@@ -490520,9 +490313,9 @@
     "year": "1992",
     "district": "Mattenbach",
     "neighbourhood": "Gutschick",
-    "street": "Strahleggstrasse",
+    "street": "Strahleggweg",
     "housenumber": "26",
-    "loc": "strahleggstrasse_26"
+    "loc": "strahleggweg_26"
   },
   {
     "id": "58577",
@@ -490531,9 +490324,9 @@
     "year": "1992",
     "district": "Mattenbach",
     "neighbourhood": "Gutschick",
-    "street": "Strahleggstrasse",
+    "street": "Strahleggweg",
     "housenumber": "26",
-    "loc": "strahleggstrasse_26"
+    "loc": "strahleggweg_26"
   },
   {
     "id": "58578",
@@ -490542,9 +490335,9 @@
     "year": "1992",
     "district": "Mattenbach",
     "neighbourhood": "Gutschick",
-    "street": "Strahleggstrasse",
+    "street": "Strahleggweg",
     "housenumber": "24",
-    "loc": "strahleggstrasse_24"
+    "loc": "strahleggweg_24"
   },
   {
     "id": "58579",
@@ -490576,8 +490369,7 @@
     "district": "Mattenbach",
     "neighbourhood": "Gutschick",
     "street": "Strahleggstrasse",
-    "housenumber": "26",
-    "loc": "strahleggstrasse_26"
+    "loc": "null"
   },
   {
     "id": "58582",
@@ -498874,13 +498666,7 @@
     "neighbourhood": "Altstadt",
     "street": "Technikumstrasse",
     "housenumber": "82-90",
-    "loc": [
-      "technikumstrasse_82",
-      "technikumstrasse_84",
-      "technikumstrasse_86",
-      "technikumstrasse_88",
-      "technikumstrasse_90"
-    ]
+    "loc": ["technikumstrasse_82", "technikumstrasse_84", "technikumstrasse_90"]
   },
   {
     "id": "59773",
@@ -531300,7 +531086,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "64356",
@@ -542416,15 +542202,6 @@
     "loc": null
   },
   {
-    "id": "65623",
-    "signature": "FotLb_002634",
-    "title": "Ascor-Intermedia, Haupteingang, wo?",
-    "year": "20.09.1997",
-    "district": "Töss",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "65624",
     "signature": "FotLb_002635",
     "title": "Steigmühle",
@@ -542505,15 +542282,6 @@
     "signature": "FotLb_002642",
     "title": "Dättnau, Hochspannungsleitung",
     "year": "15.11.1994",
-    "district": "Töss",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "65633",
-    "signature": "FotLb_002643",
-    "title": "Dättnau, Siedlung im Bau, wo?",
-    "year": "01.05.1995",
     "district": "Töss",
     "neighbourhood": null,
     "loc": null
@@ -549125,9 +548893,7 @@
       "in_wannen_17",
       "in_wannen_18",
       "in_wannen_19",
-      "in_wannen_20",
       "in_wannen_21",
-      "in_wannen_22",
       "in_wannen_23"
     ]
   },
@@ -549147,9 +548913,7 @@
       "in_wannen_17",
       "in_wannen_18",
       "in_wannen_19",
-      "in_wannen_20",
       "in_wannen_21",
-      "in_wannen_22",
       "in_wannen_23"
     ]
   },
@@ -581477,15 +581241,6 @@
     "loc": null
   },
   {
-    "id": "69802",
-    "signature": "FotLb_001225",
-    "title": "Hochwasser, überfluteter Parkplatz, wo?",
-    "year": "17.06.1994",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "69803",
     "signature": "FotLb_001125",
     "title": "Altstätten, Vietnamesische Flüchtlinge mit Betreuerin",
@@ -585558,15 +585313,6 @@
     "loc": "rudolfstrasse_15"
   },
   {
-    "id": "70222",
-    "signature": "FotLb_001476",
-    "title": "65 Taucher in einem 2.35 Meter hohem Plexiglasturm, die Aktion wurde ins Guiness Buch der Rekorde aufgenommen, wo?",
-    "year": "18.08.1997",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "70223",
     "signature": "FotLb_001553",
     "title": "Turbenthal/Winterberg, Mitarbeiter der Städtischen Werke entnimmt Bodenprobe",
@@ -585592,15 +585338,6 @@
     "title": "Güterbahnhof Winterthur, Löschzug mit Feuerwehr",
     "year": "18.07.1997",
     "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "70226",
-    "signature": "FotLb_001369",
-    "title": "Jassturnier, wo?",
-    "year": "25.10.1993",
-    "district": null,
     "neighbourhood": null,
     "loc": null
   },
@@ -585912,47 +585649,11 @@
     "loc": null
   },
   {
-    "id": "70258",
-    "signature": "FotLb_001493",
-    "title": "Musikgesellschaft \"Edelwweiss\", 100-Jahr Jubiläum mit neuen Uniformen",
-    "year": "29.09.1998",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "70259",
-    "signature": "FotLb_001478",
-    "title": "Alt-Bundesrat Rudolf Friedrich mit einer Delegation aus CS und SBV?, wo? Anlass?",
-    "year": "29.09.1998",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "70260",
-    "signature": "FotLb_001550",
-    "title": "Wurstprüfung (Wintiwurst?) mit Künstler Le Boucher Corpaato",
-    "year": "29.09.1998",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "70261",
     "signature": "FotLb_001462",
     "title": "Güterbahnhof Winterthur, Eisenbahnwagen mit Altmetall",
     "year": "1996",
     "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "70262",
-    "signature": "FotLb_001360",
-    "title": "? , Feuerwehrleute beim Löschen",
-    "year": "26.10.1998",
-    "district": null,
     "neighbourhood": null,
     "loc": null
   },
@@ -585997,33 +585698,6 @@
     "street": "Stadthausstrasse",
     "housenumber": "6",
     "loc": "stadthausstrasse_6"
-  },
-  {
-    "id": "70267",
-    "signature": "FotLb_001389",
-    "title": "umgefallener Baukran, wo?",
-    "year": "20.11.1996",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "70268",
-    "signature": "FotLb_001370",
-    "title": "Bundesrat Arnold Koller mit Stradtrat Reinhard Stahel (links), Stadtrat Hans Hollenstein (rechts) und Feuerwehrkommandant (?) Josef Baumgartner (ohne Helm)",
-    "year": "30.06.1993",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "70269",
-    "signature": "FotLb_001387",
-    "title": "? , orthodoxer Bischof?",
-    "year": "14.06.1996",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
   },
   {
     "id": "70270",
@@ -593372,15 +593046,6 @@
     "loc": null
   },
   {
-    "id": "71029",
-    "signature": "FotLb_003780",
-    "title": "Wasserwerfer in Wohnquartier, wo?",
-    "year": "19.12.1994",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "71031",
     "signature": "FotLb_003782",
     "title": "Stadthaus, Petitionsübergabe \"Stoppt den Stinkberg\" an Stadtschreiber Peter Saile",
@@ -593443,33 +593108,6 @@
     "street": "Technikumstrasse",
     "housenumber": "61",
     "loc": "technikumstrasse_61"
-  },
-  {
-    "id": "71037",
-    "signature": "FotLb_003788",
-    "title": "Unterschriftensammlung vor einer Coop Filiale, wo?",
-    "year": "06.07.1993",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "71038",
-    "signature": "FotLb_003789",
-    "title": "Hausbesetzung, wo?",
-    "year": "18.07.1994",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "71039",
-    "signature": "FotLb_003790",
-    "title": "Unterschriftensammlung vor einer Coop Filiale, wo?",
-    "year": "13.07.1994",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
   },
   {
     "id": "71040",
@@ -597825,7 +597463,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4-6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "71483",
@@ -597843,7 +597481,6 @@
       "obere_kirchgasse_4",
       "obere_kirchgasse_5",
       "obere_kirchgasse_6",
-      "obere_kirchgasse_7",
       "obere_kirchgasse_8"
     ]
   },
@@ -597867,7 +597504,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4-6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "71486",
@@ -597878,7 +597515,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4-6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "71487",
@@ -599528,29 +599165,11 @@
     "loc": null
   },
   {
-    "id": "71647",
-    "signature": "FotLb_003363",
-    "title": "Familia-Laden, wo?",
-    "year": "01.01.1985",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "71649",
     "signature": "FotLb_003365",
     "title": "Lindengutpark (Vögelipark), Volière",
     "year": "20.09.1986",
     "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "71650",
-    "signature": "FotLb_003364",
-    "title": "Familia-Laden, wo?",
-    "year": "01.01.1985",
-    "district": null,
     "neighbourhood": null,
     "loc": null
   },
@@ -601210,7 +600829,6 @@
       "untere_vogelsangstrasse_133",
       "untere_vogelsangstrasse_135",
       "untere_vogelsangstrasse_137",
-      "untere_vogelsangstrasse_139",
       "untere_vogelsangstrasse_141",
       "untere_vogelsangstrasse_143",
       "untere_vogelsangstrasse_145",
@@ -601222,7 +600840,6 @@
       "untere_vogelsangstrasse_157",
       "untere_vogelsangstrasse_159",
       "untere_vogelsangstrasse_161",
-      "untere_vogelsangstrasse_163",
       "untere_vogelsangstrasse_165"
     ]
   },
@@ -601360,15 +600977,6 @@
     "street": "Untere Vogelsangstrasse",
     "housenumber": "177-",
     "loc": "untere_vogelsangstrasse_177"
-  },
-  {
-    "id": "71809",
-    "signature": "FotLb_003559",
-    "title": "Backsteinhaus, wo?",
-    "year": "11.06.1997",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
   },
   {
     "id": "71810",
@@ -602375,15 +601983,6 @@
     "loc": "meisenstrasse_2"
   },
   {
-    "id": "71912",
-    "signature": "FotLb_003679",
-    "title": "Unterkunft für Asylberwerber:innen, Küche, wo?",
-    "year": "18.07.1991",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "71913",
     "signature": "FotLb_003680",
     "title": "Sporttag für Asylbewerber:innen, Geschicklichkeitslauf mit Ei",
@@ -602536,78 +602135,6 @@
     "signature": "FotLb_003695",
     "title": "Schülertheater ausländischer Kinder der Sonder E Klasse",
     "year": "12.04.1996",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "71930",
-    "signature": "FotLb_003697",
-    "title": "Unterkunft für Asylbewerber:innen in Zivilschutzanlage, wo?",
-    "year": "17.05.1991",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "71931",
-    "signature": "FotLb_003698",
-    "title": "Unterkunft für Asylbewerber:innen in Zivilschutzanlage, wo?",
-    "year": "17.05.1991",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "71932",
-    "signature": "FotLb_003699",
-    "title": "Unterkunft für Asylbewerber:innen in Zivilschutzanlage, wo?",
-    "year": "17.05.1991",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "71933",
-    "signature": "FotLb_003700",
-    "title": "Unterkunft für Asylbewerber:innen in Zivilschutzanlage, wo?",
-    "year": "17.05.1991",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "71934",
-    "signature": "FotLb_003701",
-    "title": "Unterkunft für Asylbewerber:innen in Zivilschutzanlage, wo?",
-    "year": "17.05.1991",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "71935",
-    "signature": "FotLb_003702",
-    "title": "Unterkunft für Asylbewerber:innen in Zivilschutzanlage, wo?",
-    "year": "17.05.1991",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "71936",
-    "signature": "FotLb_003703",
-    "title": "Unterkunft für Asylbewerber:innen in Zivilschutzanlage, wo?",
-    "year": "17.05.1991",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "71937",
-    "signature": "FotLb_003704",
-    "title": "Unterkunft für Asylbewerber:innen in Zivilschutzanlage, wo?",
-    "year": "31.10.1990",
     "district": null,
     "neighbourhood": null,
     "loc": null
@@ -608733,15 +608260,6 @@
     "loc": "feldstrasse_6"
   },
   {
-    "id": "72532",
-    "signature": "FotLb_005039",
-    "title": "Wo?, Mehrklassenschule, Lehrer Andi Salzmann",
-    "year": "Februar 1997",
-    "district": "Veltheim",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "72533",
     "signature": "FotLb_005040",
     "title": "Kantonsschulen Rychenberg und Im Lee, Schulleitung. V.l.n.r.: Theodor Siegrist (Rektor KS Im Lee), Sibyll Kindlimann (Rektorin KS Rychenberg), Herr Werner (?), Thomas Rutschmann (Prorektor KS Im Lee)",
@@ -608751,33 +608269,6 @@
     "street": "Rychenbergstrasse",
     "housenumber": "110",
     "loc": "rychenbergstrasse_110"
-  },
-  {
-    "id": "72534",
-    "signature": "FotLb_005041",
-    "title": "Wo? aufgereihte Schultheks",
-    "year": "28.12.1990",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "72535",
-    "signature": "FotLb_005042",
-    "title": "Wo? Computer -Kurs",
-    "year": "29.12.1999",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "72536",
-    "signature": "FotLb_005043",
-    "title": "Wo? Schulkinder",
-    "year": "19.08.1999",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
   },
   {
     "id": "72537",
@@ -609793,15 +609284,6 @@
     "signature": "FotLb_005148",
     "title": "N1, gesperrte Spur",
     "year": "18.06.1992",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "72636",
-    "signature": "FotLb_005149",
-    "title": "Autobahn, Wo?",
-    "year": "25.05.1983",
     "district": null,
     "neighbourhood": null,
     "loc": null
@@ -614226,15 +613708,6 @@
     "loc": "zeughausstrasse_65"
   },
   {
-    "id": "73082",
-    "signature": "FotLb_005382",
-    "title": "Gratis-Veloverleih Winterthur, wo?",
-    "year": "Mai 1995",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "73083",
     "signature": "FotLb_005383",
     "title": "Lindstrasse, Velofahrspur",
@@ -614547,51 +614020,6 @@
     "loc": null
   },
   {
-    "id": "73115",
-    "signature": "FotLb_005415",
-    "title": "Wo?, Recycling-Sammelstelle mit Hinweisplakat auf zugelassenen Abfall und Öffnungszeiten",
-    "year": "13.05.1998",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73116",
-    "signature": "FotLb_005416",
-    "title": "Wo?, Recycling-Sammelstelle mit Hinweisplakat auf zugelassenen Abfall und Öffnungszeiten",
-    "year": "13.05.1998",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73117",
-    "signature": "FotLb_005417",
-    "title": "Wo?, Recycling-Sammelstelle, Frau und Kind entsorgen Weissblech",
-    "year": "13.05.1998",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73118",
-    "signature": "FotLb_005418",
-    "title": "Wo?, Betriebskehrichtcontainer im Innenhof",
-    "year": "17.06.1998",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73119",
-    "signature": "FotLb_005419",
-    "title": "Wo?, Strassenreinigungsfahrzeug",
-    "year": "25.03.1996",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "73120",
     "signature": "FotLb_005420",
     "title": "Wartstrasse, Recycling-Sammelstelle",
@@ -614627,33 +614055,6 @@
     "district": "Altstadt",
     "neighbourhood": null,
     "street": "Neuwiesenstrasse",
-    "loc": null
-  },
-  {
-    "id": "73124",
-    "signature": "FotLb_005424",
-    "title": "Wo?, Abfalltourismus an einer Recycling-Sammelstelle",
-    "year": "26.07.1993",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73125",
-    "signature": "FotLb_005425",
-    "title": "Wo?, Abfallchaos an einer überfüllten Recycling-Sammelstelle",
-    "year": "1990er-Jahre",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73126",
-    "signature": "FotLb_005426",
-    "title": "Wo?, Lastwagen der Sondermüllentsorgung und Mitarbeiter",
-    "year": "06.09.1993",
-    "district": "Altstadt",
-    "neighbourhood": null,
     "loc": null
   },
   {
@@ -614726,60 +614127,6 @@
     "loc": null
   },
   {
-    "id": "73134",
-    "signature": "FotLb_005434",
-    "title": "Wo?, öffentlicher Abfallkorb",
-    "year": "30.08.1997",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73135",
-    "signature": "FotLb_005435",
-    "title": "Wo?, öffentlicher Abfallkorb",
-    "year": "30.08.1997",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73136",
-    "signature": "FotLb_005436",
-    "title": "Wo?, öffentlicher Abfallkorb",
-    "year": "30.08.1997",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73137",
-    "signature": "FotLb_005437",
-    "title": "Wo?, öffentlicher Abfallkorb",
-    "year": "30.08.1997",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73138",
-    "signature": "FotLb_005444",
-    "title": "Wo?, städtischer Mitarbeiter beim Schneepflügen",
-    "year": "15.12.1995",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73139",
-    "signature": "FotLb_005445",
-    "title": "Wo?, städtischer Mitarbeiter säubert Trottoirs mit Wasser in einem Spezialgefährt",
-    "year": "28.06.1993",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "73140",
     "signature": "FotLb_005446",
     "title": "Steinberggasse, städtischer Mitarbeiter kehrt Gassen nach dem Albanifest",
@@ -614797,24 +614144,6 @@
     "district": "Mattenbach",
     "neighbourhood": null,
     "street": "Obermühlestrasse",
-    "loc": null
-  },
-  {
-    "id": "73142",
-    "signature": "FotLb_005448",
-    "title": "Wo?, städtischer Mitarbeiter auf Rapid",
-    "year": "04.10.1996",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73143",
-    "signature": "FotLb_005449",
-    "title": "Wo?, städtischer Mitarbeiter leeren von einem Abfallkorb, er wird dabei von einer Kamera gefilmt",
-    "year": "04.10.1996",
-    "district": "Altstadt",
-    "neighbourhood": null,
     "loc": null
   },
   {
@@ -614887,15 +614216,6 @@
     "district": "Altstadt",
     "neighbourhood": null,
     "street": "Bahnhofplatz",
-    "loc": null
-  },
-  {
-    "id": "73151",
-    "signature": "FotLb_005456",
-    "title": "Wo?, Strassenarbeiten, Schild und Baumaschinen",
-    "year": "04.10.1996",
-    "district": "Altstadt",
-    "neighbourhood": null,
     "loc": null
   },
   {
@@ -615058,33 +614378,6 @@
     "loc": "stadthausstrasse_4a"
   },
   {
-    "id": "73167",
-    "signature": "FotLb_005466",
-    "title": "Wo?, Schulamt, Eingangstür",
-    "year": "11.09.1996",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73168",
-    "signature": "FotLb_005467",
-    "title": "Wo?, SchulpflegerInnen, unten rechts: Walter Okle (Präsident der Schulpflege Kreis Altstadt)",
-    "year": "02.07.1998",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73169",
-    "signature": "FotLb_005468",
-    "title": "André Bernhard, Natacha Balachova",
-    "year": "02.06.1998",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "73170",
     "signature": "FotLb_005469",
     "title": "Lindstrasse 1, Altstadt Schulhaus, Pausenplatz, Kinder, Ramon Vital (Lehrer?), Brigitte Klinger (Lehrerin?)",
@@ -615103,24 +614396,6 @@
     "district": "Altstadt",
     "neighbourhood": null,
     "street": "Technikumstrasse",
-    "loc": null
-  },
-  {
-    "id": "73172",
-    "signature": "FotLb_005471",
-    "title": "Wo?, Schulpsychologischer Dienst, Eingagnsbereich",
-    "year": "15.03.1991",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73173",
-    "signature": "FotLb_005472",
-    "title": "Wo?, Departement Schul und Sport, Eingangsbereich",
-    "year": "Janbuar 1997",
-    "district": "Altstadt",
-    "neighbourhood": null,
     "loc": null
   },
   {
@@ -615157,15 +614432,6 @@
     "id": "73177",
     "signature": "FotLb_005477",
     "title": "Teuchelweiher??, Werkjahr \"Holz\", Studenten im Unterricht",
-    "year": "29.05.1996",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73178",
-    "signature": "FotLb_005476",
-    "title": "Wo?, 10. Schuljahr, Klasse im Unterricht",
     "year": "29.05.1996",
     "district": "Altstadt",
     "neighbourhood": null,
@@ -615700,15 +614966,6 @@
     "loc": "obertor_17"
   },
   {
-    "id": "73242",
-    "signature": "FotLb_005538",
-    "title": "Wo?, Junge bei der Veloprüfung mit Polizistin",
-    "year": "28.05.1999",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "73243",
     "signature": "FotLb_005539",
     "title": "Scheideggstrasse, Kandidat Veloprüfung mit Polizist",
@@ -615743,24 +615000,6 @@
     "title": "Ohrbühl, Polizei, Weiterbildung \"Fahrzeugkontrolle mit erheblichem Risiko\"",
     "year": "10.04.1997",
     "district": "Oberwinterthur",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73247",
-    "signature": "FotLb_005545",
-    "title": "Wo?, Polizeihundevorführung",
-    "year": "13.04.1985",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73248",
-    "signature": "FotLb_005544",
-    "title": "Wo?, Polizeihundevorführung",
-    "year": "13.04.1985",
-    "district": null,
     "neighbourhood": null,
     "loc": null
   },
@@ -615850,42 +615089,6 @@
     "street": "Obertor",
     "housenumber": "17",
     "loc": "obertor_17"
-  },
-  {
-    "id": "73257",
-    "signature": "FotLb_005554",
-    "title": "Wo?, Polizeiauto fährt schnell vorbei",
-    "year": "23.08.1997",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73258",
-    "signature": "FotLb_005555",
-    "title": "Wo?, Polizist in Polizeiauto",
-    "year": "13.01.1994",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73259",
-    "signature": "FotLb_005556",
-    "title": "Wo?, 2 Polizisten mit jungen Frauen beim Kartenlesen?",
-    "year": "1980er-Jahre?",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73260",
-    "signature": "FotLb_005557",
-    "title": "Wo?, Polizist, Frau und Kind",
-    "year": "1980er-Jahre?",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
   },
   {
     "id": "73261",
@@ -615998,33 +615201,6 @@
     "loc": "obertor_32"
   },
   {
-    "id": "73272",
-    "signature": "FotLb_005568",
-    "title": "Wo?, Luftmessungen im Auftrag der stadt",
-    "year": "13.08.1987",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73273",
-    "signature": "FotLb_005569",
-    "title": "Wo?, Herr Engesser zeigt ein Gerät zur Überprüfung der Luftreinheit",
-    "year": "07.01.1997",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73274",
-    "signature": "FotLb_005570",
-    "title": "Wo?, Ausstellung zum Thema Sommersmog",
-    "year": "26.08.1995",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "73275",
     "signature": "FotLb_005571",
     "title": "Rathausdurchgang, Werbung für Lösungsmittelfreie Putzmittel, Farbe und Kleber wegen des Ozons, laut Fotograf stank es im Rathausdurchgang bestialisch wegen dieser neuen Mittel",
@@ -616057,15 +615233,6 @@
     "loc": "rütihofstrasse_15"
   },
   {
-    "id": "73278",
-    "signature": "FotLb_005574",
-    "title": "Wo?, Chloranteilmessung des Wassers eines Schwimmbads",
-    "year": "Juli 1992",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "73279",
     "signature": "FotLb_005575",
     "title": "Obertor, Pilzkontrolle",
@@ -616083,15 +615250,6 @@
     "district": "Altstadt",
     "neighbourhood": null,
     "street": "Unterer Graben",
-    "loc": null
-  },
-  {
-    "id": "73281",
-    "signature": "FotLb_005578",
-    "title": "Wo?, Baumstamm mit ?, Baumpflege?",
-    "year": "16.05.1997",
-    "district": "Altstadt",
-    "neighbourhood": null,
     "loc": null
   },
   {
@@ -616224,15 +615382,6 @@
     "loc": null
   },
   {
-    "id": "73295",
-    "signature": "FotLb_005592",
-    "title": "Wo?, Feuerwehrleute bei einer Übung?",
-    "year": "28.07.1994",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "73296",
     "signature": "FotLb_005593",
     "title": "Rössligasse, Wohnungsbrand, Feuerwehrleute im Einsatz",
@@ -616292,15 +615441,6 @@
     "housenumber": "9-11",
     "loc": ["schwerzenbachstrasse_9", "schwerzenbachstrasse_11"],
     "neighbourhood": "Waser"
-  },
-  {
-    "id": "73302",
-    "signature": "FotLb_005601",
-    "title": "Wo?, Unfall auf der Autobahn, Rettungskräfte im Einsatz",
-    "year": "24.07.1995",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
   },
   {
     "id": "73303",
@@ -616408,24 +615548,6 @@
     "street": "Lindstrasse",
     "housenumber": "4",
     "loc": "lindstrasse_4"
-  },
-  {
-    "id": "73314",
-    "signature": "FotLb_005612",
-    "title": "Wo?, Feuerwehrleute im Einsatz",
-    "year": "17.09.1992",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73315",
-    "signature": "FotLb_005613",
-    "title": "Wo?, Feuerwehrleute beim Abdichten eines Tankwagens",
-    "year": "1990er-Jahre?",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
   },
   {
     "id": "73316",
@@ -616681,15 +615803,6 @@
     "loc": ["unterer_deutweg_13", "zwinglistrasse_2"]
   },
   {
-    "id": "73341",
-    "signature": "FotLb_005616",
-    "title": "Wo?, Feuerwehrübung, Feuerwehrleute beim Bergen eines \"Verletzten\"",
-    "year": "13.11.1998",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "73342",
     "signature": "FotLb_005617",
     "title": "Zeughausstrasse, Parkplatz Teuchelweiher, der gesamte Fuhrpark der Winterthurer Feuerwehr",
@@ -616806,24 +615919,6 @@
     "loc": "stadtkirche"
   },
   {
-    "id": "73353",
-    "signature": "FotLb_005626",
-    "title": "Wo?, Feuerwehrmann spritzt in Richtung Oel Silos, Übung?",
-    "year": "1990er-Jahre?",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73354",
-    "signature": "FotLb_005627",
-    "title": "Wo?, Feuerwehrübung, Feuerwehrmann \"rettet\" Person mit Leiter, Nachbarn schauen aus dem Fenster zu",
-    "year": "09.03.1995",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "73355",
     "signature": "FotBialy_033",
     "title": "Wald bei Wülflingen",
@@ -616858,42 +615953,6 @@
     "title": "Blick vom Wolfensberg auf Wülflingen",
     "year": "1944",
     "district": "Wülflingen",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73359",
-    "signature": "FotBialy_036",
-    "title": "Bäume am Strassenrand, wo?",
-    "year": "1944",
-    "district": "Wülflingen",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73360",
-    "signature": "FotLb_005629",
-    "title": "Wo?, Feuewehrübung, Feuermann \"rettet\" eine  Frau auf der Drehleiter",
-    "year": "26.08.1993",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73361",
-    "signature": "FotBialy_037",
-    "title": "Im Wald",
-    "year": "1945",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73362",
-    "signature": "FotBialy_038",
-    "title": "Waldrand",
-    "year": "1945",
-    "district": null,
     "neighbourhood": null,
     "loc": null
   },
@@ -617152,15 +616211,6 @@
     "loc": null
   },
   {
-    "id": "73389",
-    "signature": "FotLb_005643",
-    "title": "Wo?, Spitexzentrum Wülflingen",
-    "year": "13.12.1995",
-    "district": "Wülflingen",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "73390",
     "signature": "FotLb_005644",
     "title": "Lindstrasse 69, Spitexzentrum Lindspitz",
@@ -617181,15 +616231,6 @@
     "street": "Römertorstrasse",
     "housenumber": "1",
     "loc": "römertorstrasse_1"
-  },
-  {
-    "id": "73392",
-    "signature": "FotLb_005646",
-    "title": "Wo?, Spitexzentrum Wülflingen, Hinweisschild",
-    "year": "20.12.1996",
-    "district": "Wülflingen",
-    "neighbourhood": null,
-    "loc": null
   },
   {
     "id": "73393",
@@ -617234,15 +616275,6 @@
     "street": "Neumarkt",
     "housenumber": "4",
     "loc": "neumarkt_4"
-  },
-  {
-    "id": "73397",
-    "signature": "FotLb_005651",
-    "title": "Wo?, Fürsorgeamt, Stadtrat Ernst Wohlwend und ?",
-    "year": "22.09.1997",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
   },
   {
     "id": "73398",
@@ -617332,15 +616364,6 @@
     "title": "Töss bei der Spinnerei Hard, Bleifsitftzeichnung",
     "year": "1962",
     "district": "Wülflingen",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73407",
-    "signature": "BildSch_003-033",
-    "title": "Töss ? wo?",
-    "year": "1960er-Jahre (?)",
-    "district": null,
     "neighbourhood": null,
     "loc": null
   },
@@ -617449,15 +616472,6 @@
     "street": "Zeughausstrasse",
     "housenumber": "76",
     "loc": "zeughausstrasse_76"
-  },
-  {
-    "id": "73418",
-    "signature": "FotLb_005661",
-    "title": "Wo?, Jugend-und Familienberatung",
-    "year": "06.01.1992",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
   },
   {
     "id": "73419",
@@ -618531,33 +617545,6 @@
     "loc": null
   },
   {
-    "id": "73552",
-    "signature": "FotLb_005791",
-    "title": "Wo?, Baumschule",
-    "year": "15.12.1983",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73553",
-    "signature": "FotLb_005792",
-    "title": "Wo?, Forstarbeiter arbeitet mit Motorsäge",
-    "year": "06.01.1989",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73554",
-    "signature": "FotLb_005793",
-    "title": "Wo?, Forstexperten beim Ausmessen eines Strunks",
-    "year": "28.10.1978",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "73555",
     "signature": "FotLb_005794",
     "title": "Mörsburg, Forstwart Markus Widmer beim Ausschroten eines zu fällenden Baumes",
@@ -618567,55 +617554,10 @@
     "loc": null
   },
   {
-    "id": "73556",
-    "signature": "FotLb_005795",
-    "title": "Wo?, vom Arbeitsamt vermittelte Arbeitslose messen Fische aus",
-    "year": "17.03.1995",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73557",
-    "signature": "FotLb_005796",
-    "title": "Wo?, Pferd beim Rücken von Schwachholz",
-    "year": "1990e-Jahre?",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "73558",
     "signature": "FotLb_005797",
     "title": "Lindberg, Spaziergängerin geht trotz Sperrung wegen Holzschlag (nach Sturm Lothar)auf Waldweg",
     "year": "06.01.2000",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73559",
-    "signature": "FotLb_005798",
-    "title": "Wo?, Forstmitarbeiter entastet einen gefällten Baum",
-    "year": "26.11.1999",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73560",
-    "signature": "FotLb_005799",
-    "title": "Wo?, Warnungsschild wegen Holzschlags",
-    "year": "26.11.1999",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73561",
-    "signature": "FotLb_005800",
-    "title": "Wo?, Produktion von Holzschnitzeln",
-    "year": "15.04.1999",
     "district": "Altstadt",
     "neighbourhood": null,
     "loc": null
@@ -618634,24 +617576,6 @@
     "signature": "FotLb_005802",
     "title": "Wo?, städtischer Forstbetrieb",
     "year": "Februar 1997",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73564",
-    "signature": "FotLb_005803",
-    "title": "Wo?, Maschinen für die Produktion von Holzschnitzeln",
-    "year": "15.04.1999",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73565",
-    "signature": "FotLb_005804",
-    "title": "Wo?, Maschinen für die Produktion von Holzschnitzeln",
-    "year": "15.04.1999",
     "district": "Altstadt",
     "neighbourhood": null,
     "loc": null
@@ -618996,15 +617920,6 @@
     "street": "Am Rosenberg",
     "housenumber": "19",
     "loc": "am_rosenberg_19"
-  },
-  {
-    "id": "73597",
-    "signature": "FotLb_005836",
-    "title": "Wo?. Stadgärtner beim Pflanzen eines Baumes",
-    "year": "11.02.1978",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
   },
   {
     "id": "73598",
@@ -619418,15 +618333,6 @@
     "loc": null
   },
   {
-    "id": "73639",
-    "signature": "FotLb_005878",
-    "title": "Wo?. Bus der Verkehrsbetriebe Winterthur mit Werbung für Betten-Supermarkt Strahm",
-    "year": "20.08.1997",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "73640",
     "signature": "FotLb_005879",
     "title": "Grüzefeldstrasse, Busdepot, Bus der Verkehrsbetriebe Winterthur mit Migros-Werbung",
@@ -619456,15 +618362,6 @@
     "street": "Bahnhofplatz",
     "housenumber": "8",
     "loc": "bahnhofplatz_8"
-  },
-  {
-    "id": "73643",
-    "signature": "FotLb_005882",
-    "title": "Wo?, Bus der Verkehrsbetriebe Winterthur Nr. 6 nach Oberseen",
-    "year": "25.10.1991",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
   },
   {
     "id": "73644",
@@ -619527,24 +618424,6 @@
     "loc": null
   },
   {
-    "id": "73650",
-    "signature": "FotLb_005890",
-    "title": "Wo?, Bus der Verkehrsbetriebe Winterthur, Chauffeur",
-    "year": "16.04.1999",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73651",
-    "signature": "FotLb_005891",
-    "title": "Wo?, Bus der Verkehrsbetriebe Winterthur Nr.14 zum Lindberg",
-    "year": "23.10.1992",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "73652",
     "signature": "FotLb_005892",
     "title": "Bahnhofplatz, Busbahnhof, Busse der Verkehrsbetriebe Winterthur Nr. 2 nach Wülflingen/Seen an ihren Haltestellen, Menschen",
@@ -619565,29 +618444,10 @@
     "loc": null
   },
   {
-    "id": "73654",
-    "signature": "FotLb_005894",
-    "title": "Wo?, Nachtbus der Verkehrsbetriebe Winterthur, Passagie:innen",
-    "year": "25.05.1996",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "73655",
     "signature": "FotLb_005895",
     "title": "Bahnhofplatz, Busbahnhof, Busse der Verkehrsbetriebe Winterthur Nr. 2 nach Seen und Nr. 1 nach Oberwinterthuran ihren Haltestellen, Menschen",
     "year": "08.09.1998",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "street": "Bahnhofplatz",
-    "loc": null
-  },
-  {
-    "id": "73656",
-    "signature": "FotLb_005896",
-    "title": "Wo?, Extra-Bus der Verkehsbetriebe Winterthuran einer Angrola-Tankstelle um Greendiesel zu tanken?",
-    "year": "27.05.1999",
     "district": "Altstadt",
     "neighbourhood": null,
     "street": "Bahnhofplatz",
@@ -619601,15 +618461,6 @@
     "district": "Altstadt",
     "neighbourhood": null,
     "street": "Bahnhofplatz",
-    "loc": null
-  },
-  {
-    "id": "73658",
-    "signature": "FotLb_005898",
-    "title": "Wo?, Bus der Verkehrsbetriebe Winterthur, Chauffeur",
-    "year": "16.04.1999",
-    "district": "Altstadt",
-    "neighbourhood": null,
     "loc": null
   },
   {
@@ -619652,24 +618503,6 @@
     "loc": null
   },
   {
-    "id": "73663",
-    "signature": "FotLb_005903",
-    "title": "Wo?, Stadtrat Leo Iten (rechts) und ? posieren vor einem Bus der Verkehrsbetriebe Winterthur anlässlich des 100 Jahre Jubiläums?",
-    "year": "12.03.1998",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73664",
-    "signature": "FotLb_005904",
-    "title": "Wasseruhr",
-    "year": "09.01.1997",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "73665",
     "signature": "FotLb_005905",
     "title": "Linsentalstrasse, Pumpwerk Oberes Linsental, Schüler:innen-Exkursion, Blick in den 18 Meter tiefen Brunnen",
@@ -619677,15 +618510,6 @@
     "district": "Töss",
     "neighbourhood": null,
     "street": "Linsentalstrasse",
-    "loc": null
-  },
-  {
-    "id": "73666",
-    "signature": "FotLb_005906",
-    "title": "Wo?, Neue Betriebswarte Wasserwerke?, Stadtrat Walter Ryser?",
-    "year": "08.06.1984",
-    "district": "Altstadt",
-    "neighbourhood": null,
     "loc": null
   },
   {
@@ -619738,15 +618562,6 @@
     "loc": null
   },
   {
-    "id": "73672",
-    "signature": "FotLb_005912",
-    "title": "Wo?, Wasserpumpwerk?",
-    "year": "1980er-Jahre?",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "73673",
     "signature": "FotLb_005913",
     "title": "Stadel, Stufenpumpwerk",
@@ -619793,15 +618608,6 @@
     "district": "Seen",
     "neighbourhood": null,
     "street": "Im Ganzenbühl",
-    "loc": null
-  },
-  {
-    "id": "73678",
-    "signature": "FotLb_005918",
-    "title": "Wo?, Tag des Wassers, Städtische Mitarbeiterin füllt Wasser aus e9inem Hydranten in Gläser,",
-    "year": "22.05.1994",
-    "district": "Altstadt",
-    "neighbourhood": null,
     "loc": null
   },
   {
@@ -619874,15 +618680,6 @@
     "district": "Altstadt",
     "neighbourhood": null,
     "street": "Tösstalstrasse",
-    "loc": null
-  },
-  {
-    "id": "73686",
-    "signature": "FotLb_005926",
-    "title": "Wo?, Wasserleitunge werden unter der Töss verlegt?",
-    "year": "30.07.1996",
-    "district": "Altstadt",
-    "neighbourhood": null,
     "loc": null
   },
   {
@@ -619972,15 +618769,6 @@
     "district": "Töss",
     "neighbourhood": null,
     "street": "Linsentalstrasse",
-    "loc": null
-  },
-  {
-    "id": "73696",
-    "signature": "FotLb_005938",
-    "title": "Wo?, 2 Mitarbeiter bedienen einen speziell entwickelten Rohreinzugsaparat mit 3 zylindrischen Hydraulikpresse zum Zusammenziehen der Rohre",
-    "year": "1990er-Jahre?",
-    "district": "Altstadt",
-    "neighbourhood": null,
     "loc": null
   },
   {
@@ -620315,15 +619103,6 @@
     "title": "Geschirr des Hans Ruodolf Sulzer (1657-1726), archäologische Ausgrabung aus Winterthur",
     "year": "1989",
     "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73729",
-    "signature": "FotLb_005965",
-    "title": "Wo?, Bibliothek Stadel, Innenraum",
-    "year": "11.09.1981",
-    "district": "Oberwinterthur",
     "neighbourhood": null,
     "loc": null
   },
@@ -620797,15 +619576,6 @@
     "loc": null
   },
   {
-    "id": "73775",
-    "signature": "FotLb_005777",
-    "title": "Wo?. Was?, Elektrizität?",
-    "year": "29.04.1994",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "73776",
     "signature": "FotLb_005778",
     "title": "Grüze, Elektrizität Unterwerk Grüze, Ansicht 11 kV-Anlage, 17 Felder, offene Bauweise, Baujahr 1952",
@@ -620856,25 +619626,6 @@
     "title": "Töss, Elektrizitätsunterwerk Töss der NOK",
     "year": "1990er-Jahre?",
     "district": "Töss",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73782",
-    "signature": "FotLb_005786",
-    "title": "Altstadt, Einbau eines Elektrizitätsapparats?",
-    "year": "01.10.1992",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "street": "Marktgasse",
-    "loc": null
-  },
-  {
-    "id": "73783",
-    "signature": "FotLb_005787",
-    "title": "Wo?, Elektrizitätswerk Winterthur, Mitarbeiter Heiner Bernhard an der Arbeit, Computer, Telefon",
-    "year": "27.10.1998",
-    "district": "Altstadt",
     "neighbourhood": null,
     "loc": null
   },
@@ -621406,285 +620157,6 @@
     "loc": ["stadlerstrasse_162", "stadlerstrasse_164"]
   },
   {
-    "id": "73832",
-    "signature": "FotLb_006058",
-    "title": "Fanny Trautvetter, Gleichstellungsbeauftragte der Stadt Wintewrthur",
-    "year": "Dezember 1995",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73833",
-    "signature": "FotLb_006059",
-    "title": "Peter Barandun, Leiter des Finanzamtes der Stadt Winterthur",
-    "year": "28.01.2000",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73834",
-    "signature": "FotLb_006060",
-    "title": "Martin Rappold, Leiter der Fachstelle Naturschutz der Stadt Winterthur",
-    "year": "25.08.1995",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73835",
-    "signature": "FotLb_006061",
-    "title": "Martin Rappold, Leiter der Fachstelle Naturschutz  der Stadt Winterthur",
-    "year": "25.08.1995",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73836",
-    "signature": "FotLb_006062",
-    "title": "Walter Büchi, Kultursekretär der Stat Winterthur",
-    "year": "22.11.1994",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73837",
-    "signature": "FotLb_006063",
-    "title": "Shirley Barnes, Berufsberaterin",
-    "year": "25.06.1996",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73838",
-    "signature": "FotLb_006064",
-    "title": "Fridolin Krämer",
-    "year": "04.07.1996",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73839",
-    "signature": "FotLb_006065",
-    "title": "Ueli Frei, Leiter der städtische Betriebe",
-    "year": "12.07.1995",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73840",
-    "signature": "FotLb_006066",
-    "title": "Walter Büchi, Kultursekretär der Stat Winterthur",
-    "year": "1980er-Jahre?",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73841",
-    "signature": "FotLb_006067",
-    "title": "Wo?, Wer?",
-    "year": "18.11.1994",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73842",
-    "signature": "FotLb_006068",
-    "title": "Dr. Med. Toni Berthel, Projekt Ikarus",
-    "year": "23.11.1995",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73843",
-    "signature": "FotLb_006069",
-    "title": "Walter Rischble?, städtischer Angestellter",
-    "year": "15.07.1993",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73844",
-    "signature": "FotLb_006070",
-    "title": "Stadtrat Ernst Wohlwend (zweiter von links). mit ?",
-    "year": "03.04.1996",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73845",
-    "signature": "FotLb_006071",
-    "title": "Wer?, städtische Angestellte?",
-    "year": "30.08.1995",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73846",
-    "signature": "FotLb_006072",
-    "title": "Herr Baltensberger",
-    "year": "15.07.1993",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73847",
-    "signature": "FotLb_006073",
-    "title": "Cornelia Benz, Geschäftseiterin des Krankenheim Adlergarten",
-    "year": "09.04.1999",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73848",
-    "signature": "FotLb_006074",
-    "title": "Peter Rothen, Schulpsychologischer Dienst der Stadt Winterthur",
-    "year": "Septembe 1997r",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73849",
-    "signature": "FotLb_006075",
-    "title": "Dr. Med. Toni Berthel, Projekt Ikarus",
-    "year": "23.11.1995",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73850",
-    "signature": "FotLb_006076",
-    "title": "Katrin Neuwiler",
-    "year": "07.07.1999",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73851",
-    "signature": "FotLb_006077",
-    "title": "Mitarbeiter:innen der Fachstelle für Alkoholprobleme",
-    "year": "07.09.1998",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73852",
-    "signature": "FotLb_006078",
-    "title": "Cornelia Benz, Geschäftseiterin des Krankenheim Adlergarten",
-    "year": "09.04.1999",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73853",
-    "signature": "FotLb_006079",
-    "title": "Herr Huber, Direktion der Verkehrsbetriebe Winterthur",
-    "year": "07.09.1999",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73854",
-    "signature": "FotLb_006080",
-    "title": "Christian Wieland, Leiter Stadtgärtnerei",
-    "year": "28.04.1998",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73855",
-    "signature": "FotLb_006081",
-    "title": "Martin Rappold, Leiter der Fachstelle Naturschutz  der Stadt Winterthur",
-    "year": "01.08.1996\nAugust 1996",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73856",
-    "signature": "FotLb_006082",
-    "title": "Martin Rappold, Leiter der Fachstelle Naturschutz  der Stadt Winterthur",
-    "year": "22.07.1999\nAugust 1996",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73857",
-    "signature": "FotLb_006083",
-    "title": "Beat Kunz, Stadtforstmeister",
-    "year": "27.09.1997\nAugust 1996",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73858",
-    "signature": "FotLb_006084",
-    "title": "Hermann Siegrist, Stadtforstmeister",
-    "year": "27.09.1997\nAugust 1996",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73859",
-    "signature": "FotLb_006085",
-    "title": "Christian von Burg, Direktor von Stadtwerk Winterthur",
-    "year": "07.07.1999\nAugust 1996",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73860",
-    "signature": "FotLb_006086",
-    "title": "Hubert Müller, Leiter Verkehrsbetriebe Winterthur",
-    "year": "27.01.2000\nAugust 1996",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73861",
-    "signature": "FotLb_006087",
-    "title": "Dr. Beutel (links) und Dr. Andrene (rechts) von der Psychiatrische Poliklinik Winterthur",
-    "year": "09.12.1997\nAugust 1996",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73862",
-    "signature": "FotLb_006088",
-    "title": "Dr. Med. Toni Berthel, Leiter Heroinabgabe-Projekt Ikarus",
-    "year": "1990er-Jahre",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "73863",
     "signature": "FotLb_006089",
     "title": "Stadthaus, Gruppenbild des Stadtpersonals auf den Stufen des Stadthauses",
@@ -621909,33 +620381,6 @@
     "loc": null
   },
   {
-    "id": "73884",
-    "signature": "FotLb_006114",
-    "title": "Wo?, Bio Laden Töss, Gemüse, Frau",
-    "year": "15.01.1991",
-    "district": "Töss",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73885",
-    "signature": "FotLb_006115",
-    "title": "Wo?, Bio Laden Töss, Holzofen, Lebensmittel",
-    "year": "19.01.1991",
-    "district": "Töss",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "73886",
-    "signature": "FotLb_006116",
-    "title": "Wo?, biona Reformhaus Neueröffnung, Lebensmittel, Mitarbeiterin",
-    "year": "17.10.1990",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "73887",
     "signature": "FotLb_006117",
     "title": "Wartstrasse 3, Mitenand Lade, Eingangstür",
@@ -622020,15 +620465,6 @@
     "street": "Marktgasse",
     "housenumber": "3",
     "loc": "marktgasse_3"
-  },
-  {
-    "id": "73896",
-    "signature": "FotLb_006126",
-    "title": "Wo?, Buchhandlung Franxa, Kafi-Bereich",
-    "year": "29.12.1994",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
   },
   {
     "id": "73897",
@@ -622169,15 +620605,6 @@
     "street": "Marktgasse",
     "housenumber": "62-64",
     "loc": ["marktgasse_62", "marktgasse_64"]
-  },
-  {
-    "id": "73910",
-    "signature": "FotLb_006141",
-    "title": "Wo?, Mode Talacker, Kleider Geschäft, Innenansicht",
-    "year": "03.09.1994",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
   },
   {
     "id": "73911",
@@ -623161,15 +621588,6 @@
     "loc": "kanzleistrasse_23"
   },
   {
-    "id": "74016",
-    "signature": "FotLb_006211",
-    "title": "Wo?, Zehnder Holzbau Firmensitz?",
-    "year": "29.09.1982",
-    "district": "Seen",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "74017",
     "signature": "FotLb_006212",
     "title": "Rümikerstrasse 41-42, Zehnder Holz und Bau AG, Mitarbeiter bei der Fertigung eines Dachfensters",
@@ -623331,26 +621749,6 @@
     "loc": "schlossackerstrasse_20"
   },
   {
-    "id": "74032",
-    "signature": "FotLb_006229",
-    "title": "Wo?, Toggenburger Unternehmungen, Nachttransport einer sehr grossen Maschine",
-    "year": "1980er-Jahre?",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "74033",
-    "signature": "FotLb_006230",
-    "title": "Wo?, Toggenburger Unternehmungen, Nachttransport einer sehr grossen Maschine",
-    "year": "1980er-Jahre?",
-    "district": "Oberwinterthur",
-    "neighbourhood": "Hegmatten",
-    "street": "Schlossackerstrasse",
-    "housenumber": "20",
-    "loc": "schlossackerstrasse_20"
-  },
-  {
     "id": "74034",
     "signature": "170615",
     "title": "Alfred Reinhart-Meier 1873-1935, Kaufmann",
@@ -623402,15 +621800,6 @@
     "street": "Technikumstrasse",
     "housenumber": "71",
     "loc": "technikumstrasse_71"
-  },
-  {
-    "id": "74039",
-    "signature": "FotLb_006234",
-    "title": "Wo?, Streuli AG, Aussenansicht",
-    "year": "03.03.1981",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
   },
   {
     "id": "74040",
@@ -623500,15 +621889,6 @@
     "loc": "neustadtgasse_1a"
   },
   {
-    "id": "74048",
-    "signature": "FotLb_006243",
-    "title": "Wo?, Bretscher AG, Aussenansicht, Autos",
-    "year": "07.07.1981",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "74049",
     "signature": "FotLb_006244",
     "title": "Werkstrasse 20, GeilingerAG, Aussenansicht, Autos",
@@ -623551,33 +621931,6 @@
     "street": "Hard",
     "housenumber": "1",
     "loc": "hard_1"
-  },
-  {
-    "id": "74053",
-    "signature": "FotLb_006251",
-    "title": "Wo?, ABB Oberwinterthur, Innenansicht, Schweissgerät, Schweissmaske, Handschuhe",
-    "year": "24.02.1994",
-    "district": "Oberwinterthur",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "74054",
-    "signature": "FotLb_006252",
-    "title": "Wo?, ABB Oberwinterthur, Innenansicht, Mitarbeiter am Schweissen",
-    "year": "24.02.1994",
-    "district": "Oberwinterthur",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "74055",
-    "signature": "FotLb_006253",
-    "title": "Wo?, FTI Reisebüro, Innenansicht, Mitarbeiter am Telefon",
-    "year": "05.01.2000",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
   },
   {
     "id": "74056",
@@ -623848,15 +622201,6 @@
     "street": "Technikumstrasse",
     "housenumber": "66",
     "loc": "technikumstrasse_66"
-  },
-  {
-    "id": "74081",
-    "signature": "FotLb_006279",
-    "title": "Wo?, Stammtischrunde",
-    "year": "15.03.1994",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
   },
   {
     "id": "74082",
@@ -624222,15 +622566,6 @@
     "loc": "obertor_6"
   },
   {
-    "id": "74115",
-    "signature": "FotLb_006314",
-    "title": "Wo?, Bar/Club Casablanca, Aussenansicht",
-    "year": "24.02.1998",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "74116",
     "signature": "FotLb_006315",
     "title": "Rychenbergstrasse 68, Sternen-Lädeli im Brauerei-Haldengut-Areal, Aussenansicht, parkierte Autos",
@@ -624305,15 +622640,6 @@
     "street": "Zürcherstrasse",
     "housenumber": "260",
     "loc": "zürcherstrasse_260"
-  },
-  {
-    "id": "74123",
-    "signature": "FotLb_006322",
-    "title": "Wo?, Restaurant China Town, Aussenansicht",
-    "year": "1990er-Jahre?",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
   },
   {
     "id": "74124",
@@ -625195,15 +623521,6 @@
     "loc": "süsenbergstrasse_17"
   },
   {
-    "id": "74204",
-    "signature": "FotLb_006404",
-    "title": "Wo?, Restaurant-Café Treffpunkt, Aussenansicht, Wirtshausschild",
-    "year": "20.05.1999",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "74205",
     "signature": "FotLb_006405",
     "title": "Rychenbergstrasse, Brauerei Haldengut, Aussenansicht Lager?",
@@ -625361,27 +623678,9 @@
     "loc": null
   },
   {
-    "id": "74221",
-    "signature": "FotLb_006421",
-    "title": "Wo?, Mitglieder der City Vereinigung \"Junge Altstadt\", rechts Jan Schoch",
-    "year": "19.09.1991",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "74222",
     "signature": "FotLb_006422",
     "title": "50 Franken-Gutschein der City Vereinigung \"Junge Altstadt\"",
-    "year": "19.09.1991",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "74223",
-    "signature": "FotLb_006423",
-    "title": "Wo?, Veranstaltung der City Vereinigung \"Junge Altstadt\" mit Hörnern",
     "year": "19.09.1991",
     "district": "Altstadt",
     "neighbourhood": null,
@@ -625681,24 +623980,6 @@
     "loc": "garnmarkt_10"
   },
   {
-    "id": "74251",
-    "signature": "FotLb_006451",
-    "title": "Wo?, Fasnächtlerin mit Landbote-Kostüm, Menschen",
-    "year": "16.02.1986",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "74252",
-    "signature": "FotLb_006452",
-    "title": "Wo?, Landbote-Werbung im Hintergrund bei einer Circusaufführung von Schüler:innen",
-    "year": "02.11.1985",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "74253",
     "signature": "FotLb_006453",
     "title": "Garnmarkt 10, Redaktion Landbote, Landote-Verträgeri:innen versammeln sich am Garnmarkt für ihren jährlichen Ausflug",
@@ -625754,15 +624035,6 @@
     "loc": "eisweiherstrasse_161"
   },
   {
-    "id": "74258",
-    "signature": "FotLb_006458",
-    "title": "Wo?, Werbeaktion?, Mann bein Lesen des Landboten vor einem Landote-Zelt",
-    "year": "1980er-Jahre?",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "74259",
     "signature": "FotLb_006459",
     "title": "Bahnhofplatz 1, Hauptbahnhof, Parkdeck, Open Air Kino \"Über den 7b Gleisen\", Frau und Mann am Popcorn Esssen vor der Leinwand, Landbote-Werbebanner im Hintergrund",
@@ -625772,15 +624044,6 @@
     "street": "Bahnhofplatz",
     "housenumber": "1",
     "loc": "bahnhofplatz_1"
-  },
-  {
-    "id": "74260",
-    "signature": "FotLb_006460",
-    "title": "Wo?, Landbote-Werbeaktion?, Zelt, Transporter",
-    "year": "25.06.1985",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
   },
   {
     "id": "74261",
@@ -627392,15 +625655,6 @@
     "loc": "technikumstrasse_92"
   },
   {
-    "id": "74407",
-    "signature": "FotLb_006480",
-    "title": "Wo?, Podiumsdiskussion, v.l.n.r.: Gerold Bührer, Oscar Fritschi, Landbote Chefredakteur Rudolf Gerber, Ursula Leemann, Andreas Herzog",
-    "year": "1980er-Jahre?",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "74408",
     "signature": "FotLb_006481",
     "title": "Garnmarkt 10, Redaktion Landbote, Landbote Chefredakteur Rudolf Gerber gratuliert der Siegerin eines Schnetzel-Wettbewerbs",
@@ -627412,51 +625666,6 @@
     "loc": "garnmarkt_10"
   },
   {
-    "id": "74409",
-    "signature": "FotLb_006482",
-    "title": "Wo?, Gruppenfoto der Landbote-Verträger:innen-Jubilar:innen",
-    "year": "21.10.1991",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "74410",
-    "signature": "FotLb_006483",
-    "title": "Wo?, Sitzung zum Thema?, vorne rechts: Markus Hodel, hinten links: Oskar Denzler",
-    "year": "15.11.1997",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "74411",
-    "signature": "FotLb_006484",
-    "title": "Wo?, Interview mit?",
-    "year": "15.11.1997",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "74412",
-    "signature": "FotLb_006485",
-    "title": "Wo?, Landbote-Gratis-Verteilung, Menschen",
-    "year": "1990er-Jahre",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "74413",
-    "signature": "FotLb_006486",
-    "title": "Wo?, Landbote-Gratis-Verteilung, Leser",
-    "year": "1990er-Jahre",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "74414",
     "signature": "FotLb_006487",
     "title": "Garnmarkt 10, Ziegler-Druck und Verlags-AG, Mitarbeiter am Bearbeiten der Todesanzeigen",
@@ -627466,60 +625675,6 @@
     "street": "Garnmarkt",
     "housenumber": "10",
     "loc": "garnmarkt_10"
-  },
-  {
-    "id": "74415",
-    "signature": "FotLb_006488",
-    "title": "Wo?, US Generalstabschef Colin Powel, anlässlich der 150 Jahre Bundesstaat-Feier wurden 800 Konzern-Chefs, DiplomatInnen und PolitikerInnen von Winterthur Versicherung-Verwaltungsratspräsident Peter Spälti eingeladen",
-    "year": "05.01.1998",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "74416",
-    "signature": "FotLb_006489",
-    "title": "Wo?, v.l.n.r.: ?, Landbote Chefredakteur Rudolf Gerber, US Generalstabschef Colin Powel , anlässlich der 150 Jahre Bundesstaat-Feier wurden 800 Konzern-Chefs, DiplomatInnen und PolitikerInnen von Winterthur Versicherung-Verwaltungsratspräsident Peter Spälti eingeladen",
-    "year": "05.01.1998",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "74417",
-    "signature": "FotLb_006490",
-    "title": "Wo?, US Generalstabschef Colin Powel im Gespräch mit  Landbote Chefredakteur Rudolf Gerber und ?, anlässlich der 150 Jahre Bundesstaat-Feier wurden 800 Konzern-Chefs, DiplomatInnen und PolitikerInnen von Winterthur Versicherung-Verwaltungsratspräsident Peter Spälti eingeladen",
-    "year": "05.01.1998",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "74418",
-    "signature": "FotLb_006491",
-    "title": "Wo?, US Generalstabschef Colin Powel im und Landbote Chefredakteur Rudolf Gerber, anlässlich der 150 Jahre Bundesstaat-Feier wurden 800 Konzern-Chefs, DiplomatInnen und PolitikerInnen von Winterthur Versicherung-Verwaltungsratspräsident Peter Spälti eingeladen",
-    "year": "05.01.1998",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "74419",
-    "signature": "FotLb_006492",
-    "title": "Wo?, Herr Bostal",
-    "year": "26.08.1999",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "74420",
-    "signature": "FotLb_006493",
-    "title": "Wo?, Herr A. Rüede",
-    "year": "26.08.1999",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
   },
   {
     "id": "74421",
@@ -627832,24 +625987,6 @@
     "loc": "kloster_rheinau"
   },
   {
-    "id": "74451",
-    "signature": "FotLb_006508",
-    "title": "Wo?, 150 Jahre Landbote Jubliäum, Moderator und Frau auf Bühne",
-    "year": "02.06.1986",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "74452",
-    "signature": "FotLb_006509",
-    "title": "Wo?, 150 Jahre Landbote Jubliäum, Diavolo-Künstler auf Bühne",
-    "year": "02.06.1986",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "74453",
     "signature": "GRAP_2.007_O",
     "title": "Singen mit Baumwollspinnerei Arlen. Links Kirche mit Zwiebeltürmchen, im Hintergrund langgezogenes Fabrikgebäude vor Hügeln. Vorn links Brunnen mit Waschfrauen, rechts führt eine Strasse den Hügel hinunter mit Fussgängern",
@@ -627877,90 +626014,9 @@
     "loc": null
   },
   {
-    "id": "74456",
-    "signature": "FotLb_006510",
-    "title": "Wo?, 150 Jahre Landbote Jubliäum, Frau in Tracht überreicht ein Gebäck an zwei Männer",
-    "year": "02.06.1986",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "74457",
     "signature": "GRAP_2.010_O",
     "title": "Seuzach, Blick gegen Heimenstein. Blick über Obstbäume auf Kirche Seuzach und Pfarrhaus links und Dorf. Bauern bei Apfelernte",
-    "year": "um 1850",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "74458",
-    "signature": "FotLb_006511",
-    "title": "Wo?, Wer?",
-    "year": "23.05.1986",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "74459",
-    "signature": "FotLb_006512",
-    "title": "Wo?, 150 Jahre Landbote Jubliäum, Publikum",
-    "year": "02.06.1986",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "74460",
-    "signature": "GRAP_3.003_O",
-    "title": "\"Muthabrük bey Schwytz\", Muothatal. Blick auf Mythen im Hintergrund vorn rechts Bauernhaus, davor Bauer mit Schubkarren voll Gras, Frau die Hühner füttert und weitere Personen. Rechte Bildhälfte Fluss mit gedeckter Brücke horizontal durchs Bild davor Lastschiffe mit Männern. \nDavor Pflanzgarten",
-    "year": "um 1860",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "74461",
-    "signature": "GRAP_3.006_O",
-    "title": "Aach in Baden (D) mit Papiermühle. Mittelgrund Städtchen auf teilweise bewaldetem Hügel, Hügelzüge in der Ferne. Vorn links Pfügende Bauern mit zwei Pferden, städtisches Spaziergänger-Paar. Abhang nach rechts von Guts- oder Fabrikgbäude mit schmiedeeisernem Tor in \nSenke mit Pappeln. Rechts hinten Burg auf Hügel",
-    "year": "1843",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "74462",
-    "signature": "FotLb_006513",
-    "title": "Wo?, Frau? übergibt \"Schlüssel\" an Mann?",
-    "year": "30.08.1997",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "74463",
-    "signature": "FotLb_006514",
-    "title": "Wo?, Apéro, Anlass?, Menschen",
-    "year": "30.08.1997",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "74464",
-    "signature": "GRAP_3.004_O",
-    "title": "Schloss Chillon. Chillon klein im Mittelgrund Bildmitte, dahinter Bergkulisse in rosarotem Morgenlicht. Vordergrund links Kirche auf Anhöhe, darunter, vorn aus Bild führend Weg mit Bauernpaar, er mit Tanse auf Rücken. Weinkeller (?) mit Rundbögen im Berg, \nGebüsch und Obstbäume, rechts aussen see bis an untere Kante, Segelschiff",
-    "year": "um 1850",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "74465",
-    "signature": "GRAP_3.005_O",
-    "title": "Wangen im Allgäu (D). Städtchen mit Stadtmauer, Toren, Riegel- und Treppengiebel-Häusern im Mittelgrund vor Bergkette in weiter Ferne. Fecit J. Eggli Schloß Wyden b. Andelfingen L Winterthur",
     "year": "um 1850",
     "district": null,
     "neighbourhood": null,
@@ -628084,25 +626140,6 @@
     "street": "Steinberggasse",
     "housenumber": "16",
     "loc": "steinberggasse_16"
-  },
-  {
-    "id": "74477",
-    "signature": "FotLb_006526",
-    "title": "Wo?, Soldaten lesen den Landboten, Werbefoto?",
-    "year": "1990er-Jahre",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "74478",
-    "signature": "FotLb_006527",
-    "title": "Graben, Mann liest den Landboten, Werbefoto?",
-    "year": "09.07.1999",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "street": "Unterer Graben",
-    "loc": null
   },
   {
     "id": "74479",
@@ -628268,36 +626305,6 @@
     "signature": "FotLb_006658",
     "title": "Lagerplatz, Sulzer Brennstoffzentrum, Thomas Gamper und Martin Keller",
     "year": "21.05.1997",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "street": "Lagerplatz",
-    "loc": null
-  },
-  {
-    "id": "74497",
-    "signature": "FotLb_006660",
-    "title": "Wo?, Sulzer Kompressor",
-    "year": "16.08.1999",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "street": "Lagerplatz",
-    "loc": null
-  },
-  {
-    "id": "74498",
-    "signature": "FotLb_006661",
-    "title": "Wo?, Sulzer Kompressor",
-    "year": "16.08.1999",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "street": "Lagerplatz",
-    "loc": null
-  },
-  {
-    "id": "74499",
-    "signature": "FotLb_006662",
-    "title": "Wo?, Sulzer Diesel, Tag der offenen Tür, Menschen",
-    "year": "25.05.1991",
     "district": "Altstadt",
     "neighbourhood": null,
     "street": "Lagerplatz",
@@ -628649,33 +626656,6 @@
     "loc": "neumühlestrasse_40"
   },
   {
-    "id": "74540",
-    "signature": "FotLb_006734",
-    "title": "Wo?, Ausstellung von Aleks Weber",
-    "year": "04.09.1996",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "74541",
-    "signature": "FotLb_006735",
-    "title": "Wo?, Ausstellung von Aleks Weber",
-    "year": "13.04.1996",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "74542",
-    "signature": "FotLb_006736",
-    "title": "Wo?, Ausstellung von Aleks Weber",
-    "year": "04.09.1996",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "74543",
     "signature": "FotLb_006737",
     "title": "Seidenstrasse 18, Ausstellung \"mai Houm is mai cästel\" von Stefan Scheu, 2 Damen",
@@ -628937,24 +626917,6 @@
     "loc": "spitalgasse_3"
   },
   {
-    "id": "74567",
-    "signature": "FotLb_006761",
-    "title": "Wo?, Kunstzone, Martin Bührer",
-    "year": "15.05.1997",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "74568",
-    "signature": "FotLb_006762",
-    "title": "Wo?, Kunstzone, Erica Leuba",
-    "year": "22.11.1996",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "74569",
     "signature": "FotLb_006763",
     "title": "Salstrasse 48, Galerie Kunstforum, Ausstellung Andi Fritschi (Skulpturen), Waqlter Weiss (Bilder)",
@@ -628999,15 +626961,6 @@
     "loc": "salstrasse_48"
   },
   {
-    "id": "74573",
-    "signature": "FotLb_006767",
-    "title": "Wo?, Kunstwerk von Simon Maravac",
-    "year": "1990er-Jahre?",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "74574",
     "signature": "FotLb_006768",
     "title": "Obere Kirchgasse 8, Tuchreform, Andrea Burkhard",
@@ -629017,15 +626970,6 @@
     "street": "Obere Kirchgasse",
     "housenumber": "8",
     "loc": "obere_kirchgasse_8"
-  },
-  {
-    "id": "74575",
-    "signature": "FotLb_006769",
-    "title": "Wo?, Galerie Puls Art. Künstlerin Jeanette Baumgartner mit Künstler Erwin Schatzmann und ?",
-    "year": "17.10.1996",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
   },
   {
     "id": "74576",
@@ -629060,7 +627004,6 @@
     "loc": [
       "marktgasse_2",
       "marktgasse_4",
-      "marktgasse_6",
       "marktgasse_8",
       "marktgasse_10",
       "marktgasse_12",
@@ -629590,15 +627533,6 @@
     "street": "Marktgasse",
     "housenumber": "52",
     "loc": "marktgasse_52"
-  },
-  {
-    "id": "74611",
-    "signature": "FotLb_006773",
-    "title": "Wo?, Ausstellung von Franziska Werren",
-    "year": "22.11.1996",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
   },
   {
     "id": "74612",
@@ -634118,15 +632052,6 @@
     "loc": "tösstalstrasse_37"
   },
   {
-    "id": "75052",
-    "signature": "FotLb_006951",
-    "title": "Wo? Bronze Skulptur von Robert Lienhard",
-    "year": "20.03.1981",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "75053",
     "signature": "FotLb_006952",
     "title": "Museumstrasse 52, Kunst Museum Winterthur Beim Stadthaus, Werke der Winterthurer Künstlergruppe",
@@ -636515,16 +634440,6 @@
     "loc": "stadtkirche"
   },
   {
-    "id": "75281",
-    "signature": "FotLb_007202",
-    "title": "Wo?, Kinderkrippe Bambi, Aussenansicht",
-    "year": "04.11.1999",
-    "district": "Winterthur-Stadt",
-    "neighbourhood": "Altstadt",
-    "street": "Kirchplatz",
-    "loc": "stadtkirche"
-  },
-  {
     "id": "75282",
     "signature": "FotLb_007198",
     "title": "Hohlandstrasse 7, Kirchgemeindehaus Oberwinterthur, Kinderhort, Betreuerin spielt mit den Kindern",
@@ -636600,15 +634515,6 @@
     "street": "Wieshofstrasse",
     "housenumber": "102",
     "loc": "wieshofstrasse_102"
-  },
-  {
-    "id": "75289",
-    "signature": "FotLb_007294",
-    "title": "Wo?, Gassenküche, Mitarbeiter:innen und Gäste",
-    "year": "23.11.1996",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
   },
   {
     "id": "75290",
@@ -636842,15 +634748,6 @@
     "loc": "oberer_deutweg_8"
   },
   {
-    "id": "75311",
-    "signature": "FotLb_007383",
-    "title": "Wo?. Fernmeldezentrum Seen",
-    "year": "28.05.1983",
-    "district": "Seen",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "75312",
     "signature": "FotLb_007384",
     "title": "Bahnhofplatz 8, Hauptpost Winterthur, Innenasicht, Hauptverteilzentrale im Bau",
@@ -636980,15 +634877,6 @@
     "street": "Bahnhofplatz",
     "housenumber": "8",
     "loc": "bahnhofplatz_8"
-  },
-  {
-    "id": "75324",
-    "signature": "FotLb_007397",
-    "title": "Wo?, Briefträger bei der Arbeit",
-    "year": "18.08.1994",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
   },
   {
     "id": "75325",
@@ -637638,39 +635526,10 @@
     "loc": null
   },
   {
-    "id": "75388",
-    "signature": "FotLb_007356",
-    "title": "Wo?, Abgabe? Militär, Soldaten",
-    "year": "09.12.1999",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "75389",
     "signature": "FotLb_007357",
     "title": "Zeughausstrasse, entlassung des Bataillons 62 Mot Füs aus dem Wiederholungskurs",
     "year": "15.11.1976",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "street": "Zeughausstrasse",
-    "loc": null
-  },
-  {
-    "id": "75390",
-    "signature": "FotLb_007358",
-    "title": "Wo?, Entlassung des Jahrgangs 1934 aus der Wehrpflicht, Soldaten prosten sich zu",
-    "year": "01.12.1984",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "street": "Zeughausstrasse",
-    "loc": null
-  },
-  {
-    "id": "75391",
-    "signature": "FotLb_007359",
-    "title": "Wo?, Entlassung des Jahrgangs 1934 aus der Wehrpflicht, Soldatengeben ihre Waffen ab?",
-    "year": "01.12.1984",
     "district": "Altstadt",
     "neighbourhood": null,
     "street": "Zeughausstrasse",
@@ -637734,24 +635593,6 @@
     "district": "Altstadt",
     "neighbourhood": null,
     "street": "Zeughausstrasse",
-    "loc": null
-  },
-  {
-    "id": "75398",
-    "signature": "FotLb_007366",
-    "title": "Wo?, Soldat und Soldatin, 1994 erhalten die militärdienstleistenden Frauen weitgehend die gleichen Rechte und Pflichten wie die Männer",
-    "year": "19.10.1994",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "75399",
-    "signature": "FotLb_007367",
-    "title": "Wo?, Soldatin an der Landkarte, 1994 erhalten die militärdienstleistenden Frauen weitgehend die gleichen Rechte und Pflichten wie die Männer",
-    "year": "19.10.1994",
-    "district": "Altstadt",
-    "neighbourhood": null,
     "loc": null
   },
   {
@@ -642492,40 +640333,13 @@
     "loc": null
   },
   {
-    "id": "75884",
-    "signature": "MsSch_220-016f",
-    "title": "Luise Weiss, Dorforiginal von Oberwinterthur, Flug im Sportflugzeug im 83-igsten Lebensjahr",
-    "year": "19.07.1952",
-    "district": "Oberwinterthur",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "75885",
-    "signature": "MsSch_220-016g",
-    "title": "Turnfest 1930, Gruppenbild Turnerinnen",
-    "year": "März 1930",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "75886",
-    "signature": "MsSch_220-016h",
-    "title": "Turnfest 1930, Gruppenbild Turnerinnen",
-    "year": "März 1930",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "75887",
     "signature": "MsSch_220-016i",
     "title": "Cécile Häsli (geb. 1899), Mitarbeiterin der Maggi Kemptthal mit ihrer Lebenspartnerin Rosa Messer (geb. 1895) auf dem Bäumli",
     "year": "1930er-Jahre",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Lind",
+    "loc": "bäumli"
   },
   {
     "id": "75888",
@@ -642533,8 +640347,10 @@
     "title": "Glockenweihe / Glockenaufzug katholische Kirche St. Josef, Töss",
     "year": "1929",
     "district": "Töss",
-    "neighbourhood": null,
-    "loc": null
+    "neighbourhood": "Schlosstal",
+    "street": "Nägelseestrasse",
+    "housenumber": "46",
+    "loc": "nägelseestrasse_46"
   },
   {
     "id": "75889",
@@ -644473,7 +642289,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4-6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "76091",
@@ -644484,7 +642300,7 @@
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
     "housenumber": "4-6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "76092",
@@ -644495,7 +642311,7 @@
     "neighbourhood": "Altstadt",
     "street": "Kirchgasse",
     "housenumber": "4-6",
-    "loc": ["obere_kirchgasse_4", "obere_kirchgasse_6"]
+    "loc": "obere_kirchgasse_6"
   },
   {
     "id": "76093",
@@ -644572,24 +642388,6 @@
     "loc": null
   },
   {
-    "id": "76100",
-    "signature": "FotLb_008337",
-    "title": "Wo?, Judd-Brunnen werden gegossen",
-    "year": "Februar 1997",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "76101",
-    "signature": "FotLb_008338",
-    "title": "Wo?, fertig gegossener Judd-Brunnen",
-    "year": "Februar 1997",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "76102",
     "signature": "FotLb_008339",
     "title": "Steinberggasse, Judd-Brunnen, Klappe zum Technikraum",
@@ -644641,44 +642439,6 @@
     "loc": "wingertlistrasse_38"
   },
   {
-    "id": "76107",
-    "signature": "FotLb_008366",
-    "title": "Wo?, Hans-Peter Bärtschi, Architekt, Autor und Fotograf",
-    "year": "01.03.1998",
-    "district": "Seen",
-    "neighbourhood": "Waser",
-    "street": "Wingertlistrasse",
-    "housenumber": "38",
-    "loc": "wingertlistrasse_38"
-  },
-  {
-    "id": "76108",
-    "signature": "FotLb_008367",
-    "title": "David Baumgartner, Produzent, Künstler- und Kulturmanagemer u. a. Kino Nische, Lichtspieltage, Musikfestwochen, Theatersport",
-    "year": "12.02.2000",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "76109",
-    "signature": "FotLb_008368",
-    "title": "Marcel Beck, Historiker und Poiltiker",
-    "year": "1970er-Jahre?",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "76110",
-    "signature": "FotLb_008369",
-    "title": "Wo?, Musikpädagoge André Bernhard, Toiletten, Theaterperformance?",
-    "year": "13.09.1990",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "76111",
     "signature": "FotLb_008370",
     "title": "Guggenbühlstrasse 142, Schulhaus Walrüti, Musikpädagoge André Bernhard zeigt Kinder einer 5. Klasse wie man Alphorn spielt",
@@ -644688,15 +642448,6 @@
     "street": "Guggenbühlstrasse",
     "housenumber": "142",
     "loc": "guggenbühlstrasse_142"
-  },
-  {
-    "id": "76112",
-    "signature": "FotLb_008371",
-    "title": "Wo?, Musikpädagoge André Bernhard zeigt Kinder eine Steel Drum",
-    "year": "02.06.1990",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
   },
   {
     "id": "76113",
@@ -660420,8 +658171,10 @@
     "title": "Katholische Kirche Herz Jesu mit unverbautem Umland",
     "year": "1935 (Poststempel)",
     "district": "Mattenbach",
-    "neighbourhood": null,
-    "loc": null
+    "neighbourhood": "Deutweg",
+    "street": "Unterer Deutweg",
+    "housenumber": "89",
+    "loc": "unterer_deutweg_89"
   },
   {
     "id": "78486",
@@ -717849,8 +715602,8 @@
     "year": "April 1973",
     "district": "Altstadt",
     "neighbourhood": null,
-    "street": "Stadtpark",
-    "loc": null
+    "street": "Museumstrasse",
+    "loc": "stadtdgarten"
   },
   {
     "id": "84696",
@@ -717859,8 +715612,8 @@
     "year": "April 1973",
     "district": "Altstadt",
     "neighbourhood": null,
-    "street": "Stadtpark",
-    "loc": null
+    "street": "Museumstrasse",
+    "loc": "stadtdgarten"
   },
   {
     "id": "84697",
@@ -723130,7 +720883,7 @@
     "neighbourhood": "Deutweg",
     "street": "Tösstalstrasse",
     "housenumber": "42",
-    "loc": "tösstalstrasse_42"
+    "loc": "tösstalstrasse_44"
   },
   {
     "id": "85248",
@@ -732691,18 +730444,21 @@
     "signature": "FotRenold_1312_14",
     "title": "Freiluftausstellung im Stadtgarten, Kunst von Alfred Auer",
     "year": "September 1969",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Altstadt",
+    "street": "Museumstrasse",
+    "loc": "stadtgarten"
   },
   {
     "id": "86287",
     "signature": "FotRenold_1324_1",
     "title": "Eidgenössisches Jodlerfest Winterthur, Alphornbläser im Rosengarten",
     "year": "Juni 1968",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Heiligberg",
+    "street": "Hochwachtstrasse",
+    "housenumber": "7",
+    "loc": "hochwachtstrasse_7"
   },
   {
     "id": "86288",
@@ -733120,36 +730876,44 @@
     "signature": "FotRenold_1329_1",
     "title": "Eidgenössisches Jodlerfest Winterthur, Alphornbläser im Rosengarten",
     "year": "Juni 1968",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Heiligberg",
+    "street": "Hochwachtstrasse",
+    "housenumber": "7",
+    "loc": "hochwachtstrasse_7"
   },
   {
     "id": "86330",
     "signature": "FotRenold_1329_2",
     "title": "Eidgenössisches Jodlerfest Winterthur, Alphornbläser im Rosengarten",
     "year": "Juni 1968",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Heiligberg",
+    "street": "Hochwachtstrasse",
+    "housenumber": "7",
+    "loc": "hochwachtstrasse_7"
   },
   {
     "id": "86331",
     "signature": "FotRenold_1329_3",
     "title": "Eidgenössisches Jodlerfest Winterthur, Alphornbläser im Rosengarten",
     "year": "Juni 1968",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Heiligberg",
+    "street": "Hochwachtstrasse",
+    "housenumber": "7",
+    "loc": "hochwachtstrasse_7"
   },
   {
     "id": "86332",
     "signature": "FotRenold_1329_4",
     "title": "Eidgenössisches Jodlerfest Winterthur, Alphornbläser im Rosengarten",
     "year": "Juni 1968",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Heiligberg",
+    "street": "Hochwachtstrasse",
+    "housenumber": "7",
+    "loc": "hochwachtstrasse_7"
   },
   {
     "id": "86333",
@@ -733183,18 +730947,22 @@
     "signature": "FotRenold_1329_11",
     "title": "Eidgenössisches Jodlerfest Winterthur, Rosengarten",
     "year": "Juni 1968",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Heiligberg",
+    "street": "Hochwachtstrasse",
+    "housenumber": "7",
+    "loc": "hochwachtstrasse_7"
   },
   {
     "id": "86337",
     "signature": "FotRenold_1329_12",
     "title": "Eidgenössisches Jodlerfest Winterthur, Rosengarten",
     "year": "Juni 1968",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Heiligberg",
+    "street": "Hochwachtstrasse",
+    "housenumber": "7",
+    "loc": "hochwachtstrasse_7"
   },
   {
     "id": "86338",
@@ -736304,18 +734072,22 @@
     "signature": "FotRenold_2810_20",
     "title": "Heiligberg, Rosengarten im Winter",
     "year": "Dezember 1970",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Heiligberg",
+    "street": "Hochwachtstrasse",
+    "housenumber": "7",
+    "loc": "hochwachtstrasse_7"
   },
   {
     "id": "86669",
     "signature": "FotRenold_2810_21",
     "title": "Heiligberg, Rosengarten im Winter, Sulzer Hochhaus",
     "year": "Dezember 1970",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Heiligberg",
+    "street": "Hochwachtstrasse",
+    "housenumber": "7",
+    "loc": "hochwachtstrasse_7"
   },
   {
     "id": "86670",
@@ -736331,18 +734103,22 @@
     "signature": "FotRenold_2810_23",
     "title": "Heiligberg, Rosengarten, Pferdeskulptur",
     "year": "Dezember 1970",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Heiligberg",
+    "street": "Hochwachtstrasse",
+    "housenumber": "7",
+    "loc": "hochwachtstrasse_7"
   },
   {
     "id": "86672",
     "signature": "FotRenold_2810_24",
     "title": "Heiligberg, Rosengarten, Gärtnerhaus",
     "year": "Dezember 1970",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Heiligberg",
+    "street": "Hochwachtstrasse",
+    "housenumber": "7",
+    "loc": "hochwachtstrasse_7"
   },
   {
     "id": "86673",
@@ -736358,18 +734134,22 @@
     "signature": "FotRenold_2810_29",
     "title": "Heiligberg, Rosengarten, Pferdeskulptur",
     "year": "Dezember 1970",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Heiligberg",
+    "street": "Hochwachtstrasse",
+    "housenumber": "7",
+    "loc": "hochwachtstrasse_7"
   },
   {
     "id": "86675",
     "signature": "FotRenold_2810_31",
     "title": "Heiligberg, Rosengarten, Brunnen",
     "year": "Dezember 1970",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Heiligberg",
+    "street": "Hochwachtstrasse",
+    "housenumber": "7",
+    "loc": "hochwachtstrasse_7"
   },
   {
     "id": "86676",
@@ -738138,20 +735918,22 @@
     "signature": "FotRenold_2813_27",
     "title": "Rosengarten, Brunnen",
     "year": "November 1970",
-    "district": null,
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Heiligberg",
     "street": "Hochwachtstrasse",
-    "loc": null
+    "housenumber": "7",
+    "loc": "hochwachtstrasse_7"
   },
   {
     "id": "86871",
     "signature": "FotRenold_2813_28",
     "title": "Rosengarten, Brunnen",
     "year": "November 1970",
-    "district": null,
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Heiligberg",
     "street": "Hochwachtstrasse",
-    "loc": null
+    "housenumber": "7",
+    "loc": "hochwachtstrasse_7"
   },
   {
     "id": "86872",
@@ -748571,27 +746353,33 @@
     "signature": "FotRenold_3662_1",
     "title": "Heiligberg, Rosengarten",
     "year": "Oktober 1970",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Heiligberg",
+    "street": "Hochwachtstrasse",
+    "housenumber": "7",
+    "loc": "hochwachtstrasse_7"
   },
   {
     "id": "87970",
     "signature": "FotRenold_3662_2",
     "title": "Heiligberg, Rosengarten",
     "year": "Oktober 1970",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Heiligberg",
+    "street": "Hochwachtstrasse",
+    "housenumber": "7",
+    "loc": "hochwachtstrasse_7"
   },
   {
     "id": "87971",
     "signature": "FotRenold_3662_3",
     "title": "Heiligberg, Rosengarten",
     "year": "Oktober 1970",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Heiligberg",
+    "street": "Hochwachtstrasse",
+    "housenumber": "7",
+    "loc": "hochwachtstrasse_7"
   },
   {
     "id": "87972",
@@ -748607,50 +746395,50 @@
     "signature": "FotRenold_3662_29",
     "title": "Stadtgarten, Passant:innen auf Parkbank",
     "year": "Oktober 1970",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "street": "Stadtpark",
-    "loc": null
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Altstadt",
+    "street": "Museumstrasse",
+    "loc": "stadtgarten"
   },
   {
     "id": "87974",
     "signature": "FotRenold_3663_10",
     "title": "Stadtgarten, spielende Kinder auf dem Spielplatz",
     "year": "August 1972",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "street": "Stadtpark",
-    "loc": null
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Altstadt",
+    "street": "Museumstrasse",
+    "loc": "stadtgarten"
   },
   {
     "id": "87975",
     "signature": "FotRenold_3663_7",
     "title": "Stadtgarten, spielende Kinder auf dem Spielplatz",
     "year": "August 1972",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "street": "Stadtpark",
-    "loc": null
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Altstadt",
+    "street": "Museumstrasse",
+    "loc": "stadtgarten"
   },
   {
     "id": "87976",
     "signature": "FotRenold_3663_8",
     "title": "Stadtgarten, spielende Kinder auf dem Spielplatz",
     "year": "August 1972",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "street": "Stadtpark",
-    "loc": null
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Altstadt",
+    "street": "Museumstrasse",
+    "loc": "stadtgarten"
   },
   {
     "id": "87977",
     "signature": "FotRenold_3663_9",
     "title": "Stadtgarten, spielende Kinder auf dem Spielplatz",
     "year": "August 1972",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "street": "Stadtpark",
-    "loc": null
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Altstadt",
+    "street": "Museumstrasse",
+    "loc": "stadtgarten"
   },
   {
     "id": "87978",
@@ -754529,8 +752317,10 @@
     "title": "Nägelsee-Quartier, katholische Kirche St. Josef, Luftbild",
     "year": "Juli 1972",
     "district": "Töss",
-    "neighbourhood": null,
-    "loc": null
+    "neighbourhood": "Schlosstal",
+    "street": "Nägelseestrasse",
+    "housenumber": "46",
+    "loc": "nägelseestrasse_46"
   },
   {
     "id": "88744",
@@ -761550,9 +759340,9 @@
     "year": "2021",
     "district": "Töss",
     "neighbourhood": "Dättnau",
-    "street": "Steigstrasse",
+    "street": "Hündlerstrasse",
     "housenumber": "20",
-    "loc": "steigstrasse_20"
+    "loc": "hündlerstrasse_20"
   },
   {
     "id": "89650",

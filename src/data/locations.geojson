@@ -378,6 +378,19 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
+        "coordinates": [8.572220890861209, 47.57911771211511]
+      },
+      "properties": {
+        "id": "rüdlingen",
+        "housenumber": null,
+        "status": "manual",
+        "district": "Other"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
         "coordinates": [8.728332, 47.500956]
       },
       "properties": {
