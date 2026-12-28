@@ -1,0 +1,217 @@
+{
+  "sources": {
+    "data/archive.json": "2b15e28bfec07aa9ef9db11c1557928924124778765b652d55389572ed805d26",
+    "data/addresses.geojson": "ec9b988116d253610ea89921b18a8df3365cc753567915f3389d121374505eeb",
+    "data/locations.geojson": "cac46be736ac4329826b303217380df2b8b49d55e66891fb0fba74b9f2a7111a",
+    "data/streets.json": "ce42a9020b0e008a24de995d49f65f0d47b0f3b4bea393a7fc7a106132b2c872",
+    "data/districts.geojson": "1c52a1802a5a91799dbe4bf937ca052450e1c001d84f0be8b2f0f85ce6b14b93",
+    "data/neighbourhoods.geojson": "622d8238aa225aa3fc1ef787f5030511c7bb518beda4f3622c2f8cb049fc02a1",
+    "data/glossary.json": "096635284f3bbbcbb3f46027887dd99a8a8951a046148decbc00377676ea9c44"
+  },
+  "results": [
+    {
+      "criteria": {},
+      "shown": 74665,
+      "groups": 7596,
+      "ordered": "c2b56f1464b7fed8e429a928b2768ceee0e7b6a7274741c7fc6ca1b9dd8dd621",
+      "unplaced": "d25b03eb9b4f0a921ced007b0648df070a6543c8944e914fc37f4f74ad203fe5"
+    },
+    {
+      "criteria": {
+        "title": "Mörsburg"
+      },
+      "shown": 326,
+      "groups": 10,
+      "ordered": "693f4446c95495230501b51964ed3272acddd75e5eb90079a82292101f267da0",
+      "unplaced": "5f5f1462b7c913e46e5060b64fb006698c85436027871e1382cf79adc3e5452d"
+    },
+    {
+      "criteria": {
+        "yearFrom": 1900
+      },
+      "shown": 1098,
+      "groups": 259,
+      "ordered": "5bb31bc1c460b3880e04bfbff051419f061fa079ef7d757874772421a250ddc0",
+      "unplaced": "62f234be129ff015a9c3a701e3af14792443914a409536229c8ce4842e52a232"
+    },
+    {
+      "criteria": {
+        "street": "Technikumstrasse",
+        "houseNumberFrom": "81",
+        "houseNumberTo": "84"
+      },
+      "shown": 28,
+      "groups": 9,
+      "ordered": "ef48e2142df802964842a9e4509da7163b1c9c019e2de440045a17b88cb00679",
+      "unplaced": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "criteria": {
+        "district": "Winterthur-Stadt",
+        "neighbourhood": "Altstadt"
+      },
+      "shown": 10750,
+      "groups": 675,
+      "ordered": "42ed79a0ed6d8301f5653b84edf8cdd6b7db10b4b715c31775a7a78a73697986",
+      "unplaced": "5e374eb38544b038d183b0d00dc169cd10ddfe30a200f05b36251a98b6a34623"
+    },
+    {
+      "criteria": {
+        "title": "bahnhof winterthur",
+        "yearFrom": 1920,
+        "yearTo": 1970
+      },
+      "shown": 56,
+      "groups": 7,
+      "ordered": "65bc2cd6c509fd8acfe9d399f509f7d26f07188fb9a280f7bd19b4ee58780eae",
+      "unplaced": "24cb00430b5de350b2f0eab213c8e4eb57674989a5fe7242462a194e9f801752"
+    },
+    {
+      "criteria": {
+        "street": "Kurlistrasse",
+        "district": "Oberwinterthur",
+        "yearFrom": 1850,
+        "yearTo": 2000
+      },
+      "shown": 20,
+      "groups": 10,
+      "ordered": "8f0340ea82c5329d7bb7a7217a25660fee77a0cf4e59bf1c2222c822d86bd7a4",
+      "unplaced": "0187e4fb1dcf2969c5bdedfd1533eb84ee99091fd378a80d367bd162d96b3bad"
+    },
+    {
+      "criteria": {
+        "street": "Untertor",
+        "district": "Winterthur-Stadt",
+        "yearFrom": 1947,
+        "yearTo": 2000
+      },
+      "shown": 424,
+      "groups": 35,
+      "ordered": "ac31385a0f8d9a006a635fd4647177973417eff7a3e14c4c949172a82bbd8815",
+      "unplaced": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "criteria": {
+        "street": "",
+        "district": "Oberwinterthur",
+        "yearFrom": 1905,
+        "yearTo": 2000
+      },
+      "shown": 5992,
+      "groups": 975,
+      "ordered": "3875192ff124eab915853e12f185a75711a3418b4224473495113c66c0ab98fb",
+      "unplaced": "7dc73626ce02fadef9d87e5b505abbf742622ad6abc017db076ec772fd848e39"
+    },
+    {
+      "criteria": {
+        "street": "",
+        "district": "",
+        "yearFrom": 1913,
+        "yearTo": 2000
+      },
+      "shown": 59881,
+      "groups": 6998,
+      "ordered": "2eddfcd8a68261a1f0f785b9951f8a8feb9f0985698f9c45251a5a8ccab6127b",
+      "unplaced": "c46ef38681ff4c5ebacb04b1dc4715fcf6e9d62c21860d0cc30b7bfbac8e21f6"
+    },
+    {
+      "criteria": {
+        "street": "Obertor",
+        "district": "Winterthur-Stadt",
+        "yearFrom": 1886,
+        "yearTo": 2000
+      },
+      "shown": 369,
+      "groups": 44,
+      "ordered": "ca7ee018a4cea4c3db3baaf4a97f4c8864a67cd730fa779a570f14e41a3d465e",
+      "unplaced": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "criteria": {
+        "street": "Wartstrasse",
+        "district": "Winterthur-Stadt",
+        "yearFrom": 1898,
+        "yearTo": 2000
+      },
+      "shown": 340,
+      "groups": 47,
+      "ordered": "e73b9a271b1f3f661e64bc2365a1e80bccd1fb7a4636ba35d0e394940ef3f664",
+      "unplaced": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "criteria": {
+        "street": "Schlossbergstrasse",
+        "district": "Wülflingen",
+        "yearFrom": 1867,
+        "yearTo": 2000
+      },
+      "shown": 12,
+      "groups": 18,
+      "ordered": "6ee3dd3234c709318bb3a8e5d9c81d3415c5421260d39a44ea6ba487b418a38b",
+      "unplaced": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "criteria": {
+        "street": "Gärtnerstrasse",
+        "district": "Mattenbach",
+        "yearFrom": 1867,
+        "yearTo": 2000
+      },
+      "shown": 138,
+      "groups": 2,
+      "ordered": "63e06d29e1bfb299a01bd1829f8b9c09a4ddb6f13ea5e4bbdb145e574a093d4a",
+      "unplaced": "042586113ca36fb2a45628652510998e62bd4e895d47fc08f356359d67c1c655"
+    },
+    {
+      "criteria": {
+        "street": "",
+        "district": "Wülflingen",
+        "yearFrom": 1920,
+        "yearTo": 2000
+      },
+      "shown": 4645,
+      "groups": 1396,
+      "ordered": "036f8afa1e6e28a5fd16547f40b7b8b5db10994242b9024a11eab14b1b7b0d64",
+      "unplaced": "2a4d276e1ab0155bf6dbc0f3b64fcfe16553788793792ba0c485f7ba15a986ce"
+    },
+    {
+      "criteria": {
+        "street": "Haldenstrasse",
+        "district": "Winterthur-Stadt",
+        "yearFrom": 1925,
+        "yearTo": 2000
+      },
+      "shown": 242,
+      "groups": 20,
+      "ordered": "256a1bc8d1c6afdaa99a2cfb3938a202ea7e9438113c232ec04d0800c00e5e9a",
+      "unplaced": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "criteria": {
+        "street": "Stadthausstrasse",
+        "district": "Altstadt",
+        "yearFrom": 1934,
+        "yearTo": 2000
+      },
+      "shown": 438,
+      "groups": 0,
+      "ordered": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "unplaced": "6094b7e12094d2bbac7aab1af4dd472b284229cbeea5ab4a1b584c4512485f13"
+    },
+    {
+      "criteria": {
+        "street": "Marktgasse",
+        "district": "Altstadt",
+        "yearFrom": 1908,
+        "yearTo": 2000
+      },
+      "shown": 523,
+      "groups": 0,
+      "ordered": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "unplaced": "16e83e00a87628407ee46713b705305ffce7caeb984776349a1ec297c9f91aa6"
+    }
+  ],
+  "details": "0aac826736ad77a4ce89f5a482d41f3bb9a882ceb9a605fe768d7b6637e5fe73",
+  "links": "dcc1926f55a368233e0d1f4961c3e3de4e4e219f4ce7ae3b334334328ae2f87b",
+  "articles": "9f5788993af7f12b62a699759a8ea77dc9a888bbab17db050c6b37947f22ddb7"
+}

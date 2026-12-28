@@ -56,7 +56,7 @@ export function createFilters({ domRefs, dataStore, map, onStatsUpdate }) {
 
 /** @typedef {{ yearFrom: number, yearTo: number, street?: string, houseNumberFrom?: string, houseNumberTo?: string, district?: string, neighbourhood?: string, title?: string }} FilterCriteria */
 
-function createFilterPredicate(criteria) {
+export function createFilterPredicate(criteria) {
   const {
     yearFrom,
     yearTo,
