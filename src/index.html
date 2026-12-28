@@ -235,11 +235,21 @@
               <input
                 type="text"
                 id="streetInput"
-                list="streetOptions"
+                autocomplete="off"
+                role="combobox"
+                aria-autocomplete="list"
+                aria-controls="streetMatches"
+                aria-expanded="false"
                 placeholder="Search by street"
               />
             </div>
             <datalist id="streetOptions"></datalist>
+            <div
+              id="streetMatches"
+              popover="manual"
+              role="listbox"
+              aria-label="Street suggestions"
+            ></div>
           </div>
 
           <div class="filter-group" role="group" aria-labelledby="numbersLabel">
@@ -262,7 +272,43 @@
           </div>
 
           <div class="filter-group" role="group" aria-labelledby="yearsLabel">
-            <span id="yearsLabel">Photo year range</span>
+            <div class="year-label">
+              <span id="yearsLabel">Photo year range</span>
+              <button id="byDecade" popovertarget="yearChart">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M4 20V12m5 8V4m5 16V8m5 12V15" stroke-width="3" />
+                </svg>
+                By decade
+              </button>
+            </div>
+            <div
+              id="yearChart"
+              popover
+              class="tool-panel"
+              aria-label="Photo years"
+            >
+              <button
+                class="close-share"
+                popovertarget="yearChart"
+                popovertargetaction="hide"
+                aria-label="Close chart"
+              >
+                ×
+              </button>
+              <h2>Photo years</h2>
+              <div class="presets">
+                <button data-years="-1899">Before 1900</button>
+                <button data-years="1900-1949">1900–1949</button>
+                <button data-years="1950-1999">1950–1999</button>
+                <button data-years="2000-">2000 onwards</button>
+                <button data-years="-">All years</button>
+              </div>
+              <p>
+                Matching records by decade. Date ranges can span multiple
+                decades. Undated records are excluded.
+              </p>
+              <div id="decades"></div>
+            </div>
             <div class="number-input">
               <input
                 type="number"
@@ -368,8 +414,8 @@
             title="Hide boundaries"
           >
             <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-              <path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z" />
-              <path d="M9 3v15m6-12v15" stroke-dasharray="2 3" />
+              <path d="M3 6l7-3 4 3 6-1 1 9-4 6-7-2-5 3-2-8z" stroke-width="2" stroke-dasharray="3 3"/>
+              <path d="M10 3l2 8-2 7m2-7 9 3" stroke-width="1.5"/>
             </svg>
           </button>
           <button

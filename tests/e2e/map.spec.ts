@@ -21,7 +21,9 @@ test.beforeEach(async ({ page }) => {
 
 async function open(page: Page) {
   await page.goto("./");
-  await expect(page.locator("#stats")).toHaveText(/Showing \d+ of \d+ entries/);
+  await expect(page.locator("#stats")).toHaveText(
+    /Showing [\d,]+ of [\d,]+ entries/,
+  );
   await expect(page.locator(".pin-marker").first()).toBeVisible();
 }
 
@@ -167,7 +169,7 @@ test("Details_Should_PageRecords_If_GlossaryIsDelayed", async ({
   await open(page);
   await page.locator("#streetInput").fill("Museumstrasse");
   await page.locator("#streetFrom").fill("52");
-  await expect(page.locator("#stats")).toContainText("Showing 1171 ");
+  await expect(page.locator("#stats")).toContainText("Showing 1,171 ");
   await page.locator("#fitResultsBtn").click();
   await page.locator('.pin-marker[title="1171 entries"]').click();
   const titles = page.locator(".entry-block h3");
@@ -257,10 +259,10 @@ test("Details_Should_ClearSelection_If_FiltersChange", async ({ page }) => {
   await open(page);
   await page.locator("#streetInput").fill("Museumstrasse");
   await page.locator("#streetFrom").fill("52");
-  await expect(page.locator("#stats")).toContainText("Showing 1171 ");
+  await expect(page.locator("#stats")).toContainText("Showing 1,171 ");
   await page.locator("#fitResultsBtn").click();
   await page.locator('.pin-marker[title="1171 entries"]').click();
-  await expect(page.locator("#entryCount")).toHaveText("1171");
+  await expect(page.locator("#entryCount")).toHaveText("1,171");
   await page.locator("#filtersBtn").click();
   await page.locator("#titleSearch").fill("absent-example-680832");
   await expect(page.locator("#emptyResults")).toBeVisible();
@@ -302,12 +304,12 @@ test("Search_Should_PreserveClusterLayout_If_BroadSearchIsRefinedAndRestored", a
   await open(page);
   const title = page.locator("#titleSearch");
   await title.fill("a");
-  await expect(page.locator("#stats")).toContainText("Showing 70611 ");
+  await expect(page.locator("#stats")).toContainText("Showing 70,611 ");
   const broad = await markerLayout(page);
   await title.fill("al");
-  await expect(page.locator("#stats")).toContainText("Showing 21481 ");
+  await expect(page.locator("#stats")).toContainText("Showing 21,481 ");
   await title.fill("a");
-  await expect(page.locator("#stats")).toContainText("Showing 70611 ");
+  await expect(page.locator("#stats")).toContainText("Showing 70,611 ");
   expect(await markerLayout(page)).toEqual(broad);
 });
 
@@ -316,7 +318,7 @@ test("Search_Should_AllowTabNavigation_If_BroadSearchCompletes", async ({
 }) => {
   await open(page);
   await page.locator("#titleSearch").fill("a");
-  await expect(page.locator("#stats")).toContainText("Showing 70611 ");
+  await expect(page.locator("#stats")).toContainText("Showing 70,611 ");
   const pins = page.locator(".pin-marker");
   await expect(page.locator('.pin-marker[tabindex="0"]')).toHaveCount(1);
   await pins.first().focus();
@@ -580,7 +582,7 @@ test("Clear_Should_RestoreDistricts_If_MapMovedWhileFiltered", async ({
 }) => {
   await open(page);
   await page.locator("#districtSelect").selectOption("Winterthur-Stadt");
-  await expect(page.locator("#stats")).toContainText("Showing 22702 ");
+  await expect(page.locator("#stats")).toContainText("Showing 22,702 ");
   await page.locator("#fitResultsBtn").click();
   await expect(page.locator(".boundary-hidden")).toHaveCount(0);
   await page.locator("#clearFiltersBtn").click();
@@ -623,6 +625,32 @@ test("Search_Should_ShowLocatedRecords_If_Obertor30Selected", async ({
   await expect(page.locator(".entry-block")).toHaveCount(17);
 });
 
+test("Filters_Should_ApplyDecadeAndClearOneBound", async ({ page }) => {
+  await open(page);
+  await page.locator("#byDecade").click();
+  const bar = page.locator('[data-years="1920-1929"]');
+  const text = await bar.innerText();
+  await bar.click();
+  await expect(page.locator("#yearFrom")).toHaveValue("1920");
+  await expect(page.locator("#yearTo")).toHaveValue("1929");
+  await expect(page.locator("#stats")).toContainText(
+    `Showing ${text.slice(9).trim()} `,
+  );
+  await page.getByRole("button", { name: /Clear From photo year/ }).click();
+  await expect(page.locator("#yearFrom")).toBeEmpty();
+  await expect(page.locator("#yearTo")).toHaveValue("1929");
+});
+
+test("Filters_Should_CompleteStreetName_If_UmlautOmitted", async ({ page }) => {
+  await open(page);
+  const street = page.locator("#streetInput");
+  await street.fill("Romerstr");
+  await expect(page.locator("#streetMatches")).toContainText("Römerstrasse");
+  await street.press("ArrowDown");
+  await street.press("Enter");
+  await expect(street).toHaveValue("Römerstrasse");
+});
+
 test("Zoom_Should_WaitForLatestSearch_If_FilterChanges", async ({ page }) => {
   await open(page);
   await page.locator("#streetInput").fill("Museums");
@@ -637,7 +665,7 @@ test("Zoom_Should_WaitForLatestSearch_If_FilterChanges", async ({ page }) => {
       fit.click();
     }
   });
-  await expect(page.locator("#stats")).toContainText("Showing 1641 ");
+  await expect(page.locator("#stats")).toContainText("Showing 1,641 ");
   await expect(
     page.locator('.pin-marker[title="1171 entries"]'),
   ).toBeInViewport();

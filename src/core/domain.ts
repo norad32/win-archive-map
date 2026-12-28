@@ -33,6 +33,7 @@ export type Point = { key: string; coordinates: [number, number] };
 export type Group = Point & { entries: Entry[] };
 export type Pin = Point & { index: number; count: number };
 export type Summary = {
+  decades: Map<number, number>;
   counts: Uint32Array;
   matchingRecordCount: number;
   mappedRecordCount: number;

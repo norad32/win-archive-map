@@ -5,6 +5,23 @@ import {
 } from "./filter.ts";
 import type { Criteria, Entry, Group, Summary } from "./domain.ts";
 
+function countDecades(
+  bins: Map<number, number>,
+  item: Indexed,
+  criteria: Criteria,
+) {
+  if (!item.years) {
+    return;
+  }
+
+  const from = Math.max(item.years.start, criteria.yearFrom ?? -Infinity);
+  const to = Math.min(item.years.end, criteria.yearTo ?? Infinity);
+
+  for (let decade = Math.floor(from / 10) * 10; decade <= to; decade += 10) {
+    bins.set(decade, (bins.get(decade) ?? 0) + 1);
+  }
+}
+
 export function isUnfiltered(criteria: Criteria) {
   return !Object.values(criteria).some((value) =>
     typeof value === "number" ? Number.isFinite(value) : !!value,
@@ -15,6 +32,7 @@ export function* buildSearch(groups: Group[], unplaced: Entry[]) {
   const indexRecord = createRecordIndexer();
   const identities = new Map<string, number>();
   const prepared = new Map<Entry, Indexed>();
+  const allDecades = new Map<number, number>();
 
   function index(row: Entry) {
     let item = prepared.get(row);
@@ -22,8 +40,13 @@ export function* buildSearch(groups: Group[], unplaced: Entry[]) {
     if (!item) {
       const key = JSON.stringify([row.id, row.signature]);
       const id = identities.get(key) ?? identities.size;
-      identities.set(key, id);
       item = indexRecord(row, id);
+
+      if (id === identities.size) {
+        identities.set(key, id);
+        countDecades(allDecades, item, {});
+      }
+
       prepared.set(row, item);
     }
 
@@ -61,6 +84,7 @@ export function* buildSearch(groups: Group[], unplaced: Entry[]) {
       matches = undefined;
       return {
         counts: Uint32Array.from(placed, (rows) => rows.length),
+        decades: allDecades,
         matchingRecordCount: total,
         mappedRecordCount: mappedTotal,
       };
@@ -70,6 +94,7 @@ export function* buildSearch(groups: Group[], unplaced: Entry[]) {
     matches = test;
     const seen = new Uint8Array(total);
     const counts = new Uint32Array(placed.length);
+    const decades = new Map<number, number>();
     let matchingRecordCount = 0;
 
     function include(item: Indexed) {
@@ -79,6 +104,7 @@ export function* buildSearch(groups: Group[], unplaced: Entry[]) {
 
       if (!seen[item.id]) {
         seen[item.id] = 1;
+        countDecades(decades, item, criteria);
         matchingRecordCount++;
       }
 
@@ -99,7 +125,7 @@ export function* buildSearch(groups: Group[], unplaced: Entry[]) {
 
     const mappedRecordCount = matchingRecordCount;
     unplacedRecords.forEach(include);
-    return { counts, matchingRecordCount, mappedRecordCount };
+    return { counts, matchingRecordCount, mappedRecordCount, decades };
   }
 
   function details(index: number) {

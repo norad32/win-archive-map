@@ -1,5 +1,7 @@
 import { loadStreets } from "../core/streets.ts";
-import type { initDomRefs } from "../ui/dom-refs.ts";
+import { getRequiredElement, type initDomRefs } from "../ui/dom-refs.ts";
+import { bindStreetSuggestions } from "../ui/street-suggestions.ts";
+import { el } from "../ui/dom-builder.ts";
 import type { createController } from "./controller.ts";
 import type { createMap } from "./map.ts";
 import { readFilterFormValues } from "../ui/form.ts";
@@ -28,13 +30,28 @@ export function bindFilters(
   }
 
   let updateStreets: ReturnType<typeof createStreetOptions> | undefined;
+  const chart = getRequiredElement("yearChart");
+  const clearButtons = new Map<
+    HTMLInputElement | HTMLSelectElement,
+    HTMLButtonElement
+  >();
+  const suggestions = bindStreetSuggestions(
+    refs.streetInputEl,
+    refs.streetOptionsEl,
+    signal,
+  );
 
   function apply() {
+    for (const [field, button] of clearButtons) {
+      button.hidden = !field.value;
+    }
+
     controller.filter(readFilterFormValues(refs));
   }
 
   function refreshStreetOptionsAndBoundaries() {
     updateStreets?.(district.value, neighbourhood.value);
+    suggestions.refresh();
     boundaryLayers.render(district.value, neighbourhood.value);
   }
 
@@ -100,6 +117,65 @@ export function bindFilters(
     refs.streetFromEl,
     refs.streetToEl,
   ];
+
+  for (const field of [...fields, district, neighbourhood]) {
+    const name =
+      field.labels?.[0]?.textContent ??
+      field.getAttribute("aria-label") ??
+      field.id;
+    const button = el(
+      "button",
+      { className: "clear-one", "aria-label": `Clear ${name}` },
+      "×",
+    );
+    const parent = field.parentElement!;
+
+    if (parent.classList.contains("number-input")) {
+      const wrap = el("div", { className: "number-field" });
+      field.replaceWith(wrap);
+      wrap.append(field);
+      signal.addEventListener("abort", () => wrap.replaceWith(field), {
+        once: true,
+      });
+    }
+
+    field.after(button);
+    clearButtons.set(field, button);
+
+    button.onclick = () => {
+      field.value = "";
+
+      if (field === district) {
+        refreshNeighbourhoodOptions();
+      } else if (field === neighbourhood) {
+        refreshStreetOptionsAndBoundaries();
+      }
+
+      apply();
+      field.focus();
+    };
+
+    signal.addEventListener("abort", () => button.remove(), { once: true });
+  }
+
+  chart.addEventListener(
+    "click",
+    ({ target }) => {
+      if (target instanceof Element) {
+        const range =
+          target.closest<HTMLElement>("[data-years]")?.dataset.years;
+
+        if (range) {
+          const [from, to] = range.split("-");
+          refs.yearFromEl.value = from ?? "";
+          refs.yearToEl.value = to ?? "";
+          chart.hidePopover();
+          apply();
+        }
+      }
+    },
+    { signal },
+  );
 
   for (const field of fields) {
     field.addEventListener("input", apply, { signal });

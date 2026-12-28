@@ -1,4 +1,5 @@
 import { Config } from "../core/config.ts";
+import { formatCount } from "../ui/status.ts";
 import { getRequiredElement, type initDomRefs } from "../ui/dom-refs.ts";
 
 export function bindSidebar(
@@ -92,7 +93,7 @@ export function bindSidebar(
   );
 
   const openDetails = (entries?: number, locationStep = -1) => {
-    count.textContent = entries ? String(entries) : "";
+    count.textContent = entries ? formatCount(entries) : "";
     view("details");
     detailsEl.scrollTop = 0;
     sidebarEl.scrollTop = 0;

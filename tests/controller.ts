@@ -21,6 +21,7 @@ export function controllerFixture(
           counts: new Uint32Array(),
           matchingRecordCount: 0,
           mappedRecordCount: 0,
+          decades: new Map(),
         }),
       details: () => Promise.resolve([]),
       dispose() {},

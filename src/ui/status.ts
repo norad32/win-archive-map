@@ -1,5 +1,9 @@
 import type { Criteria, Summary } from "../core/domain.ts";
 import { getRequiredElement } from "./dom-refs.ts";
+import { el } from "./dom-builder.ts";
+
+const numbers = new Intl.NumberFormat("en");
+export const formatCount = (count: number) => numbers.format(count);
 
 export function createResultStatus(stats: HTMLElement) {
   const heading = getRequiredElement("detailsHeading");
@@ -8,6 +12,36 @@ export function createResultStatus(stats: HTMLElement) {
   const coverage = getRequiredElement("coverage");
   const empty = getRequiredElement("emptyResults");
   const filterCount = getRequiredElement("filterCount");
+  const chart = getRequiredElement("yearChart");
+  const bars = getRequiredElement("decades");
+  let bins = new Map<number, number>();
+
+  function draw() {
+    const max = Math.max(...bins.values());
+    const buttons = [...bins]
+      .sort(([a], [b]) => a - b)
+      .map(([year, count]) => {
+        const bar = el("span", { className: "bar" });
+        bar.style.width = `${(100 * count) / max}%`;
+        return el("button", { "data-years": `${year}-${year + 9}` }, [
+          `${year}–${year + 9}`,
+          el("span", {}, bar),
+          formatCount(count),
+        ]);
+      });
+    bars.replaceChildren(...buttons);
+
+    if (!buttons.length) {
+      bars.textContent = "No dated records match these filters.";
+    }
+  }
+
+  chart.onbeforetoggle = (event) => {
+    if (event.newState === "open") {
+      draw();
+    }
+  };
+
   let criteria: Criteria = {};
 
   function pending(values: Criteria) {
@@ -29,8 +63,15 @@ export function createResultStatus(stats: HTMLElement) {
     matchingRecordCount,
     mappedRecordCount,
     total,
+    decades,
   }: Omit<Summary, "counts"> & { total: number }) {
     updateStats(stats, matchingRecordCount, total);
+    bins = decades;
+
+    if (chart.matches(":popover-open")) {
+      draw();
+    }
+
     empty.hidden = matchingRecordCount !== 0;
 
     if (!matchingRecordCount) {
@@ -50,7 +91,7 @@ export function createResultStatus(stats: HTMLElement) {
 
     const unmapped = matchingRecordCount - mappedRecordCount;
     coverage.textContent = unmapped
-      ? `${mappedRecordCount} on map · ${unmapped} without coordinates`
+      ? `${formatCount(mappedRecordCount)} on map · ${formatCount(unmapped)} without coordinates`
       : "";
   }
 
@@ -62,7 +103,7 @@ export function updateStats(
   matchingRecordCount: number,
   total: number,
 ) {
-  statsEl.textContent = `Showing ${matchingRecordCount} of ${total} entries`;
+  statsEl.textContent = `Showing ${formatCount(matchingRecordCount)} of ${formatCount(total)} entries`;
 }
 
 export function updateLastUpdated(

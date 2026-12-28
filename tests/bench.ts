@@ -277,7 +277,7 @@ try {
         await change(
           "rapid",
           () => input("titleSearch", "alte"),
-          "Showing 2482 ",
+          "Showing 2,482 ",
         );
         await change("resetRapid", clear);
         await change("title", () => input("titleSearch", "Mörsburg"));
@@ -329,7 +329,7 @@ try {
 
       while (
         document.querySelectorAll(".entry-block").length !== 25 ||
-        document.querySelector("#entryCount")?.textContent !== "1171" ||
+        document.querySelector("#entryCount")?.textContent !== "1,171" ||
         !document.querySelector(".glossary-matches")
       ) {
         if (performance.now() - start > 30000) {
