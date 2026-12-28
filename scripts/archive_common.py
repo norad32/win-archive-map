@@ -35,6 +35,15 @@ ADDRESSES_PATH = DATA_DIR / "addresses.geojson"
 LOCATIONS_PATH = DATA_DIR / "locations.geojson"
 
 
+def validate_report_path(output: Path) -> None:
+    destination = output.resolve()
+    if destination.is_relative_to(DATA_DIR.resolve()) or destination in {
+        BLACKLIST_PATH.resolve(),
+        (SCRIPTS_DIR / "unlocated-blacklist-groups.json").resolve(),
+    }:
+        raise ValueError(f"Report cannot overwrite maintenance data: {output}")
+
+
 def load_blacklist() -> set[int]:
     if not BLACKLIST_PATH.exists():
         return set()

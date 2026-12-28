@@ -41,7 +41,7 @@ from pathlib import Path
 
 from archive_apply import run_apply_pipeline
 from archive_blacklist import run_blacklist_groups
-from archive_common import MASTER_PATH, Options, load_blacklist
+from archive_common import MASTER_PATH, Options, load_blacklist, validate_report_path
 from archive_report import write_diff_report
 from archive_scrape import (
     DEFAULT_BATCH_SIZE,
@@ -136,7 +136,9 @@ def execute(args: Options) -> int:
         return run_blacklist_groups(args)
 
     if args.diff_report:
-        return write_diff_report(Path(args.diff_report))
+        output = Path(args.diff_report)
+        validate_report_path(output)
+        return write_diff_report(output)
 
     if args.list_pending:
         master = read_records(MASTER_PATH) if MASTER_PATH.exists() else []

@@ -254,6 +254,17 @@ class Maintenance(unittest.TestCase):
         self.assertIn("would scrape 0 ids", self.output.getvalue())
         self.assertIn("would merge 1 records", self.output.getvalue())
 
+    def main_Should_RejectReport_If_OutputTargetsArchive(self) -> None:
+        with (
+            patch.object(archive, "DATA_DIR", self.root),
+            patch.object(
+                sys, "argv", ["update", "--diff-report", str(archive.ARCHIVE_PATH)]
+            ),
+            patch.object(update, "write_diff_report", side_effect=AssertionError),
+            redirect_stderr(io.StringIO()),
+        ):
+            self.assertEqual(update.main(), 1)
+
     def save_json_Should_BypassFormatter_If_Checkpoint(self) -> None:
         with (
             patch.object(jsonio, "PRETTIER_BIN", archive.MASTER_PATH),
