@@ -32,9 +32,15 @@ fixture = Path(__file__).parent / "fixtures" / "maintenance.json"
 class Maintenance(unittest.TestCase):
     def setUp(self) -> None:
         self.root = Path(self.enterContext(TemporaryDirectory()))
-        self.enterContext(redirect_stdout(io.StringIO()))
+        self.output = self.enterContext(redirect_stdout(io.StringIO()))
         self.enterContext(patch.object(jsonio, "PRETTIER_BIN", self.root / "absent"))
-        for module in (archive, archive_apply, archive_scrape, areas):
+        for module in (
+            archive,
+            archive_apply,
+            archive_blacklist,
+            archive_scrape,
+            areas,
+        ):
             for name, value in vars(module).items():
                 if name.endswith("_PATH") and isinstance(value, Path):
                     self.enterContext(
@@ -43,6 +49,7 @@ class Maintenance(unittest.TestCase):
         self.enterContext(
             patch.object(archive_apply, "run_script", side_effect=AssertionError)
         )
+        self.enterContext(patch.object(archive_blacklist, "run_script"))
         self.args = Options(
             ids=None,
             all=True,
@@ -59,8 +66,10 @@ class Maintenance(unittest.TestCase):
         jsonio.save_json(
             archive.ADDRESSES_PATH,
             {
+                "type": "FeatureCollection",
                 "features": [
                     dict(
+                        type="Feature",
                         properties=dict(
                             id=f"m{i}",
                             street="Marktgasse",
@@ -70,12 +79,51 @@ class Maintenance(unittest.TestCase):
                         geometry=dict(type="Point", coordinates=[i, 1]),
                     )
                     for i in (1, 3)
-                ]
+                ],
             },
         )
 
     def records(self) -> list[Record]:
         return jsonio.load_json(archive.ARCHIVE_PATH, list[Record])
+
+    def blacklist_fixture(self) -> None:
+        jsonio.save_json(archive_blacklist.DECISIONS_PATH, {"A": "blacklist"})
+        records = [dict(id=str(i), signature=f"A{i}", loc=None) for i in (201, 202)]
+        jsonio.save_json(archive.MASTER_PATH, records)
+        records[1]["loc"] = "adlergarten"
+        jsonio.save_json(archive.ARCHIVE_PATH, records)
+
+    def run_blacklist_groups_Should_PreserveLocatedArchiveRecord_If_MasterIsUnplaced(
+        self,
+    ) -> None:
+        self.blacklist_fixture()
+        archive_blacklist.run_blacklist_groups(self.args)
+        self.assertEqual(
+            self.records(), [dict(id="202", signature="A202", loc="adlergarten")]
+        )
+
+    def run_blacklist_groups_Should_MatchPreview_If_ChangesAreApplied(self) -> None:
+        self.blacklist_fixture()
+        self.args.dry_run = True
+        archive_blacklist.run_blacklist_groups(self.args)
+        self.args.dry_run = False
+        archive_blacklist.run_blacklist_groups(self.args)
+        for name, path in (
+            ("archive", archive.ARCHIVE_PATH),
+            ("master", archive.MASTER_PATH),
+        ):
+            removed = 2 - len(jsonio.load_json(path, list[Record]))
+            self.assertIn(
+                f"{name}: would remove {removed} records", self.output.getvalue()
+            )
+        self.assertEqual(archive.load_blacklist(), {201})
+
+    def run_blacklist_groups_Should_RejectMalformedInputBeforeWriting(self) -> None:
+        self.blacklist_fixture()
+        archive.ARCHIVE_PATH.write_text('[{"id":"201","signature":"A201","loc":false}]')
+        with self.assertRaises(ValueError):
+            archive_blacklist.run_blacklist_groups(self.args)
+        self.assertEqual(archive.load_blacklist(), set())
 
     def scrape(self, count: int, fields: Mock) -> None:
         args = Options(

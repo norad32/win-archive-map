@@ -37,7 +37,15 @@ ADDRESSES_PATH = DATA_DIR / "addresses.geojson"
 def load_blacklist() -> set[int]:
     if not BLACKLIST_PATH.exists():
         return set()
-    return {int(x) for x in load_json(BLACKLIST_PATH, list[int | str])}
+    values = load_json(BLACKLIST_PATH, list[int | str])
+    if not isinstance(values, list) or any(
+        type(value) not in (int, str)
+        or not str(value).isascii()
+        or not str(value).isdigit()
+        for value in values
+    ):
+        raise ValueError(f"Invalid blacklist in {BLACKLIST_PATH}")
+    return {int(value) for value in values}
 
 
 def save_blacklist(blacklist: set[int], *, checkpoint: bool = False) -> None:
