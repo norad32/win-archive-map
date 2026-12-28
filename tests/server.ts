@@ -4,7 +4,7 @@ import { extname, resolve, sep } from "node:path";
 import { gzipSync } from "node:zlib";
 
 export const prefix = "/win-archive-map/";
-const types = {
+const types: Record<string, string> = {
   ".js": "text/javascript",
   ".json": "application/json",
   ".geojson": "application/geo+json",
@@ -16,9 +16,9 @@ const types = {
 
 export function serve(port = 0) {
   const root = resolve(process.env.MAP_DIST || "dist");
-  const cache = new Map();
+  const cache = new Map<string, Buffer>();
   const server = createServer((req, res) => {
-    const path = new URL(req.url, "http://localhost").pathname;
+    const path = new URL(req.url ?? "/", "http://localhost").pathname;
     const file = resolve(root, path.slice(prefix.length) || "index.html");
 
     if (
@@ -30,11 +30,9 @@ export function serve(port = 0) {
     }
 
     try {
-      if (!cache.has(file)) {
-        cache.set(file, gzipSync(readFileSync(file)));
-      }
+      const bytes = cache.get(file) ?? gzipSync(readFileSync(file));
+      cache.set(file, bytes);
 
-      const bytes = cache.get(file);
       res.writeHead(200, {
         "Content-Type": types[extname(file)],
         "Content-Encoding": "gzip",
@@ -47,9 +45,23 @@ export function serve(port = 0) {
       res.writeHead(404).end();
     }
   });
-  return new Promise((resolve) =>
-    server.listen(port, "127.0.0.1", () => resolve(server)),
-  );
+  return new Promise<{ url: string; close: () => void }>((resolve, reject) => {
+    server.once("error", reject);
+    server.listen(port, "127.0.0.1", () => {
+      const address = server.address();
+
+      if (!address || typeof address === "string") {
+        server.close();
+        reject(new Error("Missing test server address"));
+        return;
+      }
+
+      resolve({
+        url: `http://127.0.0.1:${address.port}${prefix}`,
+        close: () => server.close(),
+      });
+    });
+  });
 }
 
 if (import.meta.main) {

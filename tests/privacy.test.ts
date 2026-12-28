@@ -1,9 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import {
-  glossaryUrl,
-  buildReportIssueUrl,
-} from "../src/core/link-builder.ts";
+import { glossaryUrl, buildReportIssueUrl } from "../src/core/link-builder.ts";
 
 for (const [reason, url] of Object.entries({
   Script: "javascript:alert(1)",
@@ -30,6 +27,6 @@ test("buildReportIssueUrl_Should_EscapeMarkdown_If_TitleContainsMarkup", () => {
   assert.ok(
     url.searchParams
       .get("body")
-      .includes("Title \\!\\[x\\](https://example.org)"),
+      ?.includes("Title \\!\\[x\\](https://example.org)"),
   );
 });

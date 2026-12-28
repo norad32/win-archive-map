@@ -1,18 +1,29 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { validate } from "../scripts/validate-data.js";
+import { validate } from "../scripts/validate-data.ts";
+import type { Entry } from "../src/core/search.ts";
 
-function fixture() {
+function fixture(
+  coordinates: number[] | null = null,
+  override: Partial<Entry> = {},
+) {
   const collection = () => ({ type: "FeatureCollection", features: [] });
+  const row: Entry = {
+    id: "1",
+    signature: "A",
+    loc: "a",
+    housenumber: 1,
+    ...override,
+  };
   return {
-    "archive.json": [{ id: "1", signature: "A", loc: "a", housenumber: 1 }],
+    "archive.json": [row],
     "addresses.geojson": {
       ...collection(),
       features: [
         {
           type: "Feature",
           properties: { id: "a", status: "todo" },
-          geometry: { type: "Point", coordinates: null },
+          geometry: { type: "Point", coordinates },
         },
       ],
     },
@@ -29,33 +40,55 @@ test("validate_Should_ReportUnplacedPoints_If_CoordinatesAreNull", () => {
 });
 
 test("validate_Should_ReportTodoPoints_If_CoordinatesArePresent", () => {
-  const files = fixture();
-  files["addresses.geojson"].features[0].geometry.coordinates = [8.7, 47.5];
+  const files = fixture([8.7, 47.5]);
   assert.equal(validate(files).todoPoints, 1);
 });
 
 test("validate_Should_RejectDuplicates_If_RecordPairRepeats", () => {
   const files = fixture();
-  files["archive.json"].push(files["archive.json"][0]);
+  files["archive.json"].push(...files["archive.json"]);
   assert.throws(() => validate(files), /archive.json row 1/);
 });
 
 test("validate_Should_RejectPoint_If_LatitudeExceedsRange", () => {
-  const files = fixture();
-  files["addresses.geojson"].features[0].geometry.coordinates = [8, 120];
+  const files = fixture([8, 120]);
   assert.throws(() => validate(files), /addresses.geojson feature 0/);
 });
 
 test("validate_Should_ReportMissingJoin_If_ReferenceIsUnknown", () => {
-  const files = fixture();
-  files["archive.json"][0].loc = ["a", "b"];
+  const files = fixture(null, { loc: ["a", "b"] });
   assert.equal(validate(files).missingReferences, 1);
 });
 
 test("validate_Should_RejectPart_If_OutsideParentLocations", () => {
-  const files = fixture();
-  files["archive.json"][0].locationParts = [
-    { loc: ["b"], housenumbers: ["2"] },
-  ];
+  const files = fixture(null, {
+    locationParts: [{ loc: ["b"], housenumbers: ["2"] }],
+  });
   assert.throws(() => validate(files), /archive.json row 0/);
+});
+
+test("validate_Should_RejectEntry_If_LocationIsMissing", () => {
+  assert.throws(
+    () =>
+      validate({ ...fixture(), "archive.json": [{ id: "2", signature: "B" }] }),
+    /archive.json row 0/,
+  );
+});
+
+test("validate_Should_RejectEntry_If_LocationPartIsMalformed", () => {
+  assert.throws(
+    () =>
+      validate({
+        ...fixture(),
+        "archive.json": [
+          {
+            id: "2",
+            signature: "B",
+            loc: "a",
+            locationParts: [{ loc: ["a"], housenumbers: [3] }],
+          },
+        ],
+      }),
+    /archive.json row 0/,
+  );
 });

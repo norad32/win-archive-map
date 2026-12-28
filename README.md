@@ -161,7 +161,7 @@ Titles are German (Swiss spelling). Street names, glossary vocabulary and `scrip
 
 ## Technology and credits
 
-- **Frontend:** TypeScript and JavaScript ES modules, HTML and CSS. A dedicated worker loads, groups and searches archive records. It returns location counts and supplies detail rows on request. If worker startup fails, the same search engine runs locally on the main thread.
+- **Frontend:** Strict TypeScript ES modules, HTML and CSS. A dedicated worker loads, groups and searches archive records. It returns location counts and supplies detail rows on request. If worker startup fails, the same search engine runs locally on the main thread.
 - **Mapping:** [Leaflet 1.9.4](src/vendor/leaflet.LICENSE.txt) and [Leaflet.markercluster 2.0.0](src/vendor/markercluster.LICENSE.txt). Both are served locally.
 - **Build:** esbuild bundles the app.
 - **Tests and code quality:** Node.js built-in `node:test` runner with coverage, Playwright, TypeScript, ESLint, Prettier and Black.
@@ -187,13 +187,16 @@ npm run dev
 
 Open `http://127.0.0.1:8000/`. The dev server watches the app, worker, HTML and CSS. Restart it after data or asset changes. Stop it before verifying a release because both commands write `dist/`.
 
+Node runs the TypeScript unit tests, benchmarks and data validator directly. `npm run typecheck` uses the TypeScript 7 compiler installed as `typescript-compiler`. ESLint still needs the TypeScript 6 API, so the `typescript` package stays at 6.0.3 until `typescript-eslint` supports 7.
+
 ## Verification and recovery
 
-- `npm run verify` runs lint, strict browser and worker type checks, unit tests, offline Python fixtures, the production build, full archive comparisons and Playwright tests on three browser engines. On Linux the browsers may require system packages listed by `npx playwright install-deps --dry-run`.
+- `npm run verify` runs type-aware lint, strict browser, worker and test type checks, unit tests, offline Python fixtures, the production build, full archive comparisons and Playwright tests on three browser engines. On Linux the browsers may require system packages listed by `npx playwright install-deps --dry-run`.
 - `npm run validate:data` checks the seven published datasets. It reports missing joins, points marked `todo`, missing coordinates and viewport outliers separately. The build verifies vendor checksums, exact artifact membership, JSON round trips and the compressed script budget. It never publishes the scrape master.
 - `npm run test:parity` compares query results and detail ordering with `tests/fixtures/archive-baseline.json`. After an intentional data update, inspect changed counts, joins and sample details first. Use `npm run test:parity -- --record` to refresh the fixture, review the diff and check related browser expectations. Keep this separate from search logic changes.
 - `npm run bench` measures ten cold and warm loads and interactive searches on the production build. It uses a phone viewport, local tile fixtures, 4× CPU slowdown, 10 Mbit/s and 100 ms latency. `npm run bench:memory` compares page and worker heaps across 20 cycles. Run each on an idle machine.
 - For visual comparisons, set `MAP_SCREENSHOTS` to a new output directory when running `npm run test:e2e`. Set `MAP_REFERENCE` to the previous screenshot directory for a byte comparison on the same system. `MAP_DIST` selects an alternate local build.
+- Pin each GitHub Action to its full commit SHA with the exact release tag in a comment. Verify the tag against the upstream repository when updating both values. The workflow checks run Zizmor on changes under `.github/`.
 - GitHub Actions verifies the build and deploys only successful updates to `main`. For recovery, record the previous good revision, revert only the faulty commits locally and repeat verification. Check search, marker selection, both imagery modes and external destinations under `/win-archive-map/`. Preserve unrelated changes and keep code and data from the same verified build together.
 
 ## License and author

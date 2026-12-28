@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it, beforeEach } from "node:test";
 
-import { setupDom } from "./dom.js";
+import { setupDom } from "./dom.ts";
 
 import { el, setChildren, populateSelect } from "../src/ui/dom-builder.ts";
 
@@ -81,9 +81,9 @@ describe("populateSelect", () => {
 
     const values = [...select.options].map((o) => o.value);
     assert.deepEqual(values, ["", "Seen", "Töss"]);
-    assert.equal(select.options[0].textContent, "All");
+    assert.equal(select.options[0]?.textContent, "All");
     assert.equal(
-      [...select.options].find((o) => o.value === "Töss").defaultSelected,
+      [...select.options].find((o) => o.value === "Töss")?.defaultSelected,
       true,
     );
   });

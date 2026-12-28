@@ -1,5 +1,9 @@
 {
-  "entry": ["src/app/main.ts", "src/worker/*.ts", "scripts/*.js", "tests/**/*.js"],
-  "project": ["src/**/*.{js,ts}", "scripts/*.js", "tests/**/*.js"],
-  "ignore": ["src/vendor/**"]
+  "entry": [
+    "src/app/main.ts",
+    "src/worker/*.ts",
+    "scripts/*.{js,ts}",
+    "tests/**/*.ts"
+  ],
+  "project": ["src/**/*.ts", "scripts/*.{js,ts}", "tests/**/*.ts"]
 }

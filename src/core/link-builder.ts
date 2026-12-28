@@ -2,7 +2,7 @@ import { Config } from "./config.ts";
 import { extractFirstYear } from "./parse.ts";
 import type { Entry } from "./search.ts";
 
-export function buildSignatureLink(props: Entry) {
+export function buildSignatureLink(props: { signature?: string }) {
   const signature = (props.signature || "").trim();
 
   if (!signature) {
@@ -12,7 +12,9 @@ export function buildSignatureLink(props: Entry) {
   return `https://bilddatenbank.winterthur.ch/ims_publisher/images?query=${encodeURIComponent(signature)}`;
 }
 
-export function buildCustomLink(props: Entry) {
+export function buildCustomLink(
+  props: Pick<Entry, "year" | "street" | "housenumber">,
+) {
   const year = extractFirstYear(props.year);
   const street = props.street || "";
   const housenumber = extractFirstHouseNumber(props.housenumber);
@@ -64,7 +66,12 @@ function metadata(value: string | number | null | undefined) {
   return singleLine(value ?? "(none)").replace(/[\\`*_[\]<>@#!~|]/gu, "\\$&");
 }
 
-export function buildReportIssueUrl(props: Entry) {
+export function buildReportIssueUrl(
+  props: Pick<
+    Entry,
+    "title" | "year" | "street" | "housenumber" | "district" | "neighbourhood"
+  >,
+) {
   const title = singleLine(props.title || "Untitled entry");
   const issueTitle = `Incorrect metadata: ${title}`;
 

@@ -8,23 +8,23 @@ import {
 } from "../src/core/glossary.ts";
 
 describe("loadGlossary", () => {
-  const successfulFetch = () => ({
-    ok: true,
-    json: async () => [
-      {
-        title: "Lindengut",
-        district: "Winterthur-Stadt",
-        neighbourhood: "Altstadt",
-        loc: ["romerstrasse_8"],
-        street: ["Römerstrasse"],
-        tags: ["Lindengut", "Römer"],
-      },
-      {
-        title: "Fotofabrik",
-        tags: ["Fotografie"],
-      },
-    ],
-  });
+  const successfulFetch = () =>
+    Promise.resolve(
+      Response.json([
+        {
+          title: "Lindengut",
+          district: "Winterthur-Stadt",
+          neighbourhood: "Altstadt",
+          loc: ["romerstrasse_8"],
+          street: ["Römerstrasse"],
+          tags: ["Lindengut", "Römer"],
+        },
+        {
+          title: "Fotofabrik",
+          tags: ["Fotografie"],
+        },
+      ]),
+    );
 
   beforeEach(() => {
     globalThis.fetch = successfulFetch;
@@ -32,11 +32,16 @@ describe("loadGlossary", () => {
 
   it("loadGlossary_Should_CancelPendingRequest_If_Disposed", async () => {
     const lifetime = new AbortController();
-    globalThis.fetch = async (_, { signal }) =>
+    globalThis.fetch = (_, { signal } = {}) =>
       new Promise((resolve, reject) => {
-        signal.addEventListener("abort", () => reject(signal.reason), {
-          once: true,
-        });
+        assert.ok(signal);
+        signal.addEventListener(
+          "abort",
+          () => reject(new DOMException("Aborted", "AbortError")),
+          {
+            once: true,
+          },
+        );
       });
     const pending = loadGlossary(lifetime.signal);
     lifetime.abort();
@@ -45,12 +50,9 @@ describe("loadGlossary", () => {
 
   it("loadGlossary_Should_AllowRetry_If_FetchFailed", async () => {
     const { signal } = new AbortController();
-    const payload = successfulFetch().json();
     let fail = true;
-    globalThis.fetch = async () => ({
-      ok: !fail,
-      json: async () => (fail ? [] : payload),
-    });
+    globalThis.fetch = () =>
+      fail ? Promise.resolve(Response.error()) : successfulFetch();
 
     await assert.rejects(() => loadGlossary(signal));
 
@@ -64,6 +66,7 @@ describe("loadGlossary", () => {
     const glossary = await loadGlossary();
 
     assert.equal(glossary.length, 2);
+    assert.ok(glossary[0]);
     assert.deepEqual(glossary[0]._locs, ["romerstrasse_8"]);
     assert.deepEqual(glossary[0]._streets, ["romerstrasse"]);
     assert.deepEqual(glossary[0]._tags, ["lindengut", "romer"]);
@@ -94,7 +97,14 @@ describe("glossary matching", () => {
     },
   ].map(prepareEntry);
 
-  function prepareEntry(entry) {
+  function prepareEntry(entry: {
+    title: string;
+    district?: string;
+    neighbourhood?: string;
+    loc?: string[];
+    street?: string[];
+    tags?: string[];
+  }) {
     return {
       ...entry,
       _locs: entry.loc || [],
@@ -195,7 +205,7 @@ describe("glossary matching", () => {
   it("findGlossaryMatches_Should_SortMatchesAlphabetically_If_MultipleMatch", () => {
     const sorted = findGlossaryMatches(
       { title: "Tösstal Lindengut", district: "Töss" },
-      [glossary[1], glossary[0]],
+      glossary.toReversed(),
     );
 
     assert.deepEqual(

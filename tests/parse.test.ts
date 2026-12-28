@@ -1,10 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import {
-  extractFirstYear,
-  extractYearRange,
-} from "../src/core/parse.ts";
+import { extractFirstYear, extractYearRange } from "../src/core/parse.ts";
 
 describe("extractFirstYear", () => {
   it("extractFirstYear_Should_ReturnTheFirstFourDigitYear_If_StringContainsOne", () => {
@@ -29,7 +26,10 @@ describe("extractFirstYear", () => {
 
   it("extractYearRange_Should_ExpandTwoDigitDecade_If_TitleUses90er", () => {
     assert.deepEqual(extractYearRange("90er"), { start: 1990, end: 1999 });
-    assert.deepEqual(extractYearRange("90er Jahre"), { start: 1990, end: 1999 });
+    assert.deepEqual(extractYearRange("90er Jahre"), {
+      start: 1990,
+      end: 1999,
+    });
   });
 
   it("extractYearRange_Should_ExpandFourDigitDecade_If_TitleUses1980erJahre", () => {

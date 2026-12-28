@@ -1,5 +1,5 @@
 export function updateStats(
-  statsEl: HTMLElement,
+  statsEl: Pick<HTMLElement, "textContent">,
   shown: number,
   total: number,
 ) {
@@ -7,7 +7,7 @@ export function updateStats(
 }
 
 export function updateLastUpdated(
-  lastUpdatedEl: HTMLElement | null,
+  lastUpdatedEl: Pick<HTMLElement, "textContent"> | null,
   lastUpdated: Date | null,
 ) {
   if (!lastUpdatedEl) {

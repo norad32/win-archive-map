@@ -32,26 +32,25 @@ const neighbourhoodGeojson = {
   ].map((feature) => ({ ...shape, ...feature })),
 };
 
-function mockFetch(handler) {
-  globalThis.fetch = async (url) => handler(url);
-}
-
-function jsonResponse(payload) {
-  return { ok: true, json: async () => payload };
+function mockFetch(handler: (url: string) => Response) {
+  globalThis.fetch = (url) =>
+    Promise.resolve().then(() =>
+      handler(url instanceof Request ? url.url : String(url)),
+    );
 }
 
 describe("loadBoundaryData", () => {
   beforeEach(() => {
     mockFetch((url) => {
       if (url.includes("districts")) {
-        return jsonResponse(districtGeojson);
+        return Response.json(districtGeojson);
       }
 
       if (url.includes("neighbourhoods")) {
-        return jsonResponse(neighbourhoodGeojson);
+        return Response.json(neighbourhoodGeojson);
       }
 
-      return { ok: false };
+      return Response.error();
     });
   });
 
@@ -79,7 +78,7 @@ describe("loadBoundaryData", () => {
   });
 
   it("loadBoundaryData_Should_ReturnEmptyFeatures_If_FetchFails", async () => {
-    mockFetch(async () => {
+    mockFetch(() => {
       throw new Error("network down");
     });
 
@@ -91,7 +90,7 @@ describe("loadBoundaryData", () => {
   });
 
   it("loadBoundaryData_Should_Rethrow_If_FetchWasAborted", async () => {
-    mockFetch(async () => {
+    mockFetch(() => {
       const error = new Error("aborted");
       error.name = "AbortError";
       throw error;

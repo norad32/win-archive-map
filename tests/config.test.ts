@@ -16,7 +16,11 @@ describe("Config", () => {
   });
 
   it("Config_Should_ContainDataUrls_If_AppLoadsRemoteData", () => {
-    for (const key of ["ARCHIVE_URL", "ADDRESSES_URL", "LOCATIONS_URL"]) {
+    for (const key of [
+      "ARCHIVE_URL",
+      "ADDRESSES_URL",
+      "LOCATIONS_URL",
+    ] as const) {
       assert.match(Config[key], /^data\//);
     }
   });

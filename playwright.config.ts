@@ -9,8 +9,8 @@ export default defineConfig({
     locale: "en-US",
     timezoneId: "Europe/Zurich",
   },
-  webServer: { command: "node tests/server.js", port: 8129 },
-  projects: ["chromium", "firefox", "webkit"].map((browserName) => ({
+  webServer: { command: "node tests/server.ts", port: 8129 },
+  projects: (["chromium", "firefox", "webkit"] as const).map((browserName) => ({
     name: browserName,
     use: { browserName },
   })),

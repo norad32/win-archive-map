@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { describe, it, beforeEach } from "node:test";
 
-import { setupDom } from "./dom.js";
+import { setupDom } from "./dom.ts";
 
 import { updateNeighbourhoodOptions } from "../src/ui/neighbourhood-select.ts";
 
 describe("updateNeighbourhoodOptions", () => {
-  let select;
+  let select: HTMLSelectElement;
   const districtMap = new Map([
     ["Winterthur-Stadt", ["Neuwiesen", "Altstadt"]],
     ["Töss", ["Schlosstal"]],
@@ -39,7 +39,7 @@ describe("updateNeighbourhoodOptions", () => {
     const selected = [...select.options].find(
       (o) => o.defaultSelected && o.value !== "",
     );
-    assert.equal(selected.value, "Altstadt");
+    assert.equal(selected?.value, "Altstadt");
   });
 
   it("updateNeighbourhoodOptions_Should_ResetSelection_If_NotAvailable", () => {
@@ -48,6 +48,6 @@ describe("updateNeighbourhoodOptions", () => {
 
     const selected = [...select.options].filter((o) => o.defaultSelected);
     assert.equal(selected.length, 1);
-    assert.equal(selected[0].value, "");
+    assert.equal(selected[0]?.value, "");
   });
 });

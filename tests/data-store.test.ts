@@ -2,13 +2,21 @@ import assert from "node:assert/strict";
 import { describe, it, beforeEach } from "node:test";
 
 import { loadRecords, createArchive } from "../src/core/archive.ts";
+import type { Entry } from "../src/core/search.ts";
 
 const entries = [
   { id: "1", signature: "A", loc: "römerstrasse_8", year: "1956" },
   { id: "2", signature: "B", loc: "römerstrasse_8", year: "1970" },
   { id: "3", signature: "C", loc: null, year: "1980" },
 ];
-const addressFeatures = [
+type Points = {
+  features: {
+    type: string;
+    geometry: { type: string; coordinates: number[] };
+    properties: { id: string; [name: string]: string };
+  }[];
+};
+const addressFeatures: Points["features"] = [
   {
     type: "Feature",
     geometry: { type: "Point", coordinates: [8.735, 47.5] },
@@ -20,38 +28,23 @@ const addressFeatures = [
   },
 ];
 
-function jsonResponse(payload) {
-  return {
-    ok: true,
-    headers: { get: () => null },
-    json: async () => payload,
-  };
-}
-
 function mockUrls({
   archive = entries,
   addresses = { features: addressFeatures },
   locations = { features: [] },
-  streets = {},
+}: {
+  archive?: Entry[];
+  addresses?: Points;
+  locations?: Points;
 }) {
-  globalThis.fetch = async (url) => {
-    if (url.includes("archive.json")) {
-      return jsonResponse(archive);
-    }
-
-    if (url.includes("addresses")) {
-      return jsonResponse(addresses);
-    }
-
-    if (url.includes("locations")) {
-      return jsonResponse(locations);
-    }
-
-    if (url.includes("streets.json")) {
-      return jsonResponse(streets);
-    }
-
-    return jsonResponse({ features: [] });
+  globalThis.fetch = (input) => {
+    const url = input instanceof Request ? input.url : String(input);
+    const data = url.includes("archive.json")
+      ? archive
+      : url.includes("addresses")
+        ? addresses
+        : locations;
+    return Promise.resolve(Response.json(data));
   };
 }
 
@@ -79,10 +72,7 @@ describe("loadRecords", () => {
   });
 
   it("loadRecords_Should_Reject_If_ArchiveFetchFails", async () => {
-    globalThis.fetch = async () => ({
-      ok: false,
-      headers: { get: () => null },
-    });
+    globalThis.fetch = () => Promise.resolve(Response.error());
     await assert.rejects(loadRecords());
   });
 
@@ -134,11 +124,11 @@ describe("loadRecords", () => {
     const { groups } = await loadRecords();
     assert.equal(groups.length, 3);
     assert.equal(
-      groups.find((g) => g.key === "bahnhofstrasse_1").entries[0].district,
+      groups.find((g) => g.key === "bahnhofstrasse_1")?.entries[0]?.district,
       "Winterthur-Stadt",
     );
     assert.equal(
-      groups.find((g) => g.key === "bahnhofstrasse_5").entries[0].district,
+      groups.find((g) => g.key === "bahnhofstrasse_5")?.entries[0]?.district,
       "Veltheim",
     );
   });

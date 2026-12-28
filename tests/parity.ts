@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { loadRecords } from "../src/core/archive.ts";
-import { createSearch } from "../src/core/search.ts";
+import { createSearch, type Criteria, type Entry } from "../src/core/search.ts";
 import { loadBoundaryData } from "../src/core/boundary.ts";
 import { loadStreets } from "../src/ui/districts.ts";
 import { matchGroup, loadGlossary } from "../src/core/glossary.ts";
@@ -11,22 +11,23 @@ import {
   buildCustomLink,
 } from "../src/core/link-builder.ts";
 
-const fingerprint = (value) =>
+const fingerprint = (value: unknown) =>
   createHash("sha256").update(JSON.stringify(value)).digest("hex");
-const sources = {};
+const sources: Record<string, string> = {};
 
-globalThis.fetch = async (path) => {
+globalThis.fetch = (path) => {
+  assert.ok(typeof path === "string");
   const bytes = readFileSync(`src/${path}`);
   sources[path] = createHash("sha256").update(bytes).digest("hex");
-  return new Response(bytes);
+  return Promise.resolve(new Response(bytes));
 };
 
 const { entries, groups, unplaced: missing } = await loadRecords();
 await Promise.all([loadStreets(), loadBoundaryData()]);
 const engine = createSearch(groups, missing);
 const glossary = await loadGlossary();
-const identity = ({ id, signature }) => [id, signature];
-const queries = [
+const identity = ({ id, signature }: Entry) => [id, signature];
+const queries: Criteria[] = [
   {},
   { title: "Mörsburg" },
   { yearFrom: 1900 },
@@ -39,6 +40,7 @@ let seed = 1900;
 for (let i = 0; i < 12; i++) {
   seed = (seed * 16807) % 2147483647;
   const row = entries[seed % entries.length];
+  assert.ok(row);
   queries.push({
     street: row.street ?? "",
     district: row.district ?? "",
@@ -50,7 +52,9 @@ for (let i = 0; i < 12; i++) {
 const results = queries.map((criteria) => {
   const { counts, shown } = engine.query(criteria);
   const visible = groups
-    .map((g, i) => [g.key, g.repCoord, engine.details(i).map(identity)])
+    .map(
+      (g, i) => [g.key, g.repCoord, engine.details(i).map(identity)] as const,
+    )
     .filter((g) => g[2].length);
   assert.deepEqual(
     Array.from(counts).filter(Boolean),
@@ -90,7 +94,7 @@ if (process.argv.includes("--record")) {
   writeFileSync(path, JSON.stringify(snapshot, null, 2) + "\n");
 }
 
-const expected = JSON.parse(readFileSync(path));
+const expected: unknown = JSON.parse(readFileSync(path, "utf8"));
 assert.deepEqual(snapshot, expected);
 console.log(
   `Verified ${results.length} archive queries and ${largest.entries.length} detail rows`,

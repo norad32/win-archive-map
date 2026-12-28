@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 import { gzipSync } from "node:zlib";
 import * as esbuild from "esbuild";
 import assert from "node:assert/strict";
-import { publicFiles, readData, validate } from "./validate-data.js";
+import { publicFiles, readData, validate } from "./validate-data.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const srcDir = path.join(__dirname, "../src");

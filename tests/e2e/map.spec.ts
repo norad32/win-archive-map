@@ -1,5 +1,11 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 import { mkdir, readFile } from "node:fs/promises";
+
+declare global {
+  interface Window {
+    reportViolation(directive: string): Promise<void>;
+  }
+}
 
 test.beforeEach(async ({ page }) => {
   await page.clock.setFixedTime(new Date("2026-06-01T12:00:00Z"));
@@ -12,7 +18,7 @@ test.beforeEach(async ({ page }) => {
   );
 });
 
-async function open(page) {
+async function open(page: Page) {
   await page.goto("./");
   await expect(page.locator("#stats")).toHaveText(/Showing \d+ of \d+ entries/);
   await expect(page.locator(".pin-marker").first()).toBeVisible();
@@ -21,9 +27,31 @@ async function open(page) {
 test("Mount_Should_OwnOneMap_If_Remounted", async ({ page }) => {
   await open(page);
   await page.evaluate(async () => {
-    const app = await import(
-      document.querySelector('script[type="module"]').src
+    const script = document.querySelector<HTMLScriptElement>(
+      'script[type="module"]',
     );
+
+    if (!script) {
+      throw new Error("Missing application module");
+    }
+
+    const app: unknown = await import(script.src);
+
+    function callable(value: unknown): value is () => void {
+      return typeof value === "function";
+    }
+
+    if (
+      !app ||
+      typeof app !== "object" ||
+      !("dispose" in app) ||
+      !callable(app.dispose) ||
+      !("mount" in app) ||
+      !callable(app.mount)
+    ) {
+      throw new Error("Missing application lifecycle functions");
+    }
+
     app.dispose();
     app.mount();
   });
@@ -44,7 +72,7 @@ test("Search_Should_ApplyEarlyInput_If_ArchiveIsPending", async ({
   page,
   context,
 }) => {
-  const delay = Promise.withResolvers();
+  const delay = Promise.withResolvers<void>();
   await context.route("**/data/archive.json", async (route) => {
     await delay.promise;
     await route.fulfill({
@@ -70,7 +98,7 @@ test("Details_Should_KeepLatestSelection_If_GlossaryArrivesLate", async ({
   page,
   context,
 }) => {
-  const delay = Promise.withResolvers();
+  const delay = Promise.withResolvers<void>();
   const rows = [
     { id: "1", signature: "A", title: "First", loc: "a" },
     { id: "2", signature: "B", title: "Second", loc: "b" },
@@ -122,7 +150,7 @@ test("Details_Should_RenderAllRows_If_GlossaryIsDelayed", async ({
   page,
   context,
 }) => {
-  const delay = Promise.withResolvers();
+  const delay = Promise.withResolvers<void>();
   await context.route("**/data/glossary.json", async (route) => {
     await delay.promise;
     await route.fulfill({
@@ -218,7 +246,7 @@ test("Load_Should_ShowMarkers_If_BoundariesArePending", async ({
   page,
   context,
 }) => {
-  const delay = Promise.withResolvers();
+  const delay = Promise.withResolvers<void>();
   await context.route("**/data/*hoods.geojson", async (route) => {
     await delay.promise;
     await route.continue();
@@ -233,11 +261,11 @@ test("Load_Should_ShowMarkers_If_BoundariesArePending", async ({
 
 test("Load_Should_UseLocalSearch_If_WorkersAreBlocked", async ({ page }) => {
   await page.addInitScript(() => {
-    window.Worker = class {
-      constructor() {
+    window.Worker = new Proxy(window.Worker, {
+      construct() {
         throw new Error("Disabled");
-      }
-    };
+      },
+    });
   });
   await open(page);
   await page.locator("#titleSearch").fill("Mörsburg");
@@ -257,18 +285,24 @@ test("Load_Should_ShowError_If_ArchiveIsMalformed", async ({
 
 test("Search_Should_KeepInputLocal", async ({ page, context, baseURL }) => {
   const secret = "private-search-277139";
-  const observations = [];
-  const datasets = [];
+  const observations: string[] = [];
+  const datasets: string[] = [];
+
+  if (!baseURL) {
+    throw new Error("Missing test URL");
+  }
+
   const origin = new URL(baseURL).origin;
-  const external = [];
-  const violations = [];
+  const external: [URL, Record<string, string>][] = [];
+  const violations: string[] = [];
   page.on("console", (message) => observations.push(message.text()));
-  await page.exposeFunction("reportViolation", (directive) =>
-    violations.push(directive),
-  );
+  await page.exposeFunction("reportViolation", (directive: string) => {
+    violations.push(directive);
+  });
   await page.addInitScript(() => {
-    window.addEventListener("securitypolicyviolation", (event) =>
-      window.reportViolation(event.effectiveDirective),
+    window.addEventListener(
+      "securitypolicyviolation",
+      (event) => void window.reportViolation(event.effectiveDirective),
     );
   });
 
@@ -279,7 +313,7 @@ test("Search_Should_KeepInputLocal", async ({ page, context, baseURL }) => {
     if (url.origin !== origin) {
       external.push([url, request.headers()]);
     } else if (url.pathname.includes("/data/")) {
-      datasets.push(url.pathname.split("/").at(-1));
+      datasets.push(url.pathname.slice(url.pathname.lastIndexOf("/") + 1));
     }
   });
 
@@ -342,9 +376,16 @@ test("Clear_Should_KeepNeighbourhoodOptions_If_DistrictUnchanged", async ({
   await open(page);
   await page.locator("#neighbourhoodSelect").selectOption("Altstadt");
   const retained = await page.evaluate(() => {
-    const option = document.querySelector("#neighbourhoodSelect")
-      .selectedOptions[0];
-    document.querySelector("#clearFiltersBtn").click();
+    const option = document.querySelector<HTMLSelectElement>(
+      "#neighbourhoodSelect",
+    )?.selectedOptions[0];
+    const clear = document.getElementById("clearFiltersBtn");
+
+    if (!clear || !option) {
+      throw new Error("Missing filter controls");
+    }
+
+    clear.click();
     return option.isConnected;
   });
   expect(retained).toBe(true);
@@ -352,7 +393,7 @@ test("Clear_Should_KeepNeighbourhoodOptions_If_DistrictUnchanged", async ({
 
 test("Search_Should_RestoreMarkers_If_Cleared", async ({ page }) => {
   await open(page);
-  const stats = await page.locator("#stats").textContent();
+  const stats = await page.locator("#stats").innerText();
   const layout = () =>
     page
       .locator(".pin-marker")
@@ -360,7 +401,8 @@ test("Search_Should_RestoreMarkers_If_Cleared", async ({ page }) => {
         markers
           .map((marker) => [
             marker.style.transform,
-            marker.title || marker.querySelector("title").textContent,
+            marker.getAttribute("title") ||
+              marker.querySelector("title")?.textContent,
           ])
           .sort(),
       );
@@ -394,7 +436,7 @@ test("Layers_Should_DisplaySelectedEdition_If_YearChanges", async ({
       "digitalMap",
       [1850, 1881, 1896, 1921, 1945, 1970, 1990, 2000, 2010, 2020],
     ],
-  ]) {
+  ] as const) {
     await page.locator(`[data-mode=${mode}]`).click();
     await expect(page.locator(".leaflet-control-attribution")).toContainText(
       "current",
@@ -436,13 +478,13 @@ test("Sidebar_Should_FollowResponsiveBreakpoints", async ({
     await expect(page.locator("#sidebar")).toBeInViewport();
 
     if (dir) {
-      for (const colorScheme of ["light", "dark"]) {
+      for (const colorScheme of ["light", "dark"] as const) {
         await page.emulateMedia({ colorScheme });
         await page.evaluate(() =>
           Promise.all(
             document
               .getAnimations()
-              .filter((a) => a.effect.getTiming().iterations !== Infinity)
+              .filter((a) => a.effect?.getTiming().iterations !== Infinity)
               .map((a) => a.finished.catch(() => {})),
           ),
         );

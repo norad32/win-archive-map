@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it, beforeEach } from "node:test";
 
-import { setupDom } from "./dom.js";
+import { setupDom } from "./dom.ts";
 
 import {
   loadStreets,
@@ -37,10 +37,7 @@ const streetsData = {
 
 describe("loadStreets", () => {
   beforeEach(() => {
-    globalThis.fetch = async () => ({
-      ok: true,
-      json: async () => streetsData,
-    });
+    globalThis.fetch = () => Promise.resolve(Response.json(streetsData));
   });
 
   it("loadStreets_Should_ReturnDistrictAndNeighbourhoodMaps_If_FetchSucceeds", async () => {
@@ -61,7 +58,7 @@ describe("loadStreets", () => {
   });
 
   it("loadStreets_Should_Throw_If_FetchFails", async () => {
-    globalThis.fetch = async () => ({ ok: false });
+    globalThis.fetch = () => Promise.resolve(Response.error());
 
     await assert.rejects(() => loadStreets());
   });
@@ -83,7 +80,7 @@ describe("populateDistrictOptions", () => {
 });
 
 describe("populateStreetOptions", () => {
-  let datalist;
+  let datalist: HTMLDataListElement;
 
   beforeEach(() => {
     setupDom();
@@ -91,7 +88,7 @@ describe("populateStreetOptions", () => {
   });
 
   function streetValues() {
-    return [...datalist.children].map((o) => o.value);
+    return [...datalist.querySelectorAll("option")].map((o) => o.value);
   }
 
   it("populateStreetOptions_Should_ListAllStreets_If_NoSelection", () => {

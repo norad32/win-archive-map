@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it, beforeEach } from "node:test";
 
-import { setupDom } from "./dom.js";
+import { setupDom } from "./dom.ts";
 
 import { getRequiredElement, initDomRefs } from "../src/ui/dom-refs.ts";
 
@@ -57,9 +57,9 @@ describe("initDomRefs", () => {
     assert.equal(refs.districtSelectEl.id, "districtSelect");
     assert.equal(refs.neighbourhoodSelectEl.id, "neighbourhoodSelect");
     assert.equal(refs.streetOptionsEl.id, "streetOptions");
-    assert.equal(refs.sidebarToggleEl.id, "sidebarToggle");
-    assert.equal(refs.sidebarEl.id, "sidebar");
-    assert.equal(refs.fitResultsBtnEl.id, "fitResultsBtn");
+    assert.equal(refs.sidebarToggleEl?.id, "sidebarToggle");
+    assert.equal(refs.sidebarEl?.id, "sidebar");
+    assert.equal(refs.fitResultsBtnEl?.id, "fitResultsBtn");
   });
 
   it("initDomRefs_Should_AllowNullForOptionalRefs_If_OptionalElementsMissing", () => {
@@ -88,7 +88,7 @@ describe("initDomRefs", () => {
   });
 });
 
-function el_with_id(id) {
+function el_with_id(id: string) {
   const tag = id.endsWith("Select")
     ? "select"
     : id === "streetOptions"

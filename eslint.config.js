@@ -2,6 +2,13 @@ import js from "@eslint/js";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 
+const typed = [
+  "src/**/*.ts",
+  "tests/**/*.ts",
+  "scripts/*.ts",
+  "playwright.config.ts",
+];
+
 export default [
   {
     ignores: ["**/vendor/**", "dist/**"],
@@ -9,22 +16,39 @@ export default [
   js.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked.map((config) => ({
     ...config,
-    files: ["src/**/*.ts"],
+    files: typed,
   })),
   {
-    files: ["src/**/*.ts"],
-    languageOptions: {
-      parserOptions: { project: ["./tsconfig.json", "./tsconfig.worker.json"] },
+    files: ["tests/*.test.ts"],
+    rules: {
+      "@typescript-eslint/no-floating-promises": [
+        "error",
+        {
+          allowForKnownSafeCalls: [
+            {
+              from: "package",
+              package: "@types/node",
+              name: ["it", "describe", "test", "suite"],
+            },
+          ],
+        },
+      ],
     },
   },
   {
-    files: ["tests/**/*.js"],
+    files: typed,
     languageOptions: {
-      globals: { ...globals.node, ...globals.browser },
+      parserOptions: {
+        project: [
+          "./tsconfig.json",
+          "./tsconfig.worker.json",
+          "./tsconfig.tests.json",
+        ],
+      },
     },
   },
   {
-    files: ["src/**/*.{js,ts}", "scripts/*.js", "tests/**/*.js"],
+    files: [...typed, "scripts/*.js"],
     rules: {
       curly: "error",
       "padding-line-between-statements": [

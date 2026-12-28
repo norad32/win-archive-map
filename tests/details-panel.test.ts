@@ -1,24 +1,14 @@
 import assert from "node:assert/strict";
 import { describe, it, beforeEach } from "node:test";
 
-import { Window } from "happy-dom";
+import { setupDom } from "./dom.ts";
 
 import { showDetails } from "../src/ui/details-panel.ts";
-
-function setupDom() {
-  const window = new Window();
-  globalThis.window = window;
-  globalThis.document = window.document;
-  globalThis.Node = window.Node;
-}
 
 describe("showDetails", () => {
   beforeEach(() => {
     setupDom();
-    globalThis.fetch = async () => ({
-      ok: true,
-      json: async () => [],
-    });
+    globalThis.fetch = () => Promise.resolve(Response.json([]));
   });
 
   it("showDetails_Should_OmitRowsWithNullOrEmptyProperties", async () => {
@@ -27,6 +17,7 @@ describe("showDetails", () => {
     await showDetails(details, [
       {
         id: "1",
+        loc: null,
         signature: "042119",
         title: "Historic building",
         year: null,
@@ -40,9 +31,9 @@ describe("showDetails", () => {
     const labels = [...details.querySelectorAll(".entry-block .key")].map(
       (cell) => cell.textContent,
     );
-    const values = [...details.querySelectorAll(".entry-block table tr")].map(
-      (row) => row.cells[1].textContent,
-    );
+    const values = [
+      ...details.querySelectorAll<HTMLTableRowElement>(".entry-block table tr"),
+    ].map((row) => row.cells[1]?.textContent);
 
     assert.deepEqual(labels, ["District"]);
     assert.deepEqual(values, ["Winterthur-Stadt"]);
@@ -54,6 +45,7 @@ describe("showDetails", () => {
     await showDetails(details, [
       {
         id: "2",
+        loc: "marktgasse_8",
         signature: "042120",
         title: "Historic building",
         year: "1900",
@@ -68,7 +60,13 @@ describe("showDetails", () => {
       (cell) => cell.textContent,
     );
 
-    assert.deepEqual(labels, ["Year", "Street", "House number", "District", "Neighbourhood"]);
+    assert.deepEqual(labels, [
+      "Year",
+      "Street",
+      "House number",
+      "District",
+      "Neighbourhood",
+    ]);
   });
 
   it("showDetails_Should_OmitAllMetadataRows_If_AllPropertiesAreNull", async () => {
@@ -77,6 +75,7 @@ describe("showDetails", () => {
     await showDetails(details, [
       {
         id: "3",
+        loc: null,
         signature: "042121",
         title: "Portrait",
         year: null,

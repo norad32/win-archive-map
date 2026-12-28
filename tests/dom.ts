@@ -2,12 +2,13 @@ import { Window } from "happy-dom";
 
 export function setupDom() {
   const window = new Window();
-  globalThis.window = window;
-  globalThis.document = window.document;
-  globalThis.Node = window.Node;
-  globalThis.Event = window.Event;
 
-  globalThis.Option = function (text, value, defaultSelected, selected) {
+  function Option(
+    text = "",
+    value = "",
+    defaultSelected = false,
+    selected = false,
+  ) {
     const option = document.createElement("option");
     option.text = text;
     option.value = value;
@@ -18,5 +19,13 @@ export function setupDom() {
     }
 
     return option;
-  };
+  }
+
+  Object.assign(globalThis, {
+    window,
+    document: window.document,
+    Node: window.Node,
+    Event: window.Event,
+    Option,
+  });
 }

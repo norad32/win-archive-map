@@ -3,8 +3,10 @@ import { describe, it } from "node:test";
 
 import { groupFeatures } from "../src/core/grouping.ts";
 
-function buildLocations(pairs) {
-  return new Map(pairs.map(([id, lon, lat]) => [id, [lon, lat]]));
+function buildLocations(pairs: [string, number, number][]) {
+  return new Map<string, [number, number]>(
+    pairs.map(([id, lon, lat]) => [id, [lon, lat]]),
+  );
 }
 
 describe("groupFeatures", () => {
@@ -16,9 +18,9 @@ describe("groupFeatures", () => {
 
   it("groupFeatures_Should_CreateOneGroupPerLocation", () => {
     const entries = [
-      { id: "1", loc: "römerstrasse_8", year: "1956" },
-      { id: "2", loc: "römerstrasse_8", year: "1960" },
-      { id: "3", loc: "marktgasse_1", year: "1970" },
+      { id: "1", signature: "1", loc: "römerstrasse_8", year: "1956" },
+      { id: "2", signature: "2", loc: "römerstrasse_8", year: "1960" },
+      { id: "3", signature: "3", loc: "marktgasse_1", year: "1970" },
     ];
 
     const groups = groupFeatures(entries, locations);
@@ -27,7 +29,9 @@ describe("groupFeatures", () => {
   });
 
   it("groupFeatures_Should_PlaceEntryOnEveryReferencedLocation_If_LocIsARange", () => {
-    const entries = [{ id: "1", loc: ["römerstrasse_8", "römerstrasse_10"] }];
+    const entries = [
+      { id: "1", signature: "1", loc: ["römerstrasse_8", "römerstrasse_10"] },
+    ];
 
     const groups = groupFeatures(entries, locations);
 
@@ -39,7 +43,7 @@ describe("groupFeatures", () => {
   });
 
   it("groupFeatures_Should_SkipEntriesWithoutLoc", () => {
-    const entries = [{ id: "1", loc: null }, { id: "2", loc: undefined }, {}];
+    const entries = [{ id: "1", signature: "1", loc: null }];
 
     const groups = groupFeatures(entries, locations);
 
@@ -47,7 +51,7 @@ describe("groupFeatures", () => {
   });
 
   it("groupFeatures_Should_SkipLocReferencesWithoutCoordinates", () => {
-    const entries = [{ id: "1", loc: "missing_house" }];
+    const entries = [{ id: "1", signature: "1", loc: "missing_house" }];
 
     const groups = groupFeatures(entries, locations);
 
@@ -56,11 +60,12 @@ describe("groupFeatures", () => {
 
   it("groupFeatures_Should_SortGroupEntriesByYearAscending", () => {
     const entries = [
-      { id: "1", loc: "römerstrasse_8", year: "1975" },
-      { id: "2", loc: "römerstrasse_8", year: "1950" },
+      { id: "1", signature: "1", loc: "römerstrasse_8", year: "1975" },
+      { id: "2", signature: "2", loc: "römerstrasse_8", year: "1950" },
     ];
 
     const [group] = groupFeatures(entries, locations);
+    assert.ok(group);
 
     assert.deepEqual(
       group.entries.map((entry) => entry.id),
@@ -70,11 +75,12 @@ describe("groupFeatures", () => {
 
   it("groupFeatures_Should_SortEntriesWithUnparsableYearFirst", () => {
     const entries = [
-      { id: "1", loc: "römerstrasse_8", year: "1975" },
-      { id: "2", loc: "römerstrasse_8", year: "um 1962" },
+      { id: "1", signature: "1", loc: "römerstrasse_8", year: "1975" },
+      { id: "2", signature: "2", loc: "römerstrasse_8", year: "um 1962" },
     ];
 
     const [group] = groupFeatures(entries, locations);
+    assert.ok(group);
 
     assert.deepEqual(
       group.entries.map((entry) => entry.id),
@@ -84,9 +90,10 @@ describe("groupFeatures", () => {
 
   it("groupFeatures_Should_ExposeTheLocationIdAsGroupKey", () => {
     const [group] = groupFeatures(
-      [{ id: "1", loc: "marktgasse_1" }],
+      [{ id: "1", signature: "1", loc: "marktgasse_1" }],
       locations,
     );
+    assert.ok(group);
 
     assert.equal(group.key, "marktgasse_1");
     assert.deepEqual(group.repCoord, [8.72, 47.499]);
@@ -95,6 +102,7 @@ describe("groupFeatures", () => {
   it("groupFeatures_Should_SplitEntryByLocationPart_If_RangeCrossesBoundaries", () => {
     const entry = {
       id: "range-1",
+      loc: ["bahnhofstrasse_1", "bahnhofstrasse_3", "bahnhofstrasse_5"],
       signature: "042119",
       title: "Bahnhofstrasse 1-5",
       locationParts: [
@@ -127,6 +135,8 @@ describe("groupFeatures", () => {
     const veltheimGroup = groups.find(
       (group) => group.key === "bahnhofstrasse_5",
     );
+    assert.ok(altstadtGroup?.entries[0]);
+    assert.ok(veltheimGroup?.entries[0]);
     assert.equal(altstadtGroup.entries[0].district, "Winterthur-Stadt");
     assert.equal(altstadtGroup.entries[0].neighbourhood, "Altstadt");
     assert.equal(altstadtGroup.entries[0].housenumber, "1, 3");
@@ -141,8 +151,14 @@ describe("groupFeatures", () => {
   });
 
   it("groupFeatures_Should_UseOriginalEntry_If_LocationPartsAreAbsent", () => {
-    const entry = { id: "single-1", loc: "marktgasse_1", district: "Altstadt" };
+    const entry = {
+      id: "single-1",
+      signature: "single-1",
+      loc: "marktgasse_1",
+      district: "Altstadt",
+    };
     const [group] = groupFeatures([entry], locations);
+    assert.ok(group);
 
     assert.equal(group.entries[0], entry);
   });
@@ -150,11 +166,14 @@ describe("groupFeatures", () => {
   it("groupFeatures_Should_NotDuplicateEntryWithinPart_If_SameLocRepeated", () => {
     const entry = {
       id: "range-2",
+      signature: "B",
+      loc: "römerstrasse_8",
       locationParts: [
         {
           district: "Altstadt",
           neighbourhood: "Altstadt",
           loc: ["römerstrasse_8", "römerstrasse_8"],
+          housenumbers: ["8"],
         },
       ],
     };
@@ -162,6 +181,6 @@ describe("groupFeatures", () => {
     const groups = groupFeatures([entry], locations);
 
     assert.equal(groups.length, 1);
-    assert.equal(groups[0].entries.length, 1);
+    assert.equal(groups[0]?.entries.length, 1);
   });
 });

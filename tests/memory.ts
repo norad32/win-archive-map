@@ -1,23 +1,35 @@
 import assert from "node:assert/strict";
-import { chromium } from "@playwright/test";
-import { serve, prefix } from "./server.js";
+import { chromium, type Page, type Browser } from "@playwright/test";
+import { serve } from "./server.ts";
+import { object } from "../src/core/validation.ts";
 
-async function workerHeap(browser) {
+declare global {
+  interface Window {
+    lastRow?: Element | null;
+  }
+}
+
+async function workerHeap(browser: Browser) {
   const cdp = await browser.newBrowserCDPSession();
   const { targetInfos } = await cdp.send("Target.getTargets");
   const workers = targetInfos.filter((target) => target.type === "worker");
   assert.equal(workers.length, 1);
+  assert.ok(workers[0]);
   const { sessionId } = await cdp.send("Target.attachToTarget", {
     targetId: workers[0].targetId,
   });
 
-  async function send(id, method) {
-    const pending = Promise.withResolvers();
+  async function send(id: number, method: string) {
+    const pending = Promise.withResolvers<unknown>();
 
-    function receive(event) {
-      const message = JSON.parse(event.message);
+    function receive(event: { message: string; sessionId: string }) {
+      const message: unknown = JSON.parse(event.message);
 
-      if (event.sessionId === sessionId && message.id === id) {
+      if (
+        event.sessionId === sessionId &&
+        object(message) &&
+        message.id === id
+      ) {
         cdp.off("Target.receivedMessageFromTarget", receive);
         pending.resolve(message.result);
       }
@@ -33,13 +45,15 @@ async function workerHeap(browser) {
 
   try {
     await send(1, "HeapProfiler.collectGarbage");
-    return (await send(2, "Runtime.getHeapUsage")).usedSize;
+    const usage = await send(2, "Runtime.getHeapUsage");
+    assert.ok(object(usage) && typeof usage.usedSize === "number");
+    return usage.usedSize;
   } finally {
     await cdp.detach();
   }
 }
 
-async function measure(page, browser) {
+async function measure(page: Page, browser: Browser) {
   await page.waitForFunction(
     () => document.querySelectorAll(".entry-block").length === 542,
   );
@@ -76,11 +90,11 @@ async function measure(page, browser) {
   };
 }
 
-async function cycle(page, initial) {
+async function cycle(page: Page, initial: string) {
   await page.fill("#streetInput", "Römerstrasse");
   await page.fill("#streetFrom", "8");
   await page.waitForFunction(() =>
-    document.querySelector("#stats").textContent.startsWith("Showing 542 "),
+    document.querySelector("#stats")?.textContent?.startsWith("Showing 542 "),
   );
   await page.click("#fitResultsBtn");
   await page.evaluate(() => {
@@ -97,7 +111,7 @@ async function cycle(page, initial) {
   });
   await page.click("#clearFiltersBtn");
   await page.waitForFunction(
-    (text) => document.querySelector("#stats").textContent === text,
+    (text) => document.querySelector("#stats")?.textContent === text,
     initial,
   );
 }
@@ -114,11 +128,12 @@ try {
       body: '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"/>',
     }),
   );
-  await page.goto(`http://127.0.0.1:${server.address().port}${prefix}`);
+  await page.goto(server.url);
   await page.waitForFunction(() =>
-    document.querySelector("#stats").textContent.startsWith("Showing "),
+    document.querySelector("#stats")?.textContent?.startsWith("Showing "),
   );
   const initial = await page.textContent("#stats");
+  assert.ok(initial);
 
   for (let i = 0; i < 3; i++) {
     await cycle(page, initial);

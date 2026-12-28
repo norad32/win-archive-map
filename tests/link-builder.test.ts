@@ -7,12 +7,21 @@ import {
   buildSignatureLink,
 } from "../src/core/link-builder.ts";
 
+function queryOf(url: string) {
+  const query = new URL(url).searchParams.get("query");
+  assert.ok(query !== null);
+  return decodeURIComponent(query);
+}
+
 describe("buildSignatureLink", () => {
   it("buildSignatureLink_Should_QueryBySignature_If_SignaturePresent", () => {
     const url = buildSignatureLink({ signature: "042119" });
+    assert.ok(url);
 
     assert.ok(
-      url.startsWith("https://bilddatenbank.winterthur.ch/ims_publisher/images?query="),
+      url.startsWith(
+        "https://bilddatenbank.winterthur.ch/ims_publisher/images?query=",
+      ),
     );
     assert.equal(new URL(url).searchParams.get("query"), "042119");
   });
@@ -37,7 +46,7 @@ describe("buildCustomLink", () => {
         "https://bilddatenbank.winterthur.ch/ims_publisher/images?query=",
       ),
     );
-    const query = decodeURIComponent(new URL(url).searchParams.get("query"));
+    const query = queryOf(url);
     assert.deepEqual(query.split(" ").sort(), [
       "HAUSNUMMER=8",
       "JAHR=1956",
@@ -46,27 +55,19 @@ describe("buildCustomLink", () => {
   });
 
   it("buildCustomLink_Should_ExtractFirstYear_If_YearIsARange", () => {
-    const query = decodeURIComponent(
-      new URL(buildCustomLink({ year: "1950-1960" })).searchParams.get("query"),
-    );
+    const query = queryOf(buildCustomLink({ year: "1950-1960" }));
 
     assert.equal(query, "JAHR=1950");
   });
 
   it("buildCustomLink_Should_OmitEmptyParts_If_FieldsAreMissing", () => {
-    const query = decodeURIComponent(
-      new URL(buildCustomLink({})).searchParams.get("query"),
-    );
+    const query = queryOf(buildCustomLink({}));
 
     assert.equal(query, "");
   });
 
   it("buildCustomLink_Should_UseFirstNumberOnly_If_HousenumberIsAComposite", () => {
-    const query = decodeURIComponent(
-      new URL(buildCustomLink({ housenumber: "31-35" })).searchParams.get(
-        "query",
-      ),
-    );
+    const query = queryOf(buildCustomLink({ housenumber: "31-35" }));
 
     assert.equal(query, "HAUSNUMMER=31");
   });
@@ -80,14 +81,14 @@ describe("buildReportIssueUrl", () => {
       url.startsWith("https://github.com/norad32/win-archive-map/issues/new?"),
     );
     const params = new URL(url).searchParams;
-    assert.ok(params.get("title").includes("Römerstrasse 8"));
-    assert.ok(params.get("body").includes("1956"));
+    assert.ok(params.get("title")?.includes("Römerstrasse 8"));
+    assert.ok(params.get("body")?.includes("1956"));
     assert.equal(params.get("labels"), "metadata");
   });
 
   it("buildReportIssueUrl_Should_Untitled_If_TitleIsMissing", () => {
     const params = new URL(buildReportIssueUrl({})).searchParams;
 
-    assert.ok(params.get("title").includes("Untitled entry"));
+    assert.ok(params.get("title")?.includes("Untitled entry"));
   });
 });

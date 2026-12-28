@@ -18,31 +18,35 @@ export const publicFiles = [
   "glossary.json",
 ];
 
-function check(valid, context) {
+function check(valid: unknown, context: string): asserts valid {
   if (!valid) {
     throw new Error(`Invalid data in ${context}`);
   }
 }
 
-const text = (value) => typeof value === "string";
+const text = (value: unknown) => typeof value === "string";
 
-function polygon(rings) {
+function polygon(rings: unknown) {
   return (
     Array.isArray(rings) &&
     rings.length &&
     rings.every(
-      (ring) =>
+      (ring: unknown) =>
         Array.isArray(ring) &&
         ring.length >= 4 &&
         ring.every(coordinate) &&
-        ring[0].every((v, i) => v === ring.at(-1)[i]),
+        ring[0]?.every((v, i) => v === ring.at(-1)?.[i]),
     )
   );
 }
 
-export function validate(files) {
-  const points = new Set();
-  const pairs = new Set();
+function array(value: unknown): value is unknown[] {
+  return Array.isArray(value);
+}
+
+export function validate(files: Record<string, unknown>) {
+  const points = new Set<string>();
+  const pairs = new Set<string>();
   const report = {
     missingReferences: 0,
     todoPoints: 0,
@@ -54,20 +58,28 @@ export function validate(files) {
   for (const file of publicFiles.filter((name) => name.endsWith(".geojson"))) {
     const data = files[file];
     check(
-      data?.type === "FeatureCollection" && Array.isArray(data.features),
+      object(data) && data.type === "FeatureCollection" && array(data.features),
       file,
     );
 
     for (const [i, feature] of data.features.entries()) {
-      const props = feature?.properties;
-      const context = `${file} feature ${i} (${props?.id ?? props?.district})`;
-      check(feature?.type === "Feature" && object(props), context);
+      check(
+        object(feature) && object(feature.properties),
+        `${file} feature ${i}`,
+      );
+      const props = feature.properties;
+      const context = `${file} feature ${i} (${String(props.id ?? props.district)})`;
+      check(feature.type === "Feature" && object(feature.geometry), context);
       const shape = feature.geometry;
 
       if (file === "addresses.geojson" || file === "locations.geojson") {
         check(text(props.id) && props.id && !points.has(props.id), context);
         points.add(props.id);
-        check(["manual", "auto", "todo"].includes(props.status), context);
+        check(
+          text(props.status) &&
+            ["manual", "auto", "todo"].includes(props.status),
+          context,
+        );
         check(shape?.type === "Point", context);
 
         if (props.status === "todo") {
@@ -105,10 +117,10 @@ export function validate(files) {
     }
   }
 
-  check(Array.isArray(files["archive.json"]), "archive.json");
+  check(array(files["archive.json"]), "archive.json");
 
   for (const [index, row] of files["archive.json"].entries()) {
-    const context = `archive.json row ${index} (${row?.id})`;
+    const context = `archive.json row ${index} (${object(row) ? String(row.id) : "unknown"})`;
     check(entry(row), context);
     const pair = JSON.stringify([row.id, row.signature]);
     check(!pairs.has(pair), context);
@@ -130,19 +142,22 @@ export function validate(files) {
     }
   }
 
+  check(object(files["streets.json"]), "streets.json");
+
   for (const area of ["districts", "neighbourhoods"]) {
-    const streets = files["streets.json"]?.[area];
+    const streets = files["streets.json"][area];
     check(
       object(streets) && Object.values(streets).every(list),
       `streets.json ${area}`,
     );
   }
 
-  check(Array.isArray(files["glossary.json"]), "glossary.json");
+  check(array(files["glossary.json"]), "glossary.json");
 
   for (const [index, row] of files["glossary.json"].entries()) {
     check(
-      text(row?.title) &&
+      object(row) &&
+        text(row.title) &&
         text(row.url) &&
         ["loc", "street", "tags"].every(
           (k) => row[k] == null || list(row[k]) || text(row[k]),
@@ -154,11 +169,14 @@ export function validate(files) {
   return report;
 }
 
-export function readData(directory) {
+export function readData(directory: string) {
   return Object.fromEntries(
     publicFiles.map((name) => {
       try {
-        return [name, JSON.parse(readFileSync(join(directory, name), "utf8"))];
+        const value: unknown = JSON.parse(
+          readFileSync(join(directory, name), "utf8"),
+        );
+        return [name, value] as const;
       } catch (cause) {
         throw new Error(`Cannot read ${name}`, { cause });
       }

@@ -1,12 +1,20 @@
 import { chromium } from "@playwright/test";
-import { serve, prefix } from "./server.js";
+import { serve } from "./server.ts";
+
+declare global {
+  interface Window {
+    boundariesReady: number;
+    phase: string;
+    longTasks: number[];
+  }
+}
 
 const server = await serve();
 const browser = await chromium.launch();
-const samples = {};
+const samples: Record<string, number[]> = {};
 const count = Number(process.env.BENCH_RUNS || 10);
 
-function record(name, value) {
+function record(name: string, value: number) {
   (samples[name] ??= []).push(Math.round(value));
 }
 
@@ -49,7 +57,11 @@ try {
       );
       Object.defineProperty(HTMLImageElement.prototype, "src", {
         ...descriptor,
-        set(url) {
+        set(url: string) {
+          if (!descriptor?.set) {
+            throw new Error("Missing image setter");
+          }
+
           descriptor.set.call(
             this,
             url.startsWith("https://wmts.geo.admin.ch/")
@@ -61,7 +73,7 @@ try {
     });
 
     for (const kind of ["cold", "warm"]) {
-      await page.goto(`http://127.0.0.1:${server.address().port}${prefix}`, {
+      await page.goto(server.url, {
         waitUntil: "commit",
       });
       await page.waitForFunction(
@@ -72,7 +84,9 @@ try {
       record(`${kind}Controls`, await page.evaluate(() => performance.now()));
       await page.waitForFunction(
         () =>
-          document.querySelector("#stats").textContent.startsWith("Showing ") &&
+          document
+            .querySelector("#stats")
+            ?.textContent?.startsWith("Showing ") &&
           document.querySelector(".pin-marker"),
       );
       record(`${kind}Markers`, await page.evaluate(() => performance.now()));
@@ -87,7 +101,13 @@ try {
       await page.evaluate(() => {
         new PerformanceObserver((list) => {
           for (const frame of list.getEntries()) {
-            if (frame.duration >= 80) {
+            if (
+              frame.duration >= 80 &&
+              "renderStart" in frame &&
+              typeof frame.renderStart === "number" &&
+              "scripts" in frame &&
+              Array.isArray(frame.scripts)
+            ) {
               console.log(
                 JSON.stringify({
                   phase: window.phase,
@@ -95,11 +115,17 @@ try {
                   render: Math.round(
                     frame.startTime + frame.duration - frame.renderStart,
                   ),
-                  scripts: frame.scripts.map((s) => [
-                    s.invoker,
-                    Math.round(s.duration),
-                    Math.round(s.forcedStyleAndLayoutDuration),
-                  ]),
+                  scripts: frame.scripts.map(
+                    (s: {
+                      invoker: string;
+                      duration: number;
+                      forcedStyleAndLayoutDuration: number;
+                    }) => [
+                      s.invoker,
+                      Math.round(s.duration),
+                      Math.round(s.forcedStyleAndLayoutDuration),
+                    ],
+                  ),
                 }),
               );
             }
@@ -115,12 +141,17 @@ try {
           ...list.getEntries().map((task) => task.duration),
         );
       }).observe({ type: "longtask" });
-      const results = [];
+      const results: [string, number][] = [];
       const stats = document.querySelector("#stats");
+
+      if (!stats) {
+        throw new Error("Missing stats");
+      }
+
       const frame = () =>
         new Promise((resolve) => requestAnimationFrame(resolve));
 
-      const change = async (name, action) => {
+      const change = async (name: string, action: () => void) => {
         window.phase = name;
         const previous = stats.textContent;
         const start = performance.now();
@@ -138,13 +169,20 @@ try {
         results.push([name, performance.now() - start]);
       };
 
-      function input(id, value, event = "input") {
+      function input(id: string, value: string, event = "input") {
         const el = document.getElementById(id);
+
+        if (!(
+          el instanceof HTMLInputElement || el instanceof HTMLSelectElement
+        )) {
+          throw new Error(`Missing control ${id}`);
+        }
+
         el.value = value;
         el.dispatchEvent(new Event(event, { bubbles: true }));
       }
 
-      const clear = () => document.getElementById("clearFiltersBtn").click();
+      const clear = () => document.getElementById("clearFiltersBtn")?.click();
 
       for (let i = 0; i < 3; i++) {
         await change("title", () => input("titleSearch", "Mörsburg"));
@@ -161,7 +199,7 @@ try {
         input("streetInput", "Museumstrasse", "change");
         input("streetFrom", "52");
       });
-      document.getElementById("fitResultsBtn").click();
+      document.getElementById("fitResultsBtn")?.click();
       return results;
     });
 
@@ -173,7 +211,9 @@ try {
     const details = await page.evaluate(async () => {
       window.phase = "details";
       const start = performance.now();
-      document.querySelector('.pin-marker[title="1171 entries"]').click();
+      document
+        .querySelector<HTMLElement>('.pin-marker[title="1171 entries"]')
+        ?.click();
 
       while (!document.querySelector(".entry-block")) {
         if (performance.now() - start > 20000) {
@@ -216,7 +256,7 @@ try {
       name,
       values.length,
       "samples in ms",
-      ...["75", "95"].map(
+      ...[75, 95].map(
         (p) => `p${p}=${sorted[Math.ceil((p / 100) * sorted.length) - 1]}`,
       ),
     );
