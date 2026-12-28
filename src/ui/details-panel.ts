@@ -76,6 +76,7 @@ export async function showDetails(
       }
     });
 
+  const templates = new Map<string, HTMLDivElement>();
   let index = 0;
 
   while (index < entries.length && current()) {
@@ -98,7 +99,7 @@ export async function showDetails(
         fragment.append(el("hr", { className: "entry-separator" }));
       }
 
-      fragment.append(buildEntryBlock(row, locationId));
+      fragment.append(buildEntryBlock(templates, row, locationId));
       index++;
     }
 
@@ -130,32 +131,67 @@ function hasDisplayValue(value: string | number | null | undefined) {
   return value != null && String(value).trim() !== "";
 }
 
-function buildEntryBlock(props: Entry, locationId?: string) {
-  const rows = [
-    ["Year", props.year],
-    ["Street", props.street],
-    ["House number", props.housenumber],
-    ["District", props.district],
-    ["Neighbourhood", props.neighbourhood],
-  ]
-    .filter(([, value]) => hasDisplayValue(value))
-    .map(([label, value]) =>
-      el("tr", {}, [
-        el("td", { className: "key" }, label),
-        el("td", {}, value),
-      ]),
-    );
+const metadata = [
+  ["year", "Year"],
+  ["street", "Street"],
+  ["housenumber", "House number"],
+  ["district", "District"],
+  ["neighbourhood", "Neighbourhood"],
+] as const;
 
-  const links = [];
+function buildEntryBlock(
+  templates: Map<string, HTMLDivElement>,
+  props: Entry,
+  locationId?: string,
+) {
+  const fields = metadata.filter(([key]) => hasDisplayValue(props[key]));
   const signatureLink = buildSignatureLink(props);
+  const shape =
+    (signatureLink ? "signature:" : "") + fields.map(([key]) => key).join(",");
+  let template = templates.get(shape);
+
+  if (!template) {
+    template = entryTemplate(
+      fields.map(([, label]) => label),
+      !!signatureLink,
+    );
+    templates.set(shape, template);
+  }
+
+  const block = template.cloneNode(true) as HTMLDivElement;
+  block.querySelector("h3")!.textContent = props.title || "Untitled";
+  const rows = block.getElementsByTagName("tr");
+
+  for (const [index, [key]] of fields.entries()) {
+    rows[index]!.lastElementChild!.textContent = String(props[key]);
+  }
 
   if (signatureLink) {
+    block.querySelector<HTMLAnchorElement>(".btn-primary")!.href =
+      signatureLink;
+  }
+
+  block.querySelector<HTMLAnchorElement>(".btn-secondary")!.href =
+    buildCustomLink(props);
+  block.querySelector<HTMLAnchorElement>(".report-error-link")!.href =
+    buildReportIssueUrl(props, locationId);
+  return block;
+}
+
+function entryTemplate(labels: string[], hasSignature: boolean) {
+  const rows = labels.map((label) =>
+    el("tr", {}, [el("td", { className: "key" }, label), el("td")]),
+  );
+
+  const links = [];
+
+  if (hasSignature) {
     links.push(
       el(
         "a",
         {
           className: "btn-primary",
-          href: signatureLink,
+          href: "",
           target: "_blank",
           rel: "noopener noreferrer",
           title: "View this exact record in the Bildarchiv Winterthur",
@@ -170,7 +206,7 @@ function buildEntryBlock(props: Entry, locationId?: string) {
       "a",
       {
         className: "btn-secondary",
-        href: buildCustomLink(props),
+        href: "",
         target: "_blank",
         rel: "noopener noreferrer",
         title:
@@ -182,7 +218,7 @@ function buildEntryBlock(props: Entry, locationId?: string) {
       "a",
       {
         className: "report-error-link",
-        href: buildReportIssueUrl(props, locationId),
+        href: "",
         target: "_blank",
         rel: "noopener noreferrer",
       },
@@ -191,7 +227,7 @@ function buildEntryBlock(props: Entry, locationId?: string) {
   );
 
   return el("div", { className: "entry-block" }, [
-    el("h3", {}, props.title || "Untitled"),
+    el("h3"),
     el("table", {}, rows),
     el("div", { className: "entry-links" }, links),
   ]);

@@ -56,6 +56,36 @@ describe("showDetails", () => {
     assert.deepEqual(values, ["Winterthur-Stadt"]);
   });
 
+  it("showDetails_Should_FillEachTemplateWithItsOwnMetadata", async () => {
+    const details = document.createElement("section");
+    await showDetails(details, [
+      { id: "1", signature: "A", loc: null, year: "1910" },
+      { id: "2", signature: "B", loc: null, street: "<street>" },
+      { id: "3", signature: "C", loc: null, year: "1930" },
+    ]);
+
+    assert.deepEqual(
+      [...details.querySelectorAll("tr")].map((row) => row.textContent),
+      ["Year1910", "Street<street>", "Year1930"],
+    );
+  });
+
+  it("showDetails_Should_OmitSignatureLink_If_TemplateShapeChanges", async () => {
+    const details = document.createElement("section");
+    await showDetails(details, [
+      { id: "1", signature: "A", loc: null },
+      { id: "2", signature: " ", loc: null },
+      { id: "3", signature: "C", loc: null },
+    ]);
+
+    assert.deepEqual(
+      [...details.querySelectorAll<HTMLAnchorElement>(".btn-primary")].map(
+        (link) => new URL(link.href).searchParams.get("query"),
+      ),
+      ["A", "C"],
+    );
+  });
+
   it("showDetails_Should_RenderEveryMetadataRow_If_AllPropertiesPresent", async () => {
     const details = document.createElement("section");
 
