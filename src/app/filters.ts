@@ -1,4 +1,5 @@
 import { loadStreets } from "../core/streets.ts";
+import { extractYearRange } from "../core/parse.ts";
 import { getRequiredElement, type initDomRefs } from "../ui/dom-refs.ts";
 import { bindStreetSuggestions } from "../ui/street-suggestions.ts";
 import { el } from "../ui/dom-builder.ts";
@@ -220,5 +221,58 @@ export function bindFilters(
   refs.fitResultsBtnEl.addEventListener("click", controller.fitToResults, {
     signal,
   });
+  refs.detailsEl.addEventListener(
+    "click",
+    ({ target }) => {
+      if (!(target instanceof HTMLButtonElement) || !target.dataset.filter) {
+        return;
+      }
+
+      const value = target.textContent;
+
+      switch (target.dataset.filter) {
+        case "year": {
+          const range = extractYearRange(value);
+
+          if (!range) {
+            return;
+          }
+
+          refs.yearFromEl.value = String(range.start);
+          refs.yearToEl.value = String(range.end);
+          break;
+        }
+
+        case "district":
+          district.value = value;
+          neighbourhood.value = "";
+          refreshNeighbourhoodOptions();
+          break;
+        case "neighbourhood":
+          neighbourhood.value = value;
+          refreshStreetOptionsAndBoundaries();
+          break;
+
+        default: {
+          refs.streetInputEl.value =
+            target.dataset.street?.split("/")[0]?.trim() ?? "";
+          const numbers =
+            target.dataset.filter === "housenumber"
+              ? value.match(/\d+/g)
+              : null;
+          refs.streetFromEl.value = numbers?.[0] ?? "";
+          refs.streetToEl.value =
+            numbers && numbers.length > 1 ? numbers.at(-1)! : "";
+          break;
+        }
+      }
+
+      const filters = getRequiredElement("filtersBtn");
+      filters.click();
+      filters.focus();
+      apply();
+    },
+    { signal },
+  );
   apply();
 }

@@ -6,6 +6,7 @@ import { resetDetails, showDetails, showError } from "../ui/details-panel.ts";
 import { createResultStatus, updateLastUpdated } from "../ui/status.ts";
 import { createMap } from "./map.ts";
 import { initAboutModal } from "../ui/about-modal.ts";
+import { bindDiscovery } from "../ui/discovery.ts";
 import type { Pin } from "../core/domain.ts";
 import { createController } from "./controller.ts";
 import { archiveClient } from "./client.ts";
@@ -24,6 +25,7 @@ export function mount() {
   const initial = restoreView(location.hash, refs);
   const map = createMap("map", clickPin, signal, initial);
   const leaflet = map.map;
+  const discovery = bindDiscovery(map.visit, signal);
   bindShare(leaflet, map.edition, refs, signal);
 
   if (initial) {
@@ -67,6 +69,7 @@ export function mount() {
     async render(result) {
       if (await map.renderGroups(result)) {
         status.show(result);
+        discovery.results(result.pins);
       }
     },
     select(entries, locationId) {
@@ -80,12 +83,22 @@ export function mount() {
         locationId,
         locationId ? map.locationNavigation(locationId) : undefined,
       ).catch(optionalError);
+      const actions = locationId && discovery.actions(locationId);
+
+      if (actions) {
+        detailsEl.querySelector(".location-nav")?.after(actions);
+      }
+
       openDetails(entries.length, locationStep);
     },
     error,
   });
 
   function clickPin(pin: Pin) {
+    if (getRequiredElement("app").classList.contains("map-only")) {
+      getRequiredElement("fullscreenBtn").click();
+    }
+
     map.setSelected(pin.key);
     void controller.select(pin.index);
   }
@@ -103,6 +116,7 @@ export function mount() {
       fitToResults: controller.fitToResults,
       filter(criteria) {
         const count = status.pending(criteria);
+        discovery.results([]);
 
         if (count && refs.fitResultsBtnEl) {
           refs.fitResultsBtnEl.hidden = false;

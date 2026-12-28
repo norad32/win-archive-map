@@ -8,7 +8,9 @@ import {
 } from "../core/link-builder.ts";
 import { matchGroup, type PreparedArticle } from "../core/glossary.ts";
 import type { Entry } from "../core/domain.ts";
-import { extractFirstYear } from "../core/parse.ts";
+import { extractFirstYear, extractYearRange } from "../core/parse.ts";
+import { locationName } from "./discovery.ts";
+import { formatCount } from "./status.ts";
 
 type Related = PreparedArticle & { url: string };
 const PAGE_SIZE = 25;
@@ -59,13 +61,12 @@ export async function showDetails(
   }
 
   if (navigation && locationId) {
-    const place = locationId.replaceAll("_", " ");
     const heading = el("div", { className: "location-heading" }, [
-      el("h2", {}, place.charAt(0).toUpperCase() + place.slice(1)),
+      el("h2", {}, locationName(locationId)),
       el(
         "span",
         {},
-        `Location ${navigation.position + 1} of ${navigation.total}`,
+        `Location ${formatCount(navigation.position + 1)} of ${formatCount(navigation.total)}`,
       ),
     ]);
     const header = el("div", { className: "location-nav" }, heading);
@@ -285,7 +286,31 @@ function buildEntryBlock(
   const rows = block.getElementsByTagName("tr");
 
   for (const [index, [key]] of fields.entries()) {
-    rows[index]!.lastElementChild!.textContent = String(props[key]);
+    const cell = rows[index]!.lastElementChild!;
+    const value = String(props[key]);
+
+    if (
+      (key === "year" && !extractYearRange(value)) ||
+      (key === "housenumber" && !/^\d/.test(value))
+    ) {
+      cell.textContent = value;
+    } else {
+      const button = el(
+        "button",
+        {
+          className: "metadata-filter",
+          title: `Filter by ${value}`,
+          "data-filter": key,
+        },
+        value,
+      );
+
+      if (props.street) {
+        button.dataset.street = props.street;
+      }
+
+      cell.append(button);
+    }
   }
 
   if (signatureLink) {

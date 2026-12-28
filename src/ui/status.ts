@@ -18,26 +18,42 @@ export function createResultStatus(stats: HTMLElement) {
 
   function draw() {
     const max = Math.max(...bins.values());
-    const buttons = [...bins]
-      .sort(([a], [b]) => a - b)
-      .map(([year, count]) => {
-        const bar = el("span", { className: "bar" });
-        bar.style.width = `${(100 * count) / max}%`;
-        return el("button", { "data-years": `${year}-${year + 9}` }, [
+    const buttons: HTMLButtonElement[] = [];
+    const other: HTMLButtonElement[] = [];
+    const current = new Date().getFullYear();
+
+    for (const [year, count] of [...bins].sort(([a], [b]) => a - b)) {
+      const bar = el("span", { className: "bar" });
+      bar.style.width = `${(100 * count) / max}%`;
+      const target = year >= 1840 && year <= current ? buttons : other;
+      target.push(
+        el("button", { "data-years": `${year}-${year + 9}` }, [
           `${year}–${year + 9}`,
           el("span", {}, bar),
           formatCount(count),
-        ]);
-      });
+        ]),
+      );
+    }
+
     bars.replaceChildren(...buttons);
 
-    if (!buttons.length) {
+    if (other.length) {
+      const more = el("details", {}, [
+        el("summary", {}, "Other dates in the archive"),
+        ...other,
+      ]);
+      more.open = !buttons.length;
+      bars.append(more);
+    }
+
+    if (!bins.size) {
       bars.textContent = "No dated records match these filters.";
     }
   }
 
   chart.onbeforetoggle = (event) => {
     if (event.newState === "open") {
+      chart.scrollTop = 0;
       draw();
     }
   };

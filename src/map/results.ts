@@ -153,9 +153,16 @@ export function createResults(map: L.Map, onClick: (pin: Pin) => void) {
     }
   }
 
+  function visit(pin: Pin) {
+    const [lon, lat] = pin.coordinates;
+    map.setView([lat, lon], Config.MAP_MAX_ZOOM, { animate: false });
+    onClick(pin);
+  }
+
   return {
     renderGroups,
     fitToResults,
+    visit,
     locationNavigation(key: string) {
       const pins = activeLayer.pins;
       const position = pins.findIndex((pin) => pin.key === key);
@@ -171,9 +178,7 @@ export function createResults(map: L.Map, onClick: (pin: Pin) => void) {
           const pin = pins[(position + offset + pins.length) % pins.length];
 
           if (pin && activeLayer.pins === pins) {
-            const [lon, lat] = pin.coordinates;
-            map.setView([lat, lon], Config.MAP_MAX_ZOOM, { animate: false });
-            onClick(pin);
+            visit(pin);
           }
         },
       };

@@ -7,6 +7,7 @@ import type { Pin } from "../core/domain.ts";
 import { control } from "../ui/dom-refs.ts";
 import { bindMarkerKeys } from "../map/markers.ts";
 import type { restoreView } from "./share.ts";
+import { bindMapTools } from "../map/tools.ts";
 
 export function createMap(
   id: string,
@@ -27,6 +28,7 @@ export function createMap(
   const edition = imagery(map, signal, initial?.edition);
   coordinates(map, signal);
   bindMarkerKeys(map, signal);
+  bindMapTools(map, signal);
   const boundaries = control("boundariesBtn", "button");
 
   function setHidden(hidden: boolean) {

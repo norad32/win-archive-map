@@ -391,8 +391,15 @@ h1 {
   width: 100%;
   text-align: right;
   font-size: 13px;
-  min-height: 34px;
+  min-height: 29px;
   font-variant-numeric: tabular-nums;
+}
+
+#decades summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 6px;
 }
 
 .bar {
@@ -624,6 +631,47 @@ input::-webkit-outer-spin-button {
   color: var(--text);
 }
 
+.location-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block: -4px 14px;
+}
+
+.location-actions button {
+  font-size: 12px;
+  padding: 0 9px;
+  min-height: 36px;
+}
+
+.location-actions [role="status"]:empty {
+  display: none;
+}
+
+.location-actions [role="status"],
+.nearby {
+  font-size: 13px;
+  width: 100%;
+}
+
+.nearby summary {
+  cursor: pointer;
+  color: var(--accent);
+  padding-block: 6px;
+  font-weight: 600;
+}
+
+.nearby button {
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+}
+
+.nearby span {
+  white-space: nowrap;
+  color: var(--muted);
+}
+
 .record-tools {
   position: sticky;
   top: calc(-1 * var(--gutter));
@@ -742,6 +790,18 @@ input::-webkit-outer-spin-button {
   padding: 5px 0;
 }
 
+.metadata-filter {
+  display: inline;
+  padding: 0;
+  min-height: 0;
+  font-weight: 500;
+  text-align: left;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+
 .entry-block .key {
   width: 42%;
   color: var(--muted);
@@ -823,6 +883,52 @@ input::-webkit-outer-spin-button {
   overflow: hidden;
 }
 
+#toolsPanel button:not(.close-share) {
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 6px;
+}
+
+#toolsPanel h3 {
+  font-size: 14px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+kbd {
+  color: var(--text);
+  background: var(--soft);
+  border: 1px solid var(--border);
+  padding: 1px 5px;
+  border-radius: 5px;
+  font: 600 12px system-ui;
+}
+
+.hide-markers .leaflet-marker-pane,
+.hide-markers .leaflet-shadow-pane {
+  display: none;
+}
+
+#map .leaflet-control-scale {
+  margin: 0 0 17px var(--inset);
+}
+
+#map .leaflet-control-scale-line {
+  color: #222;
+  border-color: #444;
+  background: #fffe;
+  font-size: 10px;
+  line-height: 1;
+  padding: 1px 3px;
+}
+
+#app.map-only #mapArea {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+}
+
 #sharePanel {
   width: min(360px, 100% - 28px);
   padding: 20px;
@@ -882,6 +988,19 @@ input::-webkit-outer-spin-button {
 
 .map-tools button + button {
   border-top: 1px solid var(--line);
+}
+
+@media (height < 500px) {
+  .map-tools {
+    display: grid;
+    grid-template-columns: repeat(2, var(--control));
+  }
+  .map-tools button:nth-child(even) {
+    border-left: 1px solid var(--line);
+  }
+  .map-tools button:nth-child(2) {
+    border-top: none;
+  }
 }
 
 @media (height < 380px) {
@@ -1422,7 +1541,7 @@ input::-webkit-outer-spin-button {
 
   #layerSelectorPanel {
     padding: 10px 20px 12px;
-    bottom: 26px;
+    bottom: 38px;
   }
 
   .edition {
@@ -1552,7 +1671,7 @@ input::-webkit-outer-spin-button {
 
   #layerSelectorPanel {
     padding-block: 6px;
-    bottom: 22px;
+    bottom: 36px;
   }
 
   #mapArea {

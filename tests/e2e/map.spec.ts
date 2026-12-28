@@ -23,6 +23,7 @@ async function open(page: Page) {
   await page.goto("./");
   await expect(page.locator("#stats")).toHaveText(
     /Showing [\d,]+ of [\d,]+ entries/,
+    { timeout: 12000 },
   );
   await expect(page.locator(".pin-marker").first()).toBeVisible();
 }
@@ -489,6 +490,88 @@ test("Search_Should_KeepInputLocal", async ({ page, context, baseURL }) => {
   }
 });
 
+test("Discovery_Should_RespectFilters", async ({ page }) => {
+  await open(page);
+  await page.locator("#streetInput").fill("Museumstrasse");
+  await page.locator("#streetFrom").fill("52");
+  await expect(page.locator("#stats")).toContainText("Showing 1,171 ");
+  await page.locator("#surprise").click();
+  await expect(page.locator(".location-heading h2")).toHaveText(
+    "Museumstrasse 52",
+  );
+  await expect(page.locator(".nearby")).toHaveCount(0);
+});
+
+test("Discovery_Should_OpenNearbyLocation", async ({ page }) => {
+  await open(page);
+  await page.locator("#surprise").click();
+  const heading = page.locator(".location-heading h2");
+  const first = await heading.innerText();
+  await page.locator(".nearby summary").click();
+  await expect(page.locator(".nearby button")).toHaveCount(5);
+  await page.locator(".nearby button").first().click();
+  await expect(heading).not.toHaveText(first);
+});
+
+test("Metadata_Should_FilterByYearAndCopyAddress", async ({
+  page,
+  context,
+}) => {
+  await context.route("**/data/archive.json", (route) =>
+    route.fulfill({
+      json: [
+        {
+          id: "1",
+          signature: "A",
+          title: "Museum",
+          year: "1920–1925",
+          loc: "museumstrasse_52",
+        },
+      ],
+    }),
+  );
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        writeText: (text: string) => {
+          document.body.dataset.copied = text;
+        },
+      },
+    });
+  });
+  await open(page);
+  await page.locator("#surprise").click();
+  await page.getByRole("button", { name: "Copy address" }).click();
+  await expect(page.locator("body")).toHaveAttribute(
+    "data-copied",
+    "Museumstrasse 52",
+  );
+  await page.locator('[data-filter="year"]').click();
+  await expect(page.locator("#yearFrom")).toHaveValue("1920");
+  await expect(page.locator("#yearTo")).toHaveValue("1925");
+});
+
+test("MapTools_Should_NavigateHistoryAndToggleLayers", async ({ page }) => {
+  await open(page);
+  await expect(page.locator(".leaflet-control-scale")).toBeVisible();
+  await page.keyboard.press("m");
+  await expect(page.locator(".pin-marker:visible")).toHaveCount(0);
+  await page.keyboard.press("m");
+  await page.locator(".leaflet-control-zoom-in").click();
+  await expect(page.locator("#mapBack")).toBeEnabled();
+  await page.keyboard.press("[");
+  await expect(page.locator("#mapForward")).toBeEnabled();
+  await page.keyboard.press("]");
+  await expect(page.locator("#mapForward")).toBeDisabled();
+  await page.keyboard.press("r");
+  await expect(page.locator("#mapBack")).toBeEnabled();
+  await page.locator("#yearSlider").fill("4");
+  await page.keyboard.down("t");
+  await expect(page.locator("#edition")).toHaveText("Today");
+  await page.keyboard.up("t");
+  await expect(page.locator("#edition")).toHaveText("1945");
+});
+
 test("Share_Should_RestoreViewAndFilters_If_LinkOpened", async ({
   page,
   context,
@@ -728,8 +811,16 @@ test("Timeline_Should_CompareAndRestoreEdition_If_TodayToggled", async ({
   await expect(page.locator("#edition")).toHaveText("Today");
   await expect(page.locator("#comparison")).toBeHidden();
   await page.locator("#todayBtn").click();
-  await page.reload();
   await expect(page.locator("#edition")).toHaveText("1945");
+  expect(
+    await page.evaluate(() => [
+      localStorage.length,
+      sessionStorage.length,
+      document.cookie,
+    ]),
+  ).toEqual([0, 0, ""]);
+  await page.reload();
+  await expect(page.locator("#edition")).toHaveText("Today");
 });
 
 test("Timeline_Should_AdvanceUntilPaused", async ({ page }) => {
@@ -891,7 +982,7 @@ test("Layout_Should_KeepControlsInsideMap_If_ViewportChanges", async ({
       const rect = area.getBoundingClientRect();
       const controls = Array.from(
         area.querySelectorAll(
-          ".layer-mode-toggle, .leaflet-control-zoom, .map-tools, #layerSelectorPanel, .leaflet-control-attribution",
+          ".layer-mode-toggle, .leaflet-control-zoom, .map-tools, .leaflet-control-scale, #layerSelectorPanel, .leaflet-control-attribution",
         ),
         (element) => element.getBoundingClientRect(),
       );
@@ -913,7 +1004,7 @@ test("Layout_Should_KeepControlsInsideMap_If_ViewportChanges", async ({
       }));
     });
     expect(bounds, `${width}×${height}`).toEqual(
-      Array.from({ length: 5 }, () => ({ inside: true, overlaps: false })),
+      Array.from({ length: 6 }, () => ({ inside: true, overlaps: false })),
     );
   }
 });

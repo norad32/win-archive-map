@@ -2,20 +2,6 @@ import { Config } from "../core/config.ts";
 import { control, getRequiredElement } from "../ui/dom-refs.ts";
 
 const IMAGERY_DEBOUNCE_MS = 65;
-const preference = "geoleo.edition";
-
-function remembered(): Edition | undefined {
-  try {
-    const [mode, value] = (localStorage.getItem(preference) ?? "").split(":");
-
-    if (mode === "digitalMap" || mode === "aerialImage") {
-      const year = value ? Number(value) : null;
-      return catalog[mode].years.includes(year) ? { mode, year } : undefined;
-    }
-  } catch {
-    return;
-  }
-}
 
 const catalog = {
   digitalMap: {
@@ -78,8 +64,7 @@ export function imagery(map: L.Map, signal: AbortSignal, initial?: Edition) {
   const line = getRequiredElement("splitLine");
   const comparison = getRequiredElement("comparison");
   const pastLabel = getRequiredElement("pastLabel");
-  const start = initial ?? remembered();
-  let historic = start?.year ?? 1945;
+  let historic = initial?.year ?? 1945;
   let modern: L.TileLayer | undefined;
   let playback: number | undefined;
   let preview = false;
@@ -229,7 +214,7 @@ export function imagery(map: L.Map, signal: AbortSignal, initial?: Edition) {
     play.querySelector("path")!.setAttribute("d", "M7 4l13 8-13 8z");
   }
 
-  function change(index: number, save = true) {
+  function change(index: number) {
     clearTimeout(timer);
     slider.value = String(index);
     const { year } = selection();
@@ -241,17 +226,9 @@ export function imagery(map: L.Map, signal: AbortSignal, initial?: Edition) {
     }
 
     show();
-
-    if (save) {
-      try {
-        localStorage.setItem(preference, `${mode}:${year ?? ""}`);
-      } catch {
-        return;
-      }
-    }
   }
 
-  function activate(next: Mode, year = selection().year, save = true) {
+  function activate(next: Mode, year = selection().year) {
     stop();
     modern?.remove();
     modern = undefined;
@@ -281,7 +258,7 @@ export function imagery(map: L.Map, signal: AbortSignal, initial?: Edition) {
         return tick;
       }),
     );
-    change(closestEdition(mode, year), save);
+    change(closestEdition(mode, year));
   }
 
   previous.addEventListener(
@@ -441,7 +418,7 @@ export function imagery(map: L.Map, signal: AbortSignal, initial?: Edition) {
     },
     { once: true },
   );
-  activate(start?.mode ?? mode, start?.year ?? null, false);
+  activate(initial?.mode ?? mode, initial?.year ?? null);
   today.addEventListener(
     "preview",
     () => {

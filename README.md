@@ -12,8 +12,14 @@ Win Archive Map is an interactive map for exploring historical photographs from 
 
 - Search words in a title, or filter by district, neighbourhood, street or house number. In **Photo year range**, leave either end blank for an open-ended search, or enter the same year twice for an exact year.
 - Choose **Digital Map** or **Aerial Image**, then use the timeline to browse historic editions. Switching layers keeps the displayed year or selects the closest available edition.
+- Click a timeline year or press Play to advance through editions every 2.2 seconds. Then and now switches between the last historical edition and today. Compare opens a draggable divider. Choose vertical, horizontal or either diagonal above the timeline. Use the slider's arrow keys for fine adjustments.
+- Choose **By decade** for photo year presets and a chart of the matching records, including records without coordinates. Select a bar to apply its decade. A dated record counts once per overlapping decade, even when mapped at multiple locations. The chart excludes undated records.
+- Street suggestions prioritise names starting with the typed text and accept spellings such as `Romerstrasse` or `Roemerstrasse` for `Römerstrasse`. Choose with the arrow keys and Enter, or click a suggestion.
+- The dice button (**Surprise me**) selects a random matching location. **Nearby locations** lists the five closest other matching places by straight-line distance.
 - Numbered circles group nearby locations. Select a circle to zoom in or a pin to browse matching records. With a marker focused, use the arrow keys to move between markers and Enter or Space to activate one.
-- In **Details**, move between matching locations, sort by year, choose a page and expand a record to see its metadata. Changing a filter clears the selection.
+- In **Details**, move between matching locations, copy an address, sort by year, choose a page and expand a record to see its metadata. Select an underlined value to filter by it. Changing a filter clears the selection.
+- The three-dot menu includes previous and next map views, reset, marker visibility, fullscreen and keyboard shortcuts. The scale shows ground distance in metres or kilometres.
+- Keyboard shortcuts: `/` search, `S` surprise, `B` boundaries, `M` markers, `F` fullscreen, `R` reset view, `[` and `]` previous and next view, `P` play or pause, `C` compare. Hold `T` to see today temporarily.
 - A record with several locations can appear on multiple markers and counts once in the search total. The summary shows how many matching records lack coordinates.
 - Use the boundary button below the zoom controls to hide or show outlines. **Share map** opens a link preview with your current position, zoom, edition, boundary visibility and filters.
 - **View in Bildarchiv** searches by archive signature for the exact entry.
@@ -27,11 +33,13 @@ Win Archive Map is an interactive map for exploring historical photographs from 
 
 Search and filtering run on your device. The app uses no analytics, saves no search history and requests no device location. The static host receives requests for public files and your IP address. Your browser may cache those files.
 
+Map choices, filters and up to 50 recent map positions are kept in memory only until reload. The app does not write cookies, local storage, session storage or IndexedDB.
+
 Searches leave the address bar unchanged. **Copy link** writes a shareable URL to your clipboard. Anyone with the link can read its filters. They are stored in the URL fragment after `#`, which the browser excludes from HTTP requests. The app removes that fragment from the address bar after restoring the view.
 
 The map loads imagery directly from `wmts.geo.admin.ch`. The tile provider sees your IP address, the visible area, zoom level, imagery type and map edition. Zooming to results can reveal an area of interest. Tile requests omit credentials and the referring page.
 
-Following external links opens the selected destination. Bildarchiv receives a signature or a search based on the record. Opening a report sends the prefilled metadata to GitHub even before submission. Submitted issues are public. These URLs may appear in your browser history. Coordinates are written to your clipboard only when you select **Copy**.
+Following external links opens the selected destination. Bildarchiv receives a signature or a search based on the record. Opening a report sends the prefilled metadata to GitHub even before submission. Submitted issues are public. These URLs may appear in your browser history. The app writes coordinates, addresses and share links to your clipboard only when you select the respective copy action.
 
 ## Contributing and reporting problems
 
