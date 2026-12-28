@@ -767,6 +767,40 @@ test("Search_Should_RestoreMarkers_If_Cleared", async ({ page }) => {
   expect((await markerLayout(page)).sort()).toEqual(initial.sort());
 });
 
+test("About_Should_FitWithoutScrolling_If_ViewportIsWide", async ({ page }) => {
+  await open(page);
+  await page.locator("#aboutBtn").click();
+  const modal = page.locator("#aboutModal");
+
+  for (const [width, height] of [
+    [1280, 720],
+    [1440, 900],
+    [1024, 900],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    expect(
+      await modal.evaluate(
+        (el) =>
+          el.scrollWidth === el.clientWidth &&
+          el.scrollHeight === el.clientHeight,
+      ),
+      `${width}×${height}`,
+    ).toBe(true);
+  }
+});
+
+test("About_Should_KeepContentReachable_If_ViewportIsNarrow", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await open(page);
+  await page.locator("#aboutBtn").click();
+  const last = page.locator("#aboutModal a").last();
+  await last.scrollIntoViewIfNeeded();
+  await expect(last).toBeInViewport();
+  await expect(page.locator("#aboutModalClose")).toBeInViewport();
+});
+
 test("About_Should_ReturnFocus_If_EscapePressed", async ({ page }) => {
   await open(page);
   await page.locator("#aboutBtn").focus();

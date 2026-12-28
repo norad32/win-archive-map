@@ -1335,13 +1335,32 @@ kbd {
 }
 
 #aboutModal {
-  width: min(100%, 560px);
+  width: min(100%, 680px);
   max-height: 100%;
   overflow: auto;
   border-radius: 18px;
   background: var(--surface);
   box-shadow: var(--shadow);
   scroll-padding-top: 100px;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+
+.modal-body {
+  display: grid;
+  gap: 20px;
+  padding: 20px var(--gutter);
+}
+
+@media (width >= 800px) {
+  #aboutModal {
+    width: min(100%, 1240px);
+  }
+
+  .modal-body {
+    grid-template-columns: 1fr 1fr;
+    gap: calc(2 * var(--gutter));
+  }
 }
 
 .modal-header {
@@ -1363,9 +1382,12 @@ kbd {
 }
 
 .modal-section {
-  margin: 24px var(--gutter);
   color: var(--muted);
-  line-height: 1.6;
+  line-height: 1.5;
+}
+
+.modal-section + .modal-section {
+  margin-top: 16px;
 }
 
 .modal-section h3,
@@ -1374,12 +1396,16 @@ kbd {
 }
 
 .modal-section p,
-.modal-section li,
+.modal-section li {
+  margin-top: 6px;
+}
+
 .glossary-matches li {
   margin-top: 8px;
 }
 
 .modal-section ul {
+  margin-block: 0;
   padding-left: 20px;
 }
 
