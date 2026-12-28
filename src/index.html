@@ -407,6 +407,17 @@
           <span id="shareStatus" role="status"></span>
         </div>
 
+        <div id="comparison" hidden>
+          <input
+            type="range"
+            id="divide"
+            min="0"
+            max="100"
+            value="50"
+            aria-label="Historical map width"
+          />
+          <span id="pastLabel"></span><span>Today</span>
+        </div>
         <div id="layerSelectorPanel">
           <div class="edition">
             <div class="edition-date">
@@ -417,6 +428,34 @@
               </svg>
               <output id="edition" for="yearSlider"></output>
             </div>
+            <button
+              id="playYears"
+              aria-label="Play timeline"
+              title="Play timeline"
+            >
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M7 4l13 8-13 8z" />
+              </svg>
+            </button>
+            <button
+              id="todayBtn"
+              aria-label="Then and now"
+              title="Then and now (hold T for today)"
+            >
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M4 8h16l-4-4M20 16H4l4 4" />
+              </svg>
+            </button>
+            <button
+              id="compareBtn"
+              aria-label="Compare with today"
+              aria-pressed="false"
+              title="Compare with today"
+            >
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M12 2v20M9 5H3v14h6m6-14h6v14h-6" />
+              </svg>
+            </button>
             <button id="previousEdition" aria-label="Previous edition">
               <svg class="icon back" aria-hidden="true" viewBox="0 0 24 24">
                 <use href="#chevron" />
@@ -438,7 +477,11 @@
             step="1"
             value="10"
           />
-          <div id="yearRangeLabels" aria-hidden="true"></div>
+          <div
+            id="yearRangeLabels"
+            role="group"
+            aria-label="Choose edition"
+          ></div>
         </div>
         <main id="map" aria-label="Win Archive Map"></main>
       </div>

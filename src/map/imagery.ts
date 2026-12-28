@@ -2,6 +2,20 @@ import { Config } from "../core/config.ts";
 import { control, getRequiredElement } from "../ui/dom-refs.ts";
 
 const IMAGERY_DEBOUNCE_MS = 65;
+const preference = "geoleo.edition";
+
+function remembered(): Edition | undefined {
+  try {
+    const [mode, value] = (localStorage.getItem(preference) ?? "").split(":");
+
+    if (mode === "digitalMap" || mode === "aerialImage") {
+      const year = value ? Number(value) : null;
+      return catalog[mode].years.includes(year) ? { mode, year } : undefined;
+    }
+  } catch {
+    return;
+  }
+}
 
 const catalog = {
   digitalMap: {
@@ -56,6 +70,18 @@ export function imagery(map: L.Map, signal: AbortSignal, initial?: Edition) {
   const previous = control("previousEdition", "button");
   const nextEdition = control("nextEdition", "button");
   const buttons = document.querySelectorAll<HTMLButtonElement>(".mode-btn");
+  const play = control("playYears", "button");
+  const today = control("todayBtn", "button");
+  const compare = control("compareBtn", "button");
+  const divider = control("divide", "input");
+  const comparison = getRequiredElement("comparison");
+  const pastLabel = getRequiredElement("pastLabel");
+  const start = initial ?? remembered();
+  let historic = start?.year ?? 1945;
+  let modern: L.TileLayer | undefined;
+  let playback: number | undefined;
+  let preview = false;
+  let comparing = false;
   let mode: Mode = "digitalMap";
   let current: L.TileLayer | undefined;
   let attribution = "";
@@ -74,24 +100,15 @@ export function imagery(map: L.Map, signal: AbortSignal, initial?: Edition) {
     nextEdition.disabled = slider.value === slider.max;
     ticks.querySelector(".active")?.classList.remove("active");
     ticks.children[index]?.classList.add("active");
+    pastLabel.textContent = text;
+    today.title =
+      index === Number(slider.max)
+        ? `Return to ${historic}`
+        : "Show today (hold T)";
   }
 
-  function show() {
-    updateEdition();
-    const { name, years } = catalog[mode];
-    const year = years[Number(slider.value)] ?? null;
-    const label = `${name} ${year ?? "current"}`;
-
-    if (label === attribution) {
-      return;
-    }
-
-    if (current) {
-      current.remove();
-      map.attributionControl.removeAttribution(attribution);
-    }
-
-    current = L.tileLayer(tilePath(mode, year), {
+  function tile(year: number | null) {
+    return L.tileLayer(tilePath(mode, year), {
       className: mode === "digitalMap" && year === null ? "current-map" : "",
       attribution:
         '&copy; <a href="https://www.swisstopo.admin.ch/">swisstopo</a>',
@@ -101,6 +118,64 @@ export function imagery(map: L.Map, signal: AbortSignal, initial?: Edition) {
       crossOrigin: "anonymous",
       referrerPolicy: "no-referrer",
     }).addTo(map);
+  }
+
+  function split() {
+    if (!modern || !current) {
+      return;
+    }
+
+    const ratio = divider.valueAsNumber;
+    const x = map.containerPointToLayerPoint([
+      (map.getSize().x * ratio) / 100,
+      0,
+    ]).x;
+    const left = current.getContainer();
+    const right = modern.getContainer();
+    comparison.style.setProperty("--split", `${ratio}%`);
+
+    if (left && right) {
+      left.style.clipPath = `polygon(-10000px -10000px,${x}px -10000px,${x}px 10000px,-10000px 10000px)`;
+      right.style.clipPath = `polygon(${x}px -10000px,10000px -10000px,10000px 10000px,${x}px 10000px)`;
+    }
+  }
+
+  function syncComparison() {
+    const enabled = comparing && selection().year !== null && !preview;
+    comparison.hidden = !enabled;
+    compare.setAttribute("aria-pressed", String(enabled));
+
+    if (enabled) {
+      modern ??= tile(null);
+      split();
+    } else {
+      modern?.remove();
+      modern = undefined;
+      const container = current?.getContainer();
+
+      if (container) {
+        container.style.clipPath = "";
+      }
+    }
+  }
+
+  function show() {
+    updateEdition();
+    const year = preview ? null : selection().year;
+    const label = `${catalog[mode].name} ${year ?? "current"}`;
+
+    if (label === attribution) {
+      syncComparison();
+      return;
+    }
+
+    if (current) {
+      current.remove();
+      map.attributionControl.removeAttribution(attribution);
+    }
+
+    current = tile(year);
+    syncComparison();
     attribution = label;
     map.attributionControl.addAttribution(label);
   }
@@ -109,12 +184,43 @@ export function imagery(map: L.Map, signal: AbortSignal, initial?: Edition) {
     return { mode, year: catalog[mode].years[slider.valueAsNumber] ?? null };
   }
 
-  function activate(next: Mode, year = selection().year) {
+  function stop() {
+    clearInterval(playback);
+    playback = undefined;
+    play.title = "Play timeline";
+    play.setAttribute("aria-label", play.title);
+    play.querySelector("path")!.setAttribute("d", "M7 4l13 8-13 8z");
+  }
+
+  function change(index: number, save = true) {
     clearTimeout(timer);
+    slider.value = String(index);
+    const { year } = selection();
+
+    if (year !== null) {
+      historic = year;
+    } else {
+      comparing = false;
+    }
+
+    show();
+
+    if (save) {
+      try {
+        localStorage.setItem(preference, `${mode}:${year ?? ""}`);
+      } catch {
+        return;
+      }
+    }
+  }
+
+  function activate(next: Mode, year = selection().year, save = true) {
+    stop();
+    modern?.remove();
+    modern = undefined;
     mode = next;
     const { years } = catalog[mode];
     slider.max = String(years.length - 1);
-    slider.value = String(closestEdition(mode, year));
 
     for (const button of buttons) {
       const active = button.dataset.mode === mode;
@@ -124,29 +230,36 @@ export function imagery(map: L.Map, signal: AbortSignal, initial?: Edition) {
     }
 
     ticks.replaceChildren(
-      ...years.map((year) => {
-        const tick = document.createElement("span");
+      ...years.map((year, i) => {
+        const tick = document.createElement("button");
+        tick.tabIndex = -1;
         tick.className = "year-tick-label";
         tick.textContent = String(year ?? "Today");
+
+        tick.onclick = () => {
+          stop();
+          change(i);
+        };
+
         return tick;
       }),
     );
-    show();
+    change(closestEdition(mode, year), save);
   }
 
   previous.addEventListener(
     "click",
     () => {
-      slider.stepDown();
-      show();
+      stop();
+      change(slider.valueAsNumber - 1);
     },
     { signal },
   );
   nextEdition.addEventListener(
     "click",
     () => {
-      slider.stepUp();
-      show();
+      stop();
+      change(slider.valueAsNumber + 1);
     },
     { signal },
   );
@@ -165,14 +278,118 @@ export function imagery(map: L.Map, signal: AbortSignal, initial?: Edition) {
   slider.addEventListener(
     "input",
     () => {
+      stop();
       updateEdition();
       clearTimeout(timer);
-      timer = window.setTimeout(show, IMAGERY_DEBOUNCE_MS);
+      timer = window.setTimeout(
+        () => change(slider.valueAsNumber),
+        IMAGERY_DEBOUNCE_MS,
+      );
     },
     { signal },
   );
-  slider.addEventListener("change", show, { signal });
-  signal.addEventListener("abort", () => clearTimeout(timer), { once: true });
-  activate(initial?.mode ?? mode, initial?.year ?? null);
+  slider.addEventListener("change", () => change(slider.valueAsNumber), {
+    signal,
+  });
+  play.addEventListener(
+    "click",
+    () => {
+      if (playback !== undefined) {
+        stop();
+        return;
+      }
+
+      if (selection().year === null) {
+        change(0);
+      }
+
+      play.title = "Pause timeline";
+      play.setAttribute("aria-label", play.title);
+      play.querySelector("path")!.setAttribute("d", "M8 5v14m8-14v14");
+      playback = window.setInterval(() => {
+        change(slider.valueAsNumber + 1);
+
+        if (selection().year === null) {
+          stop();
+        }
+      }, 2200);
+    },
+    { signal },
+  );
+  today.addEventListener(
+    "click",
+    () => {
+      stop();
+      change(closestEdition(mode, selection().year === null ? historic : null));
+    },
+    { signal },
+  );
+  compare.addEventListener(
+    "click",
+    () => {
+      stop();
+      comparing = !comparing;
+
+      if (comparing && selection().year === null) {
+        change(closestEdition(mode, historic));
+      } else {
+        syncComparison();
+      }
+    },
+    { signal },
+  );
+  map.on("move zoom resize", split);
+  divider.addEventListener("input", split, { signal });
+
+  function release() {
+    if (preview) {
+      preview = false;
+      show();
+    }
+  }
+
+  window.addEventListener(
+    "keyup",
+    (event) => {
+      if (event.key.toLowerCase() === "t") {
+        release();
+      }
+    },
+    { signal },
+  );
+  window.addEventListener("blur", release, { signal });
+  document.addEventListener(
+    "visibilitychange",
+    () => {
+      if (document.hidden) {
+        stop();
+        release();
+      }
+    },
+    { signal },
+  );
+  signal.addEventListener(
+    "abort",
+    () => {
+      clearTimeout(timer);
+      stop();
+      map.off("move zoom resize", split);
+      comparison.hidden = true;
+    },
+    { once: true },
+  );
+  activate(start?.mode ?? mode, start?.year ?? null, false);
+  today.addEventListener(
+    "preview",
+    () => {
+      if (!preview && selection().year !== null) {
+        stop();
+        preview = true;
+        show();
+        edition.textContent = "Today";
+      }
+    },
+    { signal },
+  );
   return selection;
 }

@@ -665,6 +665,37 @@ test("About_Should_ReturnFocus_If_EscapePressed", async ({ page }) => {
   await expect(page.locator("#aboutBtn")).toBeFocused();
 });
 
+test("Timeline_Should_CompareAndRestoreEdition_If_TodayToggled", async ({
+  page,
+}) => {
+  await open(page);
+  await page.locator(".year-tick-label").filter({ hasText: "1945" }).click();
+  await page.locator("#compareBtn").click();
+  await page.locator("#divide").fill("65");
+  await expect(page.locator(".leaflet-tile-pane > .leaflet-layer")).toHaveCount(
+    2,
+  );
+  await expect(page.locator("#comparison")).toHaveCSS("--split", "65%");
+  await page.locator("#todayBtn").click();
+  await expect(page.locator("#edition")).toHaveText("Today");
+  await expect(page.locator("#comparison")).toBeHidden();
+  await page.locator("#todayBtn").click();
+  await page.reload();
+  await expect(page.locator("#edition")).toHaveText("1945");
+});
+
+test("Timeline_Should_AdvanceUntilPaused", async ({ page }) => {
+  await open(page);
+  await page.locator("#playYears").click();
+  await expect(page.locator("#edition")).toHaveText("1850");
+  await expect(page.locator("#edition")).toHaveText("1881");
+  await page.locator("#playYears").click();
+  await expect(page.locator("#playYears")).toHaveAttribute(
+    "aria-label",
+    "Play timeline",
+  );
+});
+
 test("Layers_Should_DisplaySelectedEdition_If_YearChanges", async ({
   page,
 }) => {

@@ -118,7 +118,7 @@ try {
       await page.waitForFunction(
         () =>
           document.querySelector(".leaflet-map-pane") &&
-          document.querySelector("#yearRangeLabels span"),
+          document.querySelector("#yearRangeLabels button"),
       );
       record(`${kind}Controls`, await page.evaluate(() => performance.now()));
       await page.waitForFunction(
