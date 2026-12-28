@@ -4,7 +4,7 @@ Every write goes through save_json, which:
 1. sorts the document (records by natural id, lists by title/name,
    GeoJSON features by properties.id or street+housenumber, object keys
    alphabetically) for canonical output
-2. pipes it through the Prettier binary from node_modules for the exact
+2. except at intermediate checkpoints, uses Prettier from node_modules for the exact
    `npm run format` style (2-space indent, short arrays collapsed)
 
 Writes are atomic: the document is staged as <name>.tmp next to the target
@@ -52,11 +52,11 @@ def load_json(path: Path, schema: type[object] | None = None) -> object:
         return json.load(f)
 
 
-def save_json(path: Path, data: object) -> None:
+def save_json(path: Path, data: object, *, checkpoint: bool = False) -> None:
     path = Path(path)
     text = json.dumps(sort_value(data), ensure_ascii=False, indent=2) + "\n"
 
-    if PRETTIER_BIN.exists() and shutil.which("node"):
+    if not checkpoint and PRETTIER_BIN.exists() and shutil.which("node"):
         try:
             result = subprocess.run(
                 [
@@ -73,8 +73,16 @@ def save_json(path: Path, data: object) -> None:
         except subprocess.CalledProcessError, OSError:
             pass
 
+    content = text.encode("utf-8")
+    if (
+        path.is_file()
+        and path.stat().st_size == len(content)
+        and path.read_bytes() == content
+    ):
+        return
+
     tmp = path.with_name(path.name + ".tmp")
-    tmp.write_text(text, encoding="utf-8")
+    tmp.write_bytes(content)
     os.replace(tmp, path)
 
 

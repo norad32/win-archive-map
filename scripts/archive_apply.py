@@ -117,8 +117,11 @@ def run_apply_pipeline(args: Options) -> None:
         )
         return
 
-    save_json(ARCHIVE_PATH, archive)
-    save_json(ADDRESSES_PATH, addresses)
+    if merged:
+        save_json(ARCHIVE_PATH, archive)
+
+    if new_houses:
+        save_json(ADDRESSES_PATH, addresses)
 
     remaining = sum(
         1

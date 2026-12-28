@@ -139,6 +139,8 @@ def scrape_batch(args: Options) -> int:
     )
     ok_count = 0
     blacklist_count = 0
+    saved_records = 0
+    saved_exclusions = 0
 
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=not args.no_headless)
@@ -162,16 +164,19 @@ def scrape_batch(args: Options) -> int:
                     f"  OK: id={archive_id} {record['signature'] or '-'} {record['title'] or ''}"
                 )
 
-            if index % SAVE_EVERY == 0:
-                if not args.dry_run:
-                    save_json(MASTER_PATH, master)
-                    save_blacklist(blacklist)
+            final = index == len(targets)
+            if args.dry_run or (not final and index % SAVE_EVERY):
+                continue
+
+            if ok_count and (final or ok_count != saved_records):
+                save_json(MASTER_PATH, master, checkpoint=not final)
+                saved_records = ok_count
+
+            if blacklist_count and (final or blacklist_count != saved_exclusions):
+                save_blacklist(blacklist, checkpoint=not final)
+                saved_exclusions = blacklist_count
 
         browser.close()
-
-    if not args.dry_run:
-        save_json(MASTER_PATH, master)
-        save_blacklist(blacklist)
 
     print(
         f"Done. scraped={ok_count} blacklisted={blacklist_count} "

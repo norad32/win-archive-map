@@ -40,8 +40,8 @@ def load_blacklist() -> set[int]:
     return {int(x) for x in load_json(BLACKLIST_PATH, list[int | str])}
 
 
-def save_blacklist(blacklist: set[int]) -> None:
-    save_json(BLACKLIST_PATH, sorted(blacklist))
+def save_blacklist(blacklist: set[int], *, checkpoint: bool = False) -> None:
+    save_json(BLACKLIST_PATH, sorted(blacklist), checkpoint=checkpoint)
 
 
 def run_script(name: str, extra_args: list[str] | None = None) -> None:

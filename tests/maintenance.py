@@ -34,7 +34,7 @@ class Maintenance(unittest.TestCase):
         self.root = Path(self.enterContext(TemporaryDirectory()))
         self.enterContext(redirect_stdout(io.StringIO()))
         self.enterContext(patch.object(jsonio, "PRETTIER_BIN", self.root / "absent"))
-        for module in (archive, archive_apply, areas):
+        for module in (archive, archive_apply, archive_scrape, areas):
             for name, value in vars(module).items():
                 if name.endswith("_PATH") and isinstance(value, Path):
                     self.enterContext(
@@ -76,6 +76,58 @@ class Maintenance(unittest.TestCase):
 
     def records(self) -> list[Record]:
         return jsonio.load_json(archive.ARCHIVE_PATH, list[Record])
+
+    def scrape(self, count: int, fields: Mock) -> None:
+        args = Options(
+            ids=list(range(2, count + 2)),
+            no_headless=False,
+            dry_run=False,
+            page_delay=0,
+        )
+        with (
+            patch("playwright.sync_api.sync_playwright"),
+            patch.object(archive_scrape, "fetch_fields", fields),
+        ):
+            archive_scrape.scrape_batch(args)
+
+    def scrape_batch_Should_FormatOnlyOnce_If_BatchEndsOnCheckpoint(self) -> None:
+        with patch.object(archive_scrape, "save_json", wraps=jsonio.save_json) as save:
+            self.scrape(100, Mock(return_value={"Signatur": "ABC"}))
+        self.assertEqual(
+            [call.kwargs["checkpoint"] for call in save.call_args_list],
+            [True, True, True, False],
+        )
+
+    def scrape_batch_Should_KeepCheckpoint_If_Interrupted(self) -> None:
+        with self.assertRaises(KeyboardInterrupt):
+            self.scrape(
+                26, Mock(side_effect=[{"Signatur": "ABC"}] * 25 + [KeyboardInterrupt])
+            )
+        self.assertEqual(len(jsonio.load_json(archive.MASTER_PATH, list[Record])), 26)
+
+    def scrape_batch_Should_LeaveMasterAlone_If_AllExcluded(self) -> None:
+        with patch.object(archive_scrape, "save_json") as save:
+            self.scrape(30, Mock(return_value=None))
+        save.assert_not_called()
+
+    def save_json_Should_BypassFormatter_If_Checkpoint(self) -> None:
+        with (
+            patch.object(jsonio, "PRETTIER_BIN", archive.MASTER_PATH),
+            patch("subprocess.run") as formatter,
+        ):
+            jsonio.save_json(archive.ARCHIVE_PATH, [1], checkpoint=True)
+        formatter.assert_not_called()
+
+    def save_json_Should_SkipReplacement_If_Identical(self) -> None:
+        with patch("os.replace") as replace:
+            jsonio.save_json(archive.ARCHIVE_PATH, [])
+        replace.assert_not_called()
+
+    def run_apply_pipeline_Should_SkipSaving_If_NothingMerged(self) -> None:
+        archive_apply.run_apply_pipeline(self.args)
+        with patch.object(archive_apply, "save_json") as save:
+            archive_apply.run_apply_pipeline(self.args)
+        save.assert_not_called()
 
     def run_apply_pipeline_Should_SkipExistingPairs_If_Resumed(self) -> None:
         archive_apply.run_apply_pipeline(self.args)
