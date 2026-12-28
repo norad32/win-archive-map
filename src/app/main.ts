@@ -183,11 +183,18 @@ export function mount() {
   refs.clearFiltersBtnEl.addEventListener(
     "click",
     () => {
+      const districtChanged = district.value !== "";
+
       for (const field of [...fields, refs.streetInputEl, district, area]) {
         field.value = "";
       }
 
-      areas();
+      if (districtChanged) {
+        areas();
+      } else {
+        options();
+      }
+
       apply();
     },
     { signal },

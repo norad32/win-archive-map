@@ -336,6 +336,20 @@ test("Copy_Should_RespectClipboardDenial", async ({ page }) => {
   await expect(page.locator(".coord-popup-copy")).toHaveText("Copy failed");
 });
 
+test("Clear_Should_KeepNeighbourhoodOptions_If_DistrictUnchanged", async ({
+  page,
+}) => {
+  await open(page);
+  await page.locator("#neighbourhoodSelect").selectOption("Altstadt");
+  const retained = await page.evaluate(() => {
+    const option = document.querySelector("#neighbourhoodSelect")
+      .selectedOptions[0];
+    document.querySelector("#clearFiltersBtn").click();
+    return option.isConnected;
+  });
+  expect(retained).toBe(true);
+});
+
 test("Search_Should_RestoreMarkers_If_Cleared", async ({ page }) => {
   await open(page);
   const stats = await page.locator("#stats").textContent();
