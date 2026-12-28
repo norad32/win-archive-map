@@ -23,59 +23,49 @@ export function bindSidebar(
   const detailsBtn = getRequiredElement("detailsBtn");
   const count = getRequiredElement("entryCount");
   const map = getRequiredElement("mapArea");
-  const toggleLabel = sidebarToggleEl.querySelector("span");
-  const toggleIcon = sidebarToggleEl.querySelector("use");
+  const viewSwitch = filtersBtn.parentElement;
 
-  const sidebar = (open: boolean) => {
-    sidebarEl.classList.toggle("open", open);
-    sidebarToggleEl.setAttribute("aria-expanded", String(open));
-    map.inert = open;
-    toggleIcon?.setAttribute("href", open ? "#cross" : "#filtersIcon");
-
-    if (toggleLabel) {
-      toggleLabel.textContent = open ? "Close" : "Filters";
-    }
+  const view = (panel: "filters" | "details" | null) => {
+    filters.hidden = panel !== "filters";
+    detailsEl.hidden = panel !== "details";
+    filtersBtn.setAttribute("aria-pressed", String(!filters.hidden));
+    detailsBtn.setAttribute("aria-pressed", String(!detailsEl.hidden));
+    sidebarEl.hidden = !panel;
+    sidebarToggleEl.hidden = !mobile.matches || !panel;
+    map.inert = !sidebarToggleEl.hidden;
   };
-
-  function view(details: boolean) {
-    filters.hidden = details;
-    detailsEl.hidden = !details;
-    filtersBtn.setAttribute("aria-pressed", String(!details));
-    detailsBtn.setAttribute("aria-pressed", String(details));
-  }
 
   function close() {
     if (mobile.matches) {
-      sidebar(false);
-      sidebarToggleEl?.focus();
+      const button = detailsEl.hidden ? filtersBtn : detailsBtn;
+      view(null);
+      button.focus({ preventScroll: true });
     }
   }
 
-  sidebar(false);
-  view(false);
-  mobile.addEventListener("change", () => sidebar(false), { signal });
-  filtersBtn.addEventListener("click", () => view(false), { signal });
-  detailsBtn.addEventListener("click", () => view(true), { signal });
-  clearFiltersBtnEl?.addEventListener("click", () => view(false), { signal });
+  function resetLayout() {
+    view(mobile.matches ? null : detailsEl.hidden ? "filters" : "details");
+  }
+
+  resetLayout();
+  mobile.addEventListener("change", resetLayout, { signal });
+  filtersBtn.addEventListener("click", () => view("filters"), { signal });
+  detailsBtn.addEventListener("click", () => view("details"), { signal });
+  clearFiltersBtnEl?.addEventListener("click", () => view("filters"), {
+    signal,
+  });
   fitResultsBtnEl?.addEventListener("click", close, { signal });
+  sidebarToggleEl.addEventListener("click", close, { signal });
 
-  sidebarToggleEl.addEventListener(
-    "click",
-    () => {
-      const open = !sidebarEl.classList.contains("open");
-
-      if (open) {
-        view(false);
-      }
-
-      sidebar(open);
-    },
-    { signal },
-  );
   document.addEventListener(
     "keydown",
     (event) => {
-      if (event.key === "Escape" && sidebarEl.classList.contains("open")) {
+      if (
+        event.key === "Escape" &&
+        !sidebarToggleEl.hidden &&
+        !event.defaultPrevented &&
+        !(event.target instanceof HTMLOptionElement)
+      ) {
         close();
       }
     },
@@ -85,12 +75,12 @@ export function bindSidebar(
     "click",
     ({ target }) => {
       if (
-        sidebarEl.classList.contains("open") &&
+        !sidebarToggleEl.hidden &&
         target instanceof Element &&
         !sidebarEl.contains(target) &&
-        !sidebarToggleEl.contains(target)
+        !viewSwitch?.contains(target)
       ) {
-        sidebar(false);
+        view(null);
       }
     },
     { capture: true, signal },
@@ -98,13 +88,9 @@ export function bindSidebar(
 
   return function openDetails(entries?: number) {
     count.textContent = entries ? String(entries) : "";
-    view(true);
+    view("details");
     detailsEl.scrollTop = 0;
     sidebarEl.scrollTop = 0;
-
-    if (mobile.matches) {
-      sidebar(true);
-    }
 
     detailsBtn.focus({ preventScroll: true });
   };

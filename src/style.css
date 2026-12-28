@@ -1,5 +1,6 @@
 :root {
   color-scheme: light dark;
+  accent-color: var(--brand);
   --brand: #ff1900;
   --accent: light-dark(#d81400, #ff7463);
   --surface: light-dark(#fff, #202020);
@@ -20,6 +21,11 @@
     sans-serif;
   color: var(--text);
   background: var(--surface);
+}
+
+::selection {
+  color: white;
+  background: var(--brand);
 }
 
 *,
@@ -129,13 +135,14 @@ button:disabled {
 #app {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(355px, 28vw, 400px);
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr);
   height: 100vh;
   height: 100dvh;
   overflow: clip;
 }
 
 .brand,
+.view-switch,
 #sidebar {
   grid-column: -2 / -1;
   z-index: 1;
@@ -146,7 +153,7 @@ button:disabled {
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 9px;
   padding: 24px var(--gutter) 18px;
 }
 
@@ -165,14 +172,28 @@ button:disabled {
 }
 
 h1 {
-  font-size: 21px;
+  font-size: clamp(19px, 1.5vw, 21px);
   letter-spacing: -0.045em;
   line-height: 1.25;
   color: var(--text);
   margin-bottom: 2px;
 }
 
-#aboutBtn,
+#aboutBtn {
+  flex: none;
+  gap: 6px;
+  padding: 0 10px;
+  font-size: 13px;
+  min-height: 38px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--brand) 7%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--brand) 24%, var(--surface));
+}
+
+#aboutBtn:hover {
+  border-color: var(--accent);
+}
+
 #aboutModalClose {
   padding: 0;
   width: var(--control);
@@ -180,14 +201,9 @@ h1 {
   color: var(--muted);
 }
 
-#aboutBtn .icon,
 #aboutModalClose .icon {
   width: 22px;
   height: 22px;
-}
-
-#sidebarToggle {
-  display: none;
 }
 
 #sidebar {
@@ -294,6 +310,55 @@ h1 {
   transition:
     border-color 150ms,
     box-shadow 150ms;
+}
+
+@supports (appearance: base-select) {
+  #filters select,
+  #filters select::picker(select) {
+    appearance: base-select;
+  }
+
+  #filters select {
+    align-items: center;
+  }
+
+  #filters select::picker-icon {
+    display: none;
+  }
+
+  #filters select::picker(select) {
+    padding: 5px;
+    margin-block: 4px;
+    max-height: min(42dvh, 360px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--field);
+    color: var(--text);
+    box-shadow: var(--shadow);
+    overscroll-behavior: contain;
+  }
+
+  #filters option {
+    padding: 10px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  #filters option::checkmark {
+    order: 1;
+    margin-left: auto;
+  }
+}
+
+#filters option:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--brand) 9%, var(--field));
+  color: var(--accent);
+  outline: 0;
+}
+
+#filters option:checked {
+  background: var(--brand);
+  color: white;
 }
 
 #filters .field :is(input, select) {
@@ -485,7 +550,7 @@ input::-webkit-outer-spin-button {
 #mapArea {
   position: relative;
   isolation: isolate;
-  grid-area: 1 / 1 / 3 / 2;
+  grid-area: 1 / 1 / -1 / 2;
   min-width: 0;
   --inset: 22px;
   container-type: inline-size;
@@ -607,7 +672,14 @@ input::-webkit-outer-spin-button {
 }
 
 #edition {
-  color: var(--accent);
+  color: white;
+  background: var(--brand);
+  border-radius: 8px;
+  padding: 5px 12px;
+  min-width: 72px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
   margin-right: auto;
 }
 
@@ -800,28 +872,35 @@ input::-webkit-outer-spin-button {
     width: 34px;
   }
 
+  .view-switch {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+    padding-inline: 10px;
+  }
+
+  .view-switch button {
+    min-height: 44px;
+    color: var(--text);
+    font-size: 14px;
+    gap: 6px;
+  }
+
   #sidebarToggle {
-    display: inline-flex;
-    font-size: 13px;
-    padding-inline: 12px;
+    padding-inline: 10px;
+    color: var(--muted);
   }
 
   #sidebar {
-    grid-area: 2 / 1;
+    grid-area: 3 / 1 / -1 / -1;
     justify-self: end;
     width: min(100%, 400px);
   }
 
-  #sidebar:not(.open) {
-    display: none;
-  }
-
   #mapArea {
-    grid-area: 2 / 1;
+    grid-area: 3 / 1 / -1 / -1;
     --inset: 14px;
   }
 
-  #sidebar.open + #mapArea::after {
+  #sidebar:not([hidden]) + #mapArea::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -830,6 +909,45 @@ input::-webkit-outer-spin-button {
 
   #filters :is(input, select) {
     font-size: 16px;
+  }
+}
+
+@media (560px <= width <= 932px) {
+  #app {
+    grid-template-columns: minmax(0, 1fr) min(50%, 400px);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .brand {
+    grid-column: 1;
+  }
+
+  #sidebarToggle span {
+    display: none;
+  }
+
+  .view-switch {
+    grid-column: 2;
+  }
+
+  #sidebar,
+  #mapArea {
+    grid-row: 2;
+  }
+}
+
+@media (560px <= width < 640px) {
+  .brand {
+    gap: 5px;
+    padding-inline: 8px;
+  }
+
+  h1 {
+    font-size: 16px;
+  }
+
+  .view-switch [aria-pressed] .icon {
+    display: none;
   }
 }
 
@@ -880,10 +998,7 @@ input::-webkit-outer-spin-button {
     font-size: 16px;
   }
 
-  #sidebarToggle {
-    padding-inline: 8px;
-  }
-
+  #sidebarToggle span,
   .mode-btn .icon,
   .actions .icon,
   .modal-logo {
@@ -893,9 +1008,7 @@ input::-webkit-outer-spin-button {
 
 @media (width < 320px) {
   .wordmark span,
-  .edition > .icon,
-  #sidebarToggle .icon,
-  .view-switch .icon {
+  .view-switch [aria-pressed] .icon {
     display: none;
   }
 
@@ -910,10 +1023,6 @@ input::-webkit-outer-spin-button {
   #layerSelectorPanel {
     padding-inline: 12px;
     bottom: 36px;
-  }
-
-  .edition {
-    font-size: 12px;
   }
 
   #yearRangeLabels {
@@ -962,14 +1071,6 @@ input::-webkit-outer-spin-button {
 
   #sidebar:has(#filters:not([hidden])) {
     overflow-y: auto;
-    scroll-padding-top: 50px;
-
-    .view-switch {
-      position: sticky;
-      top: 0;
-      z-index: 1;
-      background: var(--surface);
-    }
 
     #filters {
       flex: none;
@@ -1008,17 +1109,14 @@ input::-webkit-outer-spin-button {
     flex: none;
   }
 
-  .edition > .icon,
-  .edition label {
-    display: none;
-  }
-
   .year-slider {
     min-width: 0;
   }
 
   #edition {
-    min-width: 40px;
+    min-width: 58px;
+    font-size: 14px;
+    padding-inline: 6px;
   }
 }
 

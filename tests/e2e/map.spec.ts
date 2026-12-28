@@ -502,19 +502,39 @@ test("Sidebar_Should_PreserveFilters_If_MobileUserViewsDetails", async ({
     }),
   );
   await open(page);
-  const toggle = page.locator("#sidebarToggle");
-  await toggle.click();
+  const filters = page.locator("#filtersBtn");
+  await filters.click();
   await page.locator("#titleSearch").fill("Museum");
   await page.locator("#fitResultsBtn").click();
   await expect(page.locator("#sidebar")).toBeHidden();
   await page.locator(".pin-marker").first().click();
   await expect(page.locator(".entry-block h3")).toBeInViewport();
   await expect(page.locator("#entryCount")).toHaveText("1");
-  await page.locator("#filtersBtn").click();
+  await filters.click();
   await expect(page.locator("#titleSearch")).toHaveValue("Museum");
   await page.keyboard.press("Escape");
-  await expect(toggle).toBeFocused();
+  await expect(filters).toBeFocused();
   await expect(page.locator("#mapArea")).not.toHaveAttribute("inert");
+});
+
+test("Sidebar_Should_OfferBothViews_If_MobilePanelIsClosed", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page);
+  const filters = page.locator("#filtersBtn");
+  const details = page.locator("#detailsBtn");
+  const close = page.getByRole("button", { name: "Close panel" });
+  await expect(close).toBeHidden();
+  await details.click();
+  await expect(page.locator("#details")).toBeVisible();
+  await expect(close).toBeVisible();
+  await filters.click();
+  await expect(page.locator("#filters")).toBeVisible();
+  await close.click();
+  await expect(close).toBeHidden();
+  await expect(filters).toBeVisible();
+  await expect(details).toBeVisible();
 });
 
 test("Layout_Should_KeepControlsInsideMap_If_ViewportChanges", async ({
@@ -580,12 +600,15 @@ test("Sidebar_Should_FollowResponsiveBreakpoints", async ({
 
   for (const width of [1440, 933, 932, 390, 381, 380]) {
     await page.setViewportSize({ width, height: 844 });
-    await expect(page.locator("#sidebarToggle")).toBeVisible({
-      visible: width <= 932,
-    });
+    await expect(page.locator("#filtersBtn")).toBeVisible();
+    await expect(page.locator("#detailsBtn")).toBeVisible();
+    await expect(page.locator("#sidebarToggle")).toBeHidden();
 
     if (width <= 932) {
-      await page.locator("#sidebarToggle").click();
+      await page.locator("#filtersBtn").click();
+      await expect(
+        page.getByRole("button", { name: "Close panel" }),
+      ).toBeVisible();
     }
 
     await expect(page.locator("#sidebar")).toBeInViewport();
