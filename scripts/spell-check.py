@@ -83,7 +83,8 @@ def build_known_words() -> set[str]:
     addresses = load_json(ADDRESSES_PATH, Addresses)
     seen: set[str] = set()
     for feature in addresses.get("features", []):
-        street = feature["properties"].get("street") or ""
+        properties = feature.get("properties")
+        street = (properties.get("street") if properties else None) or ""
         if street in seen:
             continue
         seen.add(street)

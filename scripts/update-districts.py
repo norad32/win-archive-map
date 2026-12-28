@@ -29,18 +29,29 @@ Usage:
     venv/bin/python scripts/update-districts.py [--dry-run] [--output PATH]
 """
 
-from __future__ import annotations
-
 import argparse
 import sys
 from collections import Counter, defaultdict
+from collections.abc import Sequence
+from functools import lru_cache
 from pathlib import Path
-
-from shapely.geometry import Point, shape
-from shapely.strtree import STRtree
+from typing import Protocol
 
 from housenumbers import housenumber_sort_key
 from jsonio import load_json, save_json
+from records import (
+    Addresses,
+    Area,
+    Boundary,
+    Collection,
+    Feature,
+    Locations,
+    Record,
+)
+from shapely import prepare
+from shapely.geometry import Point, shape
+from shapely.geometry.base import BaseGeometry
+from shapely.strtree import STRtree
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "src" / "data"
 
@@ -55,15 +66,22 @@ OTHER_DISTRICT = "Other"
 LEGACY_DISTRICT_PREFIX = "Altstadt/"
 
 
-def build_index(features: list[dict], name_property: str) -> tuple[STRtree, list[str]]:
+class Polygons(Protocol):
+    def __getitem__(self, index: int, /) -> BaseGeometry: ...
+
+
+def build_index(
+    features: list[Boundary], name_property: str
+) -> tuple[STRtree, list[str]]:
     """Build a spatial index over the feature polygons."""
     polygons = [shape(feature["geometry"]) for feature in features]
+    prepare(polygons)
     names = [feature["properties"][name_property] for feature in features]
     return STRtree(polygons), names
 
 
 def point_in_polygon(
-    tree: STRtree, polygons: list, names: list[str], lon: float, lat: float
+    tree: STRtree, polygons: Polygons, names: list[str], lon: float, lat: float
 ) -> str | None:
     """Return the name of the polygon containing the point, or None."""
     point = Point(lon, lat)
@@ -88,44 +106,51 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    addresses = load_json(ADDRESSES_PATH)
-    locations = load_json(LOCATIONS_PATH)
-    entries = load_json(ARCHIVE_PATH)
-    districts = load_json(DISTRICTS_PATH)["features"]
-    neighbourhoods = load_json(NEIGHBOURHOODS_PATH)["features"]
+    addresses = load_json(ADDRESSES_PATH, Addresses)
+    locations = load_json(LOCATIONS_PATH, Locations)
+    entries = load_json(ARCHIVE_PATH, list[Record])
+    districts = load_json(DISTRICTS_PATH, Collection[Boundary])["features"]
+    neighbourhoods = load_json(NEIGHBOURHOODS_PATH, Collection[Boundary])["features"]
 
-    address_by_id = {}
-    for feature in addresses.get("features", []):
-        props = feature.get("properties", {})
-        coords = feature.get("geometry", {}).get("coordinates")
-        if props.get("id"):
-            address_by_id[props["id"]] = {
-                "coordinates": coords,
-                "housenumber": props.get("housenumber"),
-            }
+    address_by_id: dict[str, tuple[list[float] | None, str | None]] = {}
+    for address_feature in addresses.get("features", []):
+        address_props = address_feature.get("properties")
+        if address_props and address_props.get("id"):
+            geometry = address_feature.get("geometry")
+            address_by_id[address_props["id"]] = (
+                geometry.get("coordinates") if geometry else None,
+                address_props.get("housenumber"),
+            )
 
     district_tree, district_names = build_index(districts, "district")
     neighbourhood_tree, neighbourhood_names = build_index(
         neighbourhoods, "neighbourhood"
     )
 
+    @lru_cache(maxsize=16384)
+    def areas(lon: float, lat: float) -> tuple[str | None, str | None]:
+        return (
+            point_in_polygon(
+                district_tree, district_tree.geometries, district_names, lon, lat
+            ),
+            point_in_polygon(
+                neighbourhood_tree,
+                neighbourhood_tree.geometries,
+                neighbourhood_names,
+                lon,
+                lat,
+            ),
+        )
+
     locations_changed = 0
     for feature in locations.get("features", []):
-        props = feature.get("properties", {})
-        coords = feature.get("geometry", {}).get("coordinates")
-        if not props.get("id") or not coords:
+        props = feature.get("properties")
+        geometry = feature.get("geometry")
+        coords = geometry.get("coordinates") if geometry else None
+        if not props or not props.get("id") or not coords:
             continue
         lon, lat = coords[:2]
-        district = point_in_polygon(
-            district_tree, district_tree.geometries, district_names, lon, lat
-        )
-        neighbourhood = point_in_polygon(
-            neighbourhood_tree,
-            neighbourhood_tree.geometries,
-            neighbourhood_names,
-            lon,
-            lat,
-        )
+        district, neighbourhood = areas(lon, lat)
         district = district or OTHER_DISTRICT
         if props.get("district") != district:
             props["district"] = district
@@ -133,10 +158,7 @@ def main() -> int:
         if props.get("neighbourhood") != neighbourhood:
             props["neighbourhood"] = neighbourhood
             locations_changed += 1
-        address_by_id[props["id"]] = {
-            "coordinates": coords,
-            "housenumber": props.get("housenumber"),
-        }
+        address_by_id[props["id"]] = (coords, props.get("housenumber"))
 
     district_changes: Counter[str] = Counter()
     neighbourhood_changes: Counter[str] = Counter()
@@ -153,41 +175,17 @@ def main() -> int:
             continue
 
         loc_ids = loc if isinstance(loc, list) else [loc]
-        address_results = []
+        resolved = 0
+        partitions: dict[tuple[str, str | None], list[tuple[str, str | None]]] = (
+            defaultdict(list)
+        )
         for loc_id in loc_ids:
-            address = address_by_id.get(loc_id)
-            coords = address.get("coordinates") if address else None
+            coords, housenumber = address_by_id.get(loc_id, (None, None))
             if not coords:
                 continue
             lon, lat = coords[:2]
-            address_results.append(
-                (
-                    loc_id,
-                    address.get("housenumber"),
-                    point_in_polygon(
-                        district_tree,
-                        district_tree.geometries,
-                        district_names,
-                        lon,
-                        lat,
-                    ),
-                    point_in_polygon(
-                        neighbourhood_tree,
-                        neighbourhood_tree.geometries,
-                        neighbourhood_names,
-                        lon,
-                        lat,
-                    ),
-                )
-            )
-        if not address_results:
-            unlocated += 1
-            continue
-        if len(address_results) < len(loc_ids):
-            partial += 1
-
-        partitions = defaultdict(list)
-        for loc_id, housenumber, district_value, neighbourhood_value in address_results:
+            resolved += 1
+            district_value, neighbourhood_value = areas(lon, lat)
             if district_value is None:
                 unmatched += 1
                 district_value = OTHER_DISTRICT
@@ -195,8 +193,17 @@ def main() -> int:
                 (loc_id, housenumber)
             )
 
+        if not resolved:
+            unlocated += 1
+            continue
+        if resolved < len(loc_ids):
+            partial += 1
+
         if len(partitions) > 1:
             mixed += 1
+            ordered = sorted(
+                partitions.items(), key=lambda item: (item[0][0], item[0][1] or "")
+            )
             entry["locationParts"] = [
                 {
                     "district": district,
@@ -207,9 +214,7 @@ def main() -> int:
                     ),
                     "loc": [loc_id for loc_id, _ in part_addresses],
                 }
-                for (district, neighbourhood), part_addresses in sorted(
-                    partitions.items(), key=lambda item: (item[0][0], item[0][1] or "")
-                )
+                for (district, neighbourhood), part_addresses in ordered
             ]
             entry["district"] = None
             entry["neighbourhood"] = None
@@ -218,9 +223,7 @@ def main() -> int:
                 f"street={entry.get('street')} housenumber={entry.get('housenumber')} "
                 f"into {len(partitions)} district/neighbourhood parts"
             )
-            for (district, neighbourhood), part_addresses in sorted(
-                partitions.items(), key=lambda item: (item[0][0], item[0][1] or "")
-            ):
+            for (district, neighbourhood), part_addresses in ordered:
                 print(
                     f"    district={district} neighbourhood={neighbourhood or 'null'} "
                     f"addresses={len(part_addresses)}"
@@ -278,13 +281,16 @@ def main() -> int:
 def build_streets_json(entries_path: Path) -> None:
     """Derive streets.json: streets per district and per neighbourhood.
 
-    A street can belong to several districts and neighbourhoods; it is
-    listed under every one it occurs in. Legacy compound districts
-    ("Altstadt/Veltheim") are excluded; "Other" is a valid district.
+    A street is listed under every district and neighbourhood it occurs in.
+    Exclude legacy compound districts and keep "Other".
     """
-    entries = load_json(entries_path)
-    locations = load_json(LOCATIONS_PATH).get("features", [])
-    entries.extend(feature.get("properties", {}) for feature in locations)
+    entries = load_json(entries_path, list[Record])
+    locations = load_json(LOCATIONS_PATH, Collection[Feature[Record]])
+    entries.extend(
+        props
+        for feature in locations.get("features", [])
+        if (props := feature.get("properties"))
+    )
 
     by_district: dict[str, set[str]] = defaultdict(set)
     by_neighbourhood: dict[str, set[str]] = defaultdict(set)
@@ -293,7 +299,7 @@ def build_streets_json(entries_path: Path) -> None:
         street = (entry.get("street") or "").strip()
         if not street:
             continue
-        parts = entry.get("locationParts") or [entry]
+        parts: Sequence[Area] = entry.get("locationParts") or [entry]
         for part in parts:
             district = (part.get("district") or "").strip()
             if district and not district.startswith(LEGACY_DISTRICT_PREFIX):

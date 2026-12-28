@@ -47,7 +47,10 @@ class Address(TypedDict):
     status: str
 
 
-class Place(Record, total=False):
+class Place(Area, total=False):
+    id: Required[str]
+    street: str | None
+    housenumber: str | None
     name: str
     status: str
 

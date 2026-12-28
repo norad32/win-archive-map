@@ -18,17 +18,14 @@ Usage:
         [--hint-limit 400] [--min-hint-occurrences 3]
 """
 
-from __future__ import annotations
-
 import argparse
 import re
 import sys
 from collections import Counter
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent))
-
 from jsonio import load_json
+from records import Addresses, Article, Locations, Record, Terms
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "src" / "data"
@@ -44,13 +41,14 @@ STOPWORDS = set(
 )
 
 MIN_WORD_LEN = 3
+TITLE_WORDS = re.compile(rf"[^\W\d_]{{{MIN_WORD_LEN},}}")
 
 
-def title_words(title: str) -> list[str]:
+def title_words(title: str | None) -> list[str]:
     return [
-        w.lower()
-        for w in re.findall(rf"[^\W\d_]{{{MIN_WORD_LEN},}}", title or "")
-        if w.lower() not in STOPWORDS
+        word
+        for word in map(str.lower, TITLE_WORDS.findall(title or ""))
+        if word not in STOPWORDS
     ]
 
 
@@ -61,14 +59,14 @@ PORTRAIT_RE = re.compile(
 ALBUM_RE = re.compile(r"\bAlbum\b", re.IGNORECASE)
 
 
-def signature_prefix(signature) -> str:
+def signature_prefix(signature: str | None) -> str:
     """Group key: everything before the first digit ('ALBU_1-101-046' -> 'ALBU')."""
     match = re.match(r"^(\D+)", str(signature or "").strip())
     prefix = (match.group(1) if match else "").strip(" _-.")
     return prefix or "numeric"
 
 
-def classify_unplaced(entries: list[dict]) -> str:
+def classify_unplaced(entries: list[Record]) -> str:
     """Heuristic verdict for a group of street-less entries."""
     titles = " | ".join((e.get("title") or "") for e in entries[:20])
     if ALBUM_RE.search(titles):
@@ -78,19 +76,18 @@ def classify_unplaced(entries: list[dict]) -> str:
     return "other"
 
 
-def build_noun_index(archive: list[dict]) -> Counter:
+def build_noun_index(archive: list[Record]) -> Counter[str]:
     """Count how many located entries contain each title noun."""
-    counts: Counter = Counter()
+    counts: Counter[str] = Counter()
     for entry in archive:
         if not entry.get("loc"):
             continue
-        for word in set(title_words(entry.get("title"))):
-            counts[word] += 1
+        counts.update(set(title_words(entry.get("title"))))
     return counts
 
 
-def build_street_index(archive: list[dict]) -> Counter:
-    counts: Counter = Counter()
+def build_street_index(archive: list[Record]) -> Counter[str]:
+    counts: Counter[str] = Counter()
     for entry in archive:
         if not entry.get("loc"):
             continue
@@ -101,9 +98,9 @@ def build_street_index(archive: list[dict]) -> Counter:
 
 
 def hint_entry(
-    entry: dict,
-    noun_counts: Counter,
-    street_counts: Counter,
+    entry: Record,
+    noun_counts: Counter[str],
+    street_counts: Counter[str],
     located_total: int,
 ) -> tuple[int, list[str]]:
     """Score an unlocated entry by how strongly similar located entries exist.
@@ -114,11 +111,10 @@ def hint_entry(
     hints: list[str] = []
     score = 0
 
-    street = (entry.get("street") or "").strip().casefold()
+    display_street = (entry.get("street") or "").strip()
+    street = display_street.casefold()
     if street and street in street_counts:
-        hints.append(
-            f"street: {entry.get('street').strip()} ({street_counts[street]} located)"
-        )
+        hints.append(f"street: {display_street} ({street_counts[street]} located)")
         score += street_counts[street] * 10
 
     # Skip ultra-common nouns ("winterthur", "album", "abbruch"): they carry
@@ -139,6 +135,10 @@ def hint_entry(
     return score, hints
 
 
+def glossary_text(value: Terms) -> str:
+    return ", ".join(value) if isinstance(value, list) else (value or "").strip()
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
@@ -156,15 +156,15 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    archive = load_json(ARCHIVE_PATH)
-    addresses = load_json(ADDRESSES_PATH)
-    locations = load_json(LOCATIONS_PATH)
-    glossary = load_json(GLOSSARY_PATH)
+    archive = load_json(ARCHIVE_PATH, list[Record])
+    addresses = load_json(ADDRESSES_PATH, Addresses)
+    locations = load_json(LOCATIONS_PATH, Locations)
+    glossary = load_json(GLOSSARY_PATH, list[Article])
 
     unlocated = [entry for entry in archive if not entry.get("loc")]
     located_streets = build_street_index(archive)
     located_nouns = build_noun_index(archive)
-    located_total = sum(1 for entry in archive if entry.get("loc"))
+    located_total = len(archive) - len(unlocated)
 
     scored = []
     for entry in unlocated:
@@ -175,7 +175,7 @@ def main() -> int:
     unplaced_no_street = [
         entry for entry in unlocated if not (entry.get("street") or "").strip()
     ]
-    no_street_groups = {}
+    no_street_groups: dict[str, list[Record]] = {}
     for entry in unplaced_no_street:
         prefix = signature_prefix(entry.get("signature"))
         no_street_groups.setdefault(prefix, []).append(entry)
@@ -193,8 +193,8 @@ def main() -> int:
     todo_glossary = [
         entry
         for entry in glossary
-        if not (entry.get("address") or "").strip()
-        and not (entry.get("tags") or "").strip()
+        if not glossary_text(entry.get("address"))
+        and not glossary_text(entry.get("tags"))
     ]
 
     id_counts = Counter(entry.get("id") for entry in archive)
@@ -253,16 +253,16 @@ def main() -> int:
     if todo_pois:
         lines.append("")
         lines.append(f"## POIs todo ({len(todo_pois)})")
-        for props in todo_pois:
-            lines.append(f"- `{props['id']}` {props.get('name', '')}")
+        for place in todo_pois:
+            lines.append(f"- `{place['id']}` {place.get('name', '')}")
 
     if todo_glossary:
         lines.append("")
         lines.append(f"## Glossary without tags/address ({len(todo_glossary)})")
-        for entry in todo_glossary[:300]:
-            street = (entry.get("street") or "").strip()
+        for article in todo_glossary[:300]:
+            street = glossary_text(article.get("street"))
             lines.append(
-                f"- {entry.get('title')}" + (f" — street: {street}" if street else "")
+                f"- {article.get('title')}" + (f" — street: {street}" if street else "")
             )
         if len(todo_glossary) > 300:
             lines.append(f"- ... and {len(todo_glossary) - 300} more")
@@ -300,13 +300,14 @@ def main() -> int:
             "Ids appearing more than once in archive.json; for each duplicate "
             "id+signature pair one record can be dropped."
         )
+        titles: dict[tuple[str | None, str | None], str] = {}
+        for entry in archive:
+            key = entry.get("id"), entry.get("signature")
+            if key in duplicate_pairs:
+                candidate = (entry.get("title") or "").strip()
+                titles[key] = min(candidate, titles.get(key, candidate))
         for (entry_id, signature), count in sorted(duplicate_pairs.items()):
-            titles = {
-                (entry.get("title") or "").strip()
-                for entry in archive
-                if entry.get("id") == entry_id and entry.get("signature") == signature
-            }
-            title = (sorted(titles)[0] or "(no title)")[:100]
+            title = (titles[entry_id, signature] or "(no title)")[:100]
             lines.append(f"- `{entry_id}` sig `{signature}` ×{count} — {title}")
 
     report = "\n".join(lines) + "\n"

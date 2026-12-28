@@ -33,22 +33,42 @@ Usage:
         [--diff-report [PATH]]
 """
 
-from __future__ import annotations
-
 import argparse
 import difflib
 import re
 import subprocess
 import sys
 import time
+from itertools import islice
 from pathlib import Path
+from typing import TYPE_CHECKING, Final, cast
 
 from bs4 import BeautifulSoup
-
-sys.path.insert(0, str(Path(__file__).parent))
-
 from housenumbers import address_id, unroll_housenumber
 from jsonio import load_json, save_json
+from records import Addresses, Record
+
+if TYPE_CHECKING:
+    from playwright.sync_api import Page
+
+
+class Options(argparse.Namespace):
+    ids: list[int] | None
+    max_id: int
+    batch_size: int
+    all: bool
+    apply: bool
+    apply_only: bool
+    dry_run: bool
+    list_pending: bool
+    no_headless: bool
+    page_delay: float
+    skip_districts: bool
+    skip_geocode: bool
+    skip_spellcheck: bool
+    blacklist_groups: bool
+    diff_report: str | None
+
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "src" / "data"
 SCRIPTS_DIR = Path(__file__).resolve().parent
@@ -84,13 +104,15 @@ def parse_detail_page(html: str) -> dict[str, str] | None:
 
     Returns None when the page carries no data table.
     """
-    soup = BeautifulSoup(html, "html.parser")
-
     if "session timeout" in html.lower():
         return None
+    soup = BeautifulSoup(html, "html.parser")
     if soup.find("form", id="prepare_tab_form"):
         return None
+    return _table_fields(soup)
 
+
+def _table_fields(soup: BeautifulSoup) -> dict[str, str] | None:
     fields = {}
     for row in soup.find_all("tr"):
         cells = row.find_all("td")
@@ -102,8 +124,8 @@ def parse_detail_page(html: str) -> dict[str, str] | None:
     return fields or None
 
 
-def fetch_fields(page, archive_id: int) -> dict[str, str] | None:
-    """Fetch one detail page; returns fields or None if no data."""
+def fetch_fields(page: Page, archive_id: int) -> dict[str, str] | None:
+    """Fetch one detail page and return fields or None if no data."""
     url = f"{DETAIL_URL}?id={archive_id}"
     for attempt in range(1, FETCH_ATTEMPTS + 1):
         try:
@@ -114,14 +136,16 @@ def fetch_fields(page, archive_id: int) -> dict[str, str] | None:
             time.sleep(2)
             continue
 
-        if "session timeout" in html.lower() or soup_has_prepare_form(html):
+        soup = (
+            None
+            if "session timeout" in html.lower()
+            else BeautifulSoup(html, "html.parser")
+        )
+        if soup is None or soup.find("form", id="prepare_tab_form"):
             page.goto(START_URL, wait_until="networkidle", timeout=30_000)
             continue
 
-        fields = parse_detail_page(html)
-        if fields is not None:
-            return fields
-        return None
+        return _table_fields(soup)
 
     return None
 
@@ -133,8 +157,8 @@ def soup_has_prepare_form(html: str) -> bool:
     )
 
 
-def build_record(archive_id: int, fields: dict[str, str]) -> dict:
-    def get(key: str) -> str:
+def build_record(archive_id: int, fields: dict[str, str]) -> Record:
+    def get(key: str) -> str | None:
         raw = fields.get(FIELDS[key], "").strip()
         return raw or None
 
@@ -154,29 +178,38 @@ def build_record(archive_id: int, fields: dict[str, str]) -> dict:
 def load_blacklist() -> set[int]:
     if not BLACKLIST_PATH.exists():
         return set()
-    return {int(x) for x in load_json(BLACKLIST_PATH)}
+    return {int(x) for x in load_json(BLACKLIST_PATH, list[int | str])}
 
 
 def save_blacklist(blacklist: set[int]) -> None:
     save_json(BLACKLIST_PATH, sorted(blacklist))
 
 
-def pending_ids(master: list[dict], blacklist: set[int], max_id: int) -> list[int]:
+def pending_ids(master: list[Record], blacklist: set[int], max_id: int) -> list[int]:
     scraped = {int(record["id"]) for record in master}
     return [i for i in range(0, max_id + 1) if i not in scraped and i not in blacklist]
 
 
-def scrape_batch(args) -> int:
+def scrape_batch(args: Options) -> int:
     from playwright.sync_api import sync_playwright
 
-    master = load_json(MASTER_PATH) if MASTER_PATH.exists() else []
+    master = load_json(MASTER_PATH, list[Record]) if MASTER_PATH.exists() else []
     known_ids = {int(record["id"]) for record in master}
     blacklist = load_blacklist()
 
     if args.ids:
         targets = args.ids
     else:
-        targets = pending_ids(master, blacklist, args.max_id)[: args.batch_size]
+        pending = (
+            i
+            for i in range(args.max_id + 1)
+            if i not in known_ids and i not in blacklist
+        )
+        targets = (
+            list(islice(pending, args.batch_size))
+            if args.batch_size >= 0
+            else list(pending)[: args.batch_size]
+        )
     blacklisted = [i for i in targets if i in blacklist]
     targets = [i for i in targets if i not in known_ids and i not in blacklist]
     if blacklisted:
@@ -236,7 +269,7 @@ def scrape_batch(args) -> int:
     return 0
 
 
-def natural_id_key(value) -> list:
+def natural_id_key(value: str | int) -> list[tuple[int, int] | tuple[int, str]]:
     """Sort key for ids that mixes digits and text ('10' < '9a' handled)."""
     return [
         (0, int(part)) if part.isdigit() else (1, part)
@@ -245,7 +278,7 @@ def natural_id_key(value) -> list:
 
 
 def parse_ids_arg(raw: str) -> list[int]:
-    ids = []
+    ids: list[int] = []
     for part in raw.split(","):
         part = part.strip()
         if not part:
@@ -269,17 +302,17 @@ def load_decisions() -> dict[str, str]:
             '"blacklist" (see todo-report.md, section "Unplaced entries '
             'without street") and re-run with --blacklist-groups.'
         )
-    return load_json(DECISIONS_PATH)
+    return load_json(DECISIONS_PATH, dict[str, str])
 
 
-def signature_prefix(signature) -> str:
+def signature_prefix(signature: str | None) -> str:
     """Group key: everything before the first digit."""
     match = re.match(r"^(\D+)", str(signature or "").strip())
     prefix = (match.group(1) if match else "").strip(" _-.")
     return prefix or "numeric"
 
 
-def run_blacklist_groups(args) -> int:
+def run_blacklist_groups(args: Options) -> int:
     """Blacklist street-less unplaced entries per the decisions file.
 
     Only entries with loc == null AND no street are ever touched: entries
@@ -293,14 +326,14 @@ def run_blacklist_groups(args) -> int:
         print("No groups marked 'blacklist' in the decisions file. Nothing to do.")
         return 0
 
-    master = load_json(MASTER_PATH)
-    archive = load_json(ARCHIVE_PATH)
+    master = load_json(MASTER_PATH, list[Record])
+    archive = load_json(ARCHIVE_PATH, list[Record])
     blacklist = load_blacklist()
 
     stats = {}
     removed_ids: set[int] = set()
 
-    def is_target(record: dict) -> bool:
+    def is_target(record: Record) -> bool:
         if record.get("loc"):
             return False
         if (record.get("street") or "").strip():
@@ -312,9 +345,8 @@ def run_blacklist_groups(args) -> int:
         targets = [record for record in records if is_target(record)]
         by_group: dict[str, int] = {}
         for record in targets:
-            by_group[signature_prefix(record.get("signature"))] = (
-                by_group.get(signature_prefix(record.get("signature")), 0) + 1
-            )
+            group = signature_prefix(record.get("signature"))
+            by_group[group] = by_group.get(group, 0) + 1
             removed_ids.add(int(record["id"]))
         stats[source_name] = (len(targets), by_group)
 
@@ -343,7 +375,7 @@ def run_blacklist_groups(args) -> int:
         f"(+{len(new_ids)} new), removed {len(archive) - len(kept_archive)} "
         f"archive and {len(master) - len(kept_master)} master records."
     )
-    for name, (count, by_group) in stats.items():
+    for name, (_, by_group) in stats.items():
         print(f"  {name}:")
         for group in sorted(by_group):
             print(f"    {group}: {by_group[group]}")
@@ -386,7 +418,7 @@ def main() -> int:
     parser.add_argument(
         "--diff-report", nargs="?", const="archive-diff.md", default=None
     )
-    args = parser.parse_args()
+    args = parser.parse_args(namespace=Options())
 
     if args.blacklist_groups:
         return run_blacklist_groups(args)
@@ -394,11 +426,17 @@ def main() -> int:
     if args.diff_report:
         return write_diff_report(args)
 
-    master_path_missing = not MASTER_PATH.exists()
-    master = load_json(MASTER_PATH) if not master_path_missing else []
-    blacklist = load_blacklist()
+    if args.list_pending or (args.dry_run and not args.apply_only):
+        master = load_json(MASTER_PATH, list[Record]) if MASTER_PATH.exists() else []
+        blacklist = load_blacklist()
+        if not args.list_pending:
+            selection = (
+                args.ids
+                or pending_ids(master, blacklist, args.max_id)[: args.batch_size]
+            )
+            print(f"Dry run: would scrape {len(selection)} ids: {selection}")
+            return 0
 
-    if args.list_pending:
         pending = pending_ids(master, blacklist, args.max_id)
         print(
             f"Pending ids: {len(pending)} of {args.max_id + 1} "
@@ -410,14 +448,8 @@ def main() -> int:
         return 0
 
     if args.apply_only:
+        load_blacklist()
         run_apply_pipeline(args)
-        return 0
-
-    if args.dry_run:
-        selection = (
-            args.ids or pending_ids(master, blacklist, args.max_id)[: args.batch_size]
-        )
-        print(f"Dry run: would scrape {len(selection)} ids: {selection}")
         return 0
 
     scrape_batch(args)
@@ -427,10 +459,10 @@ def main() -> int:
     return 0
 
 
-def run_apply_pipeline(args) -> None:
-    master = load_json(MASTER_PATH) if MASTER_PATH.exists() else []
-    archive = load_json(ARCHIVE_PATH)
-    addresses = load_json(ADDRESSES_PATH)
+def run_apply_pipeline(args: Options) -> None:
+    master = load_json(MASTER_PATH, list[Record]) if MASTER_PATH.exists() else []
+    archive = load_json(ARCHIVE_PATH, list[Record])
+    addresses = load_json(ADDRESSES_PATH, Addresses)
 
     existing_pairs = {(record["id"], record.get("signature")) for record in archive}
 
@@ -438,20 +470,23 @@ def run_apply_pipeline(args) -> None:
         id_set = {str(i) for i in args.ids}
         candidates = [record for record in master if record["id"] in id_set]
     else:
-        candidates = [
+        unapplied = (
             record
             for record in master
             if (record["id"], record.get("signature")) not in existing_pairs
-        ]
-        if not args.all:
-            candidates = candidates[: args.batch_size]
+        )
+        if args.all:
+            candidates = list(unapplied)
+        elif args.batch_size < 0:
+            candidates = list(unapplied)[: args.batch_size]
+        else:
+            candidates = list(islice(unapplied, args.batch_size))
 
     existing_house_ids = {f["properties"]["id"] for f in addresses.get("features", [])}
     house_by_pair = {
         (props.get("street"), props.get("housenumber")): props["id"]
         for feature in addresses.get("features", [])
-        if (props := feature.get("properties", {})).get("street")
-        and props.get("housenumber")
+        if (props := feature["properties"]).get("street") and props.get("housenumber")
     }
 
     merged = 0
@@ -463,7 +498,7 @@ def run_apply_pipeline(args) -> None:
             skipped += 1
             continue
 
-        entry = {
+        entry: Record = {
             "id": record["id"],
             "signature": record.get("signature"),
             "title": record.get("title"),
@@ -529,11 +564,10 @@ def run_apply_pipeline(args) -> None:
     save_json(ARCHIVE_PATH, archive)
     save_json(ADDRESSES_PATH, addresses)
 
-    applied_pairs = {(record["id"], record.get("signature")) for record in archive}
     remaining = sum(
         1
         for record in master
-        if (record["id"], record.get("signature")) not in applied_pairs
+        if (record["id"], record.get("signature")) not in existing_pairs
     )
     print(
         f"Applied master: merged={merged} skipped={skipped} newHouses={new_houses} "
@@ -564,12 +598,12 @@ def run_script(name: str, extra_args: list[str] | None = None) -> None:
         print(f"WARNING: {name} exited with code {result.returncode}")
 
 
-def write_diff_report(args) -> int:
-    master = load_json(MASTER_PATH) if MASTER_PATH.exists() else []
-    archive = load_json(ARCHIVE_PATH)
+def write_diff_report(args: Options) -> int:
+    master = load_json(MASTER_PATH, list[Record]) if MASTER_PATH.exists() else []
+    archive = load_json(ARCHIVE_PATH, list[Record])
 
     master_by_id = {record["id"]: record for record in master}
-    archive_by_id = {}
+    archive_by_id: dict[str, list[Record]] = {}
     for record in archive:
         archive_by_id.setdefault(record["id"], []).append(record)
 
@@ -633,7 +667,9 @@ def write_diff_report(args) -> int:
         for field, old, new in diffs:
             if field == "title":
                 changed_items.append("```diff")
-                changed_items.extend(word_diff(old or "", new or ""))
+                changed_items.extend(
+                    word_diff(cast(str, old or ""), cast(str, new or ""))
+                )
                 changed_items.append("```")
             else:
                 changed_items.append(f"- {field}: `{old}` → `{new}`")
@@ -644,19 +680,19 @@ def write_diff_report(args) -> int:
     )
 
     report = "\n".join(lines) + "\n"
-    output = Path(args.diff_report)
+    output = Path(cast(str, args.diff_report))
     output.write_text(report, encoding="utf-8")
     print(f"Diff report written to {output}")
     return 0
 
 
 def diff_record(
-    master_record: dict, archive_record: dict
+    master_record: Record, archive_record: Record
 ) -> list[tuple[str, object, object]]:
     diffs = []
     # district/neighbourhood are deliberately re-derived from boundary data by
     # update-districts.py, so they are excluded from the comparison.
-    comparable = ("signature", "title", "year", "street", "housenumber")
+    comparable: Final = ("signature", "title", "year", "street", "housenumber")
     for field in comparable:
         old, new = archive_record.get(field), master_record.get(field)
         if old != new:

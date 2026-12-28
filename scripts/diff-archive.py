@@ -10,12 +10,16 @@ Usage:
     venv/bin/python scripts/diff-archive.py [--output archive-property-diff.md]
 """
 
-from __future__ import annotations
-
 import argparse
-import json
 from collections import Counter, defaultdict
+from dataclasses import dataclass
 from pathlib import Path
+
+from jsonio import load_json
+
+type Row = dict[str, object]
+type Pair = tuple[Row, Row]
+type Groups = dict[str, list[Row]]
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "src" / "data"
@@ -26,15 +30,15 @@ IGNORED_FIELDS = {"id", "loc", "neighbourhood"}
 DISTRICT_ALIASES = {"Altstadt": "Winterthur-Stadt"}
 
 
-def normalize_value(field: str, value):
+def normalize_value(field: str, value: object) -> object:
     if isinstance(value, str):
         value = value.strip() or None
-    if field == "district" and value in DISTRICT_ALIASES:
+    if field == "district" and isinstance(value, str) and value in DISTRICT_ALIASES:
         return DISTRICT_ALIASES[value]
     return value
 
 
-def freeze(value):
+def freeze(value: object) -> object:
     if isinstance(value, dict):
         return tuple(sorted((key, freeze(item)) for key, item in value.items()))
     if isinstance(value, list):
@@ -42,22 +46,24 @@ def freeze(value):
     return value
 
 
-def record_sort_key(record: dict) -> tuple[str, str]:
+def record_sort_key(record: Row) -> tuple[str, str]:
     return (str(record.get("signature") or ""), str(record.get("title") or ""))
 
 
-def pair_records(master: list[dict], archive: list[dict]):
+def pair_records(
+    master: list[Row], archive: list[Row]
+) -> tuple[list[Pair], list[Row], list[Row], Groups, Groups]:
     """Pair same-id records, matching signatures first, and return leftovers."""
-    master_by_id = defaultdict(list)
-    archive_by_id = defaultdict(list)
+    master_by_id: Groups = defaultdict(list)
+    archive_by_id: Groups = defaultdict(list)
     for record in master:
         master_by_id[str(record.get("id", ""))].append(record)
     for record in archive:
         archive_by_id[str(record.get("id", ""))].append(record)
 
-    pairs = []
-    master_only = []
-    archive_only = []
+    pairs: list[Pair] = []
+    master_only: list[Row] = []
+    archive_only: list[Row] = []
     duplicate_master = {
         key: rows for key, rows in master_by_id.items() if len(rows) > 1
     }
@@ -65,13 +71,17 @@ def pair_records(master: list[dict], archive: list[dict]):
         key: rows for key, rows in archive_by_id.items() if len(rows) > 1
     }
 
-    for record_id in sorted(set(master_by_id) | set(archive_by_id)):
-        master_rows = sorted(master_by_id.get(record_id, []), key=record_sort_key)
-        archive_rows = sorted(archive_by_id.get(record_id, []), key=record_sort_key)
-        remaining_archive = list(archive_rows)
+    for record_id in sorted(master_by_id.keys() | archive_by_id.keys()):
+        master_rows = master_by_id.get(record_id, [])
+        archive_rows = archive_by_id.get(record_id, [])
+        if len(master_rows) == len(archive_rows) == 1:
+            pairs.append((master_rows[0], archive_rows[0]))
+            continue
+
+        remaining_archive = sorted(archive_rows, key=record_sort_key)
         remaining_master = []
 
-        for master_record in master_rows:
+        for master_record in sorted(master_rows, key=record_sort_key):
             signature = master_record.get("signature")
             match_index = next(
                 (
@@ -87,21 +97,23 @@ def pair_records(master: list[dict], archive: list[dict]):
                 pairs.append((master_record, remaining_archive.pop(match_index)))
 
         pair_count = min(len(remaining_master), len(remaining_archive))
-        pairs.extend(zip(remaining_master[:pair_count], remaining_archive[:pair_count]))
+        pairs.extend(zip(remaining_master, remaining_archive, strict=False))
         master_only.extend(remaining_master[pair_count:])
         archive_only.extend(remaining_archive[pair_count:])
 
     return pairs, master_only, archive_only, duplicate_master, duplicate_archive
 
 
-def aggregate_mismatches(pairs: list[tuple[dict, dict]]):
+def aggregate_mismatches(
+    pairs: list[Pair],
+) -> tuple[Counter[str], dict[str, set[str]], set[str]]:
     field_counts: Counter[str] = Counter()
     field_ids: dict[str, set[str]] = defaultdict(set)
     mismatched_ids = set()
 
     for master_record, archive_record in pairs:
         record_id = str(master_record.get("id", ""))
-        fields = (set(master_record) | set(archive_record)) - IGNORED_FIELDS
+        fields = (master_record.keys() | archive_record.keys()) - IGNORED_FIELDS
         for field in fields:
             master_value = normalize_value(field, master_record.get(field))
             archive_value = normalize_value(field, archive_record.get(field))
@@ -114,7 +126,17 @@ def aggregate_mismatches(pairs: list[tuple[dict, dict]]):
     return field_counts, field_ids, mismatched_ids
 
 
-def create_report(master: list[dict], archive: list[dict]) -> str:
+@dataclass(frozen=True, slots=True)
+class Comparison:
+    report: str
+    matched: int
+    mismatched_ids: int
+    field_mismatches: int
+    master_only: int
+    archive_only: int
+
+
+def compare(master: list[Row], archive: list[Row]) -> Comparison:
     pairs, master_only, archive_only, duplicate_master, duplicate_archive = (
         pair_records(master, archive)
     )
@@ -151,7 +173,18 @@ def create_report(master: list[dict], archive: list[dict]) -> str:
     if not field_counts:
         lines.append("| — | 0 | 0 |")
 
-    return "\n".join(lines) + "\n"
+    return Comparison(
+        "\n".join(lines) + "\n",
+        len(pairs),
+        len(mismatched_ids),
+        sum(field_counts.values()),
+        len(master_only),
+        len(archive_only),
+    )
+
+
+def create_report(master: list[Row], archive: list[Row]) -> str:
+    return compare(master, archive).report
 
 
 def main() -> int:
@@ -161,18 +194,16 @@ def main() -> int:
     parser.add_argument("--output", type=Path, default=DEFAULT_REPORT)
     args = parser.parse_args()
 
-    master = json.loads(args.master.read_text(encoding="utf-8"))
-    archive = json.loads(args.archive.read_text(encoding="utf-8"))
-    report = create_report(master, archive)
-    args.output.write_text(report, encoding="utf-8")
+    master = load_json(args.master, list[Row])
+    archive = load_json(args.archive, list[Row])
+    result = compare(master, archive)
+    args.output.write_text(result.report, encoding="utf-8")
 
-    pairs, master_only, archive_only, _, _ = pair_records(master, archive)
-    field_counts, _, mismatched_ids = aggregate_mismatches(pairs)
     print(f"Report written to {args.output}")
     print(
-        f"matched={len(pairs)} mismatchedIds={len(mismatched_ids)} "
-        f"fieldMismatches={sum(field_counts.values())} "
-        f"masterOnly={len(master_only)} archiveOnly={len(archive_only)}"
+        f"matched={result.matched} mismatchedIds={result.mismatched_ids} "
+        f"fieldMismatches={result.field_mismatches} "
+        f"masterOnly={result.master_only} archiveOnly={result.archive_only}"
     )
     return 0
 
