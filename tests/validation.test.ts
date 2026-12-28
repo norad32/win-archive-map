@@ -91,6 +91,21 @@ test("validate_Should_RejectPoint_If_LatitudeExceedsRange", () => {
   assert.throws(() => validate(files), /addresses.geojson feature 0/);
 });
 
+test("validate_Should_DiagnoseReversedCoordinates_If_SwapFallsInsideMap", () => {
+  assert.throws(
+    () => validate(fixture([47.500087, 8.731872])),
+    /probable longitude\/latitude reversal/,
+  );
+});
+
+test("validate_Should_RejectOutlier_If_CoordinatesChangeForKnownId", () => {
+  const files = fixture([7.67, 46.29]);
+  const point = files["addresses.geojson"].features[0];
+  assert.ok(point);
+  point.properties.id = "aspstrasse_13";
+  assert.throws(() => validate(files), /unreviewed point/);
+});
+
 test("validate_Should_ReportMissingJoin_If_ReferenceIsUnknown", () => {
   const files = fixture(null, { loc: ["a", "b"] });
   assert.equal(validate(files).missingReferences, 1);

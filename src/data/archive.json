@@ -13179,8 +13179,8 @@
     "signature": "TAD 134",
     "title": "Obertor 30-44, Glücksrad, Schicksal, Palmzweig, Falken, Granatapfel, Nachtigall, Steinfels, Wasserfels. Kolorierter Fassadenplan Technischer Arbeitsdienst TAD",
     "year": "1933-1934",
-    "district": null,
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Altstadt",
     "street": "Obertor",
     "housenumber": "30-44",
     "loc": [
@@ -13192,28 +13192,6 @@
       "obertor_40",
       "obertor_42",
       "obertor_44"
-    ],
-    "locationParts": [
-      {
-        "district": "Other",
-        "neighbourhood": null,
-        "housenumbers": ["30"],
-        "loc": ["obertor_30"]
-      },
-      {
-        "district": "Winterthur-Stadt",
-        "neighbourhood": "Altstadt",
-        "housenumbers": ["32", "34", "36", "38", "40", "42", "44"],
-        "loc": [
-          "obertor_32",
-          "obertor_34",
-          "obertor_36",
-          "obertor_38",
-          "obertor_40",
-          "obertor_42",
-          "obertor_44"
-        ]
-      }
     ]
   },
   {
@@ -262027,8 +262005,8 @@
     "signature": "024326",
     "title": "Obertor 30, \"Wasserfels\", abgebrochen",
     "year": "um 1900",
-    "district": "Other",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Altstadt",
     "street": "Obertor",
     "housenumber": "30",
     "loc": "obertor_30"
@@ -262038,8 +262016,8 @@
     "signature": "024329",
     "title": "Obertor 30, \"Wasserfels\", abgebrochen",
     "year": "1940",
-    "district": "Other",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Altstadt",
     "street": "Obertor",
     "housenumber": "30",
     "loc": "obertor_30"
@@ -262049,8 +262027,8 @@
     "signature": "024330",
     "title": "Obertor 30, \"Wasserfels\", abgebrochen",
     "year": "um 1930",
-    "district": "Other",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Altstadt",
     "street": "Obertor",
     "housenumber": "30",
     "loc": "obertor_30"
@@ -262060,8 +262038,8 @@
     "signature": "024333",
     "title": "Obertor 30-38, \"Wasserfels\", \"Steinfels\", \"Nachtigall\", \"Granatapfel\", \"Falken\"",
     "year": "1949",
-    "district": null,
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Altstadt",
     "street": "Obertor",
     "housenumber": "30-38",
     "loc": [
@@ -262070,20 +262048,6 @@
       "obertor_34",
       "obertor_36",
       "obertor_38"
-    ],
-    "locationParts": [
-      {
-        "district": "Other",
-        "neighbourhood": null,
-        "housenumbers": ["30"],
-        "loc": ["obertor_30"]
-      },
-      {
-        "district": "Winterthur-Stadt",
-        "neighbourhood": "Altstadt",
-        "housenumbers": ["32", "34", "36", "38"],
-        "loc": ["obertor_32", "obertor_34", "obertor_36", "obertor_38"]
-      }
     ]
   },
   {
@@ -262131,25 +262095,11 @@
     "signature": "024340",
     "title": "Obertor 30-36, \"Wasserfels\", \"Steinfels\", \"Nachtigall\", \"Granatapfel\", abgebrochen",
     "year": "1949",
-    "district": null,
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Altstadt",
     "street": "Obertor",
     "housenumber": "30-36",
-    "loc": ["obertor_30", "obertor_32", "obertor_34", "obertor_36"],
-    "locationParts": [
-      {
-        "district": "Other",
-        "neighbourhood": null,
-        "housenumbers": ["30"],
-        "loc": ["obertor_30"]
-      },
-      {
-        "district": "Winterthur-Stadt",
-        "neighbourhood": "Altstadt",
-        "housenumbers": ["32", "34", "36"],
-        "loc": ["obertor_32", "obertor_34", "obertor_36"]
-      }
-    ]
+    "loc": ["obertor_30", "obertor_32", "obertor_34", "obertor_36"]
   },
   {
     "id": "26929",
@@ -262177,8 +262127,8 @@
     "signature": "024343",
     "title": "Obertor 30, \"Wasserfels\", Hinterhof, abgebrochen",
     "year": "um 1948",
-    "district": "Other",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Altstadt",
     "street": "Obertor",
     "housenumber": "30",
     "loc": "obertor_30"
@@ -262188,25 +262138,11 @@
     "signature": "024344",
     "title": "Obertor 30-36, \"Wasserfels\", Steinfels\", \"Nachtigall\", \"Granatapfel\", vor Abbruch",
     "year": "um 1949",
-    "district": null,
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Altstadt",
     "street": "Obertor",
     "housenumber": "30-36",
-    "loc": ["obertor_30", "obertor_32", "obertor_34", "obertor_36"],
-    "locationParts": [
-      {
-        "district": "Other",
-        "neighbourhood": null,
-        "housenumbers": ["30"],
-        "loc": ["obertor_30"]
-      },
-      {
-        "district": "Winterthur-Stadt",
-        "neighbourhood": "Altstadt",
-        "housenumbers": ["32", "34", "36"],
-        "loc": ["obertor_32", "obertor_34", "obertor_36"]
-      }
-    ]
+    "loc": ["obertor_30", "obertor_32", "obertor_34", "obertor_36"]
   },
   {
     "id": "26933",
@@ -262224,125 +262160,55 @@
     "signature": "024346",
     "title": "Obertor 30-36, \"Wasserfels\", Steinfels\", \"Nachtigall\", \"Granatapfel\", Abbruch für Neubau Post, Einwohnerkontrolle",
     "year": "05.1949",
-    "district": null,
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Altstadt",
     "street": "Obertor",
     "housenumber": "30-36",
-    "loc": ["obertor_30", "obertor_32", "obertor_34", "obertor_36"],
-    "locationParts": [
-      {
-        "district": "Other",
-        "neighbourhood": null,
-        "housenumbers": ["30"],
-        "loc": ["obertor_30"]
-      },
-      {
-        "district": "Winterthur-Stadt",
-        "neighbourhood": "Altstadt",
-        "housenumbers": ["32", "34", "36"],
-        "loc": ["obertor_32", "obertor_34", "obertor_36"]
-      }
-    ]
+    "loc": ["obertor_30", "obertor_32", "obertor_34", "obertor_36"]
   },
   {
     "id": "26935",
     "signature": "024347",
     "title": "Obertor 30-36, \"Wasserfels\", Steinfels\", \"Nachtigall\", \"Granatapfel\", Abbruch für Neubau Post, Einwohnerkontrolle",
     "year": "05.1949",
-    "district": null,
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Altstadt",
     "street": "Obertor",
     "housenumber": "30-36",
-    "loc": ["obertor_30", "obertor_32", "obertor_34", "obertor_36"],
-    "locationParts": [
-      {
-        "district": "Other",
-        "neighbourhood": null,
-        "housenumbers": ["30"],
-        "loc": ["obertor_30"]
-      },
-      {
-        "district": "Winterthur-Stadt",
-        "neighbourhood": "Altstadt",
-        "housenumbers": ["32", "34", "36"],
-        "loc": ["obertor_32", "obertor_34", "obertor_36"]
-      }
-    ]
+    "loc": ["obertor_30", "obertor_32", "obertor_34", "obertor_36"]
   },
   {
     "id": "26936",
     "signature": "024348",
     "title": "Obertor 30-36, \"Wasserfels\", Steinfels\", \"Nachtigall\", \"Granatapfel\", Abbruch für Neubau Post, Einwohnerkontrolle",
     "year": "05.1949",
-    "district": null,
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Altstadt",
     "street": "Obertor",
     "housenumber": "30-36",
-    "loc": ["obertor_30", "obertor_32", "obertor_34", "obertor_36"],
-    "locationParts": [
-      {
-        "district": "Other",
-        "neighbourhood": null,
-        "housenumbers": ["30"],
-        "loc": ["obertor_30"]
-      },
-      {
-        "district": "Winterthur-Stadt",
-        "neighbourhood": "Altstadt",
-        "housenumbers": ["32", "34", "36"],
-        "loc": ["obertor_32", "obertor_34", "obertor_36"]
-      }
-    ]
+    "loc": ["obertor_30", "obertor_32", "obertor_34", "obertor_36"]
   },
   {
     "id": "26937",
     "signature": "024349",
     "title": "Obertor 30-36, \"Wasserfels\", Steinfels\", \"Nachtigall\", \"Granatapfel\", Abbruch für Neubau Post, Einwohnerkontrolle",
     "year": "05.1949",
-    "district": null,
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Altstadt",
     "street": "Obertor",
     "housenumber": "30-36",
-    "loc": ["obertor_30", "obertor_32", "obertor_34", "obertor_36"],
-    "locationParts": [
-      {
-        "district": "Other",
-        "neighbourhood": null,
-        "housenumbers": ["30"],
-        "loc": ["obertor_30"]
-      },
-      {
-        "district": "Winterthur-Stadt",
-        "neighbourhood": "Altstadt",
-        "housenumbers": ["32", "34", "36"],
-        "loc": ["obertor_32", "obertor_34", "obertor_36"]
-      }
-    ]
+    "loc": ["obertor_30", "obertor_32", "obertor_34", "obertor_36"]
   },
   {
     "id": "26938",
     "signature": "024350",
     "title": "Obertor 30-36, \"Wasserfels\", Steinfels\", \"Nachtigall\", \"Granatapfel\", Abbruch für Neubau Post, Einwohnerkontrolle",
     "year": "05.1949",
-    "district": null,
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Altstadt",
     "street": "Obertor",
     "housenumber": "30-36",
-    "loc": ["obertor_30", "obertor_32", "obertor_34", "obertor_36"],
-    "locationParts": [
-      {
-        "district": "Other",
-        "neighbourhood": null,
-        "housenumbers": ["30"],
-        "loc": ["obertor_30"]
-      },
-      {
-        "district": "Winterthur-Stadt",
-        "neighbourhood": "Altstadt",
-        "housenumbers": ["32", "34", "36"],
-        "loc": ["obertor_32", "obertor_34", "obertor_36"]
-      }
-    ]
+    "loc": ["obertor_30", "obertor_32", "obertor_34", "obertor_36"]
   },
   {
     "id": "26939",
@@ -263786,25 +263652,11 @@
     "signature": "024497",
     "title": "Obertor 26-32, \"Nachtkappe\", \"Elephant\", \"Wasserfels\", \"Steinfels\"",
     "year": "28.04.1972",
-    "district": null,
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Altstadt",
     "street": "Obertor",
     "housenumber": "26-32",
-    "loc": ["obertor_26", "obertor_28", "obertor_30", "obertor_32"],
-    "locationParts": [
-      {
-        "district": "Other",
-        "neighbourhood": null,
-        "housenumbers": ["30"],
-        "loc": ["obertor_30"]
-      },
-      {
-        "district": "Winterthur-Stadt",
-        "neighbourhood": "Altstadt",
-        "housenumbers": ["26", "28", "32"],
-        "loc": ["obertor_26", "obertor_28", "obertor_32"]
-      }
-    ]
+    "loc": ["obertor_26", "obertor_28", "obertor_30", "obertor_32"]
   },
   {
     "id": "27065",
@@ -263822,8 +263674,8 @@
     "signature": "024499",
     "title": "Obertor 20-32",
     "year": "28.04.1972",
-    "district": null,
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Altstadt",
     "street": "Obertor",
     "housenumber": "20-32",
     "loc": [
@@ -263834,27 +263686,6 @@
       "obertor_28",
       "obertor_30",
       "obertor_32"
-    ],
-    "locationParts": [
-      {
-        "district": "Other",
-        "neighbourhood": null,
-        "housenumbers": ["30"],
-        "loc": ["obertor_30"]
-      },
-      {
-        "district": "Winterthur-Stadt",
-        "neighbourhood": "Altstadt",
-        "housenumbers": ["20", "22", "24", "26", "28", "32"],
-        "loc": [
-          "obertor_20",
-          "obertor_22",
-          "obertor_24",
-          "obertor_26",
-          "obertor_28",
-          "obertor_32"
-        ]
-      }
     ]
   },
   {
@@ -266590,8 +266421,8 @@
     "signature": "024502_O",
     "title": "Obertor 30, \"Wasserfels\" (ALTS 0.001)",
     "year": "1949",
-    "district": "Other",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Altstadt",
     "street": "Obertor",
     "housenumber": "30",
     "loc": "obertor_30"
@@ -266601,8 +266432,8 @@
     "signature": "024503_O",
     "title": "Obertor 30, \"Wasserfels\" (ALTS 0.002)",
     "year": "1949",
-    "district": "Other",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Altstadt",
     "street": "Obertor",
     "housenumber": "30",
     "loc": "obertor_30"

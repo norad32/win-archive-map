@@ -54992,7 +54992,7 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": [47.500087, 8.731872]
+        "coordinates": [8.731872, 47.500087]
       },
       "properties": {
         "id": "obertor_30",

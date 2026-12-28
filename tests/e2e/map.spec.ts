@@ -442,7 +442,7 @@ test("Clear_Should_RestoreDistricts_If_MapMovedWhileFiltered", async ({
 }) => {
   await open(page);
   await page.locator("#districtSelect").selectOption("Winterthur-Stadt");
-  await expect(page.locator("#stats")).toContainText("Showing 22696 ");
+  await expect(page.locator("#stats")).toContainText("Showing 22702 ");
   await page.locator("#fitResultsBtn").click();
   await expect(page.locator(".boundary-hidden")).toHaveCount(0);
   await page.locator("#clearFiltersBtn").click();
@@ -470,6 +470,19 @@ test("Clear_Should_KeepNeighbourhoodOptions_If_DistrictUnchanged", async ({
     return option.isConnected;
   });
   expect(retained).toBe(true);
+});
+
+test("Search_Should_ShowLocatedRecords_If_Obertor30Selected", async ({
+  page,
+}) => {
+  await open(page);
+  await page.locator("#streetInput").fill("Obertor");
+  await page.locator("#streetFrom").fill("30");
+  await expect(page.locator("#stats")).toContainText("Showing 17 ");
+  await page.locator("#fitResultsBtn").click();
+  await page.locator(".pin-marker").filter({ hasText: "35 entries" }).click();
+  await page.locator('.pin-marker[title="17 entries"]').click();
+  await expect(page.locator(".entry-block")).toHaveCount(17);
 });
 
 test("Search_Should_RestoreMarkers_If_Cleared", async ({ page }) => {

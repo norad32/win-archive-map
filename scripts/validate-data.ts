@@ -20,6 +20,11 @@ export const publicFiles = [
   "glossary.json",
 ];
 
+const knownOutliers = new Map<string, readonly [number, number]>([
+  ["locations.geojson:kloster_rheinau", [8.607823015620166, 47.64236229108166]],
+  ["addresses.geojson:aspstrasse_13", [7.670505046844482, 46.29310989379883]],
+]);
+
 function check(valid: unknown, context: string): asserts valid {
   if (!valid) {
     throw new Error(`Invalid data in ${context}`);
@@ -83,6 +88,15 @@ export function validate(files: Record<string, unknown>) {
         const [x, y] = shape.coordinates;
 
         if (x < west || x > east || y < south || y > north) {
+          check(
+            !(y >= west && y <= east && x >= south && x <= north),
+            `${context}: probable longitude/latitude reversal`,
+          );
+          const known = knownOutliers.get(`${file}:${props.id}`);
+          check(
+            known && x === known[0] && y === known[1],
+            `${context}: unreviewed point outside map bounds`,
+          );
           report.outsideBounds++;
         }
       } else {

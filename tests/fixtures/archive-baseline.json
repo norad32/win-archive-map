@@ -1,9 +1,9 @@
 {
   "sources": {
-    "data/archive.json": "2b15e28bfec07aa9ef9db11c1557928924124778765b652d55389572ed805d26",
-    "data/addresses.geojson": "ec9b988116d253610ea89921b18a8df3365cc753567915f3389d121374505eeb",
+    "data/archive.json": "493de2cfea91e78181ff8dc72d95db4b0e6d43b876e044f59c1c7ad95cdbe65d",
+    "data/addresses.geojson": "a4eaa934cf429d920958a34da7b48fca927bb3367db3bc9d304577a81709b963",
     "data/locations.geojson": "cac46be736ac4329826b303217380df2b8b49d55e66891fb0fba74b9f2a7111a",
-    "data/streets.json": "ce42a9020b0e008a24de995d49f65f0d47b0f3b4bea393a7fc7a106132b2c872",
+    "data/streets.json": "245d67d89faf38d16da31f63e4f2166d22d61cb84a74a9fbb94752531b292b62",
     "data/districts.geojson": "1c52a1802a5a91799dbe4bf937ca052450e1c001d84f0be8b2f0f85ce6b14b93",
     "data/neighbourhoods.geojson": "622d8238aa225aa3fc1ef787f5030511c7bb518beda4f3622c2f8cb049fc02a1",
     "data/glossary.json": "096635284f3bbbcbb3f46027887dd99a8a8951a046148decbc00377676ea9c44"
@@ -13,7 +13,7 @@
       "criteria": {},
       "shown": 74665,
       "groups": 7596,
-      "ordered": "c2b56f1464b7fed8e429a928b2768ceee0e7b6a7274741c7fc6ca1b9dd8dd621",
+      "ordered": "764870256a140a00668062501e738a9cabb35c0bcd178d373904462611814de8",
       "unplaced": "d25b03eb9b4f0a921ced007b0648df070a6543c8944e914fc37f4f74ad203fe5"
     },
     {
@@ -31,7 +31,7 @@
       },
       "shown": 1098,
       "groups": 259,
-      "ordered": "5bb31bc1c460b3880e04bfbff051419f061fa079ef7d757874772421a250ddc0",
+      "ordered": "57a3be89a35edb8037f9f042a4d1634c90ba50474d7f8e48a7a3cbf070f383e3",
       "unplaced": "62f234be129ff015a9c3a701e3af14792443914a409536229c8ce4842e52a232"
     },
     {
@@ -50,9 +50,9 @@
         "district": "Winterthur-Stadt",
         "neighbourhood": "Altstadt"
       },
-      "shown": 10750,
-      "groups": 675,
-      "ordered": "42ed79a0ed6d8301f5653b84edf8cdd6b7db10b4b715c31775a7a78a73697986",
+      "shown": 10756,
+      "groups": 676,
+      "ordered": "82f418f20caaf1fb9194caa3af090ad36d9de1e539c352649270a4f372b6bdad",
       "unplaced": "5e374eb38544b038d183b0d00dc169cd10ddfe30a200f05b36251a98b6a34623"
     },
     {
@@ -111,7 +111,7 @@
       },
       "shown": 59881,
       "groups": 6998,
-      "ordered": "2eddfcd8a68261a1f0f785b9951f8a8feb9f0985698f9c45251a5a8ccab6127b",
+      "ordered": "8d8d3167773b3619761af0a0623217af3a5b2bd9b5476b29947525104c2f0bd3",
       "unplaced": "c46ef38681ff4c5ebacb04b1dc4715fcf6e9d62c21860d0cc30b7bfbac8e21f6"
     },
     {
@@ -121,9 +121,9 @@
         "yearFrom": 1886,
         "yearTo": 2000
       },
-      "shown": 369,
-      "groups": 44,
-      "ordered": "ca7ee018a4cea4c3db3baaf4a97f4c8864a67cd730fa779a570f14e41a3d465e",
+      "shown": 375,
+      "groups": 45,
+      "ordered": "1c962796ff8fdeab4ef3a5699c79f7146c40e945419fc4ad9f0923d3965812bb",
       "unplaced": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     {
