@@ -30,7 +30,7 @@ Following external links opens the selected destination. Bildarchiv receives a s
 
 ## Contributing and reporting problems
 
-For a misplaced marker or incorrect archive information, open the record and select **Report incorrect metadata**. The pre-filled GitHub issue includes the record's metadata. Describe the problem and, if known, provide the correct location or coordinates. You can also [browse or open issues](https://github.com/norad32/win-archive-map/issues). Contributions to location research, metadata verification, code and documentation are welcome.
+For a misplaced marker or incorrect archive information, open the record and select **Report incorrect metadata**. The GitHub issue includes the archive ID, signature and selected location ID alongside the displayed metadata. Describe the problem and, if known, provide the correct location or coordinates. You can also [browse or open issues](https://github.com/norad32/win-archive-map/issues). Contributions to location research, metadata verification, code and documentation are welcome.
 
 Keep in mind this will have no bearing on the metadata of the actual Bildarchiv. But i will report differences from time to time.
 
@@ -127,6 +127,8 @@ A GeoJSON `FeatureCollection` of points that are not ordinary house addresses, s
 
 The Bildarchiv scrape is long-running. `update-archive.py` processes one batch at a time (100 ids by default) and saves progress so runs can be resumed over multiple sessions.
 
+The CLI delegates scraping, applying, exclusions and detailed comparisons to `archive_scrape.py`, `archive_apply.py`, `archive_blacklist.py` and `archive_report.py`. A scraped record with no signature, a null character or a field longer than 16,384 characters stops the batch before that record is saved. Inspect the source page before resuming. The detailed report compares individual fields. `diff-archive.py` pairs duplicate IDs by signature and reports aggregate differences after normalization.
+
 ```bash
 venv/bin/python scripts/update-archive.py --list-pending
 venv/bin/python scripts/update-archive.py                     # scrape next batch into archive-master.json
@@ -164,7 +166,7 @@ Titles are German (Swiss spelling). Street names, glossary vocabulary and `scrip
 - **Frontend:** Strict TypeScript ES modules, HTML and CSS. A dedicated worker loads, groups and searches archive records. It returns location counts and supplies detail rows on request. If worker startup fails, the same search engine runs locally on the main thread.
 - **Mapping:** [Leaflet 1.9.4](src/vendor/leaflet.LICENSE.txt) and [Leaflet.markercluster 2.0.0](src/vendor/markercluster.LICENSE.txt). Both are served locally.
 - **Build:** esbuild bundles the app.
-- **Tests and code quality:** Node.js built-in `node:test` runner with coverage, Playwright, TypeScript, ESLint, Prettier and Black.
+- **Tests and code quality:** `node:test` with coverage, Playwright, TypeScript, ESLint, Knip, Prettier, Python `unittest`, mypy, Ruff and Black.
 - **Python data tools:** Playwright and BeautifulSoup scrape the dynamic Bildarchiv. Requests handles HTTP, Shapely performs point-in-polygon matching and `language_tool_python` provides German spell-checking.
 - **Photographs and metadata:** [Bildarchiv Winterthur](https://bilddatenbank.winterthur.ch).
 - **Related articles:** [Winterthur-Glossar](https://www.winterthur-glossar.ch).

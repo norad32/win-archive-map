@@ -5,13 +5,33 @@ const normalize = (value?: string | null) =>
   (value ?? "").trim().toLocaleLowerCase();
 
 function ranges(value: string) {
-  return [...value.matchAll(/(\d+)(?:\s*[a-zäöü]?\s*[-–]\s*(\d+))?/giu)].map(
-    ([, first, last]) => {
-      const a = Number(first);
-      const b = Number(last ?? first);
-      return { start: Math.min(a, b), end: Math.max(a, b) };
-    },
-  );
+  const result = [];
+
+  for (const raw of value.split(",")) {
+    const part = raw.replace(/\(\?\)|[\^¨]/gu, "").trim();
+    const open = part.match(/^(?:-\s*(\d+)|(\d+)\s*-)$/u);
+
+    if (open) {
+      const number = Number(open[1] ?? open[2]);
+      result.push({ start: number, end: number });
+      continue;
+    }
+
+    // Whitespace separates address tokens in the maintenance files.
+    for (const chunk of part.split(/[\s/+.]+|und/iu)) {
+      const match = chunk.match(
+        /^(\d+)(?:[a-zäöü]?[-–](\d+)[a-zäöü]?|[a-zäöü]*|[a-zäöü]?[-–][a-zäöü])$/iu,
+      );
+
+      if (match) {
+        const a = Number(match[1]);
+        const b = Number(match[2] ?? match[1]);
+        result.push({ start: Math.min(a, b), end: Math.max(a, b) });
+      }
+    }
+  }
+
+  return result;
 }
 
 function memoize<T>(convert: (text: string) => T) {
