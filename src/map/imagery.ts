@@ -30,13 +30,32 @@ export function tilePath(mode: Mode, year: number | null) {
 export function imagery(map: L.Map, signal: AbortSignal) {
   const slider = control("yearSlider", "input");
   const ticks = getRequiredElement("yearRangeLabels");
+  const edition = getRequiredElement("edition");
+  const previous = control("previousEdition", "button");
+  const nextEdition = control("nextEdition", "button");
   const buttons = document.querySelectorAll<HTMLButtonElement>(".mode-btn");
   let mode: Mode = "digitalMap";
   let current: L.TileLayer | undefined;
   let attribution = "";
   let timer: number | undefined;
 
+  function updateEdition() {
+    const index = slider.valueAsNumber;
+    const text = String(catalog[mode].years[index] ?? "Today");
+    edition.textContent = text;
+    slider.setAttribute("aria-valuetext", text);
+    slider.style.setProperty(
+      "--progress",
+      `${(100 * index) / Number(slider.max)}%`,
+    );
+    previous.disabled = index === 0;
+    nextEdition.disabled = slider.value === slider.max;
+    ticks.querySelector(".active")?.classList.remove("active");
+    ticks.children[index]?.classList.add("active");
+  }
+
   function show() {
+    updateEdition();
     const { name, years } = catalog[mode];
     const year = years[Number(slider.value)] ?? null;
     const label = `${name} ${year ?? "current"}`;
@@ -51,6 +70,7 @@ export function imagery(map: L.Map, signal: AbortSignal) {
     }
 
     current = L.tileLayer(tilePath(mode, year), {
+      className: mode === "digitalMap" && year === null ? "current-map" : "",
       attribution:
         '&copy; <a href="https://www.swisstopo.admin.ch/">swisstopo</a>',
       minZoom: Config.MAP_MIN_ZOOM,
@@ -61,7 +81,6 @@ export function imagery(map: L.Map, signal: AbortSignal) {
     }).addTo(map);
     attribution = label;
     map.attributionControl.addAttribution(label);
-    slider.setAttribute("aria-valuetext", String(year ?? "Today"));
   }
 
   function activate(next: Mode) {
@@ -79,19 +98,32 @@ export function imagery(map: L.Map, signal: AbortSignal) {
     }
 
     ticks.replaceChildren(
-      ...years.map((year, i) => {
+      ...years.map((year) => {
         const tick = document.createElement("span");
         tick.className = "year-tick-label";
-        tick.classList.toggle(
-          "year-tick-hidden",
-          years.length > 7 && i % 2 !== 0 && i !== years.length - 1,
-        );
         tick.textContent = String(year ?? "Today");
         return tick;
       }),
     );
     show();
   }
+
+  previous.addEventListener(
+    "click",
+    () => {
+      slider.stepDown();
+      show();
+    },
+    { signal },
+  );
+  nextEdition.addEventListener(
+    "click",
+    () => {
+      slider.stepUp();
+      show();
+    },
+    { signal },
+  );
 
   for (const button of buttons) {
     button.addEventListener(
@@ -107,6 +139,7 @@ export function imagery(map: L.Map, signal: AbortSignal) {
   slider.addEventListener(
     "input",
     () => {
+      updateEdition();
       clearTimeout(timer);
       timer = window.setTimeout(show, IMAGERY_DEBOUNCE_MS);
     },

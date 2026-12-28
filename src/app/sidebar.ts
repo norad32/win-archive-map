@@ -1,8 +1,14 @@
 import { Config } from "../core/config.ts";
-import type { initDomRefs } from "../ui/dom-refs.ts";
+import { getRequiredElement, type initDomRefs } from "../ui/dom-refs.ts";
 
 export function bindSidebar(
-  { sidebarEl, sidebarToggleEl }: ReturnType<typeof initDomRefs>,
+  {
+    sidebarEl,
+    sidebarToggleEl,
+    detailsEl,
+    clearFiltersBtnEl,
+    fitResultsBtnEl,
+  }: ReturnType<typeof initDomRefs>,
   signal: AbortSignal,
 ) {
   if (!sidebarEl || !sidebarToggleEl) {
@@ -12,46 +18,87 @@ export function bindSidebar(
   const mobile = window.matchMedia(
     `(max-width: ${Config.MOBILE_BREAKPOINT}px)`,
   );
+  const filters = getRequiredElement("filters");
+  const filtersBtn = getRequiredElement("filtersBtn");
+  const detailsBtn = getRequiredElement("detailsBtn");
+  const count = getRequiredElement("entryCount");
+  const map = getRequiredElement("mapArea");
+  const viewSwitch = filtersBtn.parentElement;
 
-  const sidebar = (open: boolean) => {
-    const collapsed = mobile.matches && !open;
-
-    if (collapsed && sidebarEl.contains(document.activeElement)) {
-      sidebarToggleEl.focus({ preventScroll: true });
+  const view = (panel: "filters" | "details" | null) => {
+    if (!panel && sidebarEl.contains(document.activeElement)) {
+      (detailsEl.hidden ? filtersBtn : detailsBtn).focus({
+        preventScroll: true,
+      });
     }
 
-    sidebarEl.inert = collapsed;
-    sidebarEl.classList.toggle("open", open);
-    sidebarToggleEl.setAttribute("aria-expanded", String(!collapsed));
+    filters.hidden = panel !== "filters";
+    detailsEl.hidden = panel !== "details";
+    filtersBtn.setAttribute("aria-pressed", String(!filters.hidden));
+    detailsBtn.setAttribute("aria-pressed", String(!detailsEl.hidden));
+    sidebarEl.hidden = !panel;
+    sidebarEl.inert = !panel;
+    sidebarToggleEl.hidden = !mobile.matches || !panel;
+    map.inert = !sidebarToggleEl.hidden;
   };
 
-  sidebar(sidebarEl.classList.contains("open"));
-  mobile.addEventListener("change", () => sidebar(false), { signal });
+  function close() {
+    if (mobile.matches) {
+      const button = detailsEl.hidden ? filtersBtn : detailsBtn;
+      view(null);
+      button.focus({ preventScroll: true });
+    }
+  }
 
-  sidebarToggleEl.addEventListener(
-    "click",
-    () => sidebar(!sidebarEl.classList.contains("open")),
+  function resetLayout() {
+    view(mobile.matches ? null : detailsEl.hidden ? "filters" : "details");
+  }
+
+  resetLayout();
+  mobile.addEventListener("change", resetLayout, { signal });
+  filtersBtn.addEventListener("click", () => view("filters"), { signal });
+  detailsBtn.addEventListener("click", () => view("details"), { signal });
+  clearFiltersBtnEl?.addEventListener("click", () => view("filters"), {
+    signal,
+  });
+  fitResultsBtnEl?.addEventListener("click", close, { signal });
+  sidebarToggleEl.addEventListener("click", close, { signal });
+
+  document.addEventListener(
+    "keydown",
+    (event) => {
+      if (
+        event.key === "Escape" &&
+        !sidebarToggleEl.hidden &&
+        !event.defaultPrevented &&
+        !(event.target instanceof HTMLOptionElement)
+      ) {
+        close();
+      }
+    },
     { signal },
   );
   document.addEventListener(
     "click",
     ({ target }) => {
       if (
-        mobile.matches &&
+        !sidebarToggleEl.hidden &&
         target instanceof Element &&
         !sidebarEl.contains(target) &&
-        !sidebarToggleEl.contains(target) &&
-        !target.closest(".leaflet-marker-icon")
+        !viewSwitch?.contains(target)
       ) {
-        sidebar(false);
+        view(null);
       }
     },
     { capture: true, signal },
   );
 
-  return function openOnMobile() {
-    if (mobile.matches) {
-      sidebar(true);
-    }
+  return function openDetails(entries?: number) {
+    count.textContent = entries ? String(entries) : "";
+    view("details");
+    detailsEl.scrollTop = 0;
+    sidebarEl.scrollTop = 0;
+
+    detailsBtn.focus({ preventScroll: true });
   };
 }

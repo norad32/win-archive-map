@@ -1,4 +1,5 @@
 import { el } from "../ui/dom-builder.ts";
+import { mapPadding } from "./padding.ts";
 
 async function copyText(text: string) {
   try {
@@ -57,7 +58,15 @@ export function coordinates(map: L.Map, signal: AbortSignal) {
       el("code", { className: "coord-popup-text" }, [text]),
       button,
     ]);
-    L.popup({ className: "coord-popup", closeButton: false, autoPan: false })
+    const padding = mapPadding(map);
+
+    L.popup({
+      className: "coord-popup",
+      closeButton: false,
+      maxWidth: Math.min(300, map.getSize().x - 44),
+      autoPanPaddingTopLeft: [10, padding.top],
+      autoPanPaddingBottomRight: [10, padding.bottom],
+    })
       .setLatLng(latlng)
       .setContent(content)
       .openOn(map);

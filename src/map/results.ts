@@ -2,6 +2,7 @@ import { Config } from "../core/config.ts";
 import type { Pin } from "../core/domain.ts";
 import { control } from "../ui/dom-refs.ts";
 import { makeClusterIcon, createMarkerPool } from "./markers.ts";
+import { mapPadding } from "./padding.ts";
 
 const MARKER_BATCH = 800;
 const CLUSTER_INTERVAL_MS = 24;
@@ -140,7 +141,15 @@ export function createResults(map: L.Map, onClick: (pin: Pin) => void) {
     const bounds = activeLayer.cluster.getBounds();
 
     if (bounds.isValid()) {
-      map.fitBounds(bounds, { maxZoom: Config.MAP_MAX_ZOOM, animate: false });
+      const padding = mapPadding(map);
+      const halfPin = Config.PIN_MAX_SIZE / 2;
+
+      map.fitBounds(bounds, {
+        maxZoom: Config.MAP_MAX_ZOOM,
+        animate: false,
+        paddingTopLeft: [halfPin, padding.top + Config.PIN_MAX_SIZE],
+        paddingBottomRight: [halfPin, padding.bottom],
+      });
     }
   }
 

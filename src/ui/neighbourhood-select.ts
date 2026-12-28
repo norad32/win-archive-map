@@ -14,5 +14,8 @@ export function updateNeighbourhoodOptions(
         .sort((a, b) => a.localeCompare(b));
 
   const selected = neighbourhoods.includes(previousValue) ? previousValue : "";
-  populateSelect(selectElement, neighbourhoods, { selected });
+  populateSelect(selectElement, neighbourhoods, {
+    selected,
+    allLabel: "All neighbourhoods",
+  });
 }
