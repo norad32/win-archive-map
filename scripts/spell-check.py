@@ -27,18 +27,20 @@ Usage:
         [--limit N]
 """
 
-from __future__ import annotations
-
 import argparse
 import re
 import sys
 import time
+from bisect import bisect_right
 from collections import Counter
 from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).parent))
+from typing import TYPE_CHECKING
 
 from jsonio import load_json, save_json
+from records import Addresses, Article, Record
+
+if TYPE_CHECKING:
+    from language_tool_python import LanguageTool
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "src" / "data"
 SCRIPTS_DIR = Path(__file__).resolve().parent
@@ -78,22 +80,26 @@ def tokenize(title: str) -> list[str]:
 def build_known_words() -> set[str]:
     known = set()
 
-    addresses = load_json(ADDRESSES_PATH)
+    addresses = load_json(ADDRESSES_PATH, Addresses)
+    seen: set[str] = set()
     for feature in addresses.get("features", []):
-        street = feature.get("properties", {}).get("street") or ""
+        street = feature["properties"].get("street") or ""
+        if street in seen:
+            continue
+        seen.add(street)
         for part in re.split(r"[\s\-\./]+", street):
             if part:
                 known.add(part.lower())
         known.add(re.sub(r"[^a-zäöü]", "", street.lower()))
 
-    glossary = load_json(GLOSSARY_PATH)
+    glossary = load_json(GLOSSARY_PATH, list[Article])
     for article in glossary:
-        for field in ("title", "subtitle"):
-            for word in tokenize(article.get(field) or ""):
+        for text in (article.get("title"), article.get("subtitle")):
+            for word in tokenize(text or ""):
                 known.add(word.lower())
 
     if WHITELIST_PATH.exists():
-        known.update(word.lower() for word in load_json(WHITELIST_PATH))
+        known.update(word.lower() for word in load_json(WHITELIST_PATH, list[str]))
 
     return known
 
@@ -104,7 +110,7 @@ def ensure_whitelist_file() -> None:
         print(f"Created empty {WHITELIST_PATH}")
 
 
-def check_with_languagetool(candidates: Counter) -> set[str]:
+def check_with_languagetool(candidates: Counter[str]) -> set[str]:
     """Return the candidate words LanguageTool flags as misspelled.
 
     Titles contain both "Richtung" and lowercase "richtung"; the German
@@ -126,8 +132,8 @@ def check_with_languagetool(candidates: Counter) -> set[str]:
         tool.close()
 
 
-def _check_batched(tool, words: list[str]) -> set[str]:
-    flagged = set()
+def _check_batched(tool: LanguageTool, words: list[str]) -> set[str]:
+    flagged: set[str] = set()
     for start in range(0, len(words), LT_BATCH_SIZE):
         batch = words[start : start + LT_BATCH_SIZE]
         text = " ".join(batch)
@@ -137,10 +143,10 @@ def _check_batched(tool, words: list[str]) -> set[str]:
             print(f"LanguageTool batch failed ({err}); skipping batch", file=sys.stderr)
             continue
 
-        offsets = []
+        starts: list[int] = []
         position = 0
         for word in batch:
-            offsets.append((position, position + len(word)))
+            starts.append(position)
             position += len(word) + 1
 
         flagged_positions = set()
@@ -148,10 +154,9 @@ def _check_batched(tool, words: list[str]) -> set[str]:
             if not str(match.rule_id).upper().startswith(SPELLING_RULE_PREFIXES):
                 continue
             midpoint = match.offset + match.error_length // 2
-            for i, (begin, end) in enumerate(offsets):
-                if begin <= midpoint < end:
-                    flagged_positions.add(i)
-                    break
+            i = bisect_right(starts, midpoint) - 1
+            if i >= 0 and midpoint < starts[i] + len(batch[i]):
+                flagged_positions.add(i)
         flagged.update(
             word.lower() for i, word in enumerate(batch) if i in flagged_positions
         )
@@ -189,12 +194,12 @@ def main() -> int:
 
     if args.accept:
         accepted = [w.strip() for w in args.accept.split(",") if w.strip()]
-        whitelist = set(load_json(WHITELIST_PATH))
+        whitelist = set(load_json(WHITELIST_PATH, list[str]))
         whitelist.update(word.lower() for word in accepted)
         save_json(WHITELIST_PATH, sorted(whitelist))
         print(f"Whitelist now {len(whitelist)} words")
 
-    archive = load_json(ARCHIVE_PATH)
+    archive = load_json(ARCHIVE_PATH, list[Record])
     if args.limit:
         archive = archive[: args.limit]
     print(f"Checking {len(archive)} titles")
@@ -202,7 +207,7 @@ def main() -> int:
     known_words = build_known_words()
     print(f"Known words (streets, glossary, whitelist): {len(known_words)}")
 
-    counts: Counter = Counter()
+    counts: Counter[str] = Counter()
     examples: dict[str, str] = {}
     sharp_s: list[tuple[str, str]] = []
     for record in archive:
@@ -223,11 +228,11 @@ def main() -> int:
 
     flagged: set[str] = set()
     if not args.no_languagetool and unknown:
-        started = time.time()
+        started = time.perf_counter()
         print("Running LanguageTool (de-CH) ...")
         flagged = check_with_languagetool(unknown)
         print(
-            f"LanguageTool flagged {len(flagged)} words in {time.time() - started:.1f}s"
+            f"LanguageTool flagged {len(flagged)} words in {time.perf_counter() - started:.1f}s"
         )
 
     suspicious = sorted(

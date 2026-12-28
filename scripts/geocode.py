@@ -18,18 +18,17 @@ Usage:
     venv/bin/python scripts/geocode.py [--dry-run] [--limit N] [--redo-auto] [--delay SECONDS]
 """
 
-from __future__ import annotations
-
 import argparse
 import re
 import sys
 import time
 import unicodedata
 from pathlib import Path
+from typing import TypedDict, cast
 
 import requests
-
 from jsonio import load_json, save_json
+from records import Address, Addresses, Feature
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "src" / "data"
 ADDRESSES_PATH = DATA_DIR / "addresses.geojson"
@@ -42,14 +41,29 @@ STATUS_TODO = "todo"
 STATUS_AUTO = "auto"
 STATUS_MANUAL = "manual"
 
-# Must match MAP_MAX_BOUNDS in src/js/config.js (Winterthur and surroundings).
-# Geocoded results outside these bounds are pissibly wrong and stay "todo".
+# Must match MAP_MAX_BOUNDS in src/core/config.ts.
 MAP_MAX_BOUNDS = {
     "lat_min": 47.285750,
     "lat_max": 47.624215,
     "lon_min": 8.443680,
     "lon_max": 8.986130,
 }
+
+
+class ResultAttributes(TypedDict, total=False):
+    origin: str
+    num: int
+    detail: str
+    lon: float
+    lat: float
+
+
+class SearchResult(TypedDict, total=False):
+    attrs: ResultAttributes
+
+
+class SearchResponse(TypedDict, total=False):
+    results: list[SearchResult]
 
 
 def normalize(text: str) -> str:
@@ -65,7 +79,7 @@ def normalize(text: str) -> str:
 
 def geocode(street: str, housenumber: str) -> tuple[float, float] | None:
     """Return (lon, lat) if the query resolves to a matching address."""
-    params = {
+    params: dict[str, str | int] = {
         "type": "locations",
         "origins": "address",
         "searchText": f"{street} {housenumber} {CITY}",
@@ -76,15 +90,17 @@ def geocode(street: str, housenumber: str) -> tuple[float, float] | None:
         raise RuntimeError("Rate limited (HTTP 429), retry later.")
     res.raise_for_status()
 
-    results = res.json().get("results") or []
+    response: SearchResponse = res.json()
+    results = response.get("results") or []
     if not results:
         return None
 
-    attrs = results[0].get("attrs") or {}
-    if attrs.get("origin") != "address":
+    attrs = results[0].get("attrs")
+    if not attrs or attrs.get("origin") != "address":
         return None
 
-    wanted_number = int(re.match(r"\d+", housenumber).group(0))
+    number = cast(re.Match[str], re.match(r"\d+", housenumber))
+    wanted_number = int(number.group(0))
     if attrs.get("num") != wanted_number:
         return None
 
@@ -128,7 +144,7 @@ def main() -> int:
     if args.redo_auto:
         targets.add(STATUS_AUTO)
 
-    addresses = load_json(ADDRESSES_PATH)
+    addresses = load_json(ADDRESSES_PATH, Addresses)
     features = addresses.get("features", [])
 
     wanted_ids = (
@@ -196,7 +212,7 @@ def main() -> int:
     return 0
 
 
-def write_features(features: list[dict]) -> None:
+def write_features(features: list[Feature[Address]]) -> None:
     """Persist current in-memory state; matched features updated in place."""
     addresses = {"type": "FeatureCollection", "features": features}
     save_json(ADDRESSES_PATH, addresses)

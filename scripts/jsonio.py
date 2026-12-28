@@ -3,7 +3,7 @@
 Every write goes through save_json, which:
 1. sorts the document (records by natural id, lists by title/name,
    GeoJSON features by properties.id or street+housenumber, object keys
-   alphabetically) — so every script output is canonically ordered
+   alphabetically) for canonical output
 2. pipes it through the Prettier binary from node_modules for the exact
    `npm run format` style (2-space indent, short arrays collapsed)
 
@@ -20,10 +20,9 @@ import os
 import re
 import shutil
 import subprocess
-import sys
+from collections.abc import Mapping
 from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).parent))
+from typing import TypedDict, TypeGuard, overload
 
 from housenumbers import housenumber_sort_key
 
@@ -31,14 +30,29 @@ ROOT = Path(__file__).resolve().parent.parent
 PRETTIER_BIN = ROOT / "node_modules" / ".bin" / "prettier"
 
 NATURAL_SPLIT_RE = re.compile(r"(\d+)")
+type NaturalKey = tuple[tuple[int, int, str], ...]
+type FeatureKey = NaturalKey | tuple[str, tuple[int, int, str]]
 
 
-def load_json(path: Path):
+class SortableFeature(TypedDict, total=False):
+    properties: dict[str, str]
+
+
+@overload
+def load_json[T](path: Path, schema: type[T]) -> T: ...
+
+
+@overload
+def load_json(path: Path) -> object: ...
+
+
+def load_json(path: Path, schema: type[object] | None = None) -> object:
+    """Read JSON. The optional schema describes the file for static checking only."""
     with Path(path).open(encoding="utf-8") as f:
         return json.load(f)
 
 
-def save_json(path: Path, data) -> None:
+def save_json(path: Path, data: object) -> None:
     path = Path(path)
     text = json.dumps(sort_value(data), ensure_ascii=False, indent=2) + "\n"
 
@@ -69,7 +83,7 @@ def save_json(path: Path, data) -> None:
 # ---------------------------------------------------------------------------
 
 
-def natural_key(value) -> tuple:
+def natural_key(value: object) -> NaturalKey:
     """Sort key reading digits as numbers ('10' sorts after '9')."""
     parts = []
     for part in NATURAL_SPLIT_RE.split(str(value)):
@@ -80,7 +94,7 @@ def natural_key(value) -> tuple:
     return tuple(parts)
 
 
-def record_sort_key(record: dict):
+def record_sort_key(record: Mapping[str, object]) -> tuple[int, NaturalKey]:
     if "id" in record:
         return (0, natural_key(record["id"]))
     for field in ("title", "name", "street", "signature"):
@@ -89,7 +103,7 @@ def record_sort_key(record: dict):
     return (2, natural_key(str(record)))
 
 
-def feature_sort_key(feature: dict):
+def feature_sort_key(feature: SortableFeature) -> FeatureKey:
     props = feature.get("properties", {})
     if "id" in props:
         return natural_key(props["id"])
@@ -104,21 +118,25 @@ def feature_sort_key(feature: dict):
     return natural_key(str(props))
 
 
-def sort_list(items: list):
-    if not items or not all(isinstance(item, dict) for item in items):
+def _records(items: list[object]) -> TypeGuard[list[dict[str, object]]]:
+    return all(isinstance(item, dict) for item in items)
+
+
+def sort_list(items: list[object]) -> list[object] | list[dict[str, object]]:
+    if not items or not _records(items):
         if all(isinstance(item, (str, int, float)) for item in items):
             return sorted(items, key=natural_key)
         return items
     if all("id" in item for item in items):
         return sorted(items, key=record_sort_key)
     if all(isinstance(item.get("title"), str) for item in items):
-        return sorted(items, key=lambda item: item["title"].casefold())
+        return sorted(items, key=lambda item: str(item["title"]).casefold())
     if all(isinstance(item.get("name"), str) for item in items):
-        return sorted(items, key=lambda item: item["name"].casefold())
+        return sorted(items, key=lambda item: str(item["name"]).casefold())
     return sorted(items, key=record_sort_key)
 
 
-def sort_features(features: list):
+def sort_features(features: list[SortableFeature]) -> list[SortableFeature]:
     if not features:
         return features
     sample = [f.get("properties", {}) for f in features[:5]]
@@ -129,8 +147,8 @@ def sort_features(features: list):
     return features
 
 
-def sort_value(value):
-    """Recursively sort lists and dict keys; unknown shapes pass through."""
+def sort_value(value: object) -> object:
+    """Sort recognized collections and keys, leaving unknown shapes intact."""
     try:
         if isinstance(value, list):
             return sort_list(value)
@@ -149,5 +167,4 @@ def sort_value(value):
 def sort_file(path: Path) -> None:
     """Sort a file in place (used by sort-json.py for manual invocation)."""
     path = Path(path)
-    data = load_json(path)
-    save_json(path, sort_value(data))
+    save_json(path, load_json(path))

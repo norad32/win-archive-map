@@ -8,8 +8,6 @@ Usage:
     python scripts/update-glossary.py [--dry-run]
 """
 
-from __future__ import annotations
-
 import argparse
 import json
 import sys
@@ -18,6 +16,8 @@ from pathlib import Path
 
 import requests
 from bs4 import BeautifulSoup
+from jsonio import load_json
+from records import Article
 
 BASE_URL = "https://www.winterthur-glossar.ch"
 LIST_URL = f"{BASE_URL}/thematische-auswahl/a-z"
@@ -49,10 +49,10 @@ def fetch(url: str) -> str:
     raise AssertionError("unreachable")
 
 
-def parse_entries(html: str) -> list[dict]:
+def parse_entries(html: str) -> list[Article]:
     soup = BeautifulSoup(html, "html.parser")
 
-    entries: list[dict[str, str]] = []
+    entries: list[Article] = []
     seen: set[str] = set()
 
     for item in soup.select(".featured-item"):
@@ -61,7 +61,7 @@ def parse_entries(html: str) -> list[dict]:
         if link is None or heading is None:
             continue
 
-        href = link["href"].strip()
+        href = link.get_attribute_list("href")[0].strip()
         url = f"{BASE_URL}{href}" if href.startswith("/") else href
         if url in seen:
             continue
@@ -70,8 +70,7 @@ def parse_entries(html: str) -> list[dict]:
         subtitle_tag = heading.select_one("span")
         subtitle = subtitle_tag.get_text(strip=True) if subtitle_tag else ""
 
-        # Title is the heading text without the subtitle span.
-        title = heading.get_text(separator="|", strip=True).split("|")[0].strip()
+        title = heading.get_text(separator="|", strip=True).partition("|")[0].strip()
         if not title:
             continue
 
@@ -93,12 +92,11 @@ def parse_entries(html: str) -> list[dict]:
     return entries
 
 
-def load_existing(path: Path) -> tuple[list[dict], set[str]]:
+def load_existing(path: Path) -> tuple[list[Article], set[str]]:
     if not path.exists():
         return [], set()
 
-    with path.open(encoding="utf-8") as f:
-        data = json.load(f)
+    data = load_json(path, list[Article])
 
     return data, {entry["title"] for entry in data}
 

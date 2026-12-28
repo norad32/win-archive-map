@@ -20,12 +20,8 @@ Rules (see jsonio.py):
                                      sorted with the rules above
 """
 
-from __future__ import annotations
-
 import sys
 from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).parent))
 
 from jsonio import sort_file
 
