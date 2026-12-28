@@ -18,6 +18,110 @@ async function open(page) {
   await expect(page.locator(".pin-marker").first()).toBeVisible();
 }
 
+test("Mount_Should_OwnOneMap_If_Remounted", async ({ page }) => {
+  await open(page);
+  await page.evaluate(async () => {
+    const app = await import(
+      document.querySelector('script[type="module"]').src
+    );
+    app.dispose();
+    app.mount();
+  });
+  await expect(page.locator(".pin-marker").first()).toBeVisible();
+  await expect(page.locator(".leaflet-map-pane")).toHaveCount(1);
+});
+
+test("Details_Should_RenderAllRows_If_GlossaryIsDelayed", async ({
+  page,
+  context,
+}) => {
+  const delay = Promise.withResolvers();
+  await context.route("**/data/glossary.json", async (route) => {
+    await delay.promise;
+    await route.fulfill({
+      path: "dist/data/glossary.json",
+      contentType: "application/json",
+    });
+  });
+  await open(page);
+  await page.locator("#streetInput").fill("Museumstrasse");
+  await page.locator("#streetFrom").fill("52");
+  await expect(page.locator("#stats")).toContainText("Showing 1171 ");
+  await page.locator("#fitResultsBtn").click();
+  await page.locator('.pin-marker[title="1171 entries"]').click();
+  const titles = page.locator(".entry-block h3");
+
+  try {
+    await expect(titles.first()).toHaveText(
+      "Kunstmuseum, Ansicht von Südosten",
+    );
+    await expect(titles).toHaveCount(1171, { timeout: 15000 });
+    await expect(titles.last()).toHaveText(
+      "Kunst Museum Winterthur beim Stadthaus, Ausstellung Verena Loewensberg, Vernissage",
+    );
+  } finally {
+    delay.resolve();
+  }
+
+  await expect(page.locator(".glossary-matches")).toBeVisible({
+    timeout: 12000,
+  });
+  await expect(
+    page.locator(".entry-block").first().locator("a").last(),
+  ).toHaveAttribute(
+    "href",
+    /^https:\/\/github\.com\/norad32\/win-archive-map\/issues\/new\?/,
+  );
+});
+
+test("Search_Should_KeepLastResult_If_InputChangesRapidly", async ({
+  page,
+}) => {
+  await open(page);
+  const title = page.locator("#titleSearch");
+  await title.fill("a");
+  await title.fill("museum");
+  await page.locator("#clearFiltersBtn").click();
+  await title.fill("Mörsburg");
+  await expect(page.locator("#stats")).toContainText("Showing 326 ");
+});
+
+test("Details_Should_IgnoreUntrustedLinks_If_MetadataContainsMarkup", async ({
+  context,
+  page,
+}) => {
+  const title = "<img src=x onerror=alert(1)>";
+  await context.route("**/data/archive.json", (route) =>
+    route.fulfill({
+      json: [
+        {
+          id: "1",
+          signature: "A",
+          title,
+          loc: "museumstrasse_52",
+        },
+      ],
+    }),
+  );
+  await context.route("**/data/glossary.json", (route) =>
+    route.fulfill({
+      json: [
+        {
+          title,
+          loc: ["museumstrasse_52"],
+          url: "javascript:alert(1)",
+        },
+      ],
+    }),
+  );
+  await open(page);
+  await page.locator(".pin-marker").first().click();
+  await expect(page.locator(".entry-block h3")).toHaveText(title);
+  await expect(
+    page.locator("#details img, #details a[href^='javascript:']"),
+  ).toHaveCount(0);
+});
+
 test("Load_Should_ShowMarkers_If_BoundariesArePending", async ({
   page,
   context,

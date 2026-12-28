@@ -10,7 +10,7 @@ import {
 import { updateNeighbourhoodOptions } from "../js/ui/neighbourhood-select.js";
 import { showDetails, showError } from "../js/ui/details-panel.js";
 import { updateStats, updateLastUpdated } from "../js/ui/status.js";
-import { createMap } from "../js/map/map.js";
+import { createMap } from "./map.ts";
 import { initAboutModal } from "../js/ui/about-modal.js";
 import { readFilterFormValues } from "../js/ui/form.js";
 import type { Pin } from "../core/search.ts";
@@ -62,11 +62,13 @@ export function mount() {
         error();
       }
     },
-    render(pins, shown, total) {
-      map.renderGroups(pins);
-      updateStats(refs.statsEl, shown, total);
+    async render(pins, shown, total, complete) {
+      if (await map.renderGroups(pins, complete)) {
+        updateStats(refs.statsEl, shown, total);
+      }
     },
-    select: (entries) => void showDetails(detailsEl, entries),
+    select: (entries) =>
+      void showDetails(detailsEl, entries, signal).catch(optionalError),
     error,
   });
 
@@ -88,8 +90,13 @@ export function mount() {
     controller.filter(readFilterFormValues(refs));
   }
 
+  let streetScope: string | undefined;
+
   function options() {
-    if (streets) {
+    const scope = JSON.stringify([district.value, area.value]);
+
+    if (streets && scope !== streetScope) {
+      streetScope = scope;
       populateStreetOptions(
         refs.streetOptionsEl,
         streets,
@@ -111,7 +118,7 @@ export function mount() {
   }
 
   function optionalError() {
-    if (!signal.aborted) {
+    if (!signal.aborted && !detailsEl.querySelector(".entry-block")) {
       error();
     }
   }
@@ -236,4 +243,4 @@ export function mount() {
   return dispose;
 }
 
-mount();
+export const dispose = mount();

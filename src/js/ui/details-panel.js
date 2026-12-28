@@ -5,9 +5,12 @@ import {
   buildSignatureLink,
   glossaryUrl,
 } from "../utils/link-builder.js";
-import { loadGlossary, findGlossaryMatches } from "../../core/glossary.js";
+import { loadGlossary, matchGroup } from "../../core/glossary.js";
+
+const renders = new WeakMap();
 
 export function showError(detailsEl, message) {
+  renders.delete(detailsEl);
   detailsEl.replaceChildren();
   detailsEl.append(
     el(
@@ -18,7 +21,10 @@ export function showError(detailsEl, message) {
   );
 }
 
-export async function showDetails(detailsEl, entries) {
+export async function showDetails(detailsEl, entries, signal) {
+  const token = {};
+  renders.set(detailsEl, token);
+  const current = () => !signal?.aborted && renders.get(detailsEl) === token;
   detailsEl.replaceChildren();
 
   if (!entries || entries.length === 0) {
@@ -28,53 +34,74 @@ export async function showDetails(detailsEl, entries) {
     return;
   }
 
-  let glossary = [];
+  const related = loadGlossary()
+    .then((glossary) => {
+      if (!current()) {
+        return;
+      }
 
-  try {
-    glossary = await loadGlossary();
-  } catch {
-    detailsEl.append(
-      el(
-        "p",
-        { className: "error-inline" },
-        "Related glossary articles are unavailable right now.",
-      ),
-    );
-  }
+      const matches = collectGlossaryMatches(entries, glossary);
 
-  const matches = collectGlossaryMatches(entries, glossary);
+      if (matches.length) {
+        const sidebar = detailsEl.closest("#sidebar");
+        const offset = sidebar?.scrollTop;
+        const section = buildGlossarySection(matches);
+        detailsEl.prepend(section);
 
-  if (matches.length > 0) {
-    detailsEl.append(buildGlossarySection(matches));
-  }
+        if (offset && detailsEl.getBoundingClientRect().top < 0) {
+          sidebar.scrollTop = offset + section.offsetHeight;
+        }
+      }
+    })
+    .catch(() => {
+      if (current()) {
+        detailsEl.prepend(
+          el(
+            "p",
+            { className: "error-inline" },
+            "Related glossary articles are unavailable right now.",
+          ),
+        );
+      }
+    });
 
-  entries.forEach((props, idx) => {
-    detailsEl.append(buildEntryBlock(props));
+  let index = 0;
 
-    if (idx < entries.length - 1) {
-      detailsEl.append(el("hr", { className: "entry-separator" }));
+  while (index < entries.length && current()) {
+    const fragment = document.createDocumentFragment();
+    const end = Math.min(index + (index === 0 ? 5 : 20), entries.length);
+
+    while (index < end) {
+      if (index) {
+        fragment.append(el("hr", { className: "entry-separator" }));
+      }
+
+      fragment.append(buildEntryBlock(entries[index]));
+      index++;
     }
-  });
+
+    detailsEl.append(fragment);
+
+    if (index < entries.length) {
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    }
+  }
+
+  await related;
 }
 
 function collectGlossaryMatches(entries, glossary) {
   const unique = new Map();
 
-  for (const props of entries) {
-    for (const match of findGlossaryMatches(props, glossary)) {
-      const url = glossaryUrl(match.url);
+  for (const match of matchGroup(entries, glossary)) {
+    const url = glossaryUrl(match.url);
 
-      if (url && !unique.has(url)) {
-        unique.set(url, { ...match, url });
-      }
+    if (url && !unique.has(url)) {
+      unique.set(url, { ...match, url });
     }
   }
 
-  return [...unique.values()].sort((a, b) =>
-    (a.title || "")
-      .toLowerCase()
-      .localeCompare((b.title || "").toLowerCase(), "de"),
-  );
+  return [...unique.values()];
 }
 
 function hasDisplayValue(value) {

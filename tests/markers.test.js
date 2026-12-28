@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-// Minimal Leaflet stub — markers.js only uses divIcon/marker.
 globalThis.L = {
   divIcon: (options) => ({ options }),
   marker: (latlng, options) => {
@@ -23,13 +22,39 @@ globalThis.L = {
   },
 };
 
-const { makePinIcon, makeClusterIcon, buildMarkersForGroups } =
+const { makePinIcon, makeClusterIcon, createMarkerPool } =
   await import("../src/js/map/markers.js");
+
+function buildMarkersForGroups(groups, click, map, key) {
+  const pool = createMarkerPool(click, map);
+  const markers = groups.map(pool.get);
+  pool.select(key);
+  return markers;
+}
 const { Config } = await import("../src/js/config.js");
 
 function fakeMap() {
   return { getZoom: () => 13, flyTo: () => {} };
 }
+
+it("get_Should_ReuseMarker_If_CountChanges", () => {
+  const pool = createMarkerPool(() => {}, fakeMap());
+  const group = { key: "a", repCoord: [8.7, 47.5], count: 1 };
+  const marker = pool.get(group);
+  assert.equal(pool.get({ ...group, count: 2 }), marker);
+});
+
+it("get_Should_UseCurrentCount_If_ExistingMarkerClicked", () => {
+  let count;
+  const pool = createMarkerPool((item) => {
+    count = item.count;
+  }, fakeMap());
+  const group = { key: "a", repCoord: [8.7, 47.5], count: 1 };
+  const marker = pool.get(group);
+  pool.get({ ...group, count: 3 });
+  marker.handlers.click();
+  assert.equal(count, 3);
+});
 
 describe("makePinIcon", () => {
   it("makePinIcon_Should_UseMinSize_If_CountIsOne", () => {

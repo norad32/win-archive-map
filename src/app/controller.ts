@@ -1,8 +1,14 @@
 import type { Archive, Catalog, Criteria, Entry, Pin } from "../core/search.ts";
+import { isUnfiltered } from "../core/search.ts";
 
 type View = {
   ready: (catalog: Catalog) => void;
-  render: (pins: Pin[], shown: number, total: number) => void;
+  render: (
+    pins: Pin[],
+    shown: number,
+    total: number,
+    complete: boolean,
+  ) => Promise<void>;
   select: (entries: Entry[]) => void;
   error: () => void;
 };
@@ -33,7 +39,7 @@ export function createController(archive: Archive, view: View) {
           pins.push({ ...catalog!.points[index], index, count });
         }
       });
-      view.render(pins, shown, catalog.total);
+      await view.render(pins, shown, catalog.total, isUnfiltered(criteria));
     } catch {
       if (!disposed && revision === version) {
         view.error();
@@ -63,7 +69,7 @@ export function createController(archive: Archive, view: View) {
     clearTimeout(timer);
 
     if (catalog && !disposed) {
-      timer = window.setTimeout(() => query(version), 50);
+      timer = window.setTimeout(() => query(version), 25);
     }
   }
 

@@ -13,7 +13,11 @@ export async function loadGlossary() {
   }
 
   glossaryLoadPromise = (async () => {
-    const res = await fetch(Config.GLOSSARY_URL);
+    const res = await fetch(Config.GLOSSARY_URL, {
+      redirect: "error",
+      credentials: "omit",
+      signal: AbortSignal.timeout(15000),
+    });
 
     if (!res.ok) {
       throw new Error(`Failed to load glossary: ${res.status}`);
@@ -76,36 +80,6 @@ function splitCommaSeparatedString(value) {
     .filter(Boolean);
 }
 
-function matchesLocation(entry, locations) {
-  return locations.some((location) => entry._locs.includes(location));
-}
-
-function matchesStreet(entry, street) {
-  if (!street) {
-    return false;
-  }
-
-  return entry._streets.includes(street);
-}
-
-function matchesTags(entry, normTitle) {
-  if (!normTitle) {
-    return false;
-  }
-
-  return entry._tags.some((tag) => tag && normTitle.includes(tag));
-}
-
-function matchesDistrictOrNeighbourhood(entry, district, neighbourhood) {
-  const normDistrict = normalize(district);
-  const normNeighbourhood = normalize(neighbourhood);
-
-  return (
-    (!!normDistrict && entry._districts.includes(normDistrict)) ||
-    (!!normNeighbourhood && entry._neighbourhoods.includes(normNeighbourhood))
-  );
-}
-
 function compareAlphabetically(a, b) {
   const titleA = (a.title || "").toLowerCase();
   const titleB = (b.title || "").toLowerCase();
@@ -113,24 +87,45 @@ function compareAlphabetically(a, b) {
 }
 
 export function findGlossaryMatches(props, glossary) {
+  return matchGroup([props], glossary);
+}
+
+export function matchGroup(entries, glossary) {
   if (!glossary || glossary.length === 0) {
     return [];
   }
 
-  const normTitle = normalize(props.title);
-  const locations = toArray(props.loc).map((loc) => String(loc).trim());
-  const streets = toArray(props.street).map(normalize).filter(Boolean);
+  const locations = new Set();
+  const districts = new Set();
+  const areas = new Set();
+  const streets = new Set();
+  const titles = new Set();
+
+  for (const row of entries) {
+    for (const id of toArray(row.loc)) {
+      locations.add(String(id).trim());
+    }
+
+    for (const street of toArray(row.street)) {
+      streets.add(normalize(street));
+    }
+
+    districts.add(normalize(row.district));
+    areas.add(normalize(row.neighbourhood));
+    titles.add(normalize(row.title));
+  }
+
+  const text = [...titles].join("\0");
 
   const results = glossary.filter(
     (entry) =>
-      matchesLocation(entry, locations) ||
-      streets.some((street) => matchesStreet(entry, street)) ||
-      matchesTags(entry, normTitle) ||
-      matchesDistrictOrNeighbourhood(
-        entry,
-        props.district,
-        props.neighbourhood,
-      ),
+      entry._locs.some((id) => id && locations.has(id)) ||
+      entry._streets.some((street) => street && streets.has(street)) ||
+      entry._districts.some(
+        (district) => district && districts.has(district),
+      ) ||
+      entry._neighbourhoods.some((area) => area && areas.has(area)) ||
+      entry._tags.some((tag) => tag && text.includes(tag)),
   );
 
   return results.sort(compareAlphabetically);

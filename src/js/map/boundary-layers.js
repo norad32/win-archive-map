@@ -12,8 +12,8 @@ export function createBoundaryLayers(map) {
   let neighbourhoodFeatures = [];
   let districtToNeighbourhoods = new Map();
 
-  /** @type {?{district: L.LayerGroup, neighbourhood: L.LayerGroup}} */
-  let layers = null;
+  const cache = new WeakMap();
+  const visible = new Set();
 
   function setData(data) {
     ({ districtFeatures, neighbourhoodFeatures, districtToNeighbourhoods } =
@@ -30,32 +30,30 @@ export function createBoundaryLayers(map) {
       selectedNeighbourhood,
     );
 
-    removeLayers();
-    layers = {
-      district: L.layerGroup(),
-      neighbourhood: L.layerGroup(),
-    };
+    const next = new Set([...districtsToShow, ...neighbourhoodsToShow]);
 
-    for (const feature of districtsToShow) {
-      layers.district.addLayer(L.geoJSON(feature, { style: DISTRICT_STYLE }));
+    for (const feature of visible) {
+      if (!next.has(feature)) {
+        map.removeLayer(cache.get(feature));
+        visible.delete(feature);
+      }
     }
 
-    for (const feature of neighbourhoodsToShow) {
-      layers.neighbourhood.addLayer(
-        L.geoJSON(feature, { style: NEIGHBOURHOOD_STYLE }),
-      );
+    for (const feature of next) {
+      if (visible.has(feature)) {
+        continue;
+      }
+
+      if (!cache.has(feature)) {
+        const style = feature.properties.neighbourhood
+          ? NEIGHBOURHOOD_STYLE
+          : DISTRICT_STYLE;
+        cache.set(feature, L.geoJSON(feature, { style }));
+      }
+
+      cache.get(feature).addTo(map);
+      visible.add(feature);
     }
-
-    layers.district.addTo(map);
-    layers.neighbourhood.addTo(map);
-  }
-
-  function removeLayers() {
-    if (!layers) {
-      return;
-    }
-
-    Object.values(layers).forEach((group) => map.removeLayer(group));
   }
 
   function selectVisibleFeatures(selectedDistrict, selectedNeighbourhood) {

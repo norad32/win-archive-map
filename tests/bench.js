@@ -61,6 +61,12 @@ try {
     }
 
     const times = await page.evaluate(async () => {
+      window.longTasks = [];
+      new PerformanceObserver((list) => {
+        window.longTasks.push(
+          ...list.getEntries().map((task) => task.duration),
+        );
+      }).observe({ type: "longtask" });
       const results = [];
       const stats = document.querySelector("#stats");
       const frame = () =>
@@ -115,23 +121,44 @@ try {
     }
 
     await page.waitForSelector(".pin-marker[title]");
-    record(
-      "firstRow",
-      await page.evaluate(async () => {
-        const start = performance.now();
-        document.querySelector(".pin-marker[title]").click();
+    const details = await page.evaluate(async () => {
+      const start = performance.now();
+      document.querySelector(".pin-marker[title]").click();
 
-        while (!document.querySelector(".entry-block")) {
-          if (performance.now() - start > 20000) {
-            throw Error("Missing detail rows");
-          }
-
-          await new Promise((resolve) => requestAnimationFrame(resolve));
+      while (!document.querySelector(".entry-block")) {
+        if (performance.now() - start > 20000) {
+          throw Error("Missing detail rows");
         }
 
-        return performance.now() - start;
-      }),
-    );
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+      }
+
+      const first = performance.now() - start;
+      const expected = Number.parseInt(
+        document.querySelector(".pin-marker[title]").title,
+        10,
+      );
+
+      while (
+        document.querySelectorAll(".entry-block").length !== expected ||
+        !document.querySelector(".glossary-matches")
+      ) {
+        if (performance.now() - start > 30000) {
+          throw Error("Incomplete detail rows");
+        }
+
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+      }
+
+      return {
+        first,
+        total: performance.now() - start,
+        longest: Math.max(0, ...window.longTasks),
+      };
+    });
+    record("firstRow", details.first);
+    record("allRows", details.total);
+    record("longestTask", details.longest);
     await page.close();
   }
 

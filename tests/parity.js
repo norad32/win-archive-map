@@ -5,7 +5,7 @@ import { loadRecords } from "../src/core/archive.ts";
 import { createSearch } from "../src/core/search.ts";
 import { loadBoundaryData } from "../src/js/data/boundary.js";
 import { loadStreets } from "../src/js/data/districts.js";
-import { findGlossaryMatches, loadGlossary } from "../src/core/glossary.js";
+import { matchGroup, loadGlossary } from "../src/core/glossary.js";
 import {
   buildSignatureLink,
   buildCustomLink,
@@ -74,9 +74,7 @@ const links = largest.entries.map((row) => [
 ]);
 const articles = [
   ...new Set(
-    largest.entries.flatMap((row) =>
-      findGlossaryMatches(row, glossary).map((g) => g.url),
-    ),
+    matchGroup(largest.entries, glossary).map((article) => article.url),
   ),
 ].sort();
 const snapshot = {

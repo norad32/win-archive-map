@@ -47,6 +47,12 @@ export interface Archive {
   dispose(): void;
 }
 
+export function isUnfiltered(criteria: Criteria) {
+  return !Object.values(criteria).some((value) =>
+    typeof value === "number" ? Number.isFinite(value) : !!value,
+  );
+}
+
 export function* buildSearch(groups: Group[], unplaced: Entry[]) {
   const prepare = indexer();
   const identities = new Map<string, number>();
@@ -91,11 +97,7 @@ export function* buildSearch(groups: Group[], unplaced: Entry[]) {
   let matches: ReturnType<typeof predicate> | undefined;
 
   function query(criteria: Criteria): Summary {
-    if (
-      !Object.values(criteria).some((value) =>
-        typeof value === "number" ? Number.isFinite(value) : !!value,
-      )
-    ) {
+    if (isUnfiltered(criteria)) {
       matches = undefined;
       return {
         counts: Uint32Array.from(placed, (rows) => rows.length),

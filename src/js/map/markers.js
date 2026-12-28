@@ -1,11 +1,3 @@
-/**
- * @typedef {{
- *   key: ?string,
- *   repCoord: !Array<number>,
- *   entries: !Array<!Object>,
- * }} FeatureGroup
- */
-
 import { Config } from "../config.js";
 
 export function makeClusterIcon(cluster) {
@@ -20,12 +12,8 @@ export function makeClusterIcon(cluster) {
   return icon;
 }
 
-export function buildMarkersForGroups(
-  groups,
-  onMarkerClick,
-  map,
-  selectedKey = null,
-) {
+export function createMarkerPool(onMarkerClick, map) {
+  const markers = new Map();
   let selectedMarker = null;
 
   function selectMarker(marker) {
@@ -38,30 +26,52 @@ export function buildMarkersForGroups(
       selectedMarker.setZIndexOffset(0);
     }
 
-    marker.setIcon(makePinIcon(marker.options.entryCount, { selected: true }));
-    marker.setZIndexOffset(1000);
+    if (marker) {
+      marker.setIcon(
+        makePinIcon(marker.options.entryCount, { selected: true }),
+      );
+      marker.setZIndexOffset(1000);
+    }
+
     selectedMarker = marker;
   }
 
-  return groups.map((group) => {
+  function get(group) {
     const [lon, lat] = group.repCoord;
     const count = group.count ?? group.entries.length;
-    const isSelected = selectedKey != null && group.key === selectedKey;
+    const existing = markers.get(group.key);
+
+    if (existing) {
+      existing.options.group = group;
+
+      if (existing.options.entryCount !== count) {
+        existing.options.entryCount = count;
+        existing.options.title = `${count} entries`;
+        existing.setIcon(
+          makePinIcon(count, { selected: existing === selectedMarker }),
+        );
+        const element = existing.getElement?.();
+
+        if (element) {
+          element.title = existing.options.title;
+        }
+      }
+
+      return existing;
+    }
 
     const marker = L.marker([lat, lon], {
-      icon: makePinIcon(count, { selected: isSelected }),
+      icon: makePinIcon(count),
+      group,
       entryCount: count,
       title: `${count} entries`,
-      zIndexOffset: isSelected ? 1000 : 0,
+      zIndexOffset: 0,
     });
-
-    if (isSelected) {
-      selectedMarker = marker;
-    }
+    markers.set(group.key, marker);
 
     marker.on("click", () => {
       selectMarker(marker);
-      onMarkerClick(group);
+      onMarkerClick(marker.options.group);
 
       if (map) {
         const targetZoom = Math.min(
@@ -76,7 +86,9 @@ export function buildMarkersForGroups(
     });
 
     return marker;
-  });
+  }
+
+  return { get, select: (key) => selectMarker(markers.get(key) ?? null) };
 }
 
 function sizeForCount(count) {
