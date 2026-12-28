@@ -21,7 +21,7 @@ export function mount() {
   const status = createResultStatus(refs.statsEl);
   const entryCount = getRequiredElement("entryCount");
   const { openDetails, close } = bindSidebar(refs, signal);
-  const modal = initAboutModal();
+  initAboutModal(signal);
   const initial = restoreView(location.hash, refs);
   const map = createMap("map", clickPin, signal, initial);
   const leaflet = map.map;
@@ -147,7 +147,6 @@ export function mount() {
     entryCount.textContent = "";
     observer.disconnect();
     controller.dispose();
-    modal.destroy();
     leaflet.remove();
   }
 

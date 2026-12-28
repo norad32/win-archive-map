@@ -599,175 +599,302 @@
         <main id="map" aria-label="Win Archive Map"></main>
       </div>
 
-      <div id="aboutModalOverlay" hidden>
-        <div
-          id="aboutModal"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="aboutTitle"
-        >
-          <div class="modal-header">
-            <img
-              src="assets/favicon.svg"
-              alt="Win Archive Map Logo"
-              width="48"
-              height="48"
-              class="modal-logo"
-            />
-            <h2 id="aboutTitle">About Win Archive Map</h2>
-            <button id="aboutModalClose" aria-label="Close modal">
-              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                <use href="#cross" />
-              </svg>
-            </button>
+      <dialog id="aboutModal" aria-labelledby="aboutTitle">
+        <div class="modal-header">
+          <img
+            src="assets/favicon.svg"
+            alt="Win Archive Map Logo"
+            width="48"
+            height="48"
+            class="modal-logo"
+          />
+          <h2 id="aboutTitle">About Win Archive Map</h2>
+          <button id="aboutModalClose" aria-label="Close About" autofocus>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+              <use href="#cross" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div>
+            <section class="modal-section">
+              <h3>What is this?</h3>
+              <p>
+                Win Archive Map is an interactive way to explore historical
+                images from the
+                <a
+                  href="https://bilddatenbank.winterthur.ch"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Bildarchiv Winterthur</a
+                >
+                in their geographic context.
+              </p>
+              <p>
+                Browse places and streets, compare historic maps and aerial
+                imagery, and discover related articles from the
+                <a
+                  href="https://www.winterthur-glossar.ch"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Winterthur-Glossar</a
+                >.
+              </p>
+            </section>
+
+            <section class="modal-section">
+              <h3>How do I use it?</h3>
+              <ul>
+                <li>
+                  Filter by title or address. Enter a photo year twice for an
+                  exact match, leave one end open or choose
+                  <strong>By decade</strong>.
+                </li>
+                <li>
+                  Choose <strong>Digital Map</strong> or
+                  <strong>Aerial Image</strong>. Pick a year, play the timeline
+                  or drag the comparison divider to see what changed.
+                </li>
+                <li>
+                  Numbered circles group locations. Select a pin or roll the
+                  dice to browse matching records in <strong>Details</strong>.
+                </li>
+                <li>
+                  Tab to the markers, use the arrow keys to move between them
+                  and press Enter or Space to select one.
+                </li>
+                <li>
+                  <strong>Share map</strong> creates a link with your map
+                  position, edition and filters.
+                </li>
+                <li>
+                  <strong>View in Bildarchiv</strong> finds the exact entry.
+                  <strong>Search in Bildarchiv</strong> looks for similar
+                  images.
+                </li>
+                <li>
+                  <strong>Zoom to results</strong> fits all matching markers.
+                  <strong>Clear filters</strong> resets the search.
+                </li>
+                <li>Right-click the map to copy coordinates.</li>
+              </ul>
+            </section>
           </div>
+          <div>
+            <section class="modal-section">
+              <h3>How do I report an error?</h3>
+              <p>
+                Select <strong>Report incorrect metadata</strong> in a record to
+                open a pre-filled GitHub issue. Include the correct title, date,
+                address or coordinates if known. Submitted reports are public.
+              </p>
+            </section>
 
-          <div class="modal-body">
-            <div>
-              <section class="modal-section">
-                <h3>What is this?</h3>
-                <p>
-                  Win Archive Map is an interactive way to explore historical
-                  images from the
-                  <a
-                    href="https://bilddatenbank.winterthur.ch"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Bildarchiv Winterthur</a
-                  >
-                  in their geographic context.
-                </p>
-                <p>
-                  Browse places and streets, compare historic maps and aerial
-                  imagery, and discover related articles from the
-                  <a
-                    href="https://www.winterthur-glossar.ch"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Winterthur-Glossar</a
-                  >.
-                </p>
-              </section>
+            <section class="modal-section">
+              <h3>Who is this cute lion?</h3>
+              <p>
+                Meet <strong>Geoleo</strong>, the friendly starburst lion from
+                Winterthur. He sits on the selected marker to help you spot the
+                location you’re exploring.
+              </p>
+            </section>
 
-              <section class="modal-section">
-                <h3>How do I use it?</h3>
-                <ul>
-                  <li>
-                    Filter by title or address. Enter a photo year twice for an
-                    exact match, leave one end open or choose
-                    <strong>By decade</strong>.
-                  </li>
-                  <li>
-                    Choose <strong>Digital Map</strong> or
-                    <strong>Aerial Image</strong>. Pick a year, play the
-                    timeline or drag the comparison divider to see what changed.
-                  </li>
-                  <li>
-                    Numbered circles group locations. Select a pin or roll the
-                    dice to browse matching records in <strong>Details</strong>.
-                  </li>
-                  <li>
-                    Tab to the markers, use the arrow keys to move between them
-                    and press Enter or Space to select one.
-                  </li>
-                  <li>
-                    <strong>Share map</strong> creates a link with your map
-                    position, edition and filters.
-                  </li>
-                  <li>
-                    <strong>View in Bildarchiv</strong> finds the exact entry.
-                    <strong>Search in Bildarchiv</strong> looks for similar
-                    images.
-                  </li>
-                  <li>
-                    <strong>Zoom to results</strong> fits all matching markers.
-                    <strong>Clear filters</strong> resets the search.
-                  </li>
-                  <li>Right-click the map to copy coordinates.</li>
-                </ul>
-              </section>
-            </div>
-            <div>
-              <section class="modal-section">
-                <h3>How do I report an error?</h3>
-                <p>
-                  Select <strong>Report incorrect metadata</strong> in a record
-                  to open a pre-filled GitHub issue. Include the correct title,
-                  date, address or coordinates if known. Submitted reports are
-                  public.
-                </p>
-              </section>
-
-              <section class="modal-section">
-                <h3>Who is this cute lion?</h3>
-                <p>
-                  Meet <strong>Geoleo</strong>, the friendly starburst lion from
-                  Winterthur. He sits on the selected marker to help you spot
-                  the location you’re exploring.
-                </p>
-              </section>
-
-              <section class="modal-section">
-                <h3>Privacy</h3>
-                <p>
-                  Searches run on this device. Map views, filters and edition
-                  choices stay in memory only until you reload. The app does not
-                  save them in browser storage.
-                </p>
-                <p>
-                  Swisstopo receives your IP address and requests for the
-                  visible map tiles, including the area and edition. Share links
-                  include your filters. The app writes to the clipboard only
-                  when you choose a copy action.
-                </p>
-              </section>
-              <section class="modal-section">
-                <h3>Data sources</h3>
-                <p>
-                  Image metadata (address, year, title and district) is sourced
-                  from the
-                  <a
-                    href="https://bilddatenbank.winterthur.ch"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Bildarchiv Winterthur </a
-                  >.
-                </p>
-                <p>
-                  District and neighbourhood boundaries are sourced from
-                  <a
-                    href="https://www.geolion.zh.ch"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Stadtkreise und Quartiere Zürich und Winterthur (OGD)</a
-                  >, provided by Geoinformation, Amt für Raumentwicklung, Kanton
-                  Zürich, licensed under
-                  <a
-                    href="https://creativecommons.org/publicdomain/zero/1.0/deed.de"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >CC0</a
-                  >.
-                </p>
-              </section>
-              <section class="modal-section">
-                <p>
-                  Made with <span aria-label="love" role="img">❤️</span> by
-                  <a
-                    href="https://github.com/norad32"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    norad32
-                  </a>
-                </p>
-              </section>
-            </div>
+            <section class="modal-section">
+              <h3>Privacy</h3>
+              <p>
+                Searches stay on this device. The app uses no tracking or
+                persistent storage. GitHub Pages and swisstopo receive your IP
+                address to serve the site and map imagery.
+              </p>
+              <p>
+                <a
+                  id="privacyLink"
+                  href="#privacyModal"
+                  aria-haspopup="dialog"
+                  aria-controls="privacyModal"
+                  >Read the privacy notice</a
+                >
+              </p>
+            </section>
+            <section class="modal-section">
+              <h3>Data sources</h3>
+              <p>
+                Image metadata (address, year, title and district) is sourced
+                from the
+                <a
+                  href="https://bilddatenbank.winterthur.ch"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Bildarchiv Winterthur </a
+                >.
+              </p>
+              <p>
+                District and neighbourhood boundaries are sourced from
+                <a
+                  href="https://www.geolion.zh.ch"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Stadtkreise und Quartiere Zürich und Winterthur (OGD)</a
+                >, provided by Geoinformation, Amt für Raumentwicklung, Kanton
+                Zürich, licensed under
+                <a
+                  href="https://creativecommons.org/publicdomain/zero/1.0/deed.de"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >CC0</a
+                >.
+              </p>
+            </section>
+            <section class="modal-section">
+              <p>
+                Made with <span aria-label="love" role="img">❤️</span> by
+                <a
+                  href="https://github.com/norad32"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  norad32
+                </a>
+              </p>
+            </section>
           </div>
         </div>
-      </div>
+      </dialog>
+
+      <dialog id="privacyModal" aria-labelledby="privacyTitle">
+        <div class="modal-header">
+          <h2 id="privacyTitle">Privacy notice</h2>
+          <button
+            id="privacyModalClose"
+            aria-label="Close privacy notice"
+            autofocus
+          >
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+              <use href="#cross" />
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div>
+            <section class="modal-section">
+              <h3>Who runs this map?</h3>
+              <p>
+                <a
+                  href="https://github.com/norad32"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >norad32</a
+                >
+                maintains Win Archive Map. This notice describes the public site
+                under the Swiss Federal Act on Data Protection (FADP).
+              </p>
+            </section>
+            <section class="modal-section">
+              <h3>What stays on your device?</h3>
+              <p>
+                Your browser searches public Bildarchiv Winterthur records,
+                including names in titles, dates and addresses. The map uses
+                these records to show photographs’ locations. You can browse
+                without an account or sharing your device location.
+              </p>
+              <p>
+                Search text, filters, selected imagery and up to 50 recent views
+                stay in memory until reload. The app sets no cookies, saves no
+                preferences and uses no analytics. Your browser can cache public
+                files and keep visited URLs in its history.
+              </p>
+            </section>
+            <section class="modal-section">
+              <h3>Hosting and transfers abroad</h3>
+              <p>
+                GitHub Pages receives your IP address, browser information and
+                file requests to deliver the public site. GitHub logs IP
+                addresses for security. Its Pages documentation gives no fixed
+                deletion period for these logs.
+              </p>
+              <p>
+                GitHub and its service providers process data in the United
+                States and other countries where they operate. GitHub describes
+                its Swiss-U.S. Data Privacy Framework certification and other
+                transfer safeguards in its
+                <a
+                  href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >privacy statement</a
+                >.
+              </p>
+            </section>
+          </div>
+          <div>
+            <section class="modal-section">
+              <h3>Map imagery</h3>
+              <p>
+                When the map opens or changes, your browser requests tiles from
+                the Swiss Federal Office of Topography (swisstopo). It receives
+                your IP address, browser details, time, map area, zoom and
+                edition. Zooming to results can reveal an area of interest. Tile
+                requests omit cookies and the referring page.
+              </p>
+              <p>
+                <a
+                  href="https://www.swisstopo.admin.ch/en/legal-framework"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >swisstopo’s policy</a
+                >
+                describes six months of connection data retention and anonymised
+                usage statistics. Blocking <strong>wmts.geo.admin.ch</strong>
+                in your browser prevents these requests and hides the imagery.
+              </p>
+            </section>
+            <section class="modal-section">
+              <h3>Sharing, links and reports</h3>
+              <p>
+                Copy actions put an address, coordinates or a link on your
+                clipboard. Anyone with a share link can read the view and
+                filters after <strong>#</strong>. Your browser omits that part
+                from the server request. The map clears it after opening.
+              </p>
+              <p>
+                External links send your IP address and requested page to the
+                destination. Bildarchiv links include a signature or record
+                search. Opening a report sends record details and location ID to
+                GitHub before submission. Submitted issues and your GitHub
+                username are public. Skip these links to avoid those transfers.
+              </p>
+            </section>
+            <section class="modal-section">
+              <h3>Your rights</h3>
+              <p>
+                You can ask whether your data is processed, request access,
+                correction or deletion, object to processing and request
+                portability where applicable. For provider records, contact
+                <a
+                  href="https://github.com/contact/privacy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >GitHub Privacy</a
+                >
+                or
+                <a href="mailto:datenschutz@swisstopo.ch"
+                  >datenschutz@swisstopo.ch</a
+                >. The
+                <a
+                  href="https://www.edoeb.admin.ch/en/knowing-and-asserting-my-rights"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Swiss data protection authority</a
+                >
+                explains how to exercise your rights.
+              </p>
+            </section>
+          </div>
+        </div>
+      </dialog>
     </div>
 
     <script src="vendor/leaflet.js" defer></script>

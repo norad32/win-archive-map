@@ -801,6 +801,38 @@ test("About_Should_KeepContentReachable_If_ViewportIsNarrow", async ({
   await expect(page.locator("#aboutModalClose")).toBeInViewport();
 });
 
+test("Privacy_Should_ReturnToAbout_If_EscapePressed", async ({ page }) => {
+  await open(page);
+  const url = page.url();
+  await page.locator("#aboutBtn").click();
+  const link = page.getByRole("link", { name: "Read the privacy notice" });
+  await link.click();
+  const privacy = page.getByRole("dialog", { name: "Privacy notice" });
+  await expect(privacy).toBeVisible();
+  await expect(page.locator("#privacyModalClose")).toBeFocused();
+  await expect(page).toHaveURL(url);
+  await page.keyboard.press("Escape");
+  await expect(privacy).toBeHidden();
+  await expect(link).toBeFocused();
+});
+
+test("Privacy_Should_KeepCloseButtonVisible_If_ReadingOnMobile", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await open(page);
+  await page.locator("#aboutBtn").click();
+  await page.locator("#privacyLink").click();
+  const modal = page.locator("#privacyModal");
+  await modal.locator("a").last().scrollIntoViewIfNeeded();
+  expect(await modal.evaluate((el) => el.scrollWidth === el.clientWidth)).toBe(
+    true,
+  );
+  await expect(page.locator("#privacyModalClose")).toBeInViewport();
+  await page.locator("#privacyModalClose").click();
+  await expect(page.locator("#privacyLink")).toBeInViewport();
+});
+
 test("About_Should_ReturnFocus_If_EscapePressed", async ({ page }) => {
   await open(page);
   await page.locator("#aboutBtn").focus();

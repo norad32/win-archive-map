@@ -189,14 +189,14 @@ h1 {
   min-height: 38px;
 }
 
-#aboutModalClose {
+.modal-header button {
   padding: 0;
   width: var(--control);
   flex: none;
   color: var(--muted);
 }
 
-#aboutModalClose .icon {
+.modal-header .icon {
   width: 22px;
   height: 22px;
 }
@@ -1322,21 +1322,19 @@ kbd {
   color: var(--accent);
 }
 
-#aboutModalOverlay {
-  display: grid;
-  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-  place-items: center;
-  position: fixed;
-  inset: 0;
-  padding: min(4vw, 24px);
-  z-index: 2;
+dialog::backdrop {
   background: #0007;
   backdrop-filter: blur(4px);
 }
 
-#aboutModal {
-  width: min(100%, 680px);
-  max-height: 100%;
+dialog {
+  --margin: min(8vw, 48px);
+  width: 680px;
+  max-width: calc(100vw - var(--margin));
+  max-height: calc(100dvh - var(--margin));
+  padding: 0;
+  border: 0;
+  color: var(--text);
   overflow: auto;
   border-radius: 18px;
   background: var(--surface);
@@ -1353,8 +1351,8 @@ kbd {
 }
 
 @media (width >= 800px) {
-  #aboutModal {
-    width: min(100%, 1240px);
+  dialog {
+    width: 1240px;
   }
 
   .modal-body {
@@ -1374,7 +1372,7 @@ kbd {
   background: var(--surface);
 }
 
-#aboutTitle {
+.modal-header h2 {
   flex: auto;
   font-size: 20px;
   line-height: 1.25;

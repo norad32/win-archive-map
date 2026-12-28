@@ -152,8 +152,7 @@ export function bindMapTools(map: L.Map, signal: AbortSignal) {
           event.target.closest(
             "input:not([type=range]), select, textarea, [contenteditable]",
           )) ||
-        !getRequiredElement("aboutModalOverlay").hidden ||
-        document.querySelector(":popover-open")
+        document.querySelector("dialog[open], :popover-open")
       ) {
         return;
       }

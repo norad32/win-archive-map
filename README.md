@@ -31,6 +31,8 @@ Win Archive Map is an interactive map for exploring historical photographs from 
 
 ## Privacy
 
+**About → Read the privacy notice** explains data processing, third-party services and your rights. Before publishing, confirm the controller's full identity and private contact address, the hosting and tile providers' processing locations, safeguards and log retention, and any additional legal requirements for the intended audience. The notice follows the [Swiss privacy notice guidance](https://www.edoeb.admin.ch/de/datenschutzerklaerungen-im-internet).
+
 Search and filtering run on your device. The app uses no analytics, saves no search history and requests no device location. The static host receives requests for public files and your IP address. Your browser may cache those files.
 
 Map choices, filters and up to 50 recent map positions are kept in memory only until reload. The app does not write cookies, local storage, session storage or IndexedDB.
