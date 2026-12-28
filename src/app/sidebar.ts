@@ -91,13 +91,19 @@ export function bindSidebar(
     { capture: true, signal },
   );
 
-  const openDetails = (entries?: number) => {
+  const openDetails = (entries?: number, locationStep = -1) => {
     count.textContent = entries ? String(entries) : "";
     view("details");
     detailsEl.scrollTop = 0;
     sidebarEl.scrollTop = 0;
 
-    detailsBtn.focus({ preventScroll: true });
+    const focus =
+      locationStep < 0
+        ? detailsBtn
+        : (detailsEl.querySelectorAll<HTMLButtonElement>(
+            ".location-nav button",
+          )[locationStep] ?? detailsBtn);
+    focus.focus({ preventScroll: true });
   };
 
   return { openDetails, close };

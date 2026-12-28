@@ -540,6 +540,17 @@ input::-webkit-outer-spin-button {
   margin-right: auto;
 }
 
+@media (width < 350px) {
+  .record-tools {
+    gap: 4px;
+  }
+
+  .record-tools select {
+    padding-inline: 2px;
+    font-size: 12px;
+  }
+}
+
 .entry-block {
   border-top: 1px solid var(--line);
   scroll-margin-top: 56px;

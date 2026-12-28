@@ -96,6 +96,8 @@ test("Search_Should_ApplyEarlyInput_If_ArchiveIsPending", async ({
     "1 without coordinates",
   );
   await expect(page.locator(".pin-marker")).toHaveCount(0);
+  await page.locator("#detailsBtn").click();
+  await expect(page.locator("#detailsHint")).toContainText("no coordinates");
 });
 
 test("Details_Should_KeepLatestSelection_If_GlossaryArrivesLate", async ({
@@ -242,8 +244,11 @@ test("Details_Should_NavigateMatchingLocations_If_MultiplePinsMatch", async ({
   await page.locator(".pin-marker").first().click();
   const title = page.locator(".entry-block h3");
   const first = await title.innerText();
-  await page.getByRole("button", { name: "Next location" }).click();
+  const next = page.getByRole("button", { name: "Next location" });
+  await next.focus();
+  await page.keyboard.press("Enter");
   await expect(title).not.toHaveText(first);
+  await expect(next).toBeFocused();
   await page.getByRole("button", { name: "Previous location" }).click();
   await expect(title).toHaveText(first);
 });
@@ -259,6 +264,7 @@ test("Details_Should_ClearSelection_If_FiltersChange", async ({ page }) => {
   await page.locator("#filtersBtn").click();
   await page.locator("#titleSearch").fill("absent-example-680832");
   await expect(page.locator("#emptyResults")).toBeVisible();
+  await expect(page.locator("#filterHint")).toContainText("house number");
   await expect(page.locator("#entryCount")).toBeEmpty();
   await expect(page.locator("#filterCount")).toHaveText("3");
   await page.locator("#detailsBtn").click();
@@ -714,6 +720,8 @@ test("Layers_Should_StepThroughEditions_If_ArrowsArePressed", async ({
   const previous = page.locator("#previousEdition");
   const next = page.locator("#nextEdition");
   const slider = page.locator("#yearSlider");
+  await expect(previous).toHaveCSS("width", "44px");
+  await expect(next).toHaveCSS("height", "44px");
   const edition = page.locator("#edition");
 
   await expect(next).toBeDisabled();

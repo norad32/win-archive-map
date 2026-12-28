@@ -160,9 +160,9 @@ function renderRecords(
   const list = el("div", { className: "record-list" });
   const count = Math.ceil(entries.length / PAGE_SIZE);
   const sort = el("select", { "aria-label": "Sort records" }, [
-    el("option", { value: "archive" }, "Archive order"),
-    el("option", { value: "oldest" }, "Oldest first"),
-    el("option", { value: "newest" }, "Newest first"),
+    el("option", { value: "archive" }, "Archive"),
+    el("option", { value: "oldest" }, "Oldest"),
+    el("option", { value: "newest" }, "Newest"),
   ]);
   const page = el(
     "select",

@@ -3,7 +3,7 @@ import { bindFilters } from "./filters.ts";
 import { bindSidebar } from "./sidebar.ts";
 import { bindShare, restoreView } from "./share.ts";
 import { resetDetails, showDetails, showError } from "../ui/details-panel.ts";
-import { updateStats, updateLastUpdated } from "../ui/status.ts";
+import { createResultStatus, updateLastUpdated } from "../ui/status.ts";
 import { createMap } from "./map.ts";
 import { initAboutModal } from "../ui/about-modal.ts";
 import type { Pin } from "../core/domain.ts";
@@ -17,9 +17,7 @@ export function mount() {
   const refs = initDomRefs();
   const { detailsEl } = refs;
   const placeholder = detailsEl.querySelector(".placeholder")!;
-  const coverage = getRequiredElement("coverage");
-  const empty = getRequiredElement("emptyResults");
-  const filterCount = getRequiredElement("filterCount");
+  const status = createResultStatus(refs.statsEl);
   const entryCount = getRequiredElement("entryCount");
   const { openDetails, close } = bindSidebar(refs, signal);
   const modal = initAboutModal();
@@ -68,15 +66,13 @@ export function mount() {
     },
     async render(result) {
       if (await map.renderGroups(result)) {
-        updateStats(refs.statsEl, result.matchingRecordCount, result.total);
-        empty.hidden = result.matchingRecordCount !== 0;
-        const unmapped = result.matchingRecordCount - result.mappedRecordCount;
-        coverage.textContent = unmapped
-          ? `${result.mappedRecordCount} on map · ${unmapped} without coordinates`
-          : "";
+        status.show(result);
       }
     },
     select(entries, locationId) {
+      const locationStep = [
+        ...detailsEl.querySelectorAll(".location-nav button"),
+      ].findIndex((button) => button === document.activeElement);
       void showDetails(
         detailsEl,
         entries,
@@ -84,7 +80,7 @@ export function mount() {
         locationId,
         locationId ? map.locationNavigation(locationId) : undefined,
       ).catch(optionalError);
-      openDetails(entries.length);
+      openDetails(entries.length, locationStep);
     },
     error,
   });
@@ -106,17 +102,7 @@ export function mount() {
     {
       fitToResults: controller.fitToResults,
       filter(criteria) {
-        const count = [
-          criteria.title,
-          criteria.street,
-          criteria.district,
-          criteria.neighbourhood,
-          criteria.houseNumberFrom || criteria.houseNumberTo,
-          Number.isFinite(criteria.yearFrom) ||
-            Number.isFinite(criteria.yearTo),
-        ].filter(Boolean).length;
-        filterCount.textContent = count ? String(count) : "";
-        empty.hidden = true;
+        const count = status.pending(criteria);
 
         if (count && refs.fitResultsBtnEl) {
           refs.fitResultsBtnEl.hidden = false;
