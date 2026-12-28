@@ -114,6 +114,25 @@ button:disabled {
   position: absolute;
 }
 
+noscript:has(.archive-intro) + #app {
+  display: none;
+}
+
+.archive-intro {
+  max-width: 62ch;
+  margin: 10vh auto;
+  padding-inline: var(--gutter);
+  font-size: 16px;
+}
+
+.archive-intro p {
+  margin-top: 1em;
+}
+
+.archive-intro a {
+  color: var(--accent);
+}
+
 .icon {
   width: 18px;
   height: 18px;

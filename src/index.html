@@ -14,7 +14,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="Explore historic images from the Bildarchiv Winterthur on an interactive map. Search by title, street, district, neighbourhood and year, and compare historic maps and aerial imagery."
+      content="Find historical photos of Winterthur by street, district or year. Explore Bildarchiv Winterthur records on a map and compare old aerial views with today."
     />
     <meta name="author" content="norad32" />
     <meta
@@ -27,9 +27,14 @@
       content="#121212"
       media="(prefers-color-scheme: dark)"
     />
-    <title>Win Archive Map – Historical Images of Winterthur</title>
+    <title>Historical Photos of Winterthur | Win Archive Map</title>
     <link rel="canonical" href="https://norad32.github.io/win-archive-map/" />
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      sizes="any"
+      href="assets/favicon.svg"
+    />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 
@@ -37,11 +42,11 @@
     <meta property="og:site_name" content="Win Archive Map" />
     <meta
       property="og:title"
-      content="Win Archive Map – Historical Images of Winterthur"
+      content="Historical Photos of Winterthur | Win Archive Map"
     />
     <meta
       property="og:description"
-      content="Explore historic images from the Bildarchiv Winterthur on an interactive map. Search by title, street, district, neighbourhood and year, and compare historic maps and aerial imagery."
+      content="Find historical photos of Winterthur by street, district or year. Explore Bildarchiv Winterthur records on a map and compare old aerial views with today."
     />
     <meta
       property="og:url"
@@ -53,15 +58,28 @@
     />
     <meta property="og:image:width" content="512" />
     <meta property="og:image:height" content="512" />
+    <meta property="og:image:type" content="image/png" />
+    <meta
+      property="og:image:alt"
+      content="Geoleo, the white lion on a red Win Archive Map pin"
+    />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary" />
     <meta
       name="twitter:title"
-      content="Win Archive Map – Historical Images of Winterthur"
+      content="Historical Photos of Winterthur | Win Archive Map"
     />
     <meta
       name="twitter:description"
-      content="Explore historic images from the Bildarchiv Winterthur on an interactive map. Search by title, street, district, neighbourhood and year, and compare historic maps and aerial imagery."
+      content="Find historical photos of Winterthur by street, district or year. Explore Bildarchiv Winterthur records on a map and compare old aerial views with today."
+    />
+    <meta
+      name="twitter:image"
+      content="https://norad32.github.io/win-archive-map/assets/og-image.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Geoleo, the white lion on a red Win Archive Map pin"
     />
 
     <script type="application/ld+json">
@@ -70,7 +88,20 @@
         "@type": "WebApplication",
         "name": "Win Archive Map",
         "url": "https://norad32.github.io/win-archive-map/",
-        "description": "Explore historic images from the Bildarchiv Winterthur on an interactive map. Search by title, street, district, neighbourhood and year, and compare historic maps and aerial imagery.",
+        "description": "Find historical photos of Winterthur by street, district or year. Explore Bildarchiv Winterthur records on a map and compare old aerial views with today.",
+        "image": "https://norad32.github.io/win-archive-map/assets/og-image.png",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "spatialCoverage": {
+          "@type": "City",
+          "name": "Winterthur",
+          "containedInPlace": { "@type": "Country", "name": "Switzerland" }
+        },
+        "isBasedOn": {
+          "@type": "WebSite",
+          "name": "Bildarchiv Winterthur",
+          "url": "https://bilddatenbank.winterthur.ch/"
+        },
         "applicationCategory": "MapApplication",
         "operatingSystem": "Any",
         "browserRequirements": "Requires JavaScript",
@@ -88,6 +119,28 @@
   </head>
 
   <body>
+    <noscript>
+      <main class="archive-intro">
+        <h1>Historical photos of Winterthur</h1>
+        <p>
+          Win Archive Map connects photographs from the
+          <a href="https://bilddatenbank.winterthur.ch/"
+            >Bildarchiv Winterthur</a
+          >
+          to streets and landmarks in Winterthur, Switzerland.
+        </p>
+        <p>
+          Enable JavaScript to search the interactive map by address or decade
+          and compare maps from 1850 and aerial photographs from 1931 with
+          today’s city.
+        </p>
+        <p>
+          You can also browse the photo archive directly or read about local
+          history in the
+          <a href="https://www.winterthur-glossar.ch/">Winterthur-Glossar</a>.
+        </p>
+      </main>
+    </noscript>
     <div id="app">
       <svg width="0" height="0" class="symbols" aria-hidden="true">
         <defs>
@@ -310,8 +363,8 @@
                 <button data-years="-">All years</button>
               </div>
               <p>
-                Mapped records by decade. Date ranges can span multiple
-                decades. Undated records are excluded.
+                Mapped records by decade. Date ranges can span multiple decades.
+                Undated records are excluded.
               </p>
               <div id="decades"></div>
             </div>
@@ -625,21 +678,20 @@
         <div class="modal-body">
           <div>
             <section class="modal-section">
-              <h3>What is this?</h3>
+              <h3>Explore Winterthur’s photo archive</h3>
               <p>
-                Win Archive Map is an interactive way to explore historical
-                images from the
+                Find historical photos of Winterthur, Switzerland, by street,
+                neighbourhood or year. Select a location to see records from the
                 <a
                   href="https://bilddatenbank.winterthur.ch"
                   target="_blank"
                   rel="noopener noreferrer"
                   >Bildarchiv Winterthur</a
-                >
-                in their geographic context.
+                >.
               </p>
               <p>
-                Browse places and streets, compare historic maps and aerial
-                imagery, and discover related articles from the
+                Compare maps from 1850 and aerial views from 1931 with today’s
+                city. Read about local landmarks in the
                 <a
                   href="https://www.winterthur-glossar.ch"
                   target="_blank"
