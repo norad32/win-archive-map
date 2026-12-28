@@ -45,9 +45,9 @@ A JSON array containing one record per Bildarchiv record. `id` and `signature` i
 | Field                       | Meaning                                                                                                                                                                  |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `id`                        | Bildarchiv record id, stored as a string.                                                                                                                                |
-| `signature`                 | Bildarchiv signature. Together with `id`, identifies a scraped record when applying updates.                                                                             |
+| `signature`                 | Bildarchiv signature. Together with `id`, identifies a record in the viewer. Maintenance flags signature changes for review.                                             |
 | `title`, `year`             | Archive title and date text.                                                                                                                                             |
-| `street`, `housenumber`     | Street and house number when provided. House numbers can be strings or numbers.                                                                                           |
+| `street`, `housenumber`     | Street and house number when provided. House numbers can be strings or numbers.                                                                                          |
 | `district`, `neighbourhood` | Derived area labels. Can be `null`. For a range spanning areas, these are `null` on the parent record.                                                                   |
 | `loc`                       | Address/POI id, an array of ids for a range, or `null` when no map point is assigned.                                                                                    |
 | `locationParts`             | Optional array when a range crosses areas. Each part has `district`, `neighbourhood`, `housenumbers` and that segment's `loc` ids. The archive record is not duplicated. |
@@ -89,7 +89,7 @@ Example of one archive record split across two neighbourhoods:
 
 ### `archive-master.json` scrape master
 
-A JSON array of records scraped from the Bildarchiv before locations are assigned. Each record has `id`, `signature`, `title`, `year`, `district`, `street`, and `housenumber`. The scraper sets `neighbourhood` and `loc` to `null`. The apply workflow fills or derives location metadata. Records are applied to `archive.json` by `(id, signature)`.
+A JSON array of records scraped from the Bildarchiv before locations are assigned. Each record has `id`, `signature`, `title`, `year`, `district`, `street`, and `housenumber`. The scraper sets `neighbourhood` and `loc` to `null`. The application identifies records by `(id, signature)`. Maintenance expects one master record per ID and automatically adds only new IDs. A changed signature or multiple archive rows for one ID require manual review.
 
 ### `addresses.geojson` street addresses
 
@@ -129,7 +129,7 @@ The Bildarchiv scrape is long-running. `update-archive.py` processes one batch a
 
 Every 25 IDs the scraper atomically saves changed data as sorted JSON. It runs Prettier once per changed file at completion when available. After an interruption the latest checkpoint remains readable. Use `scripts/sort-json.py` for explicit formatting.
 
-The CLI delegates scraping, applying, exclusions and detailed comparisons to `archive_scrape.py`, `archive_apply.py`, `archive_blacklist.py` and `archive_report.py`. A scraped record with no signature, a null character or a field longer than 16,384 characters stops the batch before that record is saved. Inspect the source page before resuming. The detailed report compares individual fields. `diff-archive.py` pairs duplicate IDs by signature and reports aggregate differences after normalization.
+The scraper excludes an ID automatically only on a direct HTTP 410 Gone response from the requested detail URL. Timeouts, redirects, other HTTP errors, unexpected markup and invalid metadata leave the ID pending. A failed batch exits with an error and skips apply. Three consecutive failed IDs stop the batch early. Inspect the source before retrying. The detailed report compares individual fields and lists signature changes. `diff-archive.py` pairs duplicate IDs by signature and reports aggregate differences after normalization.
 
 ```bash
 venv/bin/python scripts/update-archive.py --list-pending
@@ -138,11 +138,21 @@ venv/bin/python scripts/update-archive.py --apply             # scrape, apply, g
 venv/bin/python scripts/update-archive.py --apply-only        # apply next master batch without scraping
 venv/bin/python scripts/update-archive.py --apply-only --ids 1200-1299
 venv/bin/python scripts/update-archive.py --apply-only --dry-run
+venv/bin/python scripts/update-archive.py --apply --dry-run  # preview both stages without network access
+venv/bin/python scripts/update-archive.py --blacklist-groups --dry-run
 venv/bin/python scripts/update-archive.py --diff-report     # detailed scrape/apply report
 venv/bin/python scripts/diff-archive.py
 ```
 
-Apply merges by `(id, signature)`, adds missing address features, geocodes newly added addresses, updates archive and curated-location area labels, splits ranges crossing areas into `locationParts`, rebuilds `streets.json`, and refreshes the full spell-check report. Follow-up steps can be skipped with `--skip-geocode`, `--skip-districts` or `--skip-spellcheck`. Geocoding enforces the map bounds, unresolved and out-of-bounds results remain `todo`.
+`--apply --dry-run` previews the current master. A live scrape can change which records enter the batch. `--ids` accepts individual nonnegative IDs and ascending ranges, for example `12,34-56`. Use `--all` separately to apply every pending master record. Group exclusions require every counterpart to be unplaced, without an address, and covered by the same reviewed signature. Check the preview before running `--blacklist-groups`.
+
+### Recovery
+
+Run one writer at a time. Apply validates the plan, saves addresses, geocodes selected `todo` addresses and then saves the archive. Replacements are atomic per file. A failed run can leave extra addresses on disk. Retry the same apply selection to reuse them. For an older incomplete merge, run `--apply-only --ids ID --dry-run`, inspect the preview and repeat without `--dry-run`. This can recreate a missing address if its generated ID matches the archived reference and the address is unambiguous. It leaves curated links intact.
+
+Geocoding requires a unique coordinate pair for a complete street and house number, including any suffix. Ambiguous and out-of-bounds results leave the previous status and coordinates unchanged. To retry outstanding addresses directly, run `venv/bin/python scripts/geocode.py --ids marktgasse_2` with the relevant address IDs.
+
+Geocoding and district update failures cause a nonzero exit. If the archive was already saved, rerun `venv/bin/python scripts/update-districts.py` to refresh area labels, split ranges and street suggestions. Optional spell-check and todo report failures produce warnings. Use `--skip-geocode`, `--skip-districts` or `--skip-spellcheck` to omit individual steps deliberately.
 
 ### Updating areas and glossary
 
@@ -200,7 +210,7 @@ Node runs the TypeScript unit tests, benchmarks and data validator directly. `np
 ## Verification and recovery
 
 - `npm run verify` runs type-aware lint, strict browser, worker and test type checks, unit tests, offline Python fixtures, the production build, full archive comparisons and Playwright tests on three browser engines. On Linux the browsers may require system packages listed by `npx playwright install-deps --dry-run`.
-- `npm run validate:data` checks the seven published datasets. It reports missing joins, points marked `todo`, missing coordinates and viewport outliers separately. The build verifies vendor checksums, exact artifact membership, JSON round trips and the compressed script budget. It never publishes the scrape master.
+- `npm run validate:data` checks the seven published datasets. It reports missing joins, points marked `todo`, missing coordinates and viewport outliers separately. It rejects probable coordinate reversals and new outliers. The two exceptions are pinned to their current coordinates in `scripts/validate-data.ts`: `kloster_rheinau` is outside the city and the historical automatic match for `aspstrasse_13` still needs manual confirmation. The build verifies vendor checksums, exact artifact membership, JSON round trips and the compressed script budget. It never publishes the scrape master.
 - `npm run test:parity` compares query results and detail ordering with `tests/fixtures/archive-baseline.json`. After an intentional data update, inspect changed counts, joins and sample details first. Use `npm run test:parity -- --record` to refresh the fixture, review the diff and check related browser expectations. Keep this separate from search logic changes.
 - `npm run bench` measures ten cold and warm loads, broad and rapid searches, first detail and full completion on the production build. It uses a phone viewport, local tile fixtures and 4× CPU slowdown. The local server shares 10 Mbit/s between page and worker downloads with 100 ms latency per request. Worker round trips include message transfer. Render time runs from receipt of the counts to the statistics update. Rapid input timing starts at the last keystroke. `npm run bench:memory` compares page and worker heaps across 20 cycles. Run each on an idle machine.
 - For visual comparisons, set `MAP_SCREENSHOTS` to a new output directory when running `npm run test:e2e`. Set `MAP_REFERENCE` to the previous screenshot directory for a byte comparison on the same system. `MAP_DIST` selects an alternate local build.
