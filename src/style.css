@@ -489,13 +489,22 @@
     margin-block-end: 10px;
   }
 
-  .entry-block:nth-child(n + 20) {
-    content-visibility: auto;
-    contain-intrinsic-block-size: auto 290px;
+  .entry-batch {
+    display: flow-root;
 
-    h3 {
+    &.entry-batch--full:not(:has(+ .entry-batch:focus-within)) {
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto 5800px;
+    }
+
+    > .entry-separator:first-child {
       margin-block-start: 0;
     }
+  }
+
+  .entry-batch > .entry-block,
+  #details > .entry-block:nth-child(n + 20) {
+    display: flow-root;
   }
 
   .entry-separator {

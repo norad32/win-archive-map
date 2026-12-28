@@ -187,7 +187,13 @@ test("Details_Should_RenderAllRows_If_GlossaryIsDelayed", async ({
     "href",
     /^https:\/\/github\.com\/norad32\/win-archive-map\/issues\/new\?/,
   );
-  const lastLinks = page.locator(".entry-block").last().locator("a");
+  const blocks = page.locator(".entry-block");
+  await blocks.nth(29).locator("a").last().focus();
+  await page.keyboard.press("Tab");
+  const next = blocks.nth(30).locator("a").first();
+  await expect(next).toBeFocused();
+  await expect(next).toBeInViewport();
+  const lastLinks = blocks.last().locator("a");
   const report = new URL(
     await lastLinks.last().evaluate((link: HTMLAnchorElement) => link.href),
   );

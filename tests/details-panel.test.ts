@@ -11,6 +11,23 @@ describe("showDetails", () => {
     globalThis.fetch = () => Promise.resolve(Response.json([]));
   });
 
+  it("showDetails_Should_KeepEntryOrder_If_RenderedInBatches", async () => {
+    const details = document.createElement("section");
+    const entries = Array.from({ length: 53 }, (_, index) => ({
+      id: String(index),
+      title: `Title ${index}`,
+      signature: "S",
+      loc: null,
+    }));
+
+    await showDetails(details, entries);
+
+    assert.deepEqual(
+      [...details.querySelectorAll("h3")].map((h) => h.textContent),
+      entries.map((entry) => entry.title),
+    );
+  });
+
   it("showDetails_Should_OmitRowsWithNullOrEmptyProperties", async () => {
     const details = document.createElement("section");
 

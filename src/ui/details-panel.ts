@@ -79,11 +79,19 @@ export async function showDetails(
   let index = 0;
 
   while (index < entries.length && current()) {
-    const fragment = document.createDocumentFragment();
+    const immediate = index < 2 * FIRST_DETAIL_BATCH;
     const end = Math.min(
-      index + (index === 0 ? FIRST_DETAIL_BATCH : DETAIL_BATCH),
+      index + (immediate ? FIRST_DETAIL_BATCH : DETAIL_BATCH),
       entries.length,
     );
+    const fragment = immediate
+      ? document.createDocumentFragment()
+      : el("div", {
+          className:
+            end - index === DETAIL_BATCH
+              ? "entry-batch entry-batch--full"
+              : "entry-batch",
+        });
 
     for (const row of entries.slice(index, end)) {
       if (index) {
