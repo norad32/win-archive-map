@@ -9,7 +9,7 @@ from archive_common import (
     SCRIPTS_DIR,
     Options,
     load_blacklist,
-    run_script,
+    run_maintenance_step,
     save_blacklist,
 )
 from archive_validation import read_records
@@ -129,5 +129,5 @@ def run_blacklist_groups(args: Options) -> int:
             print(f"    {group}: {by_group[group]}")
 
     if removed_ids:
-        run_script("todo-report.py")
+        run_maintenance_step("todo-report.py", optional=True)
     return 0

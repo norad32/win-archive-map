@@ -42,15 +42,14 @@ from shapely.geometry import Point, shape
 from shapely.geometry.base import BaseGeometry
 from shapely.strtree import STRtree
 
+from archive_validation import read_addresses, read_locations, read_records
 from housenumbers import housenumber_sort_key
 from jsonio import load_json, save_json
 from records import (
-    Addresses,
     Area,
     Boundary,
     Collection,
     Feature,
-    Locations,
     Record,
 )
 
@@ -107,9 +106,9 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    addresses = load_json(ADDRESSES_PATH, Addresses)
-    locations = load_json(LOCATIONS_PATH, Locations)
-    entries = load_json(ARCHIVE_PATH, list[Record])
+    addresses = read_addresses(ADDRESSES_PATH)
+    locations = read_locations(LOCATIONS_PATH)
+    entries = read_records(ARCHIVE_PATH)
     districts = load_json(DISTRICTS_PATH, Collection[Boundary])["features"]
     neighbourhoods = load_json(NEIGHBOURHOODS_PATH, Collection[Boundary])["features"]
 
@@ -129,7 +128,7 @@ def main() -> int:
     )
 
     @lru_cache(maxsize=16384)
-    def areas(lon: float, lat: float) -> tuple[str | None, str | None]:
+    def resolve_areas(lon: float, lat: float) -> tuple[str | None, str | None]:
         return (
             point_in_polygon(
                 district_tree, district_tree.geometries, district_names, lon, lat
@@ -151,7 +150,7 @@ def main() -> int:
         if not props or not props.get("id") or not coords:
             continue
         lon, lat = coords[:2]
-        district, neighbourhood = areas(lon, lat)
+        district, neighbourhood = resolve_areas(lon, lat)
         district = district or OTHER_DISTRICT
         if props.get("district") != district:
             props["district"] = district
@@ -186,7 +185,7 @@ def main() -> int:
                 continue
             lon, lat = coords[:2]
             resolved += 1
-            district_value, neighbourhood_value = areas(lon, lat)
+            district_value, neighbourhood_value = resolve_areas(lon, lat)
             if district_value is None:
                 unmatched += 1
                 district_value = OTHER_DISTRICT

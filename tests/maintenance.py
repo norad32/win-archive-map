@@ -3,6 +3,7 @@ import importlib
 import importlib.util
 import io
 import json
+import subprocess
 import sys
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
@@ -22,6 +23,7 @@ import housenumbers
 import jsonio
 from archive_common import Options
 from archive_scrape import FetchResult, FetchStatus
+from archive_validation import read_addresses
 from records import Record
 
 areas = importlib.import_module("update-districts")
@@ -51,9 +53,11 @@ class Maintenance(unittest.TestCase):
                         patch.object(module, name, self.root / value.name)
                     )
         self.enterContext(
-            patch.object(archive_apply, "run_script", side_effect=AssertionError)
+            patch.object(
+                archive_apply, "run_maintenance_step", side_effect=AssertionError
+            )
         )
-        self.enterContext(patch.object(archive_blacklist, "run_script"))
+        self.enterContext(patch.object(archive_blacklist, "run_maintenance_step"))
         self.args = Options(
             ids=None,
             all=True,
@@ -63,6 +67,9 @@ class Maintenance(unittest.TestCase):
             skip_spellcheck=True,
         )
         jsonio.save_json(archive.ARCHIVE_PATH, [])
+        jsonio.save_json(
+            archive.LOCATIONS_PATH, {"type": "FeatureCollection", "features": []}
+        )
         jsonio.save_json(
             archive.MASTER_PATH,
             [dict(id="1", signature="A", street="Marktgasse", housenumber="1-3")],
@@ -275,6 +282,97 @@ class Maintenance(unittest.TestCase):
         archive_apply.run_apply_pipeline(self.args)
         self.assertEqual(self.records()[0]["loc"], ["m1", "m3"])
 
+    def new_address(self) -> None:
+        jsonio.save_json(
+            archive.MASTER_PATH,
+            [dict(id="1", signature="A", street="Marktgasse", housenumber="2")],
+        )
+
+    def run_apply_pipeline_Should_Recover_If_AddressWriteFails(self) -> None:
+        self.new_address()
+        with (
+            patch.object(archive_apply, "save_json", side_effect=OSError) as write,
+            self.assertRaises(OSError),
+        ):
+            archive_apply.run_apply_pipeline(self.args)
+        self.assertEqual(write.call_args.args[0], archive.ADDRESSES_PATH)
+        self.assertEqual(self.records(), [])
+        archive_apply.run_apply_pipeline(self.args)
+        self.assertEqual(self.records()[0]["loc"], "marktgasse_2")
+
+    def run_apply_pipeline_Should_ReuseAddress_If_ArchiveWriteFails(self) -> None:
+        self.new_address()
+
+        def write(path: Path, data: object) -> None:
+            if path == archive.ARCHIVE_PATH:
+                raise OSError
+            jsonio.save_json(path, data)
+
+        with (
+            patch.object(archive_apply, "save_json", side_effect=write),
+            self.assertRaises(OSError),
+        ):
+            archive_apply.run_apply_pipeline(self.args)
+        archive_apply.run_apply_pipeline(self.args)
+        self.assertEqual(len(read_addresses(archive.ADDRESSES_PATH)["features"]), 3)
+
+    def run_apply_pipeline_Should_RepairMissingAddress_If_ExistingIdSelected(
+        self,
+    ) -> None:
+        self.new_address()
+        self.args.ids = [1]
+        jsonio.save_json(
+            archive.ARCHIVE_PATH, [dict(id="1", signature="A", loc="marktgasse_2")]
+        )
+        archive_apply.run_apply_pipeline(self.args)
+        addresses = read_addresses(archive.ADDRESSES_PATH)
+        self.assertIn(
+            "marktgasse_2", [f["properties"]["id"] for f in addresses["features"]]
+        )
+
+    def run_apply_pipeline_Should_HoldSignatureChangeForReview(self) -> None:
+        jsonio.save_json(archive.ARCHIVE_PATH, [dict(id="1", signature="B", loc="m1")])
+        archive_apply.run_apply_pipeline(self.args)
+        self.assertEqual(self.records(), [dict(id="1", signature="B", loc="m1")])
+        self.assertIn("changed signature", self.output.getvalue())
+
+    def run_apply_pipeline_Should_RejectMalformedAddressesBeforeWriting(self) -> None:
+        archive.ADDRESSES_PATH.write_text("{}")
+        with self.assertRaises(ValueError):
+            archive_apply.run_apply_pipeline(self.args)
+        self.assertEqual(self.records(), [])
+
+    def main_Should_ReturnFailure_If_GeocodingFails(self) -> None:
+        self.new_address()
+        with (
+            patch.object(
+                archive_apply, "run_maintenance_step", archive.run_maintenance_step
+            ),
+            patch(
+                "subprocess.run",
+                return_value=subprocess.CompletedProcess(["geocode.py"], 1),
+            ),
+            patch.object(sys, "argv", ["update", "--apply-only"]),
+            redirect_stderr(io.StringIO()),
+        ):
+            self.assertEqual(update.main(), 1)
+
+    def run_apply_pipeline_Should_RetryGeocoding_If_PreviousAttemptFailed(self) -> None:
+        self.new_address()
+        self.args.skip_geocode = False
+        with (
+            patch.object(
+                archive_apply,
+                "run_maintenance_step",
+                side_effect=subprocess.CalledProcessError(1, "geocode.py"),
+            ),
+            self.assertRaises(subprocess.CalledProcessError),
+        ):
+            archive_apply.run_apply_pipeline(self.args)
+        with patch.object(archive_apply, "run_maintenance_step") as step:
+            archive_apply.run_apply_pipeline(self.args)
+        step.assert_called_once_with("geocode.py", ["--ids", "marktgasse_2"])
+
     def run_apply_pipeline_Should_PreserveFiles_If_DryRun(self) -> None:
         self.args.dry_run = True
         snapshot = {p: p.read_bytes() for p in self.root.iterdir()}
@@ -283,7 +381,9 @@ class Maintenance(unittest.TestCase):
 
     def assign_areas(self) -> None:
         archive_apply.run_apply_pipeline(self.args)
-        jsonio.save_json(areas.LOCATIONS_PATH, {"features": []})
+        jsonio.save_json(
+            areas.LOCATIONS_PATH, {"type": "FeatureCollection", "features": []}
+        )
         borders = {
             "features": [
                 dict(

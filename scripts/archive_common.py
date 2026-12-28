@@ -32,6 +32,7 @@ MASTER_PATH = DATA_DIR / "archive-master.json"
 BLACKLIST_PATH = SCRIPTS_DIR / "archive-blacklist.json"
 ARCHIVE_PATH = DATA_DIR / "archive.json"
 ADDRESSES_PATH = DATA_DIR / "addresses.geojson"
+LOCATIONS_PATH = DATA_DIR / "locations.geojson"
 
 
 def load_blacklist() -> set[int]:
@@ -52,8 +53,15 @@ def save_blacklist(blacklist: set[int], *, checkpoint: bool = False) -> None:
     save_json(BLACKLIST_PATH, sorted(blacklist), checkpoint=checkpoint)
 
 
-def run_script(name: str, extra_args: list[str] | None = None) -> None:
+def run_maintenance_step(
+    name: str, extra_args: list[str] | None = None, *, optional: bool = False
+) -> None:
     print(f"Running {name} ...")
     result = subprocess.run([sys.executable, SCRIPTS_DIR / name, *(extra_args or [])])
-    if result.returncode != 0:
-        print(f"WARNING: {name} exited with code {result.returncode}")
+    if optional and result.returncode:
+        print(
+            f"WARNING: optional {name} exited with code {result.returncode}",
+            file=sys.stderr,
+        )
+    else:
+        result.check_returncode()

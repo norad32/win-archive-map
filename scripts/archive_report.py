@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Final, cast
 
 from archive_common import ARCHIVE_PATH, MASTER_PATH
+from archive_identity import Identity, index_records, reconcile
 from jsonio import load_json
 from records import Record
 
@@ -13,12 +14,17 @@ def write_diff_report(output: Path) -> int:
     master = load_json(MASTER_PATH, list[Record]) if MASTER_PATH.exists() else []
     archive = load_json(ARCHIVE_PATH, list[Record])
 
-    master_by_id = {record["id"]: record for record in master}
-    archive_by_id: dict[str, list[Record]] = {}
-    for record in archive:
-        archive_by_id.setdefault(record["id"], []).append(record)
-
-    master_only = [i for i in master_by_id if i not in archive_by_id]
+    master_by_id, archive_by_id = index_records(master, archive)
+    identities = {
+        key: reconcile(source, archive_by_id.get(key, []))
+        for key, source in master_by_id.items()
+    }
+    master_only = [key for key, status in identities.items() if status is Identity.NEW]
+    conflicts = [
+        key
+        for key, status in identities.items()
+        if status is Identity.CHANGED_SIGNATURE
+    ]
     archive_only = [i for i in archive_by_id if i not in master_by_id]
     duplicates = {
         i: records for i, records in archive_by_id.items() if len(records) > 1
@@ -38,6 +44,12 @@ def write_diff_report(output: Path) -> int:
     lines.append(f"- In archive only (not from scrape): {len(archive_only)}")
     lines.append(f"- Changed after apply: {len(changed)}")
     lines.append(f"- Duplicate ids in archive: {len(duplicates)}")
+    lines.append(f"- Signature changes held for manual review: {len(conflicts)}")
+    for key in conflicts:
+        lines.append(
+            f"  - ID `{key}`: archive `{archive_by_id[key][0].get('signature')}`, "
+            f"master `{master_by_id[key].get('signature')}`"
+        )
 
     def section(
         title: str, items: list[str], count: int | None = None, cap: int = 100

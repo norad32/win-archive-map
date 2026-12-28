@@ -35,6 +35,7 @@ Usage:
 import argparse
 import math
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -123,7 +124,11 @@ def main() -> int:
             "--diff-report needs a report path and cannot be combined with --dry-run"
         )
 
-    return execute(args)
+    try:
+        return execute(args)
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        print(f"Archive update failed: {error}", file=sys.stderr)
+        return 1
 
 
 def execute(args: Options) -> int:

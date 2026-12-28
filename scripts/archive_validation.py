@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 from jsonio import load_json
-from records import Addresses, Record
+from records import Addresses, Locations, Record
 
 
 def nonempty(value: object) -> bool:
@@ -63,7 +63,7 @@ def read_records(path: Path) -> list[Record]:
     return records
 
 
-def validate_addresses(addresses: Addresses) -> None:
+def validate_points(addresses: Addresses | Locations, *, houses: bool) -> None:
     if (
         not isinstance(addresses, dict)
         or addresses.get("type") != "FeatureCollection"
@@ -89,7 +89,7 @@ def validate_addresses(addresses: Addresses) -> None:
         if props.get("status") not in ("auto", "todo", "manual"):
             raise ValueError(f"Invalid status at feature {index}")
         for field in ("street", "housenumber"):
-            if field in props or props["status"] != "manual":
+            if props.get(field) is not None or (houses and props["status"] != "manual"):
                 if not nonempty(props.get(field)):
                     raise ValueError(f"Invalid {field} at feature {index}")
 
@@ -109,5 +109,11 @@ def validate_addresses(addresses: Addresses) -> None:
 
 def read_addresses(path: Path) -> Addresses:
     addresses = load_json(path, Addresses)
-    validate_addresses(addresses)
+    validate_points(addresses, houses=True)
     return addresses
+
+
+def read_locations(path: Path) -> Locations:
+    places = load_json(path, Locations)
+    validate_points(places, houses=False)
+    return places
