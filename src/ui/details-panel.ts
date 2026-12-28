@@ -9,7 +9,7 @@ import {
 import { matchGroup, type PreparedArticle } from "../core/glossary.ts";
 import type { Entry } from "../core/domain.ts";
 import { extractFirstYear, extractYearRange } from "../core/parse.ts";
-import { locationName } from "./discovery.ts";
+import { locationName, type LocationActions } from "./discovery.ts";
 import { formatCount } from "./status.ts";
 
 type Related = PreparedArticle & { url: string };
@@ -46,6 +46,7 @@ export async function showDetails(
   signal?: AbortSignal,
   locationId?: string,
   navigation?: Navigation,
+  actions?: LocationActions,
 ) {
   const token = {};
   delete detailsEl.dataset.failure;
@@ -62,12 +63,16 @@ export async function showDetails(
 
   if (navigation && locationId) {
     const heading = el("div", { className: "location-heading" }, [
-      el("h2", {}, locationName(locationId)),
+      el("div", { className: "location-address" }, [
+        el("h2", {}, locationName(locationId)),
+        actions?.copy,
+      ]),
       el(
         "span",
         {},
         `Location ${formatCount(navigation.position + 1)} of ${formatCount(navigation.total)}`,
       ),
+      actions?.feedback,
     ]);
     const header = el("div", { className: "location-nav" }, heading);
 
@@ -83,6 +88,11 @@ export async function showDetails(
 
   const glossarySlot = el("div");
   detailsEl.append(glossarySlot);
+
+  if (actions?.nearby) {
+    detailsEl.append(actions.nearby);
+  }
+
   const related = loadGlossary(signal)
     .then((glossary) => {
       if (!current()) {
@@ -380,7 +390,7 @@ function entryTemplate(labels: string[], hasSignature: boolean) {
 }
 
 function buildGlossarySection(matches: Related[]) {
-  return el("details", { className: "glossary-matches" }, [
+  return el("details", { className: "glossary-matches related-list" }, [
     el("summary", {}, `Winterthur-Glossar (${matches.length})`),
     el(
       "ul",
@@ -396,13 +406,7 @@ function buildGlossarySection(matches: Related[]) {
             },
             match.subtitle ? `${match.title} – ${match.subtitle}` : match.title,
           ),
-          match.category
-            ? el(
-                "span",
-                { className: "glossary-category" },
-                ` (${match.category})`,
-              )
-            : null,
+          match.category ? el("span", {}, ` (${match.category})`) : null,
         ]),
       ),
     ),

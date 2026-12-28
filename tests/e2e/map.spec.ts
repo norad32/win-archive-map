@@ -153,6 +153,10 @@ test("Details_Should_KeepLatestSelection_If_GlossaryArrivesLate", async ({
     "Second",
     "Third",
   ]);
+  await expect(page.locator(".related-list summary")).toHaveText([
+    "Winterthur-Glossar (2)",
+    "Nearby locations (1)",
+  ]);
 });
 
 test("Details_Should_PageRecords_If_GlossaryIsDelayed", async ({
@@ -507,9 +511,14 @@ test("Discovery_Should_OpenNearbyLocation", async ({ page }) => {
   await page.locator("#surprise").click();
   const heading = page.locator(".location-heading h2");
   const first = await heading.innerText();
-  await page.locator(".nearby summary").click();
-  await expect(page.locator(".nearby button")).toHaveCount(5);
-  await page.locator(".nearby button").first().click();
+  const nearby = page.locator(".nearby");
+  await expect(nearby.locator("summary")).toHaveText("Nearby locations (5)");
+  await nearby.locator("summary").click();
+  await expect(nearby.getByRole("listitem")).toHaveCount(5);
+  await expect(nearby.locator("li span").first()).toHaveText(
+    /^\([\d.]+ k?m\)$/,
+  );
+  await nearby.getByRole("button").first().click();
   await expect(heading).not.toHaveText(first);
 });
 
@@ -541,7 +550,13 @@ test("Metadata_Should_FilterByYearAndCopyAddress", async ({
   });
   await open(page);
   await page.locator("#surprise").click();
-  await page.getByRole("button", { name: "Copy address" }).click();
+  await page
+    .locator(".location-address")
+    .getByRole("button", { name: "Copy address" })
+    .click();
+  await expect(page.locator(".location-heading [role=status]")).toHaveText(
+    "Address copied",
+  );
   await expect(page.locator("body")).toHaveAttribute(
     "data-copied",
     "Museumstrasse 52",

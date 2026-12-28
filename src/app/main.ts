@@ -82,12 +82,8 @@ export function mount() {
         signal,
         locationId,
         locationId ? map.locationNavigation(locationId) : undefined,
+        locationId ? discovery.actions(locationId) : undefined,
       ).catch(optionalError);
-      const actions = locationId && discovery.actions(locationId);
-
-      if (actions) {
-        detailsEl.querySelector(".location-nav")?.after(actions);
-      }
 
       openDetails(entries.length, locationStep);
     },

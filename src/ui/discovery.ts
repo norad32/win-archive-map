@@ -3,6 +3,14 @@ import { copyText } from "../map/coordinates.ts";
 import { el } from "./dom-builder.ts";
 import { control } from "./dom-refs.ts";
 
+const NEARBY_LIMIT = 5;
+
+export type LocationActions = {
+  copy: HTMLButtonElement;
+  feedback: HTMLElement;
+  nearby?: HTMLDetailsElement;
+};
+
 export function locationName(key: string) {
   const place = key.replace(/^poi:/, "").replaceAll("_", " ");
   return place.charAt(0).toUpperCase() + place.slice(1);
@@ -21,14 +29,17 @@ function closest(pins: Pin[], current: Pin) {
     const [x, y] = pin.coordinates;
     const distance = origin.distanceTo([y, x]);
 
-    if (neighbours.length === 5 && neighbours[4]!.distance <= distance) {
+    if (
+      neighbours.length === NEARBY_LIMIT &&
+      neighbours[NEARBY_LIMIT - 1]!.distance <= distance
+    ) {
       continue;
     }
 
     neighbours.push({ pin, distance });
     neighbours.sort((a, b) => a.distance - b.distance);
 
-    if (neighbours.length > 5) {
+    if (neighbours.length > NEARBY_LIMIT) {
       neighbours.pop();
     }
   }
@@ -52,7 +63,7 @@ export function bindDiscovery(visit: (pin: Pin) => void, signal: AbortSignal) {
     { signal },
   );
 
-  function actions(key: string) {
+  function actions(key: string): LocationActions | undefined {
     const pin = pins.find((p) => p.key === key);
 
     if (!pin) {
@@ -60,49 +71,58 @@ export function bindDiscovery(visit: (pin: Pin) => void, signal: AbortSignal) {
     }
 
     const feedback = el("span", { role: "status" });
-    const copy = el("button", { className: "btn-secondary" }, "Copy address");
+    const copy = el("button", {
+      className: "copy-address",
+      "aria-label": "Copy address",
+      title: "Copy address",
+    });
+    copy.append(control("copyAddressIcon", "template").content.cloneNode(true));
 
     copy.onclick = async () => {
       const address = locationName(key);
       const ok = await copyText(address);
+
+      if (!copy.isConnected) {
+        return;
+      }
+
       feedback.textContent = ok
         ? "Address copied"
         : `Copy manually: ${address}`;
     };
 
-    const block = el("div", { className: "location-actions" }, [
-      copy,
-      feedback,
-    ]);
+    const controls: LocationActions = { copy, feedback };
 
     if (pins.length > 1) {
+      const count = Math.min(NEARBY_LIMIT, pins.length - 1);
       const nearby = el(
         "details",
-        { className: "nearby" },
-        el("summary", {}, "Nearby locations"),
+        { className: "nearby related-list" },
+        el("summary", {}, `Nearby locations (${count})`),
       );
       nearby.addEventListener(
         "toggle",
         () => {
+          const list = el("ul");
+
           for (const { pin: other, distance } of closest(pins, pin)) {
             const label =
               distance >= 1000
                 ? `${(distance / 1000).toFixed(1)} km`
                 : `${Math.round(distance)} m`;
-            const button = el("button", {}, [
-              locationName(other.key),
-              el("span", {}, label),
-            ]);
+            const button = el("button", {}, locationName(other.key));
             button.onclick = () => visit(other);
-            nearby.append(button);
+            list.append(el("li", {}, [button, el("span", {}, ` (${label})`)]));
           }
+
+          nearby.append(list);
         },
         { once: true },
       );
-      block.append(nearby);
+      controls.nearby = nearby;
     }
 
-    return block;
+    return controls;
   }
 
   function results(next: Pin[]) {
