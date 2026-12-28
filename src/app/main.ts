@@ -63,8 +63,10 @@ export function mount() {
         updateStats(refs.statsEl, shown, total);
       }
     },
-    select: (entries) =>
-      void showDetails(detailsEl, entries, signal).catch(optionalError),
+    select: (entries, locationId) =>
+      void showDetails(detailsEl, entries, signal, locationId).catch(
+        optionalError,
+      ),
     error,
   });
 

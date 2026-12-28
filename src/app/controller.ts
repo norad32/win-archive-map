@@ -9,7 +9,7 @@ type View = {
     total: number,
     complete: boolean,
   ) => Promise<void>;
-  select: (entries: Entry[]) => void;
+  select: (entries: Entry[], locationId?: string) => void;
   error: () => void;
 };
 
@@ -85,7 +85,7 @@ export function createController(archive: Archive, view: View) {
       const entries = await archive.details(index);
 
       if (!disposed && selection === id && revision === version) {
-        view.select(entries);
+        view.select(entries, catalog?.points[index]?.key);
       }
     } catch {
       if (!disposed && selection === id) {

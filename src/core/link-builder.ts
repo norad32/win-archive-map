@@ -67,17 +67,20 @@ function metadata(value: string | number | null | undefined) {
 }
 
 export function buildReportIssueUrl(
-  props: Pick<
-    Entry,
-    "title" | "year" | "street" | "housenumber" | "district" | "neighbourhood"
-  >,
+  props: Partial<Entry>,
+  locationId?: string,
 ) {
   const title = singleLine(props.title || "Untitled entry");
   const issueTitle = `Incorrect metadata: ${title}`;
+  const location =
+    locationId ?? (Array.isArray(props.loc) ? props.loc.join(", ") : props.loc);
 
   const bodyLines = [
     "## Reported entry metadata",
     "",
+    `- Archive ID: ${metadata(props.id)}`,
+    `- Signature: ${metadata(props.signature)}`,
+    `- Location ID: ${metadata(location)}`,
     `- Title: ${metadata(props.title)}`,
     `- Year: ${metadata(props.year)}`,
     `- Street: ${metadata(props.street)}`,

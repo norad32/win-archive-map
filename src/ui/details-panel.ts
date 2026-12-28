@@ -31,6 +31,7 @@ export async function showDetails(
   detailsEl: HTMLElement,
   entries: Entry[],
   signal?: AbortSignal,
+  locationId?: string,
 ) {
   const token = {};
   renders.set(detailsEl, token);
@@ -86,7 +87,7 @@ export async function showDetails(
         fragment.append(el("hr", { className: "entry-separator" }));
       }
 
-      fragment.append(buildEntryBlock(row));
+      fragment.append(buildEntryBlock(row, locationId));
       index++;
     }
 
@@ -118,7 +119,7 @@ function hasDisplayValue(value: string | number | null | undefined) {
   return value != null && String(value).trim() !== "";
 }
 
-function buildEntryBlock(props: Entry) {
+function buildEntryBlock(props: Entry, locationId?: string) {
   const rows = [
     ["Year", props.year],
     ["Street", props.street],
@@ -170,7 +171,7 @@ function buildEntryBlock(props: Entry) {
       "a",
       {
         className: "report-error-link",
-        href: buildReportIssueUrl(props),
+        href: buildReportIssueUrl(props, locationId),
         target: "_blank",
         rel: "noopener noreferrer",
       },

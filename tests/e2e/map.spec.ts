@@ -188,6 +188,12 @@ test("Details_Should_RenderAllRows_If_GlossaryIsDelayed", async ({
     /^https:\/\/github\.com\/norad32\/win-archive-map\/issues\/new\?/,
   );
   const lastLinks = page.locator(".entry-block").last().locator("a");
+  const report = new URL(
+    await lastLinks.last().evaluate((link: HTMLAnchorElement) => link.href),
+  );
+  expect(report.searchParams.get("body")).toContain(
+    "Location ID: museumstrasse\\_52",
+  );
   await lastLinks.first().focus();
   await page.keyboard.press("Tab");
   await expect(lastLinks.nth(1)).toBeFocused();

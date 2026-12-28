@@ -74,6 +74,26 @@ describe("buildCustomLink", () => {
 });
 
 describe("buildReportIssueUrl", () => {
+  it("buildReportIssueUrl_Should_IdentifyTheSelectedRecord_If_MetadataIsShared", () => {
+    const params = new URL(
+      buildReportIssueUrl(
+        {
+          id: "73",
+          signature: "A_3",
+          loc: ["west", "east"],
+        },
+        "east",
+      ),
+    ).searchParams;
+    assert.ok(
+      params
+        .get("body")
+        ?.includes(
+          "- Archive ID: 73\n- Signature: A\\_3\n- Location ID: east\n",
+        ),
+    );
+  });
+
   it("buildReportIssueUrl_Should_BuildGitHubIssueUrl_If_Called", () => {
     const url = buildReportIssueUrl({ title: "Römerstrasse 8", year: "1956" });
 
