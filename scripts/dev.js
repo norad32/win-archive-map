@@ -4,7 +4,11 @@ import { execFileSync } from "node:child_process";
 
 execFileSync(process.execPath, ["scripts/build.js"], { stdio: "inherit" });
 const app = await context({
-  entryPoints: { "js/main": "src/app/main.ts", style: "src/style.css" },
+  entryPoints: {
+    "js/main": "src/app/main.ts",
+    "js/archive.worker": "src/worker/archive.worker.ts",
+    style: "src/style.css",
+  },
   outdir: "dist",
   bundle: true,
   target: "es2022",

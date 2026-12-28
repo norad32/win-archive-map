@@ -58,7 +58,8 @@ export function createController(archive: Archive, view: View) {
 
   function filter(values: Criteria) {
     criteria = values;
-    const version = ++revision;
+    revision++;
+    const version = revision;
     clearTimeout(timer);
 
     if (catalog && !disposed) {
@@ -67,7 +68,8 @@ export function createController(archive: Archive, view: View) {
   }
 
   async function select(index: number) {
-    const id = ++selection;
+    selection++;
+    const id = selection;
     const version = revision;
 
     try {

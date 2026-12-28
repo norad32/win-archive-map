@@ -1,9 +1,10 @@
 import type { Map as LeafletMap } from "leaflet";
 import { Config } from "../js/config.js";
 import { initDomRefs } from "../js/dom/dom-refs.js";
-import { createDataStore } from "../js/data/data-store.js";
+import { loadBoundaryData } from "../js/data/boundary.js";
 import {
   populateDistrictOptions,
+  loadStreets,
   populateStreetOptions,
 } from "../js/data/districts.js";
 import { updateNeighbourhoodOptions } from "../js/ui/neighbourhood-select.js";
@@ -11,10 +12,10 @@ import { showDetails, showError } from "../js/ui/details-panel.js";
 import { updateStats, updateLastUpdated } from "../js/ui/status.js";
 import { createMap } from "../js/map/map.js";
 import { initAboutModal } from "../js/ui/about-modal.js";
-import { readFilterFormValues } from "../core/filter.js";
+import { readFilterFormValues } from "../js/ui/form.js";
 import type { Pin } from "../core/search.ts";
 import { createController } from "./controller.ts";
-import { localArchive } from "./local.ts";
+import { archiveClient } from "./client.ts";
 
 type Form = {
   [K in keyof ReturnType<typeof initDomRefs>]: K extends `${string}SelectEl`
@@ -45,7 +46,7 @@ export function mount() {
     `(max-width: ${Config.MOBILE_BREAKPOINT}px)`,
   );
   const modal = initAboutModal();
-  const store = createDataStore();
+  let streets: Awaited<ReturnType<typeof loadStreets>> | undefined;
   const map = createMap("map", clickPin, signal);
   const leaflet: LeafletMap = map.map;
 
@@ -53,7 +54,7 @@ export function mount() {
     showError(detailsEl, "Error loading data. Please try reloading the page.");
   }
 
-  const controller = createController(localArchive(store), {
+  const controller = createController(archiveClient(), {
     ready({ lastUpdated, partial }) {
       updateLastUpdated(refs.lastUpdatedEl, lastUpdated);
 
@@ -88,9 +89,7 @@ export function mount() {
   }
 
   function options() {
-    const streets = store.getStreetsData();
-
-    if ("districts" in streets) {
+    if (streets) {
       populateStreetOptions(
         refs.streetOptionsEl,
         streets,
@@ -111,15 +110,38 @@ export function mount() {
     options();
   }
 
-  store.on("districts-loaded", (streets: unknown) => {
-    populateDistrictOptions(district, streets);
-    options();
-  });
-  store.on("boundary-loaded", (data: unknown) => {
+  function optionalError() {
+    if (!signal.aborted) {
+      error();
+    }
+  }
+
+  void loadStreets(signal)
+    .then((data) => {
+      if (signal.aborted) {
+        return;
+      }
+
+      streets = data;
+      populateDistrictOptions(district, streets);
+      options();
+    })
+    .catch(optionalError);
+
+  void loadBoundaryData(signal, (data: unknown) => {
+    if (signal.aborted) {
+      return;
+    }
+
     map.boundaryLayers.setData(data);
     areas();
-  });
-  store.on("error", error);
+  })
+    .then((data) => {
+      if (data.errors.length) {
+        optionalError();
+      }
+    })
+    .catch(optionalError);
 
   const fields = [
     refs.titleSearchEl,

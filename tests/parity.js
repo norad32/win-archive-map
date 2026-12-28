@@ -1,12 +1,11 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
-import { createDataStore } from "../src/js/data/data-store.js";
-import { createFilterPredicate } from "../src/core/filter.js";
-import {
-  findGlossaryMatches,
-  loadGlossary,
-} from "../src/core/glossary.js";
+import { loadRecords } from "../src/core/archive.ts";
+import { createSearch } from "../src/core/search.ts";
+import { loadBoundaryData } from "../src/js/data/boundary.js";
+import { loadStreets } from "../src/js/data/districts.js";
+import { findGlossaryMatches, loadGlossary } from "../src/core/glossary.js";
 import {
   buildSignatureLink,
   buildCustomLink,
@@ -22,9 +21,9 @@ globalThis.fetch = async (path) => {
   return new Response(bytes);
 };
 
-const store = createDataStore();
-await store.load();
-const groups = store.getGroups();
+const { entries, groups, unplaced: missing } = await loadRecords();
+await Promise.all([loadStreets(), loadBoundaryData()]);
+const engine = createSearch(groups, missing);
 const glossary = await loadGlossary();
 const identity = ({ id, signature }) => [id, signature];
 const queries = [
@@ -39,7 +38,7 @@ let seed = 1900;
 
 for (let i = 0; i < 12; i++) {
   seed = (seed * 16807) % 2147483647;
-  const row = store.getEntries()[seed % store.getTotalCount()];
+  const row = entries[seed % entries.length];
   queries.push({
     street: row.street ?? "",
     district: row.district ?? "",
@@ -49,19 +48,18 @@ for (let i = 0; i < 12; i++) {
 }
 
 const results = queries.map((criteria) => {
-  const matches = createFilterPredicate(criteria);
+  const { counts, shown } = engine.query(criteria);
   const visible = groups
-    .map((g) => [g.key, g.repCoord, g.entries.filter(matches).map(identity)])
+    .map((g, i) => [g.key, g.repCoord, engine.details(i).map(identity)])
     .filter((g) => g[2].length);
-  const unplaced = store.getUnlocatedEntries().filter(matches).map(identity);
-  const keys = new Set(
-    [...visible.flatMap((g) => g[2]), ...unplaced].map((pair) =>
-      JSON.stringify(pair),
-    ),
+  assert.deepEqual(
+    Array.from(counts).filter(Boolean),
+    visible.map((g) => g[2].length),
   );
+  const unplaced = engine.unlocated().map(identity);
   return {
     criteria,
-    shown: keys.size,
+    shown,
     groups: visible.length,
     ordered: fingerprint(visible),
     unplaced: fingerprint(unplaced),

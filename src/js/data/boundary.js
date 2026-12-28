@@ -1,38 +1,57 @@
 import { Config } from "../config.js";
 
-export async function loadBoundaryData(signal) {
-  const [districtFeatures, neighbourhoodFeatures] = await Promise.all([
-    fetchBoundaryFeatures(Config.DISTRICTS_GEOJSON_URL, signal),
-    fetchBoundaryFeatures(Config.NEIGHBOURHOODS_GEOJSON_URL, signal),
-  ]);
-
-  return {
-    districtFeatures,
-    neighbourhoodFeatures,
-    districtToNeighbourhoods: buildDistrictToNeighbourhoodsMap(
-      neighbourhoodFeatures,
-    ),
+export async function loadBoundaryData(signal, onChange) {
+  const state = {
+    districtFeatures: [],
+    neighbourhoodFeatures: [],
+    districtToNeighbourhoods: new Map(),
+    errors: [],
   };
+
+  async function load(key, url) {
+    try {
+      state[key] = await fetchBoundaryFeatures(url, signal);
+    } catch (error) {
+      if (error.name === "AbortError") {
+        throw error;
+      }
+
+      state.errors.push(key);
+    }
+
+    state.districtToNeighbourhoods = buildDistrictToNeighbourhoodsMap(
+      state.neighbourhoodFeatures,
+    );
+    onChange?.(state);
+  }
+
+  await Promise.all([
+    load("districtFeatures", Config.DISTRICTS_GEOJSON_URL),
+    load("neighbourhoodFeatures", Config.NEIGHBOURHOODS_GEOJSON_URL),
+  ]);
+  return state;
 }
 
 async function fetchBoundaryFeatures(url, signal) {
-  try {
-    const response = await fetch(url, { signal });
+  const response = await fetch(url, {
+    signal: signal
+      ? AbortSignal.any([signal, AbortSignal.timeout(30000)])
+      : undefined,
+    redirect: "error",
+    credentials: "omit",
+  });
 
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
-    }
-
-    const data = await response.json();
-    return data.features ?? [];
-  } catch (error) {
-    if (error.name === "AbortError") {
-      throw error;
-    }
-
-    console.error(`Failed to load boundary layer: ${url}`, error);
-    return [];
+  if (!response.ok) {
+    throw new Error("Boundary unavailable");
   }
+
+  const data = await response.json();
+
+  if (!Array.isArray(data.features)) {
+    throw new Error("Invalid boundary");
+  }
+
+  return data.features;
 }
 
 function buildDistrictToNeighbourhoodsMap(neighbourhoodFeatures) {

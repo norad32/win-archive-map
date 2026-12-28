@@ -1,4 +1,4 @@
-import { createFilterPredicate } from "./filter.js";
+import { indexer, predicate, type Indexed } from "./filter.ts";
 
 export type Area = {
   district?: string | null;
@@ -47,31 +47,114 @@ export interface Archive {
   dispose(): void;
 }
 
-export function createSearch(groups: Group[], unplaced: Entry[]) {
-  let results: Entry[][] = [];
+export function* buildSearch(groups: Group[], unplaced: Entry[]) {
+  const prepare = indexer();
+  const identities = new Map<string, number>();
+  const prepared = new Map<Entry, Indexed>();
+
+  function index(row: Entry) {
+    let item = prepared.get(row);
+
+    if (!item) {
+      const key = JSON.stringify([row.id, row.signature]);
+      const id = identities.get(key) ?? identities.size;
+      identities.set(key, id);
+      item = prepare(row, id);
+      prepared.set(row, item);
+    }
+
+    return item;
+  }
+
+  const placed: Indexed[][] = [];
+  const missing: Indexed[] = [];
+
+  for (const [i, group] of groups.entries()) {
+    placed.push(group.entries.map(index));
+
+    if (i % 500 === 0) {
+      yield;
+    }
+  }
+
+  for (const [i, row] of unplaced.entries()) {
+    missing.push(index(row));
+
+    if (i % 2000 === 0) {
+      yield;
+    }
+  }
+
+  const total = identities.size;
+  identities.clear();
+  prepared.clear();
+  let matches: ReturnType<typeof predicate> | undefined;
 
   function query(criteria: Criteria): Summary {
-    const matches = createFilterPredicate(criteria);
-    const shown = new Set<string>();
-    const counts = new Uint32Array(groups.length);
+    if (
+      !Object.values(criteria).some((value) =>
+        typeof value === "number" ? Number.isFinite(value) : !!value,
+      )
+    ) {
+      matches = undefined;
+      return {
+        counts: Uint32Array.from(placed, (rows) => rows.length),
+        shown: total,
+      };
+    }
 
-    function include(entry: Entry) {
-      if (!matches(entry)) {
+    const test = predicate(criteria);
+    matches = test;
+    const seen = new Uint8Array(total);
+    const counts = new Uint32Array(placed.length);
+    let shown = 0;
+
+    function include(item: Indexed) {
+      if (!test(item)) {
         return false;
       }
 
-      shown.add(JSON.stringify([entry.id, entry.signature]));
+      if (!seen[item.id]) {
+        seen[item.id] = 1;
+        shown++;
+      }
+
       return true;
     }
 
-    results = groups.map((group, index) => {
-      const entries = group.entries.filter(include);
-      counts[index] = entries.length;
-      return entries;
-    });
-    unplaced.forEach(include);
-    return { counts, shown: shown.size };
+    for (const [i, rows] of placed.entries()) {
+      for (const item of rows) {
+        if (include(item)) {
+          counts[i]++;
+        }
+      }
+    }
+
+    missing.forEach(include);
+    return { counts, shown };
   }
 
-  return { query, details: (index: number) => results[index] ?? [] };
+  function details(index: number) {
+    const rows = placed[index] ?? [];
+    return (matches ? rows.filter(matches) : rows).map((item) => item.row);
+  }
+
+  function unlocated() {
+    return (matches ? missing.filter(matches) : missing).map(
+      (item) => item.row,
+    );
+  }
+
+  return { query, details, unlocated };
+}
+
+export function createSearch(groups: Group[], unplaced: Entry[]) {
+  const builder = buildSearch(groups, unplaced);
+  let step = builder.next();
+
+  while (!step.done) {
+    step = builder.next();
+  }
+
+  return step.value;
 }

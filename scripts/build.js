@@ -80,8 +80,12 @@ await esbuild.build({
 });
 
 await esbuild.build({
-  entryPoints: [path.join(srcDir, "app/main.ts")],
-  outfile: path.join(distDir, "js/main.js"),
+  entryPoints: [
+    path.join(srcDir, "app/main.ts"),
+    path.join(srcDir, "worker/archive.worker.ts"),
+  ],
+  outdir: path.join(distDir, "js"),
+  entryNames: "[name]",
   bundle: true,
   minify: true,
   format: "esm",
@@ -104,6 +108,7 @@ const expected = [
   "robots.txt",
   "style.css",
   "js/main.js",
+  "js/archive.worker.js",
 ];
 const built = fs
   .readdirSync(distDir, { recursive: true })

@@ -18,6 +18,47 @@ async function open(page) {
   await expect(page.locator(".pin-marker").first()).toBeVisible();
 }
 
+test("Load_Should_ShowMarkers_If_BoundariesArePending", async ({
+  page,
+  context,
+}) => {
+  const delay = Promise.withResolvers();
+  await context.route("**/data/*hoods.geojson", async (route) => {
+    await delay.promise;
+    await route.continue();
+  });
+
+  try {
+    await open(page);
+  } finally {
+    delay.resolve();
+  }
+});
+
+test("Load_Should_UseLocalSearch_If_WorkersAreBlocked", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.Worker = class {
+      constructor() {
+        throw new Error("Disabled");
+      }
+    };
+  });
+  await open(page);
+  await page.locator("#titleSearch").fill("Mörsburg");
+  await expect(page.locator("#stats")).toContainText("Showing 326 ");
+});
+
+test("Load_Should_ShowError_If_ArchiveIsMalformed", async ({
+  page,
+  context,
+}) => {
+  await context.route("**/data/archive.json", (route) =>
+    route.fulfill({ json: {} }),
+  );
+  await page.goto("./");
+  await expect(page.getByRole("alert")).toContainText("Error loading data");
+});
+
 test("Search_Should_KeepInputLocal", async ({ page, context, baseURL }) => {
   const secret = "private-search-277139";
   const observations = [];

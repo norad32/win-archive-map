@@ -9,7 +9,13 @@ import { populateSelect, setChildren, el } from "../dom/dom-builder.js";
  */
 
 export async function loadStreets(signal) {
-  const res = await fetch(Config.STREETS_URL, { signal });
+  const res = await fetch(Config.STREETS_URL, {
+    signal: signal
+      ? AbortSignal.any([signal, AbortSignal.timeout(30000)])
+      : undefined,
+    redirect: "error",
+    credentials: "omit",
+  });
 
   if (!res.ok) {
     throw new Error(`HTTP ${res.status}`);

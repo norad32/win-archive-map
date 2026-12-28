@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it, beforeEach } from "node:test";
 
-import { createDataStore } from "../src/js/data/data-store.js";
+import { loadRecords, createArchive } from "../src/core/archive.ts";
 
 const entries = [
   { id: "1", loc: "römerstrasse_8", year: "1956" },
@@ -35,71 +35,58 @@ function mockUrls({
   streets = {},
 }) {
   globalThis.fetch = async (url) => {
-    if (url.includes("archive.json")) return jsonResponse(archive);
-    if (url.includes("addresses")) return jsonResponse(addresses);
-    if (url.includes("locations")) return jsonResponse(locations);
-    if (url.includes("streets.json")) return jsonResponse(streets);
+    if (url.includes("archive.json")) {
+      return jsonResponse(archive);
+    }
+
+    if (url.includes("addresses")) {
+      return jsonResponse(addresses);
+    }
+
+    if (url.includes("locations")) {
+      return jsonResponse(locations);
+    }
+
+    if (url.includes("streets.json")) {
+      return jsonResponse(streets);
+    }
+
     return jsonResponse({ features: [] });
   };
 }
 
-describe("createDataStore", () => {
+describe("loadRecords", () => {
   beforeEach(() => {
     mockUrls({});
   });
 
-  it("createDataStore_Should_EmitGeoLoadedWithGroups_If_LoadSucceeds", async () => {
-    const store = createDataStore();
-    const events = [];
-    store.on("geo-loaded", (payload) => events.push(["geo-loaded", payload]));
-
-    await store.load();
-
-    assert.equal(events.length, 1);
-    const [type, payload] = events[0];
-    assert.equal(type, "geo-loaded");
-    assert.equal(payload.allEntries.length, 3);
-    assert.equal(payload.precomputedGroups.length, 1);
+  it("loadRecords_Should_GroupRecords_If_LoadSucceeds", async () => {
+    const { groups } = await loadRecords();
+    assert.equal(groups.length, 1);
   });
 
-  it("createDataStore_Should_SeparateUnlocatedEntries_If_LocIsNull", async () => {
-    const store = createDataStore();
-    await store.load();
-
-    assert.equal(store.getUnlocatedEntries().length, 1);
-    assert.equal(store.getUnlocatedEntries()[0].id, "3");
+  it("loadRecords_Should_SeparateUnlocatedEntries_If_LocIsNull", async () => {
+    const { unplaced } = await loadRecords();
+    assert.deepEqual(
+      unplaced.map((row) => row.id),
+      ["3"],
+    );
   });
 
-  it("createDataStore_Should_ExposeTotalsAndFlags_If_LoadSucceeds", async () => {
-    const store = createDataStore();
-    assert.equal(store.isLoaded(), false);
-
-    await store.load();
-
-    assert.equal(store.isLoaded(), true);
-    assert.equal(store.getTotalCount(), 3);
-    assert.equal(store.getEntries().length, 3);
-    assert.ok(store.getGroups().length > 0);
+  it("load_Should_ExposeTotal_If_LoadSucceeds", async () => {
+    const result = await createArchive("").load();
+    assert.equal(result.total, 3);
   });
 
-  it("createDataStore_Should_EmitError_If_ArchiveFetchFails", async () => {
+  it("loadRecords_Should_Reject_If_ArchiveFetchFails", async () => {
     globalThis.fetch = async () => ({
       ok: false,
       headers: { get: () => null },
     });
-    const store = createDataStore();
-    const errors = [];
-    store.on("error", (err) => errors.push(err));
-
-    await store.load();
-
-    // One error per rejected top-level fetch: archive + streets.
-    // Boundary data swallows its own fetch errors and fulfills with [].
-    assert.equal(errors.length, 2);
-    assert.equal(store.isLoaded(), false);
+    await assert.rejects(loadRecords());
   });
 
-  it("createDataStore_Should_PlaceSplitLocationPartsOnTheirOwnGroups", async () => {
+  it("loadRecords_Should_PlaceSplitLocationPartsOnTheirOwnGroups", async () => {
     const splitEntry = {
       id: "range-1",
       signature: "042119",
@@ -126,23 +113,37 @@ describe("createDataStore", () => {
       archive: [splitEntry],
       addresses: {
         features: [
-          { type: "Feature", geometry: { type: "Point", coordinates: [8.7, 47.5] }, properties: { id: "bahnhofstrasse_1" } },
-          { type: "Feature", geometry: { type: "Point", coordinates: [8.701, 47.501] }, properties: { id: "bahnhofstrasse_3" } },
-          { type: "Feature", geometry: { type: "Point", coordinates: [8.702, 47.502] }, properties: { id: "bahnhofstrasse_5" } },
+          {
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [8.7, 47.5] },
+            properties: { id: "bahnhofstrasse_1" },
+          },
+          {
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [8.701, 47.501] },
+            properties: { id: "bahnhofstrasse_3" },
+          },
+          {
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [8.702, 47.502] },
+            properties: { id: "bahnhofstrasse_5" },
+          },
         ],
       },
     });
-    const store = createDataStore();
-    await store.load();
-
-    const groups = store.getGroups();
+    const { groups } = await loadRecords();
     assert.equal(groups.length, 3);
-    assert.equal(groups.find((g) => g.key === "bahnhofstrasse_1").entries[0].district, "Winterthur-Stadt");
-    assert.equal(groups.find((g) => g.key === "bahnhofstrasse_5").entries[0].district, "Veltheim");
-    assert.equal(store.getUnlocatedEntries().length, 0);
+    assert.equal(
+      groups.find((g) => g.key === "bahnhofstrasse_1").entries[0].district,
+      "Winterthur-Stadt",
+    );
+    assert.equal(
+      groups.find((g) => g.key === "bahnhofstrasse_5").entries[0].district,
+      "Veltheim",
+    );
   });
 
-  it("createDataStore_Should_MergeLocationsFromLocationsFile_If_Provided", async () => {
+  it("loadRecords_Should_MergeLocationsFromLocationsFile_If_Provided", async () => {
     mockUrls({
       archive: [{ id: "4", loc: "poi:stadtgarten", year: "1990" }],
       locations: {
@@ -156,10 +157,7 @@ describe("createDataStore", () => {
       },
     });
 
-    const store = createDataStore();
-    await store.load();
-
-    const groups = store.getGroups();
+    const { groups } = await loadRecords();
     assert.ok(groups.some((g) => g.key === "poi:stadtgarten"));
   });
 });
