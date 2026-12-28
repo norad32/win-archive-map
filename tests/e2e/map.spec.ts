@@ -3,6 +3,7 @@ import { mkdir, readFile } from "node:fs/promises";
 
 declare global {
   interface Window {
+    writeLink(value: string): Promise<void>;
     reportViolation(directive: string): Promise<void>;
   }
 }
@@ -478,6 +479,61 @@ test("Search_Should_KeepInputLocal", async ({ page, context, baseURL }) => {
     expect(headers.referer).toBeUndefined();
     expect(headers.cookie).toBeUndefined();
   }
+});
+
+test("Share_Should_RestoreViewAndFilters_If_LinkOpened", async ({
+  page,
+  context,
+}) => {
+  const writes: string[] = [];
+  await page.exposeFunction("writeLink", (value: string) => writes.push(value));
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: (value: string) => window.writeLink(value) },
+    });
+  });
+  await open(page);
+  await page.locator("#districtSelect").selectOption("Winterthur-Stadt");
+  await page.locator("#neighbourhoodSelect").selectOption("Altstadt");
+  await page.locator("#streetInput").fill("Obertor");
+  await page.locator("#streetFrom").fill("30");
+  await page.locator("#yearFrom").fill("1800");
+  await page.locator("#titleSearch").fill("Obertor");
+  await expect(page.locator("#stats")).toContainText("Showing 17 ");
+  await page.locator("#fitResultsBtn").click();
+  await page.locator('[data-mode="aerialImage"]').click();
+  await page.locator("#yearSlider").fill("2");
+  await page.locator("#boundariesBtn").click();
+  await page.locator("#shareBtn").click();
+  const url = await page.locator("#shareLink").inputValue();
+  expect(new URL(url).search).toBe("");
+  expect(new URL(page.url()).hash).toBe("");
+  await page.locator("#copyLink").click();
+  await expect(page.locator("#shareStatus")).toHaveText("Link copied");
+  expect(writes).toEqual([url]);
+  const restored = await context.newPage();
+  await restored.goto(url);
+  await expect(restored.locator("#stats")).toHaveText(
+    await page.locator("#stats").innerText(),
+  );
+  await expect(restored.locator("#edition")).toHaveText("1970");
+  await expect(restored.locator("#boundariesBtn")).toHaveAttribute(
+    "aria-pressed",
+    "false",
+  );
+  await expect(restored.locator("#neighbourhoodSelect")).toHaveValue(
+    "Altstadt",
+  );
+  await restored.locator("#shareBtn").click();
+  await expect(restored.locator("#shareLink")).toHaveValue(url);
+});
+
+test("Share_Should_IgnoreOutOfBoundsView_If_LinkInvalid", async ({ page }) => {
+  await page.goto(
+    "./#view=90,0,99&mode=aerialImage&edition=1945&titleSearch=bad",
+  );
+  await expect(page.locator("#edition")).toHaveText("Today");
+  await expect(page.locator("#titleSearch")).toBeEmpty();
 });
 
 test("Copy_Should_RespectClipboardDenial", async ({ page }) => {

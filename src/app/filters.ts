@@ -54,8 +54,15 @@ export function bindFilters(
       }
 
       updateStreets = createStreetOptions(refs.streetOptionsEl, data);
+      const previous = district.value;
       populateDistrictOptions(district, data);
-      refreshStreetOptionsAndBoundaries();
+
+      if (previous !== district.value) {
+        refreshNeighbourhoodOptions();
+        apply();
+      } else {
+        refreshStreetOptionsAndBoundaries();
+      }
     })
     .catch(optionalError);
 
@@ -65,7 +72,18 @@ export function bindFilters(
     }
 
     boundaryLayers.setData(data);
+
+    if (!data.neighbourhoodFeatures.length && neighbourhood.value) {
+      refreshStreetOptionsAndBoundaries();
+      return;
+    }
+
+    const previous = neighbourhood.value;
     refreshNeighbourhoodOptions();
+
+    if (previous !== neighbourhood.value) {
+      apply();
+    }
   })
     .then((data) => {
       if (data.errors.length) {

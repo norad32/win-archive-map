@@ -1,7 +1,7 @@
 import { el } from "../ui/dom-builder.ts";
 import { mapPadding } from "./padding.ts";
 
-async function copyText(text: string) {
+export async function copyText(text: string) {
   try {
     await navigator.clipboard.writeText(text);
     return true;

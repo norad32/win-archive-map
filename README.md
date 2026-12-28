@@ -10,9 +10,12 @@ Win Archive Map is an interactive map for exploring historical photographs from 
 
 ## Using the map
 
-- Search words in a title, or filter by year, district, neighbourhood or street.
-- Choose **Digital Map** or **Aerial Image**, then use the year slider to browse available historic editions and aerial surveys.
-- Click a marker to view the matching records at that location. Hover over a marker or cluster for its entry count. A record with several locations can appear on multiple markers and counts once in the search total. Records without a known location count toward the total too.
+- Search words in a title, or filter by district, neighbourhood, street or house number. In **Photo year range**, leave either end blank for an open-ended search, or enter the same year twice for an exact year.
+- Choose **Digital Map** or **Aerial Image**, then use the timeline to browse historic editions. Switching layers keeps the displayed year or selects the closest available edition.
+- Numbered circles group nearby locations. Select a circle to zoom in or a pin to browse matching records. With a marker focused, use the arrow keys to move between markers and Enter or Space to activate one.
+- In **Details**, move between matching locations, sort by year, choose a page and expand a record to see its metadata. Changing a filter clears the selection.
+- A record with several locations can appear on multiple markers and counts once in the search total. The summary shows how many matching records lack coordinates.
+- Use the boundary button below the zoom controls to hide or show outlines. **Share map** opens a link preview with your current position, zoom, edition, boundary visibility and filters.
 - **View in Bildarchiv** searches by archive signature for the exact entry.
 - **Search in Bildarchiv** searches by street, house number and year, and also matches similar entries.
 - **Zoom to results** fits filtered markers.
@@ -23,6 +26,8 @@ Win Archive Map is an interactive map for exploring historical photographs from 
 ## Privacy
 
 Search and filtering run on your device. The app uses no analytics, saves no search history and requests no device location. The static host receives requests for public files and your IP address. Your browser may cache those files.
+
+Searches leave the address bar unchanged. **Copy link** writes a shareable URL to your clipboard. Anyone with the link can read its filters. They are stored in the URL fragment after `#`, which the browser excludes from HTTP requests. The app removes that fragment from the address bar after restoring the view.
 
 The map loads imagery directly from `wmts.geo.admin.ch`. The tile provider sees your IP address, the visible area, zoom level, imagery type and map edition. Zooming to results can reveal an area of interest. Tile requests omit credentials and the referring page.
 
@@ -212,7 +217,7 @@ Node runs the TypeScript unit tests, benchmarks and data validator directly. `np
 - `npm run verify` runs type-aware lint, strict browser, worker and test type checks, unit tests, offline Python fixtures, the production build, full archive comparisons and Playwright tests on three browser engines. On Linux the browsers may require system packages listed by `npx playwright install-deps --dry-run`.
 - `npm run validate:data` checks the seven published datasets. It reports missing joins, points marked `todo`, missing coordinates and viewport outliers separately. It rejects probable coordinate reversals and new outliers. The two exceptions are pinned to their current coordinates in `scripts/validate-data.ts`: `kloster_rheinau` is outside the city and the historical automatic match for `aspstrasse_13` still needs manual confirmation. The build verifies vendor checksums, exact artifact membership, JSON round trips and the compressed script budget. It never publishes the scrape master.
 - `npm run test:parity` compares query results and detail ordering with `tests/fixtures/archive-baseline.json`. After an intentional data update, inspect changed counts, joins and sample details first. Use `npm run test:parity -- --record` to refresh the fixture, review the diff and check related browser expectations. Keep this separate from search logic changes.
-- `npm run bench` measures ten cold and warm loads, broad and rapid searches, first detail and full completion on the production build. It uses a phone viewport, local tile fixtures and 4× CPU slowdown. The local server shares 10 Mbit/s between page and worker downloads with 100 ms latency per request. Worker round trips include message transfer. Render time runs from receipt of the counts to the statistics update. Rapid input timing starts at the last keystroke. `npm run bench:memory` compares page and worker heaps across 20 cycles. Run each on an idle machine.
+- `npm run bench` measures ten cold and warm loads, broad and rapid searches, the first record summary and the first page with glossary links on the production build. It uses a phone viewport, local tile fixtures and 4× CPU slowdown. The local server shares 10 Mbit/s between page and worker downloads with 100 ms latency per request. Worker round trips include message transfer. Render time runs from receipt of the counts to the statistics update. Rapid input timing starts at the last keystroke. `npm run bench:memory` compares page and worker heaps across 20 cycles. Run each on an idle machine.
 - For visual comparisons, set `MAP_SCREENSHOTS` to a new output directory when running `npm run test:e2e`. Set `MAP_REFERENCE` to the previous screenshot directory for a byte comparison on the same system. `MAP_DIST` selects an alternate local build.
 - Pin each GitHub Action to its full commit SHA with the exact release tag in a comment. Verify the tag against the upstream repository when updating both values. The workflow checks run Zizmor on changes under `.github/`.
 - GitHub Actions verifies the build and deploys only successful updates to `main`. For recovery, record the previous good revision, revert only the faulty commits locally and repeat verification. Check search, marker selection, both imagery modes and external destinations under `/win-archive-map/`. Preserve unrelated changes and keep code and data from the same verified build together.

@@ -372,6 +372,39 @@
               <path d="M9 3v15m6-12v15" stroke-dasharray="2 3" />
             </svg>
           </button>
+          <button
+            id="shareBtn"
+            popovertarget="sharePanel"
+            aria-label="Share map"
+            title="Share map and filters"
+          >
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4" />
+            </svg>
+          </button>
+        </div>
+
+        <div id="sharePanel" popover aria-labelledby="shareTitle">
+          <button
+            class="close-share"
+            popovertarget="sharePanel"
+            popovertargetaction="hide"
+            aria-label="Close share panel"
+          >
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+              <use href="#cross" />
+            </svg>
+          </button>
+          <h2 id="shareTitle">Share map</h2>
+          <p>
+            Anyone with the link can see your map position, edition and filters.
+          </p>
+          <input id="shareLink" aria-label="Map link" readonly />
+          <button class="btn-primary" id="copyLink" autofocus>Copy link</button>
+          <span id="shareStatus" role="status"></span>
         </div>
 
         <div id="layerSelectorPanel">
@@ -462,18 +495,28 @@
             <h3>How do I use it?</h3>
             <ul>
               <li>
-                Search words in a title, or filter by year, district,
-                neighbourhood or street.
+                Filter by title, district, neighbourhood, street or house
+                number. Leave either photo year blank for an open-ended range.
+                For one year, enter it twice.
               </li>
               <li>
                 Choose <strong>Digital Map</strong> or
                 <strong>Aerial Image</strong>, then use the year slider to
-                browse available historic editions.
+                browse available historic editions. Switching layers selects the
+                closest available year.
               </li>
               <li>
-                Select a marker to open its records in <strong>Details</strong>.
-                Larger markers represent more records. Hover over a marker to
-                see the count.
+                Numbered circles show how many locations are grouped together.
+                Select a pin to browse records in <strong>Details</strong>. Sort
+                by year, choose a page or expand a record to see more.
+              </li>
+              <li>
+                Tab to the markers, use the arrow keys to move between them and
+                press Enter or Space to select one.
+              </li>
+              <li>
+                Use <strong>Share map</strong> below the zoom controls to copy a
+                link. It includes your map position, edition and filters.
               </li>
               <li>
                 <strong>View in Bildarchiv</strong> searches the exact entry in
@@ -505,7 +548,7 @@
           <section class="modal-section">
             <h3>Who is this cute lion?</h3>
             <p>
-              Why its <strong>Geoleo</strong> the friendly, starburst lion from
+              Meet <strong>Geoleo</strong>, the friendly starburst lion from
               Winterthur. He sits on the selected marker to help you spot the
               location you’re exploring.
             </p>

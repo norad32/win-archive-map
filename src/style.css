@@ -680,11 +680,57 @@ input::-webkit-outer-spin-button {
 }
 
 .map-tools {
+  display: flex;
   position: absolute;
   top: calc(var(--inset) + 2 * var(--control) + 10px);
   right: var(--inset);
   border-radius: 12px;
   overflow: hidden;
+}
+
+#sharePanel {
+  width: min(360px, 100% - 28px);
+  padding: 20px;
+  border: none;
+  border-radius: 14px;
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+#sharePanel::backdrop {
+  background: #0004;
+}
+
+.close-share {
+  float: right;
+  margin: -8px -8px 0 0;
+  width: 42px;
+  padding: 0;
+}
+
+#sharePanel h2 {
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+#sharePanel p,
+#shareStatus {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+#shareLink {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--field);
+  margin-block: 16px;
+}
+
+#shareStatus {
+  margin-left: 8px;
 }
 
 .map-tools button {

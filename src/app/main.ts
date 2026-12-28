@@ -1,6 +1,7 @@
 import { getRequiredElement, initDomRefs } from "../ui/dom-refs.ts";
 import { bindFilters } from "./filters.ts";
 import { bindSidebar } from "./sidebar.ts";
+import { bindShare, restoreView } from "./share.ts";
 import { resetDetails, showDetails, showError } from "../ui/details-panel.ts";
 import { updateStats, updateLastUpdated } from "../ui/status.ts";
 import { createMap } from "./map.ts";
@@ -22,8 +23,28 @@ export function mount() {
   const entryCount = getRequiredElement("entryCount");
   const { openDetails, close } = bindSidebar(refs, signal);
   const modal = initAboutModal();
-  const map = createMap("map", clickPin, signal);
+  const initial = restoreView(location.hash, refs);
+  const map = createMap("map", clickPin, signal, initial);
   const leaflet = map.map;
+  bindShare(leaflet, map.edition, refs, signal);
+
+  if (initial) {
+    history.replaceState(
+      history.state,
+      "",
+      location.pathname + location.search,
+    );
+  }
+
+  window.addEventListener(
+    "hashchange",
+    () => {
+      if (location.hash.startsWith("#view=")) {
+        location.reload();
+      }
+    },
+    { signal },
+  );
 
   function error(category: FailureCategory) {
     detailsEl.dataset.failure = category;

@@ -22,7 +22,7 @@ export type Mode = keyof typeof catalog;
 
 export type Edition = { mode: Mode; year: number | null };
 
-export function closestEdition(mode: Mode, year: number | null) {
+function closestEdition(mode: Mode, year: number | null) {
   const years = catalog[mode].years;
 
   if (year === null) {

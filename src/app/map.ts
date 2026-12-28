@@ -6,34 +6,44 @@ import { createBoundaryLayers } from "../map/boundary-layers.ts";
 import type { Pin } from "../core/domain.ts";
 import { control } from "../ui/dom-refs.ts";
 import { bindMarkerKeys } from "../map/markers.ts";
+import type { restoreView } from "./share.ts";
 
 export function createMap(
   id: string,
   onClick: (pin: Pin) => void,
   signal: AbortSignal,
+  initial?: ReturnType<typeof restoreView>,
 ) {
   const map = L.map(id, {
     minZoom: Config.MAP_MIN_ZOOM,
     maxBounds: Config.MAP_MAX_BOUNDS,
     maxBoundsViscosity: 1,
     zoomControl: false,
-  }).setView(Config.MAP_INITIAL_CENTER, Config.MAP_INITIAL_ZOOM);
+  }).setView(
+    initial?.center ?? Config.MAP_INITIAL_CENTER,
+    initial?.zoom ?? Config.MAP_INITIAL_ZOOM,
+  );
   L.control.zoom({ position: "topright" }).addTo(map);
-  imagery(map, signal);
+  const edition = imagery(map, signal, initial?.edition);
   coordinates(map, signal);
   bindMarkerKeys(map, signal);
   const boundaries = control("boundariesBtn", "button");
+
+  function setHidden(hidden: boolean) {
+    map.getContainer().classList.toggle("hide-boundaries", hidden);
+    boundaries.setAttribute("aria-pressed", String(!hidden));
+    boundaries.title = hidden ? "Show boundaries" : "Hide boundaries";
+  }
+
+  setHidden(initial?.hideBoundaries ?? false);
   boundaries.addEventListener(
     "click",
-    () => {
-      const hidden = map.getContainer().classList.toggle("hide-boundaries");
-      boundaries.setAttribute("aria-pressed", String(!hidden));
-      boundaries.title = hidden ? "Show boundaries" : "Hide boundaries";
-    },
+    () => setHidden(boundaries.getAttribute("aria-pressed") === "true"),
     { signal },
   );
   return {
     map,
+    edition,
     ...createResults(map, onClick),
     boundaryLayers: createBoundaryLayers(map),
   };
