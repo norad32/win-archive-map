@@ -463,6 +463,107 @@ test("Layers_Should_DisplaySelectedEdition_If_YearChanges", async ({
   }
 });
 
+test("Layers_Should_StepThroughEditions_If_ArrowsArePressed", async ({
+  page,
+}) => {
+  await open(page);
+  const previous = page.locator("#previousEdition");
+  const next = page.locator("#nextEdition");
+  const slider = page.locator("#yearSlider");
+  const edition = page.locator("#edition");
+
+  await expect(next).toBeDisabled();
+  await previous.click();
+  await expect(edition).toHaveText("2020");
+  await expect(slider).toHaveAttribute("aria-valuetext", "2020");
+  await page.locator('[data-mode="aerialImage"]').click();
+  await expect(edition).toHaveText("Today");
+  await previous.click();
+  await expect(edition).toHaveText("2011");
+  await slider.fill("0");
+  await expect(previous).toBeDisabled();
+  await next.click();
+  await expect(edition).toHaveText("1945");
+  await expect(page.locator(".leaflet-control-attribution")).toContainText(
+    "1945",
+  );
+});
+
+test("Sidebar_Should_PreserveFilters_If_MobileUserViewsDetails", async ({
+  context,
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await context.route("**/data/archive.json", (route) =>
+    route.fulfill({
+      json: [
+        { id: "1", signature: "A", title: "Museum", loc: "museumstrasse_52" },
+      ],
+    }),
+  );
+  await open(page);
+  const toggle = page.locator("#sidebarToggle");
+  await toggle.click();
+  await page.locator("#titleSearch").fill("Museum");
+  await page.locator("#fitResultsBtn").click();
+  await expect(page.locator("#sidebar")).toBeHidden();
+  await page.locator(".pin-marker").first().click();
+  await expect(page.locator(".entry-block h3")).toBeInViewport();
+  await expect(page.locator("#entryCount")).toHaveText("1");
+  await page.locator("#filtersBtn").click();
+  await expect(page.locator("#titleSearch")).toHaveValue("Museum");
+  await page.keyboard.press("Escape");
+  await expect(toggle).toBeFocused();
+  await expect(page.locator("#mapArea")).not.toHaveAttribute("inert");
+});
+
+test("Layout_Should_KeepControlsInsideMap_If_ViewportChanges", async ({
+  page,
+}) => {
+  await open(page);
+
+  for (const [width, height] of [
+    [280, 640],
+    [320, 568],
+    [667, 320],
+    [768, 1024],
+    [933, 720],
+    [1440, 900],
+    [2560, 1440],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    const map = page.locator("#mapArea");
+    const bounds = await map.evaluate((area) => {
+      const rect = area.getBoundingClientRect();
+      const controls = Array.from(
+        area.querySelectorAll(
+          ".layer-mode-toggle, .leaflet-control-zoom, #layerSelectorPanel, .leaflet-control-attribution",
+        ),
+        (element) => element.getBoundingClientRect(),
+      );
+
+      return controls.map((box) => ({
+        inside:
+          Math.round(box.left) >= Math.round(rect.left) &&
+          Math.round(box.top) >= Math.round(rect.top) &&
+          Math.round(box.right) <= Math.round(rect.right) &&
+          Math.round(box.bottom) <= Math.round(rect.bottom),
+        overlaps: controls.some(
+          (other) =>
+            other !== box &&
+            other.left < box.right &&
+            other.right > box.left &&
+            other.bottom > box.top &&
+            other.top < box.bottom,
+        ),
+      }));
+    });
+    expect(bounds, `${width}×${height}`).toEqual(
+      Array.from({ length: 4 }, () => ({ inside: true, overlaps: false })),
+    );
+  }
+});
+
 test("Sidebar_Should_FollowResponsiveBreakpoints", async ({
   page,
   browserName,
@@ -488,6 +589,10 @@ test("Sidebar_Should_FollowResponsiveBreakpoints", async ({
     }
 
     await expect(page.locator("#sidebar")).toBeInViewport();
+    const right = await page
+      .locator("#sidebar")
+      .evaluate((sidebar) => sidebar.getBoundingClientRect().right);
+    expect(right).toBe(width);
 
     if (dir) {
       for (const colorScheme of ["light", "dark"] as const) {
