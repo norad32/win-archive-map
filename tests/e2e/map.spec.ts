@@ -1049,11 +1049,22 @@ test("Layout_Should_KeepControlsInsideMap_If_ViewportChanges", async ({
   page,
 }) => {
   await open(page);
+  await page.locator("#compareBtn").click();
 
   for (const [width, height] of [
+    [280, 380],
+    [280, 480],
     [280, 640],
+    [320, 320],
+    [320, 460],
+    [320, 500],
     [320, 568],
+    [390, 500],
+    [420, 320],
+    [480, 320],
+    [540, 380],
     [667, 320],
+    [720, 380],
     [768, 1024],
     [933, 720],
     [1440, 900],
@@ -1065,20 +1076,21 @@ test("Layout_Should_KeepControlsInsideMap_If_ViewportChanges", async ({
       const rect = area.getBoundingClientRect();
       const controls = Array.from(
         area.querySelectorAll(
-          ".layer-mode-toggle, .leaflet-control-zoom, .map-tools, .leaflet-control-scale, #layerSelectorPanel, .leaflet-control-attribution",
+          ".layer-mode-toggle, .leaflet-control-zoom, .map-tools, .leaflet-control-scale, #layerSelectorPanel, .edition, #yearSlider, #splitDirection, .leaflet-control-attribution",
         ),
-        (element) => element.getBoundingClientRect(),
+        (element) => ({ element, box: element.getBoundingClientRect() }),
       );
 
-      return controls.map((box) => ({
+      return controls.map(({ element, box }) => ({
         inside:
           Math.round(box.left) >= Math.round(rect.left) &&
           Math.round(box.top) >= Math.round(rect.top) &&
           Math.round(box.right) <= Math.round(rect.right) &&
           Math.round(box.bottom) <= Math.round(rect.bottom),
         overlaps: controls.some(
-          (other) =>
-            other !== box &&
+          ({ element: sibling, box: other }) =>
+            !element.contains(sibling) &&
+            !sibling.contains(element) &&
             other.left < box.right &&
             other.right > box.left &&
             other.bottom > box.top &&
@@ -1087,8 +1099,26 @@ test("Layout_Should_KeepControlsInsideMap_If_ViewportChanges", async ({
       }));
     });
     expect(bounds, `${width}×${height}`).toEqual(
-      Array.from({ length: 6 }, () => ({ inside: true, overlaps: false })),
+      Array.from({ length: 9 }, () => ({ inside: true, overlaps: false })),
     );
+  }
+});
+
+test("Layout_Should_KeepYearSliderUsable_If_MapIsSmall", async ({ page }) => {
+  await open(page);
+  await page.locator("#compareBtn").click();
+
+  for (const [width, height] of [
+    [280, 380],
+    [320, 320],
+    [320, 460],
+    [360, 420],
+    [420, 320],
+    [480, 320],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    const slider = await page.locator("#yearSlider").boundingBox();
+    expect(slider?.width, `${width}×${height}`).toBeGreaterThanOrEqual(64);
   }
 });
 

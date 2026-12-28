@@ -871,7 +871,7 @@ input::-webkit-outer-spin-button {
   grid-area: 1 / 1 / -1 / 2;
   min-width: 0;
   --inset: 22px;
-  container-type: inline-size;
+  container-type: size;
 }
 
 #map {
@@ -1008,7 +1008,7 @@ kbd {
   border-top: 1px solid var(--line);
 }
 
-@media (height < 500px) {
+@container (height < 460px) {
   .map-tools {
     display: grid;
     grid-template-columns: repeat(2, var(--control));
@@ -1021,7 +1021,7 @@ kbd {
   }
 }
 
-@media (height < 380px) {
+@container (height < 380px) {
   .map-tools {
     top: var(--inset);
     right: calc(var(--inset) + var(--control) + 8px);
@@ -1603,6 +1603,20 @@ dialog {
   }
 }
 
+@container (height < 380px) and (width < 450px) {
+  .layer-mode-toggle {
+    max-width: calc(100% - 3 * var(--control) - 3 * var(--inset) - 8px);
+  }
+
+  .mode-btn .icon {
+    display: none;
+  }
+
+  .mode-btn {
+    padding-inline: 4px;
+  }
+}
+
 @media (width < 380px) {
   .view-switch:has(#entryCount:not(:empty)) [aria-pressed] .icon {
     display: none;
@@ -1646,7 +1660,7 @@ dialog {
   }
 
   .mode-btn {
-    padding-inline: 6px;
+    padding-inline: 4px;
   }
 
   #layerSelectorPanel {
@@ -1725,6 +1739,33 @@ dialog {
   #sidebar:has(#details:not([hidden])) .results {
     display: none;
   }
+}
+
+@container (310px <= height < 460px) and (width < 480px) {
+  #layerSelectorPanel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    padding-inline: 12px;
+  }
+
+  .edition {
+    grid-column: 1 / -1;
+  }
+
+  #splitDirection {
+    position: static;
+    grid-area: 2 / 2;
+    margin: 4px 0 0 8px;
+    box-shadow: none;
+  }
+}
+
+@container (height < 310px) or ((height < 430px) and (width >= 480px)) {
+  #splitDirection {
+    left: 0;
+    right: auto;
+  }
 
   #layerSelectorPanel {
     display: flex;
@@ -1746,6 +1787,44 @@ dialog {
     min-width: 82px;
     font-size: 14px;
     padding-inline: 6px;
+  }
+}
+
+@container (height < 310px) and (width < 480px) {
+  #layerSelectorPanel {
+    padding-inline: 4px;
+    gap: 4px;
+  }
+
+  .edition {
+    min-width: 0;
+    flex: auto;
+    gap: 2px;
+  }
+
+  .edition-date {
+    min-width: 58px;
+    font-size: 12px;
+    gap: 2px;
+    padding-inline: 2px;
+  }
+
+  .edition button {
+    width: 24px;
+    flex: auto;
+  }
+
+  .year-slider {
+    width: max(64px, 25%);
+    flex: none;
+  }
+}
+
+@container (height < 310px) and (width < 400px) {
+  #splitDirection {
+    bottom: calc(50cqh - 18px);
+    height: 34px;
+    padding-block: 4px;
   }
 }
 
