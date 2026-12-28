@@ -133,6 +133,7 @@
         </div>
         <button
           id="aboutBtn"
+          class="btn-primary"
           aria-label="About"
           aria-haspopup="dialog"
           aria-controls="aboutModal"
@@ -356,7 +357,14 @@
 
         <div id="layerSelectorPanel">
           <div class="edition">
-            <output id="edition" for="yearSlider"></output>
+            <div class="edition-date">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                <path
+                  d="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM7 3v4m10-4v4M3 10h18M7 14h2m3 0h2m-7 3h2"
+                />
+              </svg>
+              <output id="edition" for="yearSlider"></output>
+            </div>
             <button id="previousEdition" aria-label="Previous edition">
               <svg class="icon back" aria-hidden="true" viewBox="0 0 24 24">
                 <use href="#chevron" />

@@ -185,13 +185,6 @@ h1 {
   padding: 0 10px;
   font-size: 13px;
   min-height: 38px;
-  color: var(--accent);
-  background: color-mix(in srgb, var(--brand) 7%, var(--surface));
-  border: 1px solid color-mix(in srgb, var(--brand) 24%, var(--surface));
-}
-
-#aboutBtn:hover {
-  border-color: var(--accent);
 }
 
 #aboutModalClose {
@@ -671,13 +664,16 @@ input::-webkit-outer-spin-button {
   font-weight: 600;
 }
 
-#edition {
+.edition-date {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   color: white;
   background: var(--brand);
   border-radius: 8px;
   padding: 5px 12px;
-  min-width: 72px;
-  text-align: center;
+  min-width: 96px;
   font-size: 16px;
   font-weight: 700;
   margin-right: auto;
@@ -1113,8 +1109,8 @@ input::-webkit-outer-spin-button {
     min-width: 0;
   }
 
-  #edition {
-    min-width: 58px;
+  .edition-date {
+    min-width: 82px;
     font-size: 14px;
     padding-inline: 6px;
   }
