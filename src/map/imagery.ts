@@ -18,7 +18,29 @@ const catalog = {
   },
 };
 
-type Mode = keyof typeof catalog;
+export type Mode = keyof typeof catalog;
+
+export type Edition = { mode: Mode; year: number | null };
+
+export function closestEdition(mode: Mode, year: number | null) {
+  const years = catalog[mode].years;
+
+  if (year === null) {
+    return years.length - 1;
+  }
+
+  let best = 0;
+  let distance = Infinity;
+
+  for (const [index, candidate] of years.entries()) {
+    if (candidate !== null && Math.abs(year - candidate) < distance) {
+      best = index;
+      distance = Math.abs(year - candidate);
+    }
+  }
+
+  return best;
+}
 
 export function tilePath(mode: Mode, year: number | null) {
   const { current, historic } = catalog[mode];
@@ -27,7 +49,7 @@ export function tilePath(mode: Mode, year: number | null) {
   return `https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.${year === null ? current : historic}/default/${stamp}/3857/{z}/{x}/{y}.${datedMap ? "png" : "jpeg"}`;
 }
 
-export function imagery(map: L.Map, signal: AbortSignal) {
+export function imagery(map: L.Map, signal: AbortSignal, initial?: Edition) {
   const slider = control("yearSlider", "input");
   const ticks = getRequiredElement("yearRangeLabels");
   const edition = getRequiredElement("edition");
@@ -83,12 +105,16 @@ export function imagery(map: L.Map, signal: AbortSignal) {
     map.attributionControl.addAttribution(label);
   }
 
-  function activate(next: Mode) {
+  function selection(): Edition {
+    return { mode, year: catalog[mode].years[slider.valueAsNumber] ?? null };
+  }
+
+  function activate(next: Mode, year = selection().year) {
     clearTimeout(timer);
     mode = next;
     const { years } = catalog[mode];
     slider.max = String(years.length - 1);
-    slider.value = slider.max;
+    slider.value = String(closestEdition(mode, year));
 
     for (const button of buttons) {
       const active = button.dataset.mode === mode;
@@ -147,5 +173,6 @@ export function imagery(map: L.Map, signal: AbortSignal) {
   );
   slider.addEventListener("change", show, { signal });
   signal.addEventListener("abort", () => clearTimeout(timer), { once: true });
-  activate(mode);
+  activate(initial?.mode ?? mode, initial?.year ?? null);
+  return selection;
 }

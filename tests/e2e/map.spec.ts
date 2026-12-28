@@ -311,9 +311,26 @@ test("Search_Should_AllowTabNavigation_If_BroadSearchCompletes", async ({
   await page.locator("#titleSearch").fill("a");
   await expect(page.locator("#stats")).toContainText("Showing 70611 ");
   const pins = page.locator(".pin-marker");
+  await expect(page.locator('.pin-marker[tabindex="0"]')).toHaveCount(1);
   await pins.first().focus();
-  await page.keyboard.press("Tab");
+  await page.keyboard.press("ArrowRight");
   await expect(pins.nth(1)).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.locator(".pin-marker:focus")).toHaveCount(0);
+});
+
+test("Boundaries_Should_ToggleVisibility_If_DistrictSelected", async ({
+  page,
+}) => {
+  await open(page);
+  await page.locator("#districtSelect").selectOption("Winterthur-Stadt");
+  const outline = page.locator(".district-outline:visible");
+  await expect(outline).toHaveCSS("stroke-width", "3px");
+  const button = page.locator("#boundariesBtn");
+  await button.click();
+  await expect(outline).toHaveCount(0);
+  await button.click();
+  await expect(outline).toBeVisible();
 });
 
 test("Details_Should_IgnoreUntrustedLinks_If_MetadataContainsMarkup", async ({
@@ -485,7 +502,7 @@ test("Clear_Should_RestoreVisibleDistricts_If_MapHasNotMoved", async ({
 }) => {
   await open(page);
   const outlines = page.locator(
-    '.leaflet-overlay-pane path[stroke-width="2"]:visible',
+    ".leaflet-overlay-pane .district-outline:visible",
   );
   await expect(outlines.first()).toBeVisible();
   const count = await outlines.count();
@@ -506,7 +523,7 @@ test("Clear_Should_RestoreDistricts_If_MapMovedWhileFiltered", async ({
   await expect(page.locator(".boundary-hidden")).toHaveCount(0);
   await page.locator("#clearFiltersBtn").click();
   await expect(
-    page.locator('.leaflet-overlay-pane path[stroke-width="2"]:visible').nth(1),
+    page.locator(".leaflet-overlay-pane .district-outline:visible").nth(1),
   ).toBeVisible();
 });
 
@@ -546,12 +563,17 @@ test("Search_Should_ShowLocatedRecords_If_Obertor30Selected", async ({
 
 test("Zoom_Should_WaitForLatestSearch_If_FilterChanges", async ({ page }) => {
   await open(page);
-  await page.locator("#streetInput").fill("Museumstrasse");
+  await page.locator("#streetInput").fill("Museums");
+  await expect(page.locator("#stats")).toContainText("Showing 0 ");
   await page.evaluate(() => {
-    const street = document.querySelector("#streetInput");
+    const street = document.querySelector<HTMLInputElement>("#streetInput")!;
     const fit = document.querySelector<HTMLButtonElement>("#fitResultsBtn");
-    street?.dispatchEvent(new Event("change", { bubbles: true }));
-    fit?.click();
+    street.value = "Museumstrasse";
+    street.dispatchEvent(new Event("input", { bubbles: true }));
+
+    if (fit && !fit.hidden) {
+      fit.click();
+    }
   });
   await expect(page.locator("#stats")).toContainText("Showing 1641 ");
   await expect(
@@ -595,7 +617,7 @@ test("Layers_Should_DisplaySelectedEdition_If_YearChanges", async ({
   ] as const) {
     await page.locator(`[data-mode=${mode}]`).click();
     await expect(page.locator(".leaflet-control-attribution")).toContainText(
-      "current",
+      mode === "aerialImage" ? "current" : "2010",
     );
 
     for (const [i, year] of years.entries()) {
@@ -643,9 +665,12 @@ test("Layers_Should_StepThroughEditions_If_ArrowsArePressed", async ({
   await expect(edition).toHaveText("2020");
   await expect(slider).toHaveAttribute("aria-valuetext", "2020");
   await page.locator('[data-mode="aerialImage"]').click();
-  await expect(edition).toHaveText("Today");
-  await previous.click();
   await expect(edition).toHaveText("2011");
+  await slider.fill("2");
+  await page.locator('[data-mode="digitalMap"]').click();
+  await expect(edition).toHaveText("1970");
+  await page.locator('[data-mode="aerialImage"]').click();
+  await expect(edition).toHaveText("1970");
   await slider.fill("0");
   await expect(previous).toBeDisabled();
   await next.click();
@@ -723,7 +748,7 @@ test("Layout_Should_KeepControlsInsideMap_If_ViewportChanges", async ({
       const rect = area.getBoundingClientRect();
       const controls = Array.from(
         area.querySelectorAll(
-          ".layer-mode-toggle, .leaflet-control-zoom, #layerSelectorPanel, .leaflet-control-attribution",
+          ".layer-mode-toggle, .leaflet-control-zoom, .map-tools, #layerSelectorPanel, .leaflet-control-attribution",
         ),
         (element) => element.getBoundingClientRect(),
       );
@@ -745,7 +770,7 @@ test("Layout_Should_KeepControlsInsideMap_If_ViewportChanges", async ({
       }));
     });
     expect(bounds, `${width}×${height}`).toEqual(
-      Array.from({ length: 4 }, () => ({ inside: true, overlaps: false })),
+      Array.from({ length: 5 }, () => ({ inside: true, overlaps: false })),
     );
   }
 });

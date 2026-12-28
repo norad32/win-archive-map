@@ -81,10 +81,8 @@ try {
 
       const boundaries = new MutationObserver(() => {
         if (
-          document.querySelector(
-            '.leaflet-overlay-pane path[stroke-width="5"]',
-          ) &&
-          document.querySelector('.leaflet-overlay-pane path[stroke-width="3"]')
+          document.querySelector(".leaflet-overlay-pane .district-outline") &&
+          document.querySelector(".leaflet-overlay-pane .neighbourhood-outline")
         ) {
           window.boundariesReady = performance.now();
           boundaries.disconnect();
@@ -300,7 +298,7 @@ try {
       }
 
       await change("museum", () => {
-        input("streetInput", "Museumstrasse", "change");
+        input("streetInput", "Museumstrasse");
         input("streetFrom", "52");
       });
       document.getElementById("fitResultsBtn")?.click();

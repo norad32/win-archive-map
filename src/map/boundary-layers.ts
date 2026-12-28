@@ -3,15 +3,19 @@ import type { BoundaryData } from "../core/boundary.ts";
 import type { Boundary } from "../core/validation.ts";
 
 const DISTRICT_STYLE = {
+  className: "district-outline",
   color: Config.OUTLINE_COLOR,
   weight: 2,
-  opacity: 0.85,
+  opacity: 0.55,
+  interactive: false,
   fill: false,
 };
 const NEIGHBOURHOOD_STYLE = {
+  className: "neighbourhood-outline",
   color: Config.OUTLINE_COLOR,
-  weight: 1.25,
-  opacity: 0.75,
+  weight: 1,
+  opacity: 0.32,
+  interactive: false,
   dashArray: "5 4",
   fill: false,
 };
@@ -38,6 +42,12 @@ export function createBoundaryLayers(map: L.Map) {
   }
 
   function render(selectedDistrict = "", selectedNeighbourhood = "") {
+    const container = map.getContainer();
+    container.classList.toggle("district-selected", !!selectedDistrict);
+    container.classList.toggle(
+      "neighbourhood-selected",
+      !!selectedNeighbourhood,
+    );
     const { districtsToShow, neighbourhoodsToShow } = selectVisibleFeatures(
       selectedDistrict,
       selectedNeighbourhood,

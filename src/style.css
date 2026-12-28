@@ -2,6 +2,7 @@
   color-scheme: light dark;
   accent-color: var(--brand);
   --brand: #ff1900;
+  --solid: #d81400;
   --accent: light-dark(#d81400, #ff7463);
   --surface: light-dark(#fff, #202020);
   --field: light-dark(#fff, #2a2a2a);
@@ -25,7 +26,7 @@
 
 ::selection {
   color: white;
-  background: var(--brand);
+  background: var(--solid);
 }
 
 *,
@@ -89,7 +90,7 @@ button:disabled {
 
 .btn-primary {
   color: white;
-  background: var(--brand);
+  background: var(--solid);
 }
 
 @media (hover: hover) {
@@ -100,7 +101,7 @@ button:disabled {
 
   button.btn-primary:hover,
   a.btn-primary:hover {
-    background: #d81400;
+    background: #b21100;
   }
 }
 
@@ -351,7 +352,7 @@ h1 {
 }
 
 #filters option:checked {
-  background: var(--brand);
+  background: var(--solid);
   color: white;
 }
 
@@ -669,12 +670,48 @@ input::-webkit-outer-spin-button {
 }
 
 #map .leaflet-control-zoom,
+.map-tools,
 .layer-mode-toggle,
 #layerSelectorPanel {
   background: var(--surface);
   border: 0;
   border-radius: 14px;
   box-shadow: var(--shadow);
+}
+
+.map-tools {
+  position: absolute;
+  top: calc(var(--inset) + 2 * var(--control) + 10px);
+  right: var(--inset);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.map-tools button {
+  width: var(--control);
+  height: var(--control);
+  padding: 0;
+  outline-offset: -3px;
+}
+
+.map-tools [aria-pressed="true"] {
+  color: var(--accent);
+}
+
+.map-tools button + button {
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+}
+
+.hide-boundaries :is(.district-outline, .neighbourhood-outline) {
+  display: none;
+}
+
+.district-selected:not(.neighbourhood-selected) .district-outline,
+.neighbourhood-selected .neighbourhood-outline {
+  stroke-width: 3;
+  stroke-opacity: 0.95;
+  stroke-dasharray: none;
 }
 
 #map .leaflet-control-zoom {
@@ -722,6 +759,11 @@ input::-webkit-outer-spin-button {
 
 .pin-marker:is(:hover, :focus-visible) svg {
   transform: scale(1.2);
+}
+
+.pin-cluster svg {
+  fill: var(--solid);
+  transform-origin: center;
 }
 
 #map .current-map {
@@ -782,7 +824,7 @@ input::-webkit-outer-spin-button {
   justify-content: center;
   gap: 6px;
   color: white;
-  background: var(--brand);
+  background: var(--solid);
   border-radius: 8px;
   padding: 5px 12px;
   min-width: 96px;
@@ -792,8 +834,8 @@ input::-webkit-outer-spin-button {
 }
 
 .edition button {
-  min-height: 34px;
-  width: 34px;
+  min-height: 44px;
+  width: 44px;
   padding: 0;
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -1093,6 +1135,10 @@ input::-webkit-outer-spin-button {
 }
 
 @media (width < 380px) {
+  .view-switch:has(#entryCount:not(:empty)) [aria-pressed] .icon {
+    display: none;
+  }
+
   .brand {
     gap: 4px;
     padding-inline: 8px;

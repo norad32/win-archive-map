@@ -76,6 +76,7 @@ export function bindFilters(
 
   const fields = [
     refs.titleSearchEl,
+    refs.streetInputEl,
     refs.yearFromEl,
     refs.yearToEl,
     refs.streetFromEl,
@@ -86,7 +87,6 @@ export function bindFilters(
     field.addEventListener("input", apply, { signal });
   }
 
-  refs.streetInputEl.addEventListener("change", apply, { signal });
   district.addEventListener(
     "change",
     () => {
@@ -109,12 +109,7 @@ export function bindFilters(
     () => {
       const districtChanged = district.value !== "";
 
-      for (const field of [
-        ...fields,
-        refs.streetInputEl,
-        district,
-        neighbourhood,
-      ]) {
+      for (const field of [...fields, district, neighbourhood]) {
         field.value = "";
       }
 

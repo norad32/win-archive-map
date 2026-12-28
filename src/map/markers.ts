@@ -7,22 +7,84 @@ declare module "leaflet" {
   }
 }
 
+export function bindMarkerKeys(map: L.Map, signal: AbortSignal) {
+  const pane = map.getPanes().markerPane;
+  let active: HTMLElement | undefined;
+
+  const observer = new MutationObserver(() => {
+    if (!active || !pane.contains(active)) {
+      active = pane.querySelector<HTMLElement>(".pin-marker") ?? undefined;
+    }
+
+    for (const pin of pane.querySelectorAll<HTMLElement>(".pin-marker")) {
+      const index = pin === active ? 0 : -1;
+
+      if (pin.tabIndex !== index) {
+        pin.tabIndex = index;
+      }
+    }
+  });
+  observer.observe(pane, {
+    childList: true,
+    subtree: true,
+    attributeFilter: ["tabindex"],
+  });
+  signal.addEventListener("abort", () => observer.disconnect(), { once: true });
+
+  pane.addEventListener(
+    "keydown",
+    (event) => {
+      const target = event.target;
+
+      if (!(target instanceof HTMLElement) || !target.matches(".pin-marker")) {
+        return;
+      }
+
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        event.stopPropagation();
+        target.click();
+        return;
+      }
+
+      if (!event.key.startsWith("Arrow")) {
+        return;
+      }
+
+      event.preventDefault();
+      event.stopPropagation();
+      const pins = [...pane.querySelectorAll<HTMLElement>(".pin-marker")];
+      const step =
+        event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 1;
+      const next =
+        pins[(pins.indexOf(target) + step + pins.length) % pins.length];
+
+      if (next) {
+        active = next;
+        target.tabIndex = -1;
+        next.tabIndex = 0;
+        next.focus({ preventScroll: true });
+      }
+    },
+    { signal },
+  );
+}
+
 export function makeClusterIcon(cluster: {
   getAllChildMarkers(): { options: { entryCount?: number } }[];
 }) {
-  const total = cluster
-    .getAllChildMarkers()
-    .reduce((sum, marker) => sum + (marker.options.entryCount || 1), 0);
-  const icon = makePinIcon(total);
-
-  if (typeof icon.options.html === "string") {
-    icon.options.html = icon.options.html.replace(
-      "</svg>",
-      `<title>${total} entries</title></svg>`,
-    );
-  }
-
-  return icon;
+  const children = cluster.getAllChildMarkers();
+  const total = children.reduce(
+    (sum, marker) => sum + (marker.options.entryCount || 1),
+    0,
+  );
+  const size = sizeForCount(total);
+  return L.divIcon({
+    className: "pin-marker pin-cluster",
+    html: `<svg viewBox="0 0 40 40" aria-label="${children.length} locations, ${total} entries"><title>${total} entries</title><circle cx="20" cy="20" r="18" stroke="white" stroke-width="2.5"/><text x="20" y="25" text-anchor="middle" fill="white" font-size="${children.length >= 100 ? 13 : 16}" font-weight="700">${children.length}</text></svg>`,
+    iconSize: [size, size],
+    iconAnchor: [size / 2, size / 2],
+  });
 }
 
 export function createMarkerPool(

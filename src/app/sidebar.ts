@@ -7,7 +7,6 @@ export function bindSidebar(
     sidebarToggleEl,
     detailsEl,
     clearFiltersBtnEl,
-    fitResultsBtnEl,
   }: ReturnType<typeof initDomRefs>,
   signal: AbortSignal,
 ) {
@@ -61,7 +60,6 @@ export function bindSidebar(
   clearFiltersBtnEl?.addEventListener("click", () => view("filters"), {
     signal,
   });
-  fitResultsBtnEl?.addEventListener("click", close, { signal });
   sidebarToggleEl.addEventListener("click", close, { signal });
 
   document.addEventListener(
@@ -93,7 +91,7 @@ export function bindSidebar(
     { capture: true, signal },
   );
 
-  return function openDetails(entries?: number) {
+  const openDetails = (entries?: number) => {
     count.textContent = entries ? String(entries) : "";
     view("details");
     detailsEl.scrollTop = 0;
@@ -101,4 +99,6 @@ export function bindSidebar(
 
     detailsBtn.focus({ preventScroll: true });
   };
+
+  return { openDetails, close };
 }

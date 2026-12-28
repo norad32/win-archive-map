@@ -20,7 +20,7 @@ export function mount() {
   const empty = getRequiredElement("emptyResults");
   const filterCount = getRequiredElement("filterCount");
   const entryCount = getRequiredElement("entryCount");
-  const openDetails = bindSidebar(refs, signal);
+  const { openDetails, close } = bindSidebar(refs, signal);
   const modal = initAboutModal();
   const map = createMap("map", clickPin, signal);
   const leaflet = map.map;
@@ -32,7 +32,12 @@ export function mount() {
   }
 
   const controller = createController(archiveClient(), {
-    fitToResults: map.fitToResults,
+    fitToResults() {
+      if (!refs.fitResultsBtnEl?.hidden) {
+        close();
+        map.fitToResults();
+      }
+    },
     ready({ lastUpdated, partial, layerFailure }) {
       updateLastUpdated(refs.lastUpdatedEl, lastUpdated);
 
@@ -90,6 +95,11 @@ export function mount() {
             Number.isFinite(criteria.yearTo),
         ].filter(Boolean).length;
         filterCount.textContent = count ? String(count) : "";
+        empty.hidden = true;
+
+        if (count && refs.fitResultsBtnEl) {
+          refs.fitResultsBtnEl.hidden = false;
+        }
 
         if (entryCount.textContent) {
           entryCount.textContent = "";

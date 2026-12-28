@@ -4,6 +4,8 @@ import { coordinates } from "../map/coordinates.ts";
 import { createResults } from "../map/results.ts";
 import { createBoundaryLayers } from "../map/boundary-layers.ts";
 import type { Pin } from "../core/domain.ts";
+import { control } from "../ui/dom-refs.ts";
+import { bindMarkerKeys } from "../map/markers.ts";
 
 export function createMap(
   id: string,
@@ -19,6 +21,17 @@ export function createMap(
   L.control.zoom({ position: "topright" }).addTo(map);
   imagery(map, signal);
   coordinates(map, signal);
+  bindMarkerKeys(map, signal);
+  const boundaries = control("boundariesBtn", "button");
+  boundaries.addEventListener(
+    "click",
+    () => {
+      const hidden = map.getContainer().classList.toggle("hide-boundaries");
+      boundaries.setAttribute("aria-pressed", String(!hidden));
+      boundaries.title = hidden ? "Show boundaries" : "Hide boundaries";
+    },
+    { signal },
+  );
   return {
     map,
     ...createResults(map, onClick),
