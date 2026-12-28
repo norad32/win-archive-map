@@ -5,7 +5,7 @@ import {
   loadGlossary,
   normalize,
   findGlossaryMatches,
-} from "../src/js/ui/glossary-matcher.js";
+} from "../src/core/glossary.js";
 
 describe("loadGlossary", () => {
   const successfulFetch = () => ({

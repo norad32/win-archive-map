@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { createFilters } from "../src/js/ui/filter.js";
+import { readFilterFormValues } from "../src/core/filter.js";
+import { createSearch } from "../src/core/search.ts";
+import { createController } from "../src/app/controller.ts";
 
 function input(value = "") {
   return { value, listeners: {} };
 }
-
-const FILTER_DEBOUNCE_MS = 300;
 
 function buildSetup({ entries, groups, unlocated = [] }) {
   const domRefs = {
@@ -20,33 +20,20 @@ function buildSetup({ entries, groups, unlocated = [] }) {
     neighbourhoodSelectEl: input(),
     titleSearchEl: input(),
   };
-  const dataStore = {
-    isLoaded: () => true,
-    getGroups: () => groups,
-    getUnlocatedEntries: () => unlocated,
-    getTotalCount: () => entries.length,
-  };
+  const engine = createSearch(groups, unlocated);
   let rendered = null;
-  const map = { renderGroups: (g) => (rendered = g) };
-
   let stats = null;
-  const filters = createFilters({
-    domRefs,
-    dataStore,
-    map,
-    onStatsUpdate: (shown, total) => (stats = { shown, total }),
-  });
 
   async function runFilterNow() {
-    filters.applyFilters();
-    await new Promise((resolve) =>
-      setTimeout(resolve, FILTER_DEBOUNCE_MS + 50),
-    );
+    const { counts, shown } = engine.query(readFilterFormValues(domRefs));
+    stats = { shown, total: entries.length };
+    rendered = groups
+      .map((group, index) => ({ ...group, entries: engine.details(index) }))
+      .filter((_, index) => counts[index]);
   }
 
   return {
     domRefs,
-    filters,
     getRendered: () => rendered,
     getStats: () => stats,
     runFilterNow,
@@ -104,7 +91,7 @@ const UNLOCATED = [
 
 describe("createFilters", () => {
   it("createFilters_Should_ShowAllEntries_If_NoFilterCriteria", async () => {
-    const { filters, runFilterNow, getRendered, getStats } = buildSetup({
+    const { runFilterNow, getRendered, getStats } = buildSetup({
       entries: GROUPS.flatMap((g) => g.entries),
       groups: GROUPS,
       unlocated: UNLOCATED,
@@ -112,14 +99,13 @@ describe("createFilters", () => {
 
     await runFilterNow();
 
-    // 3 located entries in groups + 1 unlocated entry
     assert.equal(getStats().shown, 4);
     assert.equal(getStats().total, 3);
     assert.equal(getRendered().length, 2);
   });
 
   it("createFilters_Should_FilterByYearRange_If_BothBoundsAreSet", async () => {
-    const { domRefs, filters, runFilterNow, getRendered } = buildSetup({
+    const { domRefs, runFilterNow, getRendered } = buildSetup({
       entries: [],
       groups: GROUPS,
     });
@@ -136,7 +122,7 @@ describe("createFilters", () => {
   });
 
   it("createFilters_Should_MatchExactYear_If_OnlyFromBoundIsSet", async () => {
-    const { domRefs, filters, runFilterNow, getRendered } = buildSetup({
+    const { domRefs, runFilterNow, getRendered } = buildSetup({
       entries: [],
       groups: GROUPS,
     });
@@ -151,7 +137,7 @@ describe("createFilters", () => {
   });
 
   it("createFilters_Should_MatchExactYear_If_OnlyToBoundIsSet", async () => {
-    const { domRefs, filters, runFilterNow, getRendered } = buildSetup({
+    const { domRefs, runFilterNow, getRendered } = buildSetup({
       entries: [],
       groups: GROUPS,
     });
@@ -177,7 +163,7 @@ describe("createFilters", () => {
         ],
       },
     ];
-    const { domRefs, filters, runFilterNow, getRendered } = buildSetup({
+    const { domRefs, runFilterNow, getRendered } = buildSetup({
       entries: groups[0].entries,
       groups,
     });
@@ -199,7 +185,7 @@ describe("createFilters", () => {
         entries: [{ id: "1", title: "Eighties", year: "1980er-Jahre" }],
       },
     ];
-    const { domRefs, filters, runFilterNow, getRendered } = buildSetup({
+    const { domRefs, runFilterNow, getRendered } = buildSetup({
       entries: groups[0].entries,
       groups,
     });
@@ -229,7 +215,7 @@ describe("createFilters", () => {
     const unlocated = [
       { id: "unlocated-missing", title: "Unlocated no year", year: null },
     ];
-    const { domRefs, filters, runFilterNow, getRendered, getStats } = buildSetup({
+    const { domRefs, runFilterNow, getRendered, getStats } = buildSetup({
       entries: [...groups[0].entries, ...unlocated],
       groups,
       unlocated,
@@ -246,7 +232,7 @@ describe("createFilters", () => {
   });
 
   it("createFilters_Should_FilterByStreet_If_StreetSet", async () => {
-    const { domRefs, filters, runFilterNow, getRendered } = buildSetup({
+    const { domRefs, runFilterNow, getRendered } = buildSetup({
       entries: [],
       groups: GROUPS,
     });
@@ -412,7 +398,7 @@ describe("createFilters", () => {
         ],
       },
     ];
-    const { domRefs, filters, runFilterNow, getRendered } = buildSetup({
+    const { domRefs, runFilterNow, getRendered } = buildSetup({
       entries: groups[0].entries,
       groups,
     });
@@ -420,11 +406,14 @@ describe("createFilters", () => {
 
     await runFilterNow();
 
-    assert.deepEqual(getRendered().flatMap((group) => group.entries.map((entry) => entry.id)), ["combined"]);
+    assert.deepEqual(
+      getRendered().flatMap((group) => group.entries.map((entry) => entry.id)),
+      ["combined"],
+    );
   });
 
   it("createFilters_Should_FilterByDistrictAndNeighbourhood_If_Set", async () => {
-    const { domRefs, filters, runFilterNow, getRendered } = buildSetup({
+    const { domRefs, runFilterNow, getRendered } = buildSetup({
       entries: [],
       groups: GROUPS,
     });
@@ -437,7 +426,7 @@ describe("createFilters", () => {
   });
 
   it("createFilters_Should_MatchAllTitleWords_If_MultipleWordsEntered", async () => {
-    const { domRefs, filters, runFilterNow, getRendered } = buildSetup({
+    const { domRefs, runFilterNow, getRendered } = buildSetup({
       entries: [],
       groups: GROUPS,
     });
@@ -464,7 +453,7 @@ describe("createFilters", () => {
       repCoord: [8.7, 47.5],
       entries: [{ ...entry }],
     }));
-    const { filters, runFilterNow, getStats, getRendered } = buildSetup({
+    const { runFilterNow, getStats, getRendered } = buildSetup({
       entries: [entry],
       groups: multiGroups,
     });
@@ -487,15 +476,29 @@ describe("createFilters", () => {
       {
         key: "bahnhofstrasse_1",
         repCoord: [8.7, 47.5],
-        entries: [{ ...base, district: "Winterthur-Stadt", neighbourhood: "Altstadt", housenumber: "1, 3" }],
+        entries: [
+          {
+            ...base,
+            district: "Winterthur-Stadt",
+            neighbourhood: "Altstadt",
+            housenumber: "1, 3",
+          },
+        ],
       },
       {
         key: "bahnhofstrasse_5",
         repCoord: [8.702, 47.502],
-        entries: [{ ...base, district: "Veltheim", neighbourhood: "Rosenberg", housenumber: "5" }],
+        entries: [
+          {
+            ...base,
+            district: "Veltheim",
+            neighbourhood: "Rosenberg",
+            housenumber: "5",
+          },
+        ],
       },
     ];
-    const { filters, runFilterNow, getStats, getRendered } = buildSetup({
+    const { runFilterNow, getStats, getRendered } = buildSetup({
       entries: [base],
       groups: splitGroups,
     });
@@ -518,15 +521,29 @@ describe("createFilters", () => {
       {
         key: "bahnhofstrasse_1",
         repCoord: [8.7, 47.5],
-        entries: [{ ...base, district: "Winterthur-Stadt", neighbourhood: "Altstadt", housenumber: "1, 3" }],
+        entries: [
+          {
+            ...base,
+            district: "Winterthur-Stadt",
+            neighbourhood: "Altstadt",
+            housenumber: "1, 3",
+          },
+        ],
       },
       {
         key: "bahnhofstrasse_5",
         repCoord: [8.702, 47.502],
-        entries: [{ ...base, district: "Töss", neighbourhood: "Schlosstal", housenumber: "5" }],
+        entries: [
+          {
+            ...base,
+            district: "Töss",
+            neighbourhood: "Schlosstal",
+            housenumber: "5",
+          },
+        ],
       },
     ];
-    const { domRefs, filters, runFilterNow, getRendered, getStats } = buildSetup({
+    const { domRefs, runFilterNow, getRendered, getStats } = buildSetup({
       entries: [base],
       groups,
     });
@@ -534,13 +551,21 @@ describe("createFilters", () => {
 
     await runFilterNow();
 
-    assert.deepEqual(getRendered().map((group) => group.key), ["bahnhofstrasse_5"]);
+    assert.deepEqual(
+      getRendered().map((group) => group.key),
+      ["bahnhofstrasse_5"],
+    );
     assert.equal(getRendered()[0].entries[0].housenumber, "5");
     assert.equal(getStats().shown, 1);
   });
 
   it("createFilters_Should_CountSeparateSignaturesSeparately_If_IdsAreShared", async () => {
-    const base = { id: "3", title: "Shared id", year: "1950", street: "Street" };
+    const base = {
+      id: "3",
+      title: "Shared id",
+      year: "1950",
+      street: "Street",
+    };
     const entries = [
       { ...base, signature: "sig-a" },
       { ...base, signature: "sig-b" },
@@ -557,7 +582,7 @@ describe("createFilters", () => {
         entries: entries.map((entry) => ({ ...entry })),
       },
     ];
-    const { filters, runFilterNow, getStats } = buildSetup({ entries, groups });
+    const { runFilterNow, getStats } = buildSetup({ entries, groups });
 
     await runFilterNow();
 
@@ -565,7 +590,7 @@ describe("createFilters", () => {
   });
 
   it("createFilters_Should_CountMatchingUnlocatedEntries_If_UnlocatedPresent", async () => {
-    const { filters, runFilterNow, getStats } = buildSetup({
+    const { runFilterNow, getStats } = buildSetup({
       entries: [],
       groups: GROUPS,
       unlocated: UNLOCATED,
@@ -576,7 +601,7 @@ describe("createFilters", () => {
   });
 
   it("createFilters_Should_CountMatchingUnlocatedEntries_If_TitleFilterMatches", async () => {
-    const { domRefs, filters, runFilterNow, getStats } = buildSetup({
+    const { domRefs, runFilterNow, getStats } = buildSetup({
       entries: [],
       groups: GROUPS,
       unlocated: UNLOCATED,
@@ -589,7 +614,7 @@ describe("createFilters", () => {
   });
 
   it("createFilters_Should_SkipEmptyGroups_If_NoEntryMatches", async () => {
-    const { domRefs, filters, runFilterNow, getRendered } = buildSetup({
+    const { domRefs, runFilterNow, getRendered } = buildSetup({
       entries: [],
       groups: GROUPS,
     });
@@ -604,7 +629,7 @@ describe("createFilters", () => {
   });
 
   it("createFilters_Should_PassGroupKeyAndCoordThrough_If_GroupRendered", async () => {
-    const { filters, runFilterNow, getRendered } = buildSetup({
+    const { runFilterNow, getRendered } = buildSetup({
       entries: [],
       groups: GROUPS,
     });
@@ -628,18 +653,16 @@ describe("createFilters", () => {
       titleSearchEl: input(),
     };
     let rendered = null;
-    const filters = createFilters({
-      domRefs,
-      dataStore: {
-        isLoaded: () => false,
-        getGroups: () => GROUPS,
-        getUnlocatedEntries: () => [],
-        getTotalCount: () => 3,
+    const controller = createController(
+      {},
+      {
+        render: (groups) => {
+          rendered = groups;
+        },
       },
-      map: { renderGroups: (g) => (rendered = g) },
-    });
+    );
 
-    filters.applyFilters();
+    controller.filter(readFilterFormValues(domRefs));
 
     assert.equal(rendered, null);
   });

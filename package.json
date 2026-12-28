@@ -4,7 +4,8 @@
   "description": "Interactive map viewer for Bildarchiv Winterthur",
   "type": "module",
   "scripts": {
-    "dev": "node --test --test-reporter=dot --test-reporter-destination=stdout \"tests/*.test.js\" && npx http-server src -p 8000 -o",
+    "dev": "node scripts/dev.js",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.worker.json",
     "build": "node scripts/build.js",
     "test:parity": "node tests/parity.js",
     "test:e2e": "playwright test",
@@ -12,13 +13,15 @@
     "validate:data": "node scripts/validate-data.js",
     "test:maintenance": "venv/bin/python -B tests/maintenance.py",
     "deploy": "npm run build && gh-pages -d dist",
-    "lint": "eslint src --max-warnings=0",
+    "lint": "eslint src scripts/*.js tests/e2e tests/bench.js tests/server.js tests/parity.js --max-warnings=0",
     "test": "node --test --experimental-test-coverage \"tests/*.test.js\"",
     "format": "prettier --write . && venv/bin/black scripts src/data"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@playwright/test": "1.65.0",
+    "@types/leaflet": "1.9.23",
+    "@types/leaflet.markercluster": "1.5.6",
     "dependency-cruiser": "^18.9.1",
     "esbuild": "^0.28.2",
     "eslint": "^10.9.1",

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { groupFeatures } from "../src/js/data/grouping.js";
+import { groupFeatures } from "../src/core/grouping.js";
 
 function buildLocations(pairs) {
   return new Map(pairs.map(([id, lon, lat]) => [id, [lon, lat]]));

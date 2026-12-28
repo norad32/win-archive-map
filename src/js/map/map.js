@@ -3,8 +3,8 @@ import { el } from "./../dom/dom-builder.js";
 import { makeClusterIcon, buildMarkersForGroups } from "./markers.js";
 import { createBoundaryLayers } from "./boundary-layers.js";
 
-export function createMap(elId, onMarkerClick) {
-  const map = createLeafletMap(elId);
+export function createMap(elId, onMarkerClick, signal) {
+  const map = createLeafletMap(elId, signal);
 
   /** @type {?L.MarkerClusterGroup} */
   let geoLayer = null;
@@ -181,7 +181,7 @@ function swisstopoZeitreihen(year) {
   });
 }
 
-function createLeafletMap(elId) {
+function createLeafletMap(elId, signal) {
   const map = L.map(elId, {
     minZoom: Config.MAP_MIN_ZOOM,
     maxBounds: Config.MAP_MAX_BOUNDS,
@@ -358,25 +358,27 @@ function createLeafletMap(elId) {
   }
 
   document.querySelectorAll(".mode-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".mode-btn").forEach((b) => {
-        b.classList.remove("active", "btn-primary");
-        b.classList.add("btn-secondary");
-      });
-      btn.classList.add("active", "btn-primary");
-      btn.classList.remove("btn-secondary");
-      currentMode = btn.dataset.mode;
-      setupSliderForMode(currentMode);
-      updateLayer();
-    });
+    btn.addEventListener(
+      "click",
+      () => {
+        document.querySelectorAll(".mode-btn").forEach((b) => {
+          b.classList.remove("active", "btn-primary");
+          b.classList.add("btn-secondary");
+        });
+        btn.classList.add("active", "btn-primary");
+        btn.classList.remove("btn-secondary");
+        currentMode = btn.dataset.mode;
+        setupSliderForMode(currentMode);
+        updateLayer();
+      },
+      { signal },
+    );
   });
 
-  yearSlider.addEventListener("input", updateLayer);
+  yearSlider.addEventListener("input", updateLayer, { signal });
 
   setupSliderForMode(currentMode);
   updateLayer();
-
-  window.__map = map;
 
   return map;
 }

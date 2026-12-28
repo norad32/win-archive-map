@@ -1,7 +1,7 @@
 import { Config } from "./../config.js";
 import { loadStreets } from "./districts.js";
 import { loadBoundaryData } from "./boundary.js";
-import { groupFeatures } from "./grouping.js";
+import { groupFeatures } from "../../core/grouping.js";
 
 function createEmitter() {
   const listeners = new Map();

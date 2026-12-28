@@ -2,11 +2,11 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { createDataStore } from "../src/js/data/data-store.js";
-import { createFilterPredicate } from "../src/js/ui/filter.js";
+import { createFilterPredicate } from "../src/core/filter.js";
 import {
   findGlossaryMatches,
   loadGlossary,
-} from "../src/js/ui/glossary-matcher.js";
+} from "../src/core/glossary.js";
 import {
   buildSignatureLink,
   buildCustomLink,

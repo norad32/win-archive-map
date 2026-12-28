@@ -80,7 +80,7 @@ await esbuild.build({
 });
 
 await esbuild.build({
-  entryPoints: [path.join(srcDir, "js/main.js")],
+  entryPoints: [path.join(srcDir, "app/main.ts")],
   outfile: path.join(distDir, "js/main.js"),
   bundle: true,
   minify: true,

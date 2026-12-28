@@ -4,7 +4,7 @@ import { describe, it } from "node:test";
 import {
   extractFirstYear,
   extractYearRange,
-} from "../src/js/utils/parse.js";
+} from "../src/core/parse.js";
 
 describe("extractFirstYear", () => {
   it("extractFirstYear_Should_ReturnTheFirstFourDigitYear_If_StringContainsOne", () => {

@@ -1,5 +1,5 @@
 import { Config } from "../config.js";
-import { extractFirstYear } from "./parse.js";
+import { extractFirstYear } from "../../core/parse.js";
 
 export function buildSignatureLink(props) {
   const signature = (props.signature || "").trim();

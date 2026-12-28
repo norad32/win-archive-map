@@ -1,66 +1,4 @@
-import { extractYearRange } from "../utils/parse.js";
-
-const FILTER_DEBOUNCE_MS = 300;
-
-export function createFilters({ domRefs, dataStore, map, onStatsUpdate }) {
-  let filterTimeout;
-
-  function runFilter() {
-    const predicate = createFilterPredicate(readFilterFormValues(domRefs));
-
-    const filteredGroups = [];
-    const shownIds = new Set();
-
-    for (const group of dataStore.getGroups()) {
-      const matchingEntries = group.entries.filter(predicate);
-
-      if (matchingEntries.length === 0) {
-        continue;
-      }
-
-      filteredGroups.push({
-        key: group.key,
-        repCoord: group.repCoord,
-        entries: matchingEntries,
-      });
-
-      // An entry spanning several houses or location parts appears in multiple
-      // groups, count each archive record once.
-      for (const entry of matchingEntries) {
-        shownIds.add(`${entry.id}\u0000${entry.signature ?? ""}`);
-      }
-    }
-
-    for (const entry of dataStore.getUnlocatedEntries()) {
-      if (predicate(entry)) {
-        shownIds.add(`${entry.id}\u0000${entry.signature ?? ""}`);
-      }
-    }
-
-    map.renderGroups(filteredGroups);
-
-    if (onStatsUpdate) {
-      onStatsUpdate(shownIds.size, dataStore.getTotalCount());
-    }
-  }
-
-  function applyFilters() {
-    if (!dataStore.isLoaded()) {
-      return;
-    }
-
-    clearTimeout(filterTimeout);
-    filterTimeout = setTimeout(runFilter, FILTER_DEBOUNCE_MS);
-  }
-
-  function cancelPending() {
-    clearTimeout(filterTimeout);
-  }
-
-  return { applyFilters, cancelPending };
-}
-
-/** @typedef {{ yearFrom: number, yearTo: number, street?: string, houseNumberFrom?: string, houseNumberTo?: string, district?: string, neighbourhood?: string, title?: string }} FilterCriteria */
+import { extractYearRange } from "./parse.js";
 
 export function createFilterPredicate(criteria) {
   const {
@@ -238,7 +176,7 @@ function parseYearBound(rawValue, fallback) {
   return Number.isNaN(parsed) ? fallback : parsed;
 }
 
-function readFilterFormValues(domRefs) {
+export function readFilterFormValues(domRefs) {
   return {
     yearFrom: parseYearBound(domRefs.yearFromEl.value, -Infinity),
     yearTo: parseYearBound(domRefs.yearToEl.value, Infinity),

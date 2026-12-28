@@ -1,4 +1,4 @@
-import { Config } from "../config.js";
+import { Config } from "../js/config.js";
 
 let glossaryData = null;
 let glossaryLoadPromise = null;
@@ -51,8 +51,8 @@ export function normalize(text) {
   return text
     .toLowerCase()
     .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "") // strip accents
-    .replace(/[^\w\s/-]/g, " ") // keep '-' and '/' for number ranges
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^\w\s/-]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 }

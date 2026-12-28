@@ -8,8 +8,6 @@
 
 import { Config } from "../config.js";
 
-let selectedMarker = null;
-
 export function makeClusterIcon(cluster) {
   const total = cluster
     .getAllChildMarkers()
@@ -28,11 +26,26 @@ export function buildMarkersForGroups(
   map,
   selectedKey = null,
 ) {
-  selectedMarker = null;
+  let selectedMarker = null;
+
+  function selectMarker(marker) {
+    if (selectedMarker === marker) {
+      return;
+    }
+
+    if (selectedMarker) {
+      selectedMarker.setIcon(makePinIcon(selectedMarker.options.entryCount));
+      selectedMarker.setZIndexOffset(0);
+    }
+
+    marker.setIcon(makePinIcon(marker.options.entryCount, { selected: true }));
+    marker.setZIndexOffset(1000);
+    selectedMarker = marker;
+  }
 
   return groups.map((group) => {
     const [lon, lat] = group.repCoord;
-    const count = group.entries.length;
+    const count = group.count ?? group.entries.length;
     const isSelected = selectedKey != null && group.key === selectedKey;
 
     const marker = L.marker([lat, lon], {
@@ -64,21 +77,6 @@ export function buildMarkersForGroups(
 
     return marker;
   });
-}
-
-function selectMarker(marker) {
-  if (selectedMarker === marker) {
-    return;
-  }
-
-  if (selectedMarker) {
-    selectedMarker.setIcon(makePinIcon(selectedMarker.options.entryCount));
-    selectedMarker.setZIndexOffset(0);
-  }
-
-  marker.setIcon(makePinIcon(marker.options.entryCount, { selected: true }));
-  marker.setZIndexOffset(1000);
-  selectedMarker = marker;
 }
 
 function sizeForCount(count) {

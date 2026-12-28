@@ -5,7 +5,7 @@ import {
   buildSignatureLink,
   glossaryUrl,
 } from "../utils/link-builder.js";
-import { loadGlossary, findGlossaryMatches } from "./glossary-matcher.js";
+import { loadGlossary, findGlossaryMatches } from "../../core/glossary.js";
 
 export function showError(detailsEl, message) {
   detailsEl.replaceChildren();

@@ -18,6 +18,7 @@
  */
 export function groupFeatures(entries, locationsById) {
   const groups = new Map();
+  const members = new Map();
 
   for (const entry of entries) {
     const parts = entry.locationParts?.length
@@ -56,19 +57,21 @@ export function groupFeatures(entries, locationsById) {
 
         if (!groups.has(locId)) {
           groups.set(locId, { key: locId, repCoord: coord, entries: [] });
+          members.set(locId, new Set());
         }
 
         const group = groups.get(locId);
 
-        if (
-          !group.entries.some(
-            (existing) =>
-              existing.id === locationEntry.id &&
-              existing.signature === locationEntry.signature &&
-              existing.district === locationEntry.district &&
-              existing.neighbourhood === locationEntry.neighbourhood,
-          )
-        ) {
+        const key = JSON.stringify([
+          entry.id,
+          entry.signature,
+          locationEntry.district,
+          locationEntry.neighbourhood,
+        ]);
+        const seen = members.get(locId);
+
+        if (!seen.has(key)) {
+          seen.add(key);
           group.entries.push(locationEntry);
         }
       }

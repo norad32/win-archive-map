@@ -158,9 +158,9 @@
             placeholder="e.g. Scheideggstrasse"
           />
           <div class="number-input street-number-input">
-            <input type="text" id="streetFrom" placeholder="From nr." />
+            <input type="text" id="streetFrom" placeholder="From nr." aria-label="From house number" />
             <span>–</span>
-            <input type="text" id="streetTo" placeholder="To nr." />
+            <input type="text" id="streetTo" placeholder="To nr." aria-label="To house number" />
           </div>
           <datalist id="streetOptions"></datalist>
         </div>
@@ -168,9 +168,9 @@
         <div class="filter-group">
           <label>Year range</label>
           <div class="number-input">
-            <input type="number" id="yearFrom" placeholder="From" />
+            <input type="number" id="yearFrom" placeholder="From" aria-label="From year" />
             <span>–</span>
-            <input type="number" id="yearTo" placeholder="To" />
+            <input type="number" id="yearTo" placeholder="To" aria-label="To year" />
           </div>
         </div>
 
@@ -215,6 +215,7 @@
           <input
             type="range"
             id="yearSlider"
+            aria-label="Map edition"
             class="year-slider"
             min="0"
             max="9"
