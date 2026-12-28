@@ -1,12 +1,7 @@
-import { Config } from "../js/config.js";
-import { groupFeatures } from "./grouping.js";
-import {
-  buildSearch,
-  type createSearch,
-  type Entry,
-  type Group,
-  type Archive,
-} from "./search.ts";
+import { Config } from "./config.ts";
+import { coordinate, entry, features, object } from "./validation.ts";
+import { groupFeatures } from "./grouping.ts";
+import { buildSearch, type createSearch, type Archive } from "./search.ts";
 
 async function read(path: string, base: string, signal: AbortSignal) {
   const url = base ? new URL(path, base).href : path;
@@ -31,33 +26,26 @@ async function read(path: string, base: string, signal: AbortSignal) {
 async function points(path: string, base: string, signal: AbortSignal) {
   const { data } = await read(path, base, signal);
 
-  if (
-    !data ||
-    typeof data !== "object" ||
-    !("features" in data) ||
-    !Array.isArray(data.features)
-  ) {
-    throw new Error("Invalid points");
-  }
-
   const result = new Map<string, [number, number]>();
 
-  for (const feature of data.features) {
-    const id = feature?.properties?.id;
-    const pair = feature?.geometry?.coordinates;
+  for (const feature of features(data)) {
+    if (
+      !object(feature) ||
+      !object(feature.properties) ||
+      !object(feature.geometry) ||
+      feature.geometry.type !== "Point"
+    ) {
+      throw new Error("Invalid point");
+    }
+
+    const { id } = feature.properties;
+    const pair = feature.geometry.coordinates;
 
     if (pair === null) {
       continue;
     }
 
-    if (
-      typeof id !== "string" ||
-      !Array.isArray(pair) ||
-      pair.length < 2 ||
-      !pair.every(Number.isFinite) ||
-      Math.abs(pair[0]) > 180 ||
-      Math.abs(pair[1]) > 90
-    ) {
+    if (typeof id !== "string" || !coordinate(pair)) {
       throw new Error("Invalid coordinates");
     }
 
@@ -84,14 +72,11 @@ export async function loadRecords(
 
   const { data, lastUpdated } = archive.value;
 
-  if (
-    !Array.isArray(data) ||
-    !data.every((row) => typeof row?.id === "string")
-  ) {
+  if (!Array.isArray(data) || !data.every(entry)) {
     throw new Error("Invalid archive");
   }
 
-  const entries: Entry[] = data;
+  const entries = data;
   const coordinates = new Map<string, [number, number]>();
 
   for (const layer of layers) {
@@ -102,7 +87,7 @@ export async function loadRecords(
     }
   }
 
-  const groups = groupFeatures(entries, coordinates) as Group[];
+  const groups = groupFeatures(entries, coordinates);
   const unplaced = entries.filter((row) => {
     if (row.locationParts?.length) {
       return !row.locationParts.some((part) =>

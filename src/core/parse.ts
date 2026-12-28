@@ -10,7 +10,7 @@ const TWO_DIGIT_CENTURY_RE = /^\s*(1[5-9]|2[0-1])\s*$/;
 const INCOMPLETE_PREFIX_YEAR_RE =
   /(?:^|\D)(\d{2})(?:\s*\(\.\.\)|\s*\[\.\.\]|\s*\.\.)/;
 
-function centuryRange(century, qualifier = "") {
+function centuryRange(century: string, qualifier = "") {
   const number = Number.parseInt(century, 10);
 
   if (!number || number > 30) {
@@ -49,26 +49,28 @@ function centuryRange(century, qualifier = "") {
   return { start, end };
 }
 
-function expandShortYear(shortYear) {
+function expandShortYear(shortYear: string) {
   const year = Number.parseInt(shortYear, 10);
   return year <= 29 ? 2000 + year : 1900 + year;
 }
 
-function decadeRange(prefix) {
+function decadeRange(prefix: string) {
   const cleaned = prefix.replace(/[oO]/g, "0");
   const year = Number.parseInt(cleaned, 10);
   const start = cleaned.length === 2 ? 1900 + year : year;
   return { start, end: start + 9 };
 }
 
-function prefixYearRange(prefix) {
+function prefixYearRange(prefix: string) {
   const number = Number.parseInt(prefix, 10);
   const scale = 10 ** (4 - prefix.length);
   const start = number * scale;
   return { start, end: start + scale - 1 };
 }
 
-export function extractYearRange(rawYear) {
+type Year = string | number | null | undefined;
+
+export function extractYearRange(rawYear: Year) {
   if (rawYear == null || String(rawYear).trim() === "") {
     return null;
   }
@@ -84,13 +86,13 @@ export function extractYearRange(rawYear) {
 
   const century = text.match(CENTURY_RE);
 
-  if (century) {
+  if (century?.[2]) {
     return centuryRange(century[2], century[1] || "");
   }
 
   const bareCentury = text.match(TWO_DIGIT_CENTURY_RE);
 
-  if (bareCentury) {
+  if (bareCentury?.[1]) {
     return centuryRange(bareCentury[1]);
   }
 
@@ -99,7 +101,7 @@ export function extractYearRange(rawYear) {
     /\b(\d{2})\s*(?:\(\.\.\)|\[\.\.\]|\.\.)\s*(?:bis\s*)?(?:\/\s*(\d{2})\s*(?:\(\.\.\)|\[\.\.\]|\.\.)\s*)?/i,
   );
 
-  if (openCenturies) {
+  if (openCenturies?.[1]) {
     const first = prefixYearRange(openCenturies[1]);
 
     if (openCenturies[2]) {
@@ -112,20 +114,20 @@ export function extractYearRange(rawYear) {
 
   const incompletePrefix = text.match(INCOMPLETE_PREFIX_YEAR_RE);
 
-  if (incompletePrefix) {
+  if (incompletePrefix?.[1]) {
     return prefixYearRange(incompletePrefix[1]);
   }
 
   const decade = text.match(DECADE_RE);
 
-  if (decade) {
+  if (decade?.[1]) {
     return decadeRange(decade[1]);
   }
 
   // Numeric intervals support abbreviated end years: 1951/52, 1939-45.
   const interval = text.match(YEAR_INTERVAL_RE);
 
-  if (interval) {
+  if (interval?.[1] && interval[2]) {
     const start = Number.parseInt(interval[1], 10);
     let end = Number.parseInt(interval[2], 10);
 
@@ -149,7 +151,7 @@ export function extractYearRange(rawYear) {
 
   const shortDate = text.match(TWO_DIGIT_DATE_RE);
 
-  if (shortDate) {
+  if (shortDate?.[1]) {
     const year = expandShortYear(shortDate[1]);
     return { start: year, end: year };
   }
@@ -157,13 +159,13 @@ export function extractYearRange(rawYear) {
   // Best effort for truncated dates (e.g. 04.06.202) and years such as 197.
   const incompleteDate = text.match(INCOMPLETE_DAY_MONTH_YEAR_RE);
 
-  if (incompleteDate) {
+  if (incompleteDate?.[1]) {
     return prefixYearRange(incompleteDate[1]);
   }
 
   const threeDigit = text.match(THREE_DIGIT_YEAR_RE);
 
-  if (threeDigit) {
+  if (threeDigit?.[1]) {
     return prefixYearRange(threeDigit[1]);
   }
 
@@ -171,6 +173,6 @@ export function extractYearRange(rawYear) {
   return null;
 }
 
-export function extractFirstYear(rawYear) {
+export function extractFirstYear(rawYear: Year) {
   return extractYearRange(rawYear)?.start ?? Number.NaN;
 }

@@ -1,4 +1,4 @@
-import { Config } from "../config.js";
+import { Config } from "../../core/config.ts";
 
 export function makeClusterIcon(cluster) {
   const total = cluster

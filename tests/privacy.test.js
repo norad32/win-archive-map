@@ -3,7 +3,7 @@ import { test } from "node:test";
 import {
   glossaryUrl,
   buildReportIssueUrl,
-} from "../src/js/utils/link-builder.js";
+} from "../src/core/link-builder.ts";
 
 for (const [reason, url] of Object.entries({
   Script: "javascript:alert(1)",

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { Config } from "../src/js/config.js";
+import { Config } from "../src/core/config.ts";
 
 describe("Config", () => {
   it("Config_Should_DefinePinSizing_WithMinSmallerThanMax", () => {

@@ -1,11 +1,53 @@
-import { Config } from "../js/config.js";
+import { Config } from "./config.ts";
+import { object, strings } from "./validation.ts";
+import type { Entry } from "./search.ts";
 
-const loads = new WeakMap();
+type Terms = string | string[] | null | undefined;
+type Article = {
+  title: string;
+  url?: string;
+  category?: string;
+  subtitle?: string;
+  loc?: Terms;
+  street?: Terms;
+  district?: Terms;
+  neighbourhood?: Terms;
+  tags?: Terms;
+};
+export type PreparedArticle = Article & {
+  _locs: string[];
+  _districts: string[];
+  _neighbourhoods: string[];
+  _streets: string[];
+  _tags: string[];
+};
+
+function article(value: unknown): value is Article {
+  if (!object(value) || typeof value.title !== "string") {
+    return false;
+  }
+
+  return (
+    ["url", "category", "subtitle"].every(
+      (key) => value[key] === undefined || typeof value[key] === "string",
+    ) &&
+    ["loc", "street", "district", "neighbourhood", "tags"].every(
+      (key) =>
+        value[key] == null ||
+        typeof value[key] === "string" ||
+        strings(value[key]),
+    )
+  );
+}
+
+const loads = new WeakMap<AbortSignal, Promise<PreparedArticle[]>>();
 const defaultLifetime = new AbortController().signal;
 
 export function loadGlossary(signal = defaultLifetime) {
-  if (loads.has(signal)) {
-    return loads.get(signal);
+  const cached = loads.get(signal);
+
+  if (cached) {
+    return cached;
   }
 
   const request = (async () => {
@@ -19,7 +61,11 @@ export function loadGlossary(signal = defaultLifetime) {
       throw new Error(`Failed to load glossary: ${res.status}`);
     }
 
-    const data = await res.json();
+    const data: unknown = await res.json();
+
+    if (!Array.isArray(data) || !data.every(article)) {
+      throw new Error("Invalid glossary");
+    }
 
     return data.map((entry) => ({
       ...entry,
@@ -42,7 +88,7 @@ export function loadGlossary(signal = defaultLifetime) {
   return request;
 }
 
-export function normalize(text) {
+export function normalize(text: string | null | undefined) {
   if (!text) {
     return "";
   }
@@ -56,7 +102,7 @@ export function normalize(text) {
     .trim();
 }
 
-function toArray(value) {
+function toArray(value: Terms) {
   if (Array.isArray(value)) {
     return value;
   }
@@ -68,33 +114,43 @@ function toArray(value) {
   return [value];
 }
 
-function splitCommaSeparatedString(value) {
+function splitCommaSeparatedString(value: Terms) {
   return toArray(value)
     .flatMap((item) => (typeof item === "string" ? item.split(",") : []))
     .map((item) => item.trim())
     .filter(Boolean);
 }
 
-function compareAlphabetically(a, b) {
+function compareAlphabetically(a: Article, b: Article) {
   const titleA = (a.title || "").toLowerCase();
   const titleB = (b.title || "").toLowerCase();
   return titleA.localeCompare(titleB, "de");
 }
 
-export function findGlossaryMatches(props, glossary) {
+type MatchFields = Partial<
+  Pick<Entry, "title" | "district" | "neighbourhood" | "loc">
+> & { street?: Terms };
+
+export function findGlossaryMatches(
+  props: MatchFields,
+  glossary: PreparedArticle[],
+) {
   return matchGroup([props], glossary);
 }
 
-export function matchGroup(entries, glossary) {
+export function matchGroup(
+  entries: MatchFields[],
+  glossary: PreparedArticle[],
+) {
   if (!glossary || glossary.length === 0) {
     return [];
   }
 
-  const locations = new Set();
-  const districts = new Set();
-  const areas = new Set();
-  const streets = new Set();
-  const titles = new Set();
+  const locations = new Set<string>();
+  const districts = new Set<string>();
+  const areas = new Set<string>();
+  const streets = new Set<string>();
+  const titles = new Set<string>();
 
   for (const row of entries) {
     for (const id of toArray(row.loc)) {

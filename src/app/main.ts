@@ -1,5 +1,5 @@
 import type { Map as LeafletMap } from "leaflet";
-import { Config } from "../js/config.js";
+import { Config } from "../core/config.ts";
 import { initDomRefs } from "../js/dom/dom-refs.js";
 import { loadBoundaryData } from "../js/data/boundary.js";
 import {

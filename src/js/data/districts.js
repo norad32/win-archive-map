@@ -1,4 +1,4 @@
-import { Config } from "./../config.js";
+import { Config } from "../../core/config.ts";
 import { populateSelect, setChildren, el } from "../dom/dom-builder.js";
 
 /**

@@ -1,6 +1,12 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { Config } from "../src/js/config.js";
+import { Config } from "../src/core/config.ts";
+import {
+  coordinate,
+  entry,
+  object,
+  strings as list,
+} from "../src/core/validation.ts";
 
 export const publicFiles = [
   "archive.json",
@@ -19,19 +25,6 @@ function check(valid, context) {
 }
 
 const text = (value) => typeof value === "string";
-const list = (value) => Array.isArray(value) && value.every(text);
-const object = (value) =>
-  value && typeof value === "object" && !Array.isArray(value);
-
-export function coordinate(pair) {
-  return (
-    Array.isArray(pair) &&
-    pair.length >= 2 &&
-    pair.every(Number.isFinite) &&
-    Math.abs(pair[0]) <= 180 &&
-    Math.abs(pair[1]) <= 90
-  );
-}
 
 function polygon(rings) {
   return (
@@ -116,40 +109,17 @@ export function validate(files) {
 
   for (const [index, row] of files["archive.json"].entries()) {
     const context = `archive.json row ${index} (${row?.id})`;
-    check(text(row?.id) && text(row.signature), context);
+    check(entry(row), context);
     const pair = JSON.stringify([row.id, row.signature]);
     check(!pairs.has(pair), context);
     pairs.add(pair);
 
-    for (const key of [
-      "title",
-      "year",
-      "street",
-      "district",
-      "neighbourhood",
-    ]) {
-      check(row[key] == null || text(row[key]), context);
-    }
-
-    check(
-      row.housenumber == null ||
-        text(row.housenumber) ||
-        Number.isFinite(row.housenumber),
-      context,
-    );
-    check(row.loc === null || text(row.loc) || list(row.loc), context);
     const ids = new Set([row.loc].flat());
 
     if (row.locationParts != null) {
-      check(Array.isArray(row.locationParts), context);
-
       for (const part of row.locationParts) {
         check(
-          list(part?.loc) &&
-            part.loc.every((id) => ids.has(id)) &&
-            list(part.housenumbers) &&
-            (part.district == null || text(part.district)) &&
-            (part.neighbourhood == null || text(part.neighbourhood)),
+          part.loc.every((id) => ids.has(id)),
           context,
         );
       }

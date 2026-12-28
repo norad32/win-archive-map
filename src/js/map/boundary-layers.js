@@ -1,4 +1,4 @@
-import { Config } from "./../config.js";
+import { Config } from "../../core/config.ts";
 
 const DISTRICT_STYLE = { color: Config.OUTLINE_COLOR, weight: 5, fill: false };
 const NEIGHBOURHOOD_STYLE = {

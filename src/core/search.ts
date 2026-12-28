@@ -15,7 +15,7 @@ export type Entry = Area & {
   street?: string | null;
   housenumber?: string | number | null;
   loc: string | string[] | null;
-  locationParts?: Part[];
+  locationParts?: Part[] | null;
 };
 
 export type Criteria = {

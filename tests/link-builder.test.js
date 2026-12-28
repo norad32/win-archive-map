@@ -5,7 +5,7 @@ import {
   buildCustomLink,
   buildReportIssueUrl,
   buildSignatureLink,
-} from "../src/js/utils/link-builder.js";
+} from "../src/core/link-builder.ts";
 
 describe("buildSignatureLink", () => {
   it("buildSignatureLink_Should_QueryBySignature_If_SignaturePresent", () => {

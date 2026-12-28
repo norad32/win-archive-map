@@ -4,9 +4,9 @@ import { describe, it, beforeEach } from "node:test";
 import { loadRecords, createArchive } from "../src/core/archive.ts";
 
 const entries = [
-  { id: "1", loc: "römerstrasse_8", year: "1956" },
-  { id: "2", loc: "römerstrasse_8", year: "1970" },
-  { id: "3", loc: null, year: "1980" },
+  { id: "1", signature: "A", loc: "römerstrasse_8", year: "1956" },
+  { id: "2", signature: "B", loc: "römerstrasse_8", year: "1970" },
+  { id: "3", signature: "C", loc: null, year: "1980" },
 ];
 const addressFeatures = [
   {
@@ -145,7 +145,9 @@ describe("loadRecords", () => {
 
   it("loadRecords_Should_MergeLocationsFromLocationsFile_If_Provided", async () => {
     mockUrls({
-      archive: [{ id: "4", loc: "poi:stadtgarten", year: "1990" }],
+      archive: [
+        { id: "4", signature: "D", loc: "poi:stadtgarten", year: "1990" },
+      ],
       locations: {
         features: [
           {

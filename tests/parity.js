@@ -5,11 +5,11 @@ import { loadRecords } from "../src/core/archive.ts";
 import { createSearch } from "../src/core/search.ts";
 import { loadBoundaryData } from "../src/js/data/boundary.js";
 import { loadStreets } from "../src/js/data/districts.js";
-import { matchGroup, loadGlossary } from "../src/core/glossary.js";
+import { matchGroup, loadGlossary } from "../src/core/glossary.ts";
 import {
   buildSignatureLink,
   buildCustomLink,
-} from "../src/js/utils/link-builder.js";
+} from "../src/core/link-builder.ts";
 
 const fingerprint = (value) =>
   createHash("sha256").update(JSON.stringify(value)).digest("hex");

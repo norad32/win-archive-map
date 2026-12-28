@@ -32,7 +32,7 @@ function buildMarkersForGroups(groups, click, map, key) {
   return markers;
 }
 
-const { Config } = await import("../src/js/config.js");
+const { Config } = await import("../src/core/config.ts");
 
 function fakeMap() {
   return { getZoom: () => 13, flyTo: () => {} };

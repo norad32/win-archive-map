@@ -1,4 +1,4 @@
-import { extractYearRange } from "./parse.js";
+import { extractYearRange } from "./parse.ts";
 import type { Criteria, Entry } from "./search.ts";
 
 const normalize = (value?: string | null) =>

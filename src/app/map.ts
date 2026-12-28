@@ -1,4 +1,4 @@
-import { Config } from "../js/config.js";
+import { Config } from "../core/config.ts";
 import { el } from "../js/dom/dom-builder.js";
 import { makeClusterIcon, createMarkerPool } from "../js/map/markers.js";
 import { createBoundaryLayers } from "../js/map/boundary-layers.js";

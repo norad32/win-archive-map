@@ -4,8 +4,8 @@ import {
   buildReportIssueUrl,
   buildSignatureLink,
   glossaryUrl,
-} from "../utils/link-builder.js";
-import { loadGlossary, matchGroup } from "../../core/glossary.js";
+} from "../../core/link-builder.ts";
+import { loadGlossary, matchGroup } from "../../core/glossary.ts";
 
 const renders = new WeakMap();
 

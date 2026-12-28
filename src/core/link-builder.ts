@@ -1,7 +1,8 @@
-import { Config } from "../config.js";
-import { extractFirstYear } from "../../core/parse.js";
+import { Config } from "./config.ts";
+import { extractFirstYear } from "./parse.ts";
+import type { Entry } from "./search.ts";
 
-export function buildSignatureLink(props) {
+export function buildSignatureLink(props: Entry) {
   const signature = (props.signature || "").trim();
 
   if (!signature) {
@@ -11,7 +12,7 @@ export function buildSignatureLink(props) {
   return `https://bilddatenbank.winterthur.ch/ims_publisher/images?query=${encodeURIComponent(signature)}`;
 }
 
-export function buildCustomLink(props) {
+export function buildCustomLink(props: Entry) {
   const year = extractFirstYear(props.year);
   const street = props.street || "";
   const housenumber = extractFirstHouseNumber(props.housenumber);
@@ -34,7 +35,7 @@ export function buildCustomLink(props) {
   return `https://bilddatenbank.winterthur.ch/ims_publisher/images?query=${encodeURIComponent(query)}`;
 }
 
-export function glossaryUrl(value) {
+export function glossaryUrl(value: unknown) {
   if (typeof value !== "string" || !URL.canParse(value)) {
     return null;
   }
@@ -53,17 +54,17 @@ export function glossaryUrl(value) {
   return url.href;
 }
 
-function singleLine(value) {
+function singleLine(value: string | number) {
   return String(value)
     .replace(/[\r\n\u2028\u2029]+/gu, " ")
     .slice(0, 300);
 }
 
-function metadata(value) {
+function metadata(value: string | number | null | undefined) {
   return singleLine(value ?? "(none)").replace(/[\\`*_[\]<>@#!~|]/gu, "\\$&");
 }
 
-export function buildReportIssueUrl(props) {
+export function buildReportIssueUrl(props: Entry) {
   const title = singleLine(props.title || "Untitled entry");
   const issueTitle = `Incorrect metadata: ${title}`;
 
@@ -91,7 +92,7 @@ export function buildReportIssueUrl(props) {
   return `https://github.com/${Config.GITHUB_REPO}/issues/new?${params.toString()}`;
 }
 
-function extractFirstHouseNumber(housenumber) {
+function extractFirstHouseNumber(housenumber: Entry["housenumber"]) {
   if (!housenumber) {
     return "";
   }
