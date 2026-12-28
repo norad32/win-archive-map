@@ -520,6 +520,36 @@ class Maintenance(unittest.TestCase):
             json.loads(fixture.read_text())["bounds"],
         )
 
+    def lookup(self, *details: str) -> tuple[float, float] | None:
+        with patch("geocode.requests.get") as request:
+            request.return_value.json.return_value = {
+                "results": [
+                    {
+                        "attrs": dict(
+                            origin="address",
+                            detail=detail,
+                            num=2,
+                            lon=8.73,
+                            lat=47.5 + index / 100,
+                        )
+                    }
+                    for index, detail in enumerate(details)
+                ]
+            }
+            return geocode.geocode("Adlerstrasse", "2b")
+
+    def geocode_Should_RejectResult_If_HouseSuffixDiffers(self) -> None:
+        self.assertIsNone(self.lookup("Adlerstrasse 2a 8400 Winterthur"))
+
+    def geocode_Should_RejectResult_If_StreetIsSubstring(self) -> None:
+        self.assertIsNone(self.lookup("Neue Adlerstrasse 2b 8400 Winterthur"))
+
+    def geocode_Should_AcceptNormalizedHouseSuffix(self) -> None:
+        self.assertEqual(self.lookup("adlerstrasse 2 B, 8400 Winterthur"), (8.73, 47.5))
+
+    def geocode_Should_RejectAmbiguousCoordinates(self) -> None:
+        self.assertIsNone(self.lookup("Adlerstrasse 2b", "Adlerstrasse 2b"))
+
     def sort_file_Should_OrderIdsNaturally(self) -> None:
         archive.ARCHIVE_PATH.write_text('[{"id":"10"},{"id":"2"}]')
         jsonio.sort_file(archive.ARCHIVE_PATH)

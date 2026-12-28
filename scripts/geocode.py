@@ -19,17 +19,19 @@ Usage:
 """
 
 import argparse
+import math
 import re
 import sys
 import time
 import unicodedata
 from pathlib import Path
-from typing import TypedDict, cast
+from typing import TypedDict, TypeGuard
 
 import requests
 
-from jsonio import load_json, save_json
-from records import Address, Addresses, Feature
+from archive_validation import read_addresses
+from housenumbers import normalize_housenumber
+from jsonio import save_json
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "src" / "data"
 ADDRESSES_PATH = DATA_DIR / "addresses.geojson"
@@ -77,13 +79,40 @@ def normalize(text: str) -> str:
     return re.sub(r"[^a-z0-9]", "", text)
 
 
+def finite_number(value: object) -> TypeGuard[float]:
+    return (
+        isinstance(value, (float, int))
+        and not isinstance(value, bool)
+        and math.isfinite(value)
+    )
+
+
+def matches_address(detail: str, street: str, number: str) -> bool:
+    match = re.fullmatch(
+        r"(.+?)\s+([0-9]+(?:\s*[a-z])?)(?:[,\s]+(?:[0-9]{4}\s+)?winterthur(?:\s+[0-9]{4})?)?",
+        detail.strip(),
+        re.IGNORECASE,
+    )
+    return bool(
+        match
+        and normalize(street)
+        and normalize(match[1]) == normalize(street)
+        and normalize_housenumber(match[2]) == number
+    )
+
+
 def geocode(street: str, housenumber: str) -> tuple[float, float] | None:
     """Return (lon, lat) if the query resolves to a matching address."""
+    number = normalize_housenumber(housenumber)
+    parsed = re.fullmatch(r"([0-9]+)[a-z]?", number)
+    if not parsed:
+        return None
+
     params: dict[str, str | int] = {
         "type": "locations",
         "origins": "address",
         "searchText": f"{street} {housenumber} {CITY}",
-        "limit": 1,
+        "limit": 10,
     }
     res = requests.get(SEARCH_URL, params=params, timeout=30)
     if res.status_code == 429:
@@ -91,24 +120,30 @@ def geocode(street: str, housenumber: str) -> tuple[float, float] | None:
     res.raise_for_status()
 
     response: SearchResponse = res.json()
-    results = response.get("results") or []
-    if not results:
-        return None
+    if not isinstance(response, dict) or not isinstance(response.get("results"), list):
+        raise RuntimeError("Invalid geocoding response")
 
-    attrs = results[0].get("attrs")
-    if not attrs or attrs.get("origin") != "address":
-        return None
+    matches = set()
+    for result in response["results"]:
+        if not isinstance(result, dict) or not isinstance(result.get("attrs"), dict):
+            raise RuntimeError("Invalid geocoding result")
+        attrs = result["attrs"]
+        if attrs.get("origin") != "address":
+            continue
+        detail = attrs.get("detail")
+        if not isinstance(detail, str) or type(attrs.get("num")) is not int:
+            raise RuntimeError("Invalid address metadata")
+        if attrs["num"] != int(parsed[1]) or not matches_address(
+            detail, street, number
+        ):
+            continue
 
-    number = cast(re.Match[str], re.match(r"\d+", housenumber))
-    wanted_number = int(number.group(0))
-    if attrs.get("num") != wanted_number:
-        return None
+        lon, lat = attrs.get("lon"), attrs.get("lat")
+        if not finite_number(lon) or not finite_number(lat):
+            raise RuntimeError("Invalid geocoding coordinates")
+        matches.add((lon, lat))
 
-    detail = attrs.get("detail") or ""
-    if normalize(street) not in normalize(detail):
-        return None
-
-    return attrs["lon"], attrs["lat"]
+    return matches.pop() if len(matches) == 1 else None
 
 
 def main() -> int:
@@ -138,14 +173,20 @@ def main() -> int:
         help=f"seconds between API calls (default {DEFAULT_DELAY})",
     )
     args = parser.parse_args()
+    if args.limit is not None and args.limit <= 0:
+        parser.error("--limit must be positive")
+    if not math.isfinite(args.delay) or args.delay < 0:
+        parser.error("--delay must be finite and nonnegative")
+    if args.ids is not None and not all(s.strip() for s in args.ids.split(",")):
+        parser.error("--ids requires nonempty address IDs")
 
     targets = {s.strip() for s in args.target.split(",") if s.strip()}
     targets.discard(STATUS_MANUAL)
     if args.redo_auto:
         targets.add(STATUS_AUTO)
 
-    addresses = load_json(ADDRESSES_PATH, Addresses)
-    features = addresses.get("features", [])
+    addresses = read_addresses(ADDRESSES_PATH)
+    features = addresses["features"]
 
     wanted_ids = (
         {s.strip() for s in args.ids.split(",") if s.strip()} if args.ids else None
@@ -164,15 +205,15 @@ def main() -> int:
 
     matched = 0
     unmatched = 0
-    written = 0
+    saved = 0
 
     for index, feature in enumerate(todo, start=1):
         props = feature["properties"]
         try:
             result = geocode(props["street"], props["housenumber"])
         except (RuntimeError, requests.RequestException) as err:
-            if written:
-                write_features(features)
+            if not args.dry_run and matched:
+                save_json(ADDRESSES_PATH, addresses)
             print(f"Aborted after {index - 1} lookups: {err}", file=sys.stderr)
             return 1
 
@@ -184,7 +225,7 @@ def main() -> int:
             ):
                 print(
                     f"  OUT OF BOUNDS: {props['street']} {props['housenumber']} "
-                    f"-> {lat}, {lon} (marked todo)",
+                    f"-> {lat}, {lon} (unchanged)",
                 )
                 unmatched += 1
             else:
@@ -196,9 +237,9 @@ def main() -> int:
 
         if index % BATCH_SIZE == 0:
             print(f"  {index}/{len(todo)} matched={matched} unmatched={unmatched}")
-            if not args.dry_run:
-                write_features(features)
-                written += 1
+            if not args.dry_run and matched != saved and index < len(todo):
+                save_json(ADDRESSES_PATH, addresses, checkpoint=True)
+                saved = matched
 
         time.sleep(args.delay)
 
@@ -206,16 +247,12 @@ def main() -> int:
         print(f"Dry run: matched={matched} unmatched={unmatched}, file not modified.")
         return 0
 
-    write_features(features)
+    if matched:
+        save_json(ADDRESSES_PATH, addresses)
     print(f"Done. matched={matched} unmatched={unmatched}")
-    print(f"Written to {ADDRESSES_PATH}")
+    if matched:
+        print(f"Written to {ADDRESSES_PATH}")
     return 0
-
-
-def write_features(features: list[Feature[Address]]) -> None:
-    """Persist current in-memory state; matched features updated in place."""
-    addresses = {"type": "FeatureCollection", "features": features}
-    save_json(ADDRESSES_PATH, addresses)
 
 
 if __name__ == "__main__":
