@@ -102,7 +102,6 @@ function sizeForCount(count) {
 const PIN_TAIL = '<path class="pin-tail" d="M24 44 L40 44 L32 59 Z"/>';
 const PIN_HEAD = '<circle class="pin-head" cx="32" cy="30" r="20"/>';
 const PIN_HOLE = '<circle class="pin-hole" cx="32" cy="30" r="9"/>';
-// "Geoleo" (the starburst) lion, drawn on the selected marker.
 const GEOLEO =
   '<path class="pin-lion" d="M51 30 L46 33.8 L48.5 39.5 L42.3 40.3 L41.5 46.5 L35.8 44 L32 49 L28.3 44 L22.5 46.5 L21.8 40.3 L15.6 39.5 L18 33.8 L13 30 L18 26.3 L15.6 20.5 L21.8 19.8 L22.5 13.6 L28.3 16 L32 11 L35.8 16 L41.5 13.6 L42.3 19.8 L48.5 20.5 L46 26.3 Z"/>' +
   '<circle class="pin-lion" cx="32" cy="30" r="11"/>' +

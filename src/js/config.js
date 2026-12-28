@@ -9,23 +9,20 @@ export const Config = Object.freeze({
 
   GITHUB_REPO: "norad32/win-archive-map",
 
-  MOBILE_BREAKPOINT: 932, // keep in sync with style.css @media rule
+  MOBILE_BREAKPOINT: 932,
 
-  OUTLINE_COLOR: "#d81400", // matches --color-brand in style.css
+  OUTLINE_COLOR: "#d81400",
 
   MAP_INITIAL_CENTER: [47.5001, 8.724],
   MAP_INITIAL_ZOOM: 13,
   MAP_MIN_ZOOM: 11,
   MAP_MAX_ZOOM: 20,
-  // Tiles are only fetched up to this zoom, beyond it they are upscaled instead of missing.
   MAP_MAX_NATIVE_ZOOM: 18,
   MAP_MAX_BOUNDS: [
-    [47.28575, 8.44368], // south-west
-    [47.624215, 8.98613], // north-east
+    [47.28575, 8.44368],
+    [47.624215, 8.98613],
   ],
 
-  // Marker sizing: plain pins scale with entry count (log, 1..PIN_MAX_COUNT),
-  // the lion pin ("Geoleo", the selected marker) is always the same size.
   PIN_MIN_SIZE: 28,
   PIN_MAX_SIZE: 44,
   PIN_MAX_COUNT: 1000,

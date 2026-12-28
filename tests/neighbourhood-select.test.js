@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it, beforeEach } from "node:test";
 
-import { Window } from "happy-dom";
+import { setupDom } from "./dom.js";
 
 import { updateNeighbourhoodOptions } from "../src/js/ui/neighbourhood-select.js";
 
@@ -13,23 +13,7 @@ describe("updateNeighbourhoodOptions", () => {
   ]);
 
   beforeEach(() => {
-    const window = new Window();
-    globalThis.window = window;
-    globalThis.document = window.document;
-    globalThis.Node = window.Node;
-    globalThis.Event = window.Event;
-    // happy-dom has no Option constructor; a factory works with `new`.
-    // defaultSelected survives attaching the option to the select.
-    globalThis.Option = function (text, value, defaultSelected, selected) {
-      const el = document.createElement("option");
-      if (text !== undefined) el.text = text;
-      if (value !== undefined) el.value = value;
-      if (defaultSelected || selected) {
-        el.defaultSelected = true;
-        el.selected = true;
-      }
-      return el;
-    };
+    setupDom();
     select = document.createElement("select");
   });
 
@@ -49,7 +33,7 @@ describe("updateNeighbourhoodOptions", () => {
 
   it("updateNeighbourhoodOptions_Should_MarkPreviousValueSelected_If_StillAvailable", () => {
     updateNeighbourhoodOptions(select, districtMap, "Winterthur-Stadt");
-    select.value = "Altstadt"; // state a browser would have after user selection
+    select.value = "Altstadt";
     updateNeighbourhoodOptions(select, districtMap, "Winterthur-Stadt");
 
     const selected = [...select.options].find(

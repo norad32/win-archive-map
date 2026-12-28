@@ -190,7 +190,7 @@ function buildGlossarySection(matches) {
               target: "_blank",
               rel: "noopener noreferrer",
             },
-            match.subtitle ? `${match.title} — ${match.subtitle}` : match.title,
+            match.subtitle ? `${match.title} – ${match.subtitle}` : match.title,
           ),
           match.category
             ? el(

@@ -31,6 +31,7 @@ function buildMarkersForGroups(groups, click, map, key) {
   pool.select(key);
   return markers;
 }
+
 const { Config } = await import("../src/js/config.js");
 
 function fakeMap() {

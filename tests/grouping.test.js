@@ -32,6 +32,7 @@ describe("groupFeatures", () => {
     const groups = groupFeatures(entries, locations);
 
     assert.equal(groups.length, 2);
+
     for (const group of groups) {
       assert.equal(group.entries.length, 1);
     }
@@ -120,8 +121,12 @@ describe("groupFeatures", () => {
     const groups = groupFeatures([entry], coords);
 
     assert.equal(groups.length, 3);
-    const altstadtGroup = groups.find((group) => group.key === "bahnhofstrasse_1");
-    const veltheimGroup = groups.find((group) => group.key === "bahnhofstrasse_5");
+    const altstadtGroup = groups.find(
+      (group) => group.key === "bahnhofstrasse_1",
+    );
+    const veltheimGroup = groups.find(
+      (group) => group.key === "bahnhofstrasse_5",
+    );
     assert.equal(altstadtGroup.entries[0].district, "Winterthur-Stadt");
     assert.equal(altstadtGroup.entries[0].neighbourhood, "Altstadt");
     assert.equal(altstadtGroup.entries[0].housenumber, "1, 3");
@@ -129,7 +134,10 @@ describe("groupFeatures", () => {
     assert.equal(veltheimGroup.entries[0].neighbourhood, "Rosenberg");
     assert.equal(veltheimGroup.entries[0].housenumber, "5");
     assert.equal(altstadtGroup.entries[0].id, veltheimGroup.entries[0].id);
-    assert.equal(altstadtGroup.entries[0].signature, veltheimGroup.entries[0].signature);
+    assert.equal(
+      altstadtGroup.entries[0].signature,
+      veltheimGroup.entries[0].signature,
+    );
   });
 
   it("groupFeatures_Should_UseOriginalEntry_If_LocationPartsAreAbsent", () => {
@@ -143,7 +151,11 @@ describe("groupFeatures", () => {
     const entry = {
       id: "range-2",
       locationParts: [
-        { district: "Altstadt", neighbourhood: "Altstadt", loc: ["römerstrasse_8", "römerstrasse_8"] },
+        {
+          district: "Altstadt",
+          neighbourhood: "Altstadt",
+          loc: ["römerstrasse_8", "römerstrasse_8"],
+        },
       ],
     };
 

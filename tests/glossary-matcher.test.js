@@ -27,7 +27,6 @@ describe("loadGlossary", () => {
   });
 
   beforeEach(() => {
-    // The module caches its fetch result; reset it between tests.
     globalThis.fetch = successfulFetch;
   });
 

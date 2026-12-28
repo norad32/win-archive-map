@@ -1,31 +1,13 @@
 import assert from "node:assert/strict";
 import { describe, it, beforeEach } from "node:test";
 
-import { Window } from "happy-dom";
+import { setupDom } from "./dom.js";
 
 import { el, setChildren, populateSelect } from "../src/js/dom/dom-builder.js";
 
-describe("el", () => {
-  beforeEach(() => {
-    const window = new Window();
-    globalThis.window = window;
-    globalThis.document = window.document;
-    globalThis.Node = window.Node;
-    globalThis.Event = window.Event;
-    // happy-dom has no Option constructor; a factory works with `new`.
-    // defaultSelected survives attaching the option to the select.
-    globalThis.Option = function (text, value, defaultSelected, selected) {
-      const el = document.createElement("option");
-      if (text !== undefined) el.text = text;
-      if (value !== undefined) el.value = value;
-      if (defaultSelected || selected) {
-        el.defaultSelected = true;
-        el.selected = true;
-      }
-      return el;
-    };
-  });
+beforeEach(setupDom);
 
+describe("el", () => {
   it("el_Should_CreateElementWithClass_If_ClassNameGiven", () => {
     const node = el("div", { className: "foo" });
 
@@ -82,23 +64,6 @@ describe("el", () => {
 
 describe("setChildren", () => {
   it("setChildren_Should_ReplaceExistingChildren", () => {
-    const window = new Window();
-    globalThis.window = window;
-    globalThis.document = window.document;
-    globalThis.Node = window.Node;
-    globalThis.Event = window.Event;
-    // happy-dom has no Option constructor; a factory works with `new`.
-    // defaultSelected survives attaching the option to the select.
-    globalThis.Option = function (text, value, defaultSelected, selected) {
-      const el = document.createElement("option");
-      if (text !== undefined) el.text = text;
-      if (value !== undefined) el.value = value;
-      if (defaultSelected || selected) {
-        el.defaultSelected = true;
-        el.selected = true;
-      }
-      return el;
-    };
     const node = el("div", {}, ["old"]);
     setChildren(node, ["new"]);
 
@@ -107,24 +72,7 @@ describe("setChildren", () => {
 });
 
 describe("populateSelect", () => {
-  it("populateSelect_Should_CreateOptions_WithAllLabelAndSelection", () => {
-    const window = new Window();
-    globalThis.window = window;
-    globalThis.document = window.document;
-    globalThis.Node = window.Node;
-    globalThis.Event = window.Event;
-    // happy-dom has no Option constructor; a factory works with `new`.
-    // defaultSelected survives attaching the option to the select.
-    globalThis.Option = function (text, value, defaultSelected, selected) {
-      const el = document.createElement("option");
-      if (text !== undefined) el.text = text;
-      if (value !== undefined) el.value = value;
-      if (defaultSelected || selected) {
-        el.defaultSelected = true;
-        el.selected = true;
-      }
-      return el;
-    };
+  it("populateSelect_Should_CreateOptions_If_SelectionProvided", () => {
     const select = document.createElement("select");
     populateSelect(select, ["Seen", "Töss"], {
       allLabel: "All",

@@ -28,9 +28,14 @@ function jsonResponse(payload) {
 describe("loadBoundaryData", () => {
   beforeEach(() => {
     mockFetch((url) => {
-      if (url.includes("districts")) return jsonResponse(districtGeojson);
-      if (url.includes("neighbourhoods"))
+      if (url.includes("districts")) {
+        return jsonResponse(districtGeojson);
+      }
+
+      if (url.includes("neighbourhoods")) {
         return jsonResponse(neighbourhoodGeojson);
+      }
+
       return { ok: false };
     });
   });
@@ -55,7 +60,6 @@ describe("loadBoundaryData", () => {
   it("loadBoundaryData_Should_SkipFeaturesWithoutDistrictOrNeighbourhood", async () => {
     const data = await loadBoundaryData();
 
-    // "Töss" feature without neighbourhood is not added as empty entry.
     assert.deepEqual(data.districtToNeighbourhoods.get("Töss"), ["Schlosstal"]);
   });
 

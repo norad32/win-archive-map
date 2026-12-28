@@ -1,9 +1,13 @@
 import assert from "node:assert/strict";
 import { describe, it, beforeEach } from "node:test";
 
-import { Window } from "happy-dom";
+import { setupDom } from "./dom.js";
 
-import { loadStreets, populateStreetOptions, populateDistrictOptions } from "../src/js/data/districts.js";
+import {
+  loadStreets,
+  populateStreetOptions,
+  populateDistrictOptions,
+} from "../src/js/data/districts.js";
 
 const streetsData = {
   districts: {
@@ -13,12 +17,20 @@ const streetsData = {
       "Bahnhofplatz",
       "Stadthausstrasse/Marktgasse/Untertor",
     ],
-    Töss: ["Bahnstrasse", "Bahnhofplatz", "Stadthausstrasse/Marktgasse/Untertor"],
+    Töss: [
+      "Bahnstrasse",
+      "Bahnhofplatz",
+      "Stadthausstrasse/Marktgasse/Untertor",
+    ],
     Other: ["Waldweg"],
   },
   neighbourhoods: {
-    Altstadt: ["Marktgasse", "Bahnhofplatz", "Stadthausstrasse/Marktgasse/Untertor"],
-    "Brühlberg": ["Römerstrasse", "Bahnhofplatz"],
+    Altstadt: [
+      "Marktgasse",
+      "Bahnhofplatz",
+      "Stadthausstrasse/Marktgasse/Untertor",
+    ],
+    Brühlberg: ["Römerstrasse", "Bahnhofplatz"],
     Schlosstal: ["Bahnstrasse"],
   },
 };
@@ -57,25 +69,13 @@ describe("loadStreets", () => {
 
 describe("populateDistrictOptions", () => {
   it("populateDistrictOptions_Should_ListAllDistrictsSorted", () => {
-    const window = new Window();
-    globalThis.window = window;
-    globalThis.document = window.document;
-    globalThis.Node = window.Node;
-    globalThis.Option = function (text, value) {
-      const el = document.createElement("option");
-      if (text !== undefined) el.text = text;
-      if (value !== undefined) el.value = value;
-      return el;
-    };
+    setupDom();
     const select = document.createElement("select");
 
-    populateDistrictOptions(
-      select,
-      {
-        districts: new Map(Object.entries(streetsData.districts)),
-        neighbourhoods: new Map(),
-      },
-    );
+    populateDistrictOptions(select, {
+      districts: new Map(Object.entries(streetsData.districts)),
+      neighbourhoods: new Map(),
+    });
 
     const values = [...select.options].map((o) => o.value);
     assert.deepEqual(values, ["", "Other", "Töss", "Winterthur-Stadt"]);
@@ -86,18 +86,7 @@ describe("populateStreetOptions", () => {
   let datalist;
 
   beforeEach(() => {
-    const window = new Window();
-    globalThis.window = window;
-    globalThis.document = window.document;
-    globalThis.Node = window.Node;
-    globalThis.Event = window.Event;
-    // happy-dom has no Option constructor; a factory works with `new`.
-    globalThis.Option = function (text, value) {
-      const el = document.createElement("option");
-      if (text !== undefined) el.text = text;
-      if (value !== undefined) el.value = value;
-      return el;
-    };
+    setupDom();
     datalist = document.createElement("datalist");
   });
 
@@ -122,17 +111,23 @@ describe("populateStreetOptions", () => {
   it("populateStreetOptions_Should_ListDistrictStreets_If_DistrictSelected", () => {
     populateStreetOptions(datalist, dataAsMaps(), "Töss", "");
 
-    assert.deepEqual(
-      streetValues(),
-      ["Bahnhofplatz", "Bahnstrasse", "Marktgasse", "Stadthausstrasse", "Untertor"],
-    );
+    assert.deepEqual(streetValues(), [
+      "Bahnhofplatz",
+      "Bahnstrasse",
+      "Marktgasse",
+      "Stadthausstrasse",
+      "Untertor",
+    ]);
   });
 
   it("populateStreetOptions_Should_ListNeighbourhoodStreets_If_NeighbourhoodSelected", () => {
-    populateStreetOptions(datalist, dataAsMaps(), "Winterthur-Stadt", "Altstadt");
+    populateStreetOptions(
+      datalist,
+      dataAsMaps(),
+      "Winterthur-Stadt",
+      "Altstadt",
+    );
 
-    // Neighbourhood wins over district; combined archive listings become
-    // individual street suggestions.
     assert.deepEqual(streetValues(), [
       "Bahnhofplatz",
       "Marktgasse",

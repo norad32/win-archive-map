@@ -1,24 +1,9 @@
 import assert from "node:assert/strict";
 import { describe, it, beforeEach } from "node:test";
 
-import { Window } from "happy-dom";
+import { setupDom } from "./dom.js";
 
 import { getRequiredElement, initDomRefs } from "../src/js/dom/dom-refs.js";
-
-function setupDom() {
-  const window = new Window();
-  globalThis.window = window;
-  globalThis.document = window.document;
-  globalThis.Node = window.Node;
-  globalThis.Event = window.Event;
-  // happy-dom has no Option constructor; a factory works with `new`.
-  globalThis.Option = function (text, value) {
-    const el = document.createElement("option");
-    if (text !== undefined) el.text = text;
-    if (value !== undefined) el.value = value;
-    return el;
-  };
-}
 
 describe("getRequiredElement", () => {
   beforeEach(setupDom);
