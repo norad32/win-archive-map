@@ -180,12 +180,16 @@ Use Node 24 and Python 3.14 on Linux. Set up the local environment:
 ```bash
 npm ci
 python -m venv venv
-venv/bin/python -m pip install -r requirements.txt
+venv/bin/python -m pip install --require-hashes -r requirements.txt
 npx playwright install chromium firefox webkit
 npm run dev
 ```
 
 Open `http://127.0.0.1:8000/`. The dev server watches the app, worker, HTML and CSS. Restart it after data or asset changes. Stop it before verifying a release because both commands write `dist/`.
+
+`npm run check:python` checks Ruff, Black and strict mypy. `npm run test:maintenance` runs offline fixtures in temporary directories. Edit direct Python pins in `requirements.in` and regenerate the Linux lock with `uv pip compile requirements.in --python 3.14 --generate-hashes -o requirements.txt`.
+
+`npm run knip` checks unused files, exports and dependencies. The optional development tools `dependency-cruiser`, `ts-morph` and `vitest` are excluded from dependency warnings.
 
 Node runs the TypeScript unit tests, benchmarks and data validator directly. `npm run typecheck` uses the TypeScript 7 compiler installed as `typescript-compiler`. ESLint still needs the TypeScript 6 API, so the `typescript` package stays at 6.0.3 until `typescript-eslint` supports 7.
 

@@ -13,10 +13,12 @@
     "bench:memory": "node tests/memory.ts",
     "validate:data": "node scripts/validate-data.ts",
     "test:maintenance": "venv/bin/python -B tests/maintenance.py",
-    "verify": "npm run lint && npm run typecheck && npm test && npm run test:maintenance && npm run build && npm run test:parity && npm run test:e2e",
+    "check:python": "venv/bin/ruff check scripts tests/maintenance.py && venv/bin/black --check scripts tests/maintenance.py && venv/bin/mypy",
+    "knip": "knip",
+    "verify": "npm run lint && npm run typecheck && npm run knip && npm run check:python && npm test && npm run test:maintenance && npm run build && npm run test:parity && npm run test:e2e",
     "lint": "eslint src scripts/*.{js,ts} tests playwright.config.ts --max-warnings=0",
     "test": "node --test --experimental-test-coverage \"tests/*.test.ts\"",
-    "format": "prettier --write . && venv/bin/black scripts src/data"
+    "format": "prettier --write . && venv/bin/black scripts tests/maintenance.py"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

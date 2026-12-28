@@ -5,5 +5,6 @@
     "scripts/*.{js,ts}",
     "tests/**/*.ts"
   ],
-  "project": ["src/**/*.ts", "scripts/*.{js,ts}", "tests/**/*.ts"]
+  "project": ["src/**/*.ts", "scripts/*.{js,ts}", "tests/**/*.ts"],
+  "ignoreDependencies": ["dependency-cruiser", "ts-morph", "vitest"]
 }
