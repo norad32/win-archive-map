@@ -481,6 +481,10 @@
     }
   }
 
+  .boundary-hidden {
+    display: none;
+  }
+
   .pin-marker--selected {
     z-index: 1000;
   }

@@ -421,6 +421,36 @@ test("Copy_Should_RespectClipboardDenial", async ({ page }) => {
   await expect(page.locator(".coord-popup-copy")).toHaveText("Copy failed");
 });
 
+test("Clear_Should_RestoreVisibleDistricts_If_MapHasNotMoved", async ({
+  page,
+}) => {
+  await open(page);
+  const outlines = page.locator(
+    '.leaflet-overlay-pane path[stroke-width="5"]:visible',
+  );
+  await expect(outlines.first()).toBeVisible();
+  const count = await outlines.count();
+  expect(count).toBeGreaterThan(1);
+  await page.locator("#districtSelect").selectOption("Winterthur-Stadt");
+  await expect(outlines).toHaveCount(1);
+  await page.locator("#clearFiltersBtn").click();
+  await expect(outlines).toHaveCount(count);
+});
+
+test("Clear_Should_RestoreDistricts_If_MapMovedWhileFiltered", async ({
+  page,
+}) => {
+  await open(page);
+  await page.locator("#districtSelect").selectOption("Winterthur-Stadt");
+  await expect(page.locator("#stats")).toContainText("Showing 22696 ");
+  await page.locator("#fitResultsBtn").click();
+  await expect(page.locator(".boundary-hidden")).toHaveCount(0);
+  await page.locator("#clearFiltersBtn").click();
+  await expect(
+    page.locator('.leaflet-overlay-pane path[stroke-width="5"]:visible').nth(1),
+  ).toBeVisible();
+});
+
 test("Clear_Should_KeepNeighbourhoodOptions_If_DistrictUnchanged", async ({
   page,
 }) => {

@@ -18,6 +18,7 @@ export function createBoundaryLayers(map: L.Map) {
 
   const cache = new WeakMap<Boundary, Outline>();
   const visible = new Set<Outline>();
+  const hidden = new Set<Outline>();
   let candidates: Outline[] = [];
 
   function setData(data: BoundaryData) {
@@ -62,9 +63,13 @@ export function createBoundaryLayers(map: L.Map) {
     );
 
     for (const feature of visible) {
-      if (!next.has(feature)) {
+      if (!viewport.intersects(feature.bounds)) {
         map.removeLayer(feature.layer);
         visible.delete(feature);
+      } else if (!next.has(feature)) {
+        setHidden(feature, true);
+        visible.delete(feature);
+        hidden.add(feature);
       }
     }
 
@@ -73,9 +78,30 @@ export function createBoundaryLayers(map: L.Map) {
         continue;
       }
 
-      feature.layer.addTo(map);
+      if (hidden.delete(feature)) {
+        setHidden(feature, false);
+      } else {
+        feature.layer.addTo(map);
+      }
+
       visible.add(feature);
     }
+  }
+
+  function setHidden(feature: Outline, hide: boolean) {
+    feature.layer.eachLayer((layer) => {
+      if (layer instanceof L.Path) {
+        layer.getElement()?.classList.toggle("boundary-hidden", hide);
+      }
+    });
+  }
+
+  function discardHidden() {
+    for (const feature of hidden) {
+      map.removeLayer(feature.layer);
+    }
+
+    hidden.clear();
   }
 
   function selectVisibleFeatures(
@@ -113,6 +139,7 @@ export function createBoundaryLayers(map: L.Map) {
     };
   }
 
+  map.on("movestart", discardHidden);
   map.on("zoomend moveend", updateViewport);
   return { setData, getDistrictToNeighbourhoods, render };
 }
