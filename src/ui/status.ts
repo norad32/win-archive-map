@@ -81,7 +81,7 @@ export function createResultStatus(stats: HTMLElement) {
     total,
     decades,
   }: Omit<Summary, "counts"> & { total: number }) {
-    updateStats(stats, matchingRecordCount, total);
+    updateStats(stats, mappedRecordCount, total);
     bins = decades;
 
     if (chart.matches(":popover-open")) {
@@ -107,7 +107,7 @@ export function createResultStatus(stats: HTMLElement) {
 
     const unmapped = matchingRecordCount - mappedRecordCount;
     coverage.textContent = unmapped
-      ? `${formatCount(mappedRecordCount)} on map · ${formatCount(unmapped)} without coordinates`
+      ? `Excluded: ${formatCount(unmapped)} without coordinates`
       : "";
   }
 
@@ -119,7 +119,7 @@ export function updateStats(
   matchingRecordCount: number,
   total: number,
 ) {
-  statsEl.textContent = `Showing ${formatCount(matchingRecordCount)} of ${formatCount(total)} entries`;
+  statsEl.textContent = `Showing ${formatCount(matchingRecordCount)} of ${formatCount(total)} ${total === 1 ? "entry" : "entries"}`;
 }
 
 export function updateLastUpdated(

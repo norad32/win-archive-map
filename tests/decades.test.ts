@@ -16,9 +16,17 @@ test("query_Should_CountEachRecordOncePerDecade_If_LocationsOverlap", () => {
     search.query({}).decades,
     new Map([
       [1910, 1],
-      [1920, 2],
+      [1920, 1],
     ]),
   );
+});
+
+test("query_Should_OmitUnmappedRecordsFromDecades_If_Filtered", () => {
+  assert.equal(search.query({ yearFrom: 1923 }).decades.size, 0);
+});
+
+test("buildSearch_Should_CountOneMappedRecord_If_LocationsOverlap", () => {
+  assert.equal(search.mappedTotal, 1);
 });
 
 test("query_Should_ClipDecades_If_YearsFiltered", () => {

@@ -277,7 +277,7 @@ try {
         await change(
           "rapid",
           () => input("titleSearch", "alte"),
-          "Showing 2,482 ",
+          "Showing 1,648 ",
         );
         await change("resetRapid", clear);
         await change("title", () => input("titleSearch", "Mörsburg"));

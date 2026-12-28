@@ -34,7 +34,7 @@ export function* buildSearch(groups: Group[], unplaced: Entry[]) {
   const prepared = new Map<Entry, Indexed>();
   const allDecades = new Map<number, number>();
 
-  function index(row: Entry) {
+  function index(row: Entry, mapped: boolean) {
     let item = prepared.get(row);
 
     if (!item) {
@@ -44,7 +44,10 @@ export function* buildSearch(groups: Group[], unplaced: Entry[]) {
 
       if (id === identities.size) {
         identities.set(key, id);
-        countDecades(allDecades, item, {});
+
+        if (mapped) {
+          countDecades(allDecades, item, {});
+        }
       }
 
       prepared.set(row, item);
@@ -57,7 +60,7 @@ export function* buildSearch(groups: Group[], unplaced: Entry[]) {
   const unplacedRecords: Indexed[] = [];
 
   for (const [i, group] of groups.entries()) {
-    placed.push(group.entries.map(index));
+    placed.push(group.entries.map((row) => index(row, true)));
 
     if (i % 500 === 0) {
       yield;
@@ -67,7 +70,7 @@ export function* buildSearch(groups: Group[], unplaced: Entry[]) {
   const mappedTotal = identities.size;
 
   for (const [i, row] of unplaced.entries()) {
-    unplacedRecords.push(index(row));
+    unplacedRecords.push(index(row, false));
 
     if (i % 2000 === 0) {
       yield;
@@ -104,7 +107,11 @@ export function* buildSearch(groups: Group[], unplaced: Entry[]) {
 
       if (!seen[item.id]) {
         seen[item.id] = 1;
-        countDecades(decades, item, criteria);
+
+        if (item.id < mappedTotal) {
+          countDecades(decades, item, criteria);
+        }
+
         matchingRecordCount++;
       }
 
@@ -139,5 +146,5 @@ export function* buildSearch(groups: Group[], unplaced: Entry[]) {
     );
   }
 
-  return { query, details, unlocated };
+  return { query, details, unlocated, mappedTotal };
 }

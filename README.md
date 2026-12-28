@@ -13,14 +13,14 @@ Win Archive Map is an interactive map for exploring historical photographs from 
 - Search words in a title, or filter by district, neighbourhood, street or house number. In **Photo year range**, leave either end blank for an open-ended search, or enter the same year twice for an exact year.
 - Choose **Digital Map** or **Aerial Image**, then use the timeline to browse historic editions. Switching layers keeps the displayed year or selects the closest available edition.
 - Click a timeline year or press Play to advance through editions every 2.2 seconds. Then and now switches between the last historical edition and today. Compare opens a draggable divider. Choose vertical, horizontal or either diagonal above the timeline. Use the slider's arrow keys for fine adjustments.
-- Choose **By decade** for photo year presets and a chart of the matching records, including records without coordinates. Select a bar to apply its decade. A dated record counts once per overlapping decade, even when mapped at multiple locations. The chart excludes undated records.
+- Choose **By decade** for photo year presets and a chart of matching records with coordinates. Select a bar to apply its decade. A dated record counts once per overlapping decade, even when mapped at multiple locations. The chart excludes undated records.
 - Street suggestions prioritise names starting with the typed text and accept spellings such as `Romerstrasse` or `Roemerstrasse` for `Römerstrasse`. Choose with the arrow keys and Enter, or click a suggestion.
 - The dice button (**Surprise me**) selects a random matching location. **Nearby locations** lists the five closest other matching places by straight-line distance.
 - Numbered circles group nearby locations. Select a circle to zoom in or a pin to browse matching records. With a marker focused, use the arrow keys to move between markers and Enter or Space to activate one.
 - In **Details**, move between matching locations, copy an address, sort by year, choose a page and expand a record to see its metadata. Select an underlined value to filter by it. Changing a filter clears the selection.
 - The three-dot menu includes previous and next map views, reset, marker visibility, fullscreen and keyboard shortcuts. The scale shows ground distance in metres or kilometres.
 - Keyboard shortcuts: `/` search, `S` surprise, `B` boundaries, `M` markers, `F` fullscreen, `R` reset view, `[` and `]` previous and next view, `P` play or pause, `C` compare. Hold `T` to see today temporarily.
-- A record with several locations can appear on multiple markers and counts once in the search total. The summary shows how many matching records lack coordinates.
+- The entry count shows matching mapped records out of all records with coordinates. A record on several markers counts once. The summary lists excluded matches without coordinates separately.
 - Use the boundary button below the zoom controls to hide or show outlines. **Share map** opens a link preview with your current position, zoom, edition, boundary visibility and filters.
 - **View in Bildarchiv** searches by archive signature for the exact entry.
 - **Search in Bildarchiv** searches by street, house number and year, and also matches similar entries.

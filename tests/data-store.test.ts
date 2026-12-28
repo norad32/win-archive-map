@@ -66,9 +66,9 @@ describe("loadRecords", () => {
     );
   });
 
-  it("load_Should_ExposeTotal_If_LoadSucceeds", async () => {
+  it("load_Should_ExcludeUnlocatedRecordsFromTotal", async () => {
     const result = await createArchive("").load();
-    assert.equal(result.total, 3);
+    assert.equal(result.total, 2);
   });
 
   it("loadRecords_Should_Reject_If_ArchiveFetchFails", async () => {

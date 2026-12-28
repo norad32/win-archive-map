@@ -110,7 +110,7 @@ export function createArchive(
 
   return {
     async load() {
-      const { groups, unplaced, entries, lastUpdated, partial, layerFailure } =
+      const { groups, unplaced, lastUpdated, partial, layerFailure } =
         await loadRecords(base, lifetime.signal);
       const builder = buildSearch(groups, unplaced);
       let step = builder.next();
@@ -127,7 +127,7 @@ export function createArchive(
       engine = step.value;
       return {
         points: groups.map(({ key, coordinates }) => ({ key, coordinates })),
-        total: entries.length,
+        total: step.value.mappedTotal,
         lastUpdated,
         partial,
         ...(layerFailure && { layerFailure }),

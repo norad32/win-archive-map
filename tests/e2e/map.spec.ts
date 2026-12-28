@@ -22,7 +22,7 @@ test.beforeEach(async ({ page }) => {
 async function open(page: Page) {
   await page.goto("./");
   await expect(page.locator("#stats")).toHaveText(
-    /Showing [\d,]+ of [\d,]+ entries/,
+    /Showing [\d,]+ of [\d,]+ entr(?:y|ies)/,
     { timeout: 12000 },
   );
   await expect(page.locator(".pin-marker").first()).toBeVisible();
@@ -68,7 +68,7 @@ test("Mount_Should_RespondOnce_If_RestoredFromHistory", async ({ page }) => {
   await page.goto("about:blank");
   await page.goBack();
   await page.locator("#titleSearch").fill("Mörsburg");
-  await expect(page.locator("#stats")).toContainText("Showing 326 ");
+  await expect(page.locator("#stats")).toContainText("Showing 207 ");
   await expect(page.locator(".leaflet-map-pane")).toHaveCount(1);
 });
 
@@ -94,7 +94,7 @@ test("Search_Should_ApplyEarlyInput_If_ArchiveIsPending", async ({
     delay.resolve();
   }
 
-  await expect(page.locator("#stats")).toHaveText("Showing 1 of 2 entries");
+  await expect(page.locator("#stats")).toHaveText("Showing 0 of 1 entry");
   await expect(page.locator("#coverage")).toContainText(
     "1 without coordinates",
   );
@@ -288,7 +288,7 @@ test("Search_Should_KeepLastResult_If_InputChangesRapidly", async ({
   await title.fill("museum");
   await page.locator("#clearFiltersBtn").click();
   await title.fill("Mörsburg");
-  await expect(page.locator("#stats")).toContainText("Showing 326 ");
+  await expect(page.locator("#stats")).toContainText("Showing 207 ");
 });
 
 function markerLayout(page: Page) {
@@ -309,12 +309,12 @@ test("Search_Should_PreserveClusterLayout_If_BroadSearchIsRefinedAndRestored", a
   await open(page);
   const title = page.locator("#titleSearch");
   await title.fill("a");
-  await expect(page.locator("#stats")).toContainText("Showing 70,611 ");
+  await expect(page.locator("#stats")).toContainText("Showing 39,532 ");
   const broad = await markerLayout(page);
   await title.fill("al");
-  await expect(page.locator("#stats")).toContainText("Showing 21,481 ");
+  await expect(page.locator("#stats")).toContainText("Showing 11,853 ");
   await title.fill("a");
-  await expect(page.locator("#stats")).toContainText("Showing 70,611 ");
+  await expect(page.locator("#stats")).toContainText("Showing 39,532 ");
   expect(await markerLayout(page)).toEqual(broad);
 });
 
@@ -323,7 +323,7 @@ test("Search_Should_AllowTabNavigation_If_BroadSearchCompletes", async ({
 }) => {
   await open(page);
   await page.locator("#titleSearch").fill("a");
-  await expect(page.locator("#stats")).toContainText("Showing 70,611 ");
+  await expect(page.locator("#stats")).toContainText("Showing 39,532 ");
   const pins = page.locator(".pin-marker");
   await expect(page.locator('.pin-marker[tabindex="0"]')).toHaveCount(1);
   await pins.first().focus();
@@ -410,7 +410,7 @@ test("Load_Should_UseLocalSearch_If_WorkersAreBlocked", async ({ page }) => {
   });
   await open(page);
   await page.locator("#titleSearch").fill("Mörsburg");
-  await expect(page.locator("#stats")).toContainText("Showing 326 ");
+  await expect(page.locator("#stats")).toContainText("Showing 207 ");
 });
 
 test("Load_Should_ShowError_If_ArchiveIsMalformed", async ({
@@ -516,7 +516,7 @@ test("Discovery_Should_OpenNearbyLocation", async ({ page }) => {
   await nearby.locator("summary").click();
   await expect(nearby.getByRole("listitem")).toHaveCount(5);
   await expect(nearby.locator("li span").first()).toHaveText(
-    /^\([\d.]+ k?m\)$/,
+    /^ \([\d.]+ k?m\)$/,
   );
   await nearby.getByRole("button").first().click();
   await expect(heading).not.toHaveText(first);
@@ -680,7 +680,7 @@ test("Clear_Should_RestoreDistricts_If_MapMovedWhileFiltered", async ({
 }) => {
   await open(page);
   await page.locator("#districtSelect").selectOption("Winterthur-Stadt");
-  await expect(page.locator("#stats")).toContainText("Showing 22,702 ");
+  await expect(page.locator("#stats")).toContainText("Showing 22,693 ");
   await page.locator("#fitResultsBtn").click();
   await expect(page.locator(".boundary-hidden")).toHaveCount(0);
   await page.locator("#clearFiltersBtn").click();
@@ -763,7 +763,9 @@ test("Zoom_Should_WaitForLatestSearch_If_FilterChanges", async ({ page }) => {
       fit.click();
     }
   });
-  await expect(page.locator("#stats")).toContainText("Showing 1,641 ");
+  await expect(page.locator("#stats")).toHaveText(
+    "Showing 1,598 of 40,955 entries",
+  );
   await expect(
     page.locator('.pin-marker[title="1171 entries"]'),
   ).toBeInViewport();
