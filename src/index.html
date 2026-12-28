@@ -7,7 +7,10 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'self'; img-src 'self' data: https://wmts.geo.admin.ch; style-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"
     />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, interactive-widget=resizes-content"
+    />
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
@@ -80,124 +83,266 @@
       }
     </script>
 
-    <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="vendor/leaflet.css" />
+    <link rel="stylesheet" href="style.css" />
   </head>
 
   <body>
     <div id="app">
-      <h1 class="visually-hidden">
-        Win Archive Map – Historical Images of Winterthur
-      </h1>
-
-      <button
-        id="sidebarToggle"
-        class="btn-primary"
-        aria-expanded="false"
-        aria-controls="sidebar"
-      >
-        ☰ Filter
-      </button>
-
-      <button
-        id="aboutBtn"
-        class="btn-primary"
-        aria-haspopup="dialog"
-        aria-controls="aboutModal"
-        title="Find out more about Win Archive Map and how to use it"
-      >
-        About
-      </button>
-
-      <button
-        id="fitResultsBtn"
-        class="btn-primary"
-        hidden
-        title="Fit the map so all filtered entries are visible"
-      >
-        Zoom to results
-      </button>
-
-      <main id="map" aria-label="Win Archive Map"></main>
-
-      <aside id="sidebar">
-        <h2>Filter</h2>
-
-        <div class="filter-group">
-          <label for="titleSearch">Title</label>
-          <input
-            type="text"
-            id="titleSearch"
-            placeholder="e.g. Mörsburg."
-            autocomplete="off"
+      <svg width="0" height="0" class="symbols" aria-hidden="true">
+        <defs>
+          <path
+            id="filtersIcon"
+            d="M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm6 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"
           />
-        </div>
-
-        <div class="filter-group">
-          <label for="districtSelect">District</label>
-          <select id="districtSelect">
-            <option value="">All</option>
-          </select>
-        </div>
-
-        <div class="filter-group">
-          <label for="neighbourhoodSelect">Neighbourhood</label>
-          <select id="neighbourhoodSelect">
-            <option value="">All</option>
-          </select>
-        </div>
-
-        <div class="filter-group">
-          <label for="streetInput">Street</label>
-          <input
-            type="text"
-            id="streetInput"
-            list="streetOptions"
-            placeholder="e.g. Scheideggstrasse"
+          <path
+            id="mapIcon"
+            d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"
           />
-          <div class="number-input street-number-input">
-            <input type="text" id="streetFrom" placeholder="From nr." aria-label="From house number" />
-            <span>–</span>
-            <input type="text" id="streetTo" placeholder="To nr." aria-label="To house number" />
-          </div>
-          <datalist id="streetOptions"></datalist>
-        </div>
+          <path id="chevron" d="m9 6 6 6-6 6" />
+          <path id="cross" d="m6 6 12 12M6 18 18 6" />
+          <path
+            id="calendar"
+            d="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM7 3v4m10-4v4M3 10h18M7 14h2m3 0h2m-7 3h2"
+          />
+        </defs>
+      </svg>
 
-        <div class="filter-group">
-          <label>Year range</label>
-          <div class="number-input">
-            <input type="number" id="yearFrom" placeholder="From" aria-label="From year" />
-            <span>–</span>
-            <input type="number" id="yearTo" placeholder="To" aria-label="To year" />
-          </div>
+      <header class="brand">
+        <svg class="logo" aria-hidden="true" viewBox="10 8 44 52">
+          <path
+            fill="currentColor"
+            d="M32 59C28 52 12 42 12 30a20 20 0 1 1 40 0c0 12-16 22-20 29Z"
+          />
+          <path
+            fill="white"
+            d="m50 30-4.8 3.6 1.8 5.5-6 .7-.8 6-5.2-2.4-3 4.6-3-4.6-5.2 2.4-.8-6-6-.7 1.8-5.5L14 30l4.8-3.6-1.8-5.5 6-.7.8-6 5.2 2.4 3-4.6 3 4.6 5.2-2.4.8 6 6 .7-1.8 5.5Z"
+          />
+          <g fill="currentColor">
+            <circle cx="27.5" cy="26.5" r="1.6" />
+            <circle cx="36.5" cy="26.5" r="1.6" />
+            <path d="M29 31h6l-3 4Z" />
+          </g>
+          <path
+            d="M32 34v2q-2.5 3-5.5 1M32 36q2.5 3 5.5 1"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          />
+        </svg>
+        <div class="wordmark">
+          <h1>Win Archive Map</h1>
+          <span>Bildarchiv Winterthur</span>
         </div>
-
         <button
-          id="clearFiltersBtn"
-          type="button"
-          class="btn-primary"
-          title="Reset all filters"
+          id="aboutBtn"
+          aria-label="About"
+          aria-haspopup="dialog"
+          aria-controls="aboutModal"
+          title="About Win Archive Map"
         >
-          Clear Filters
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 11v5m0-9v.5" />
+          </svg>
         </button>
+        <button
+          id="sidebarToggle"
+          class="btn-primary"
+          aria-expanded="false"
+          aria-controls="sidebar"
+        >
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+            <use href="#filtersIcon" />
+          </svg>
+          <span>Filters</span>
+        </button>
+      </header>
 
-        <div id="stats">No data loaded yet.</div>
-
-        <h2>Details</h2>
-        <div id="details" aria-live="polite">
-          <p class="placeholder">Click a point or line to see details here.</p>
+      <aside id="sidebar" aria-label="Archive">
+        <div class="view-switch" role="group" aria-label="Archive view">
+          <button id="filtersBtn" aria-controls="filters" aria-pressed="true">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+              <use href="#filtersIcon" />
+            </svg>
+            Filters
+          </button>
+          <button id="detailsBtn" aria-controls="details" aria-pressed="false">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+              <rect x="5" y="3" width="14" height="18" rx="2" />
+              <path d="M9 8h6m-6 4h6m-6 4h3" />
+            </svg>
+            Details <span id="entryCount"></span>
+          </button>
         </div>
 
-        <div id="lastUpdated"></div>
+        <section id="filters" aria-labelledby="filtersBtn">
+          <div class="filter-group">
+            <label for="titleSearch">Title</label>
+            <div class="field">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                <circle cx="10.5" cy="10.5" r="7" />
+                <path d="m16 16 5 5" />
+              </svg>
+              <input
+                type="text"
+                id="titleSearch"
+                placeholder="Search by title"
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label for="districtSelect">District</label>
+            <div class="field">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                <use href="#mapIcon" />
+              </svg>
+              <select id="districtSelect">
+                <option value="">All districts</option>
+              </select>
+              <svg class="icon down" aria-hidden="true" viewBox="0 0 24 24">
+                <use href="#chevron" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label for="neighbourhoodSelect">Neighbourhood</label>
+            <div class="field">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                <path
+                  d="M2 21h20M4 21V4h10v17m0-13h6v13M8 8h2m-2 4h2m-2 4h2m7-4h.2m-.2 4h.2"
+                />
+              </svg>
+              <select id="neighbourhoodSelect">
+                <option value="">All neighbourhoods</option>
+              </select>
+              <svg class="icon down" aria-hidden="true" viewBox="0 0 24 24">
+                <use href="#chevron" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label for="streetInput">Street</label>
+            <div class="field">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                <path
+                  d="M12 2v2m0 5v3m0 5v5M4 4h14l3 2.5L18 9H4zm16 8H6l-3 2.5L6 17h14z"
+                />
+              </svg>
+              <input
+                type="text"
+                id="streetInput"
+                list="streetOptions"
+                placeholder="Search by street"
+              />
+            </div>
+            <datalist id="streetOptions"></datalist>
+          </div>
+
+          <div class="filter-group" role="group" aria-labelledby="numbersLabel">
+            <span id="numbersLabel">House number</span>
+            <div class="number-input">
+              <input
+                type="text"
+                id="streetFrom"
+                placeholder="From"
+                aria-label="From house number"
+              />
+              <span aria-hidden="true">–</span>
+              <input
+                type="text"
+                id="streetTo"
+                placeholder="To"
+                aria-label="To house number"
+              />
+            </div>
+          </div>
+
+          <div class="filter-group" role="group" aria-labelledby="yearsLabel">
+            <span id="yearsLabel">Year range</span>
+            <div class="number-input">
+              <input
+                type="number"
+                inputmode="numeric"
+                id="yearFrom"
+                placeholder="From"
+                aria-label="From year"
+              />
+              <span aria-hidden="true">–</span>
+              <input
+                type="number"
+                inputmode="numeric"
+                id="yearTo"
+                placeholder="To"
+                aria-label="To year"
+              />
+            </div>
+          </div>
+        </section>
+
+        <section id="details" aria-labelledby="detailsBtn" hidden>
+          <div class="placeholder">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z" />
+              <circle cx="12" cy="10" r="2.5" />
+            </svg>
+            <h2>Explore a location</h2>
+            Select a marker on the map to see its archive records.
+          </div>
+        </section>
+
+        <footer class="results">
+          <div class="summary">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+              <rect x="6" y="3" width="15" height="15" rx="2" />
+              <path d="M3 7v12a2 2 0 0 0 2 2h12M6 15l4-4 3 3 4-4 4 4" />
+              <circle cx="11" cy="7.5" r="1" />
+            </svg>
+            <span id="stats" role="status">Loading archive…</span>
+          </div>
+          <div class="actions">
+            <button
+              id="clearFiltersBtn"
+              class="btn-secondary"
+              title="Reset all filters"
+            >
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M3 4v6h6M3 10a9 9 0 1 1 2 8" />
+              </svg>
+              Clear filters
+            </button>
+            <button
+              id="fitResultsBtn"
+              class="btn-primary"
+              hidden
+              title="Fit the map so all filtered entries are visible"
+            >
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              Zoom to results
+            </button>
+          </div>
+          <div id="lastUpdated"></div>
+        </footer>
       </aside>
 
-      <div id="layerSelectorPanel">
-        <div class="layer-mode-toggle">
+      <div id="mapArea">
+        <div class="layer-mode-toggle" role="group" aria-label="Map type">
           <button
             class="mode-btn btn-primary"
             data-mode="digitalMap"
             title="Historical and current maps of Winterthur. Use the year slider below to switch between map editions from 1850 to today."
           >
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+              <use href="#mapIcon" />
+            </svg>
             Digital Map
           </button>
           <button
@@ -205,23 +350,44 @@
             data-mode="aerialImage"
             title="Historical and current aerial imagery of Winterthur. Use the year slider below to switch between aerial surveys from 1931 to today."
           >
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5" />
+            </svg>
             Aerial Image
           </button>
         </div>
 
-        <div class="year-slider-container">
+        <div id="layerSelectorPanel">
+          <div class="edition">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+              <use href="#calendar" />
+            </svg>
+            <label for="yearSlider">Map edition</label>
+            <output id="edition" for="yearSlider"></output>
+            <button id="previousEdition" aria-label="Previous edition">
+              <svg class="icon back" aria-hidden="true" viewBox="0 0 24 24">
+                <use href="#chevron" />
+              </svg>
+            </button>
+            <button id="nextEdition" aria-label="Next edition">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                <use href="#chevron" />
+              </svg>
+            </button>
+          </div>
           <input
             type="range"
             id="yearSlider"
             aria-label="Map edition"
             class="year-slider"
             min="0"
-            max="9"
+            max="10"
             step="1"
-            value="9"
+            value="10"
           />
-          <div class="year-range-labels" id="yearRangeLabels"></div>
+          <div id="yearRangeLabels" aria-hidden="true"></div>
         </div>
+        <main id="map" aria-label="Win Archive Map"></main>
       </div>
 
       <div id="aboutModalOverlay" hidden>
@@ -231,8 +397,6 @@
           aria-modal="true"
           aria-labelledby="aboutTitle"
         >
-          <button id="aboutModalClose" aria-label="Close modal">×</button>
-
           <div class="modal-header">
             <img
               src="assets/favicon.svg"
@@ -242,6 +406,11 @@
               class="modal-logo"
             />
             <h2 id="aboutTitle">About Win Archive Map</h2>
+            <button id="aboutModalClose" aria-label="Close modal">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                <use href="#cross" />
+              </svg>
+            </button>
           </div>
 
           <section class="modal-section">
@@ -282,20 +451,20 @@
                 browse available historic editions.
               </li>
               <li>
-                Click a marker to see its archive record. Marker size indicates
-                the number of records at a location, the exact number of entries
-                is available by tooltip.
+                Select a marker to open its records in <strong>Details</strong>.
+                Larger markers represent more records. Hover over a marker to
+                see the count.
               </li>
               <li>
                 <strong>View in Bildarchiv</strong> searches the exact entry in
-                Bildarchive. <strong>Search in Bildarchiv</strong> searches the
+                Bildarchiv. <strong>Search in Bildarchiv</strong> searches the
                 Bildarchiv by metadata and may reveal similar images.
               </li>
               <li>
                 <strong>Zoom to results</strong> fits the current results to the
                 screen.
               </li>
-              <li><strong>Clear Filters</strong> resets the filters.</li>
+              <li><strong>Clear filters</strong> resets the filters.</li>
               <li>Right-click the map to copy coordinates.</li>
             </ul>
           </section>

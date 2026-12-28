@@ -10,6 +10,7 @@ export function populateDistrictOptions(
   );
 
   populateSelect(districtSelectEl, sorted, {
+    allLabel: "All districts",
     selected: districtSelectEl.value,
   });
 }

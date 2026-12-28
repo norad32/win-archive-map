@@ -16,6 +16,7 @@ export function createMap(
     maxBoundsViscosity: 1,
     zoomControl: false,
   }).setView(Config.MAP_INITIAL_CENTER, Config.MAP_INITIAL_ZOOM);
+  L.control.zoom({ position: "topright" }).addTo(map);
   imagery(map, signal);
   coordinates(map, signal);
   return {

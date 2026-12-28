@@ -54,13 +54,13 @@ export async function showDetails(
       const matches = collectGlossaryMatches(entries, glossary);
 
       if (matches.length) {
-        const sidebar = detailsEl.closest("#sidebar");
-        const offset = sidebar?.scrollTop;
+        const first = detailsEl.scrollTop ? detailsEl.firstElementChild : null;
+        const top = first?.getBoundingClientRect().top ?? 0;
         const section = buildGlossarySection(matches);
         detailsEl.prepend(section);
 
-        if (sidebar && offset && detailsEl.getBoundingClientRect().top < 0) {
-          sidebar.scrollTop = offset + section.offsetHeight;
+        if (first) {
+          detailsEl.scrollTop += first.getBoundingClientRect().top - top;
         }
       }
     })
@@ -210,7 +210,7 @@ function entryTemplate(labels: string[], hasSignature: boolean) {
         target: "_blank",
         rel: "noopener noreferrer",
         title:
-          "Search fot this and similar records in the Bildarchiv Winterthur",
+          "Search for this and similar records in the Bildarchiv Winterthur",
       },
       "Search in Bildarchiv",
     ),
@@ -234,8 +234,8 @@ function entryTemplate(labels: string[], hasSignature: boolean) {
 }
 
 function buildGlossarySection(matches: Related[]) {
-  return el("div", { className: "glossary-matches" }, [
-    el("h3", {}, "Related Articles from the 'Winterthur Glossar'"),
+  return el("details", { className: "glossary-matches" }, [
+    el("summary", {}, `Winterthur-Glossar (${matches.length})`),
     el(
       "ul",
       {},

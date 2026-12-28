@@ -15,7 +15,7 @@ export function mount() {
   const { signal } = lifetime;
   const refs = initDomRefs();
   const { detailsEl } = refs;
-  const openOnMobile = bindSidebar(refs, signal);
+  const openDetails = bindSidebar(refs, signal);
   const modal = initAboutModal();
   const map = createMap("map", clickPin, signal);
   const leaflet = map.map;
@@ -23,6 +23,7 @@ export function mount() {
   function error(category: FailureCategory) {
     detailsEl.dataset.failure = category;
     showError(detailsEl, "Error loading data. Please try reloading the page.");
+    openDetails();
   }
 
   const controller = createController(archiveClient(), {
@@ -38,18 +39,18 @@ export function mount() {
         updateStats(refs.statsEl, result.matchingRecordCount, result.total);
       }
     },
-    select: (entries, locationId) =>
+    select(entries, locationId) {
       void showDetails(detailsEl, entries, signal, locationId).catch(
         optionalError,
-      ),
+      );
+      openDetails(entries.length);
+    },
     error,
   });
 
   function clickPin(pin: Pin) {
     map.setSelected(pin.key);
     void controller.select(pin.index);
-
-    openOnMobile();
   }
 
   function optionalError(reason: unknown) {

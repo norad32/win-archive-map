@@ -2,10 +2,17 @@ import { Config } from "../core/config.ts";
 import type { BoundaryData } from "../core/boundary.ts";
 import type { Boundary } from "../core/validation.ts";
 
-const DISTRICT_STYLE = { color: Config.OUTLINE_COLOR, weight: 5, fill: false };
+const DISTRICT_STYLE = {
+  color: Config.OUTLINE_COLOR,
+  weight: 2,
+  opacity: 0.85,
+  fill: false,
+};
 const NEIGHBOURHOOD_STYLE = {
   color: Config.OUTLINE_COLOR,
-  weight: 3,
+  weight: 1.25,
+  opacity: 0.75,
+  dashArray: "5 4",
   fill: false,
 };
 
