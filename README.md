@@ -138,55 +138,7 @@ A GeoJSON `FeatureCollection` of points that are not ordinary house addresses, s
 - `districts.geojson`, `neighbourhoods.geojson`: polygon FeatureCollections used to draw boundaries and derive area assignments. Neighbourhood properties include their parent district and area number.
 - `glossary.json`: an array of Winterthur-Glossar records with `title`, `subtitle`, `category`, `url`, and optional matching arrays `loc` (archive location IDs), `street`, and `tags`, plus optional `district` and `neighbourhood`.
 
-## Data maintenance
-
-The Bildarchiv scrape is long-running. `update-archive.py` processes one batch at a time (100 ids by default) and saves progress so runs can be resumed over multiple sessions.
-
-Every 25 IDs the scraper atomically saves changed data as sorted JSON. It runs Prettier once per changed file at completion when available. After an interruption the latest checkpoint remains readable. Use `scripts/sort-json.py` for explicit formatting.
-
-The scraper excludes an ID automatically only on a direct HTTP 410 Gone response from the requested detail URL. Timeouts, redirects, other HTTP errors, unexpected markup and invalid metadata leave the ID pending. A failed batch exits with an error and skips apply. Three consecutive failed IDs stop the batch early. Inspect the source before retrying. The detailed report compares individual fields and lists signature changes. `diff-archive.py` pairs duplicate IDs by signature and reports aggregate differences after normalization.
-
-```bash
-venv/bin/python scripts/update-archive.py --list-pending
-venv/bin/python scripts/update-archive.py                     # scrape next batch into archive-master.json
-venv/bin/python scripts/update-archive.py --apply             # scrape, apply, geocode, update areas, spell-check
-venv/bin/python scripts/update-archive.py --apply-only        # apply next master batch without scraping
-venv/bin/python scripts/update-archive.py --apply-only --ids 1200-1299
-venv/bin/python scripts/update-archive.py --apply-only --dry-run
-venv/bin/python scripts/update-archive.py --apply --dry-run  # preview both stages without network access
-venv/bin/python scripts/update-archive.py --blacklist-groups --dry-run
-venv/bin/python scripts/update-archive.py --diff-report     # detailed scrape/apply report
-venv/bin/python scripts/diff-archive.py
-```
-
-`--apply --dry-run` previews the current master. A live scrape can change which records enter the batch. `--ids` accepts individual nonnegative IDs and ascending ranges, for example `12,34-56`. Use `--all` separately to apply every pending master record. Group exclusions require every counterpart to be unplaced, without an address, and covered by the same reviewed signature. Check the preview before running `--blacklist-groups`.
-
-### Recovery
-
-Run one writer at a time. Apply validates the plan, saves addresses, geocodes selected `todo` addresses and then saves the archive. Replacements are atomic per file. A failed run can leave extra addresses on disk. Retry the same apply selection to reuse them. For an older incomplete merge, run `--apply-only --ids ID --dry-run`, inspect the preview and repeat without `--dry-run`. This can recreate a missing address if its generated ID matches the archived reference and the address is unambiguous. It leaves curated links intact.
-
-Geocoding requires a unique coordinate pair for a complete street and house number, including any suffix. Ambiguous and out-of-bounds results leave the previous status and coordinates unchanged. To retry outstanding addresses directly, run `venv/bin/python scripts/geocode.py --ids marktgasse_2` with the relevant address IDs.
-
-Geocoding and district update failures cause a nonzero exit. If the archive was already saved, rerun `venv/bin/python scripts/update-districts.py` to refresh area labels, split ranges and street suggestions. Optional spell-check and todo report failures produce warnings. Use `--skip-geocode`, `--skip-districts` or `--skip-spellcheck` to omit individual steps deliberately.
-
-### Updating areas and glossary
-
-```bash
-venv/bin/python scripts/update-districts.py [--dry-run]
-venv/bin/python scripts/update-glossary.py [--dry-run]
-venv/bin/python scripts/convert-glossary.py [--dry-run]
-```
-
-`update-districts.py` checks address and curated-place coordinates against boundary polygons, updates archive and POI area labels, creates `locationParts` for ranges crossing areas, and rebuilds `streets.json`. `convert-glossary.py` converts legacy address/street/tag strings into `loc`, `street` and `tags` arrays, address IDs are generated from street names and house numbers, and unparsable values are reported for manual review.
-
-### Spell-checking titles
-
-```bash
-venv/bin/python scripts/spell-check.py
-venv/bin/python scripts/spell-check.py --accept "Wort1,Wort2"
-```
-
-Titles are German (Swiss spelling). Street names, glossary vocabulary and `scripts/spellcheck-whitelist.json` are excluded. LanguageTool (`de-CH`) reports likely misspellings in `spellcheck-report.md`. The script reports but does not edit archive titles. Swiss `ß` spellings are reported separately.
+See the [data maintenance guide](scripts/README.md) for archive updates, geocoding, glossary tools and recovery.
 
 ## Technology and credits
 
@@ -194,7 +146,6 @@ Titles are German (Swiss spelling). Street names, glossary vocabulary and `scrip
 - **Mapping:** [Leaflet 1.9.4](src/vendor/leaflet.LICENSE.txt) and [Leaflet.markercluster 2.0.0](src/vendor/markercluster.LICENSE.txt). Both are served locally.
 - **Build:** esbuild bundles the app.
 - **Tests and code quality:** `node:test` with coverage, Playwright, TypeScript, ESLint, Knip, Prettier, Python `unittest`, mypy, Ruff and Black.
-- **Python data tools:** Playwright and BeautifulSoup scrape the dynamic Bildarchiv. Requests handles HTTP, Shapely performs point-in-polygon matching and `language_tool_python` provides German spell-checking.
 - **Photographs and metadata:** [Bildarchiv Winterthur](https://bilddatenbank.winterthur.ch).
 - **Related articles:** [Winterthur-Glossar](https://www.winterthur-glossar.ch).
 - **Boundaries:** [Kanton Zürich open geodata](https://www.geolion.zh.ch), licensed under [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.de).
@@ -204,19 +155,16 @@ Titles are German (Swiss spelling). Street names, glossary vocabulary and `scrip
 
 ## Local development
 
-Use Node 24 and Python 3.14 on Linux. Set up the local environment:
+Use Node 24 to run the map locally:
 
 ```bash
 npm ci
-python -m venv venv
-venv/bin/python -m pip install --require-hashes -r requirements.txt
-npx playwright install chromium firefox webkit
 npm run dev
 ```
 
 Open `http://127.0.0.1:8000/`. The dev server watches the app, worker, HTML and CSS. Restart it after data or asset changes. Stop it before verifying a release because both commands write `dist/`.
 
-`npm run check:python` checks Ruff, Black and strict mypy. `npm run test:maintenance` runs offline fixtures in temporary directories. Edit direct Python pins in `requirements.in` and regenerate the Linux lock with `uv pip compile requirements.in --python 3.14 --generate-hashes -o requirements.txt`.
+For full verification, follow the [Python setup](scripts/README.md#setup) and run `npx playwright install chromium firefox webkit`.
 
 `npm run knip` checks unused files, exports and dependencies. The optional development tools `dependency-cruiser`, `ts-morph` and `vitest` are excluded from dependency warnings.
 
