@@ -24,6 +24,7 @@ export function controllerFixture(
     },
     {
       ready() {},
+      fitToResults() {},
       render: () => Promise.resolve(),
       select() {},
       error: () => assert.fail("Unexpected controller error"),

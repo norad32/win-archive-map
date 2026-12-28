@@ -10,8 +10,8 @@ export function createResults(map: L.Map, onClick: (pin: Pin) => void) {
   const fit = control("fitResultsBtn", "button");
   let selected: string | null = null;
 
-  function layer() {
-    let complete: (() => void) | undefined;
+  function createResultLayer() {
+    let resolveInsertion: (() => void) | undefined;
     const cluster = L.markerClusterGroup({
       iconCreateFunction: makeClusterIcon,
       maxClusterRadius: 40,
@@ -21,7 +21,7 @@ export function createResults(map: L.Map, onClick: (pin: Pin) => void) {
       chunkDelay: 0,
       chunkProgress(processed, total) {
         if (total && processed === total) {
-          complete?.();
+          resolveInsertion?.();
         }
       },
     });
@@ -29,19 +29,19 @@ export function createResults(map: L.Map, onClick: (pin: Pin) => void) {
     async function addMarkers(markers: L.Marker[], signal: AbortSignal) {
       function cancel() {
         cluster.clearLayers();
-        complete?.();
+        resolveInsertion?.();
       }
 
       signal.addEventListener("abort", cancel, { once: true });
 
       try {
         await new Promise<void>((resolve) => {
-          complete = resolve;
+          resolveInsertion = resolve;
           cluster.addLayers(markers);
         });
       } finally {
         signal.removeEventListener("abort", cancel);
-        complete = undefined;
+        resolveInsertion = undefined;
       }
     }
 
@@ -53,9 +53,9 @@ export function createResults(map: L.Map, onClick: (pin: Pin) => void) {
     };
   }
 
-  const all = layer();
-  const filtered = layer();
-  let active = all;
+  const unfilteredLayer = createResultLayer();
+  const filteredLayer = createResultLayer();
+  let activeLayer = unfilteredLayer;
 
   async function renderGroups({
     pins,
@@ -66,27 +66,27 @@ export function createResults(map: L.Map, onClick: (pin: Pin) => void) {
     isUnfiltered: boolean;
     signal: AbortSignal;
   }) {
-    const next = isUnfiltered ? all : filtered;
+    const next = isUnfiltered ? unfilteredLayer : filteredLayer;
 
-    if (active !== next) {
-      active.cluster.remove();
-      active = next;
+    if (activeLayer !== next) {
+      activeLayer.cluster.remove();
+      activeLayer = next;
     }
 
-    const { cluster, pool } = active;
-    const previous = active.pins;
+    const { cluster, pool } = activeLayer;
+    const previous = activeLayer.pins;
     const prefix =
       previous.length <= pins.length &&
       previous.every((p, i) => p.key === pins[i]?.key);
 
     if (!prefix) {
       cluster.clearLayers();
-      active.pins = [];
+      activeLayer.pins = [];
     }
 
     const changed: L.Marker[] = [];
 
-    for (const [i, prior] of active.pins.entries()) {
+    for (const [i, prior] of activeLayer.pins.entries()) {
       const pin = pins[i];
 
       if (pin && pin.count !== prior.count) {
@@ -106,13 +106,13 @@ export function createResults(map: L.Map, onClick: (pin: Pin) => void) {
     const markers: L.Marker[] = [];
 
     for (
-      let start = active.pins.length;
+      let start = activeLayer.pins.length;
       start < pins.length;
       start += MARKER_BATCH
     ) {
       markers.push(...pins.slice(start, start + MARKER_BATCH).map(pool.get));
 
-      if (pins.length - active.pins.length > MARKER_BATCH) {
+      if (pins.length - activeLayer.pins.length > MARKER_BATCH) {
         await new Promise((resolve) => setTimeout(resolve, 0));
 
         if (signal.aborted) {
@@ -122,22 +122,22 @@ export function createResults(map: L.Map, onClick: (pin: Pin) => void) {
     }
 
     if (markers.length) {
-      await active.addMarkers(markers, signal);
+      await activeLayer.addMarkers(markers, signal);
 
       if (signal.aborted) {
-        active.pins = [];
+        activeLayer.pins = [];
         return false;
       }
     }
 
-    active.pins = pins;
+    activeLayer.pins = pins;
     pool.select(selected);
     fit.hidden = pins.length === 0;
     return true;
   }
 
   function fitToResults() {
-    const bounds = active.cluster.getBounds();
+    const bounds = activeLayer.cluster.getBounds();
 
     if (bounds.isValid()) {
       map.fitBounds(bounds, { maxZoom: Config.MAP_MAX_ZOOM, animate: false });

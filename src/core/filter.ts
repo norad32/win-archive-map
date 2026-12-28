@@ -80,8 +80,8 @@ export function createFilterPredicate(criteria: Criteria) {
   const upper = end ?? start;
   const from = criteria.houseNumberFrom?.trim();
   const to = criteria.houseNumberTo?.trim();
-  const lo = Number.parseInt(from || to || "", 10);
-  const hi = Number.parseInt(to || from || "", 10);
+  const houseNumberFrom = Number.parseInt(from || to || "", 10);
+  const houseNumberTo = Number.parseInt(to || from || "", 10);
 
   return (row: Indexed) => {
     if (
@@ -114,9 +114,11 @@ export function createFilterPredicate(criteria: Criteria) {
       (from || to) &&
       !row.numbers.some(
         (n) =>
-          n.start <= hi &&
-          n.end >= lo &&
-          (lo !== hi || n.start % 2 !== n.end % 2 || n.start % 2 === lo % 2),
+          n.start <= houseNumberTo &&
+          n.end >= houseNumberFrom &&
+          (houseNumberFrom !== houseNumberTo ||
+            n.start % 2 !== n.end % 2 ||
+            n.start % 2 === houseNumberFrom % 2),
       )
     ) {
       return false;

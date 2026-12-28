@@ -14,9 +14,19 @@ export function bindSidebar(
   );
 
   const sidebar = (open: boolean) => {
+    const collapsed = mobile.matches && !open;
+
+    if (collapsed && sidebarEl.contains(document.activeElement)) {
+      sidebarToggleEl.focus({ preventScroll: true });
+    }
+
+    sidebarEl.inert = collapsed;
     sidebarEl.classList.toggle("open", open);
-    sidebarToggleEl.setAttribute("aria-expanded", String(open));
+    sidebarToggleEl.setAttribute("aria-expanded", String(!collapsed));
   };
+
+  sidebar(sidebarEl.classList.contains("open"));
+  mobile.addEventListener("change", () => sidebar(false), { signal });
 
   sidebarToggleEl.addEventListener(
     "click",

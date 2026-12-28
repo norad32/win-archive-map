@@ -108,3 +108,35 @@ test("dispose_Should_PreventRendering_If_LoadIsPending", async () => {
   await load;
   assert.equal(rendered, false);
 });
+
+test("fitToResults_Should_WaitForLatestRender_If_FirstRenderIsCancelled", async () => {
+  const started = Promise.withResolvers<void>();
+  const first = Promise.withResolvers<void>();
+  const fitted = Promise.withResolvers<void>();
+  const events: string[] = [];
+  const controller = controllerFixture(
+    {},
+    {
+      async render({ isUnfiltered }) {
+        if (isUnfiltered) {
+          started.resolve();
+          await first.promise;
+        } else {
+          events.push("latest");
+        }
+      },
+      fitToResults() {
+        events.push("fit");
+        fitted.resolve();
+      },
+    },
+  );
+  const load = controller.load();
+  await started.promise;
+  controller.filter({ street: "Museumstrasse" });
+  controller.fitToResults();
+  first.resolve();
+  await load;
+  await fitted.promise;
+  assert.deepEqual(events, ["latest", "fit"]);
+});

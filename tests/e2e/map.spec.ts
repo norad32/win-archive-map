@@ -485,6 +485,21 @@ test("Search_Should_ShowLocatedRecords_If_Obertor30Selected", async ({
   await expect(page.locator(".entry-block")).toHaveCount(17);
 });
 
+test("Zoom_Should_WaitForLatestSearch_If_FilterChanges", async ({ page }) => {
+  await open(page);
+  await page.locator("#streetInput").fill("Museumstrasse");
+  await page.evaluate(() => {
+    const street = document.querySelector("#streetInput");
+    const fit = document.querySelector<HTMLButtonElement>("#fitResultsBtn");
+    street?.dispatchEvent(new Event("change", { bubbles: true }));
+    fit?.click();
+  });
+  await expect(page.locator("#stats")).toContainText("Showing 1641 ");
+  await expect(
+    page.locator('.pin-marker[title="1171 entries"]'),
+  ).toBeInViewport();
+});
+
 test("Search_Should_RestoreMarkers_If_Cleared", async ({ page }) => {
   await open(page);
   const stats = await page.locator("#stats").innerText();
@@ -531,6 +546,28 @@ test("Layers_Should_DisplaySelectedEdition_If_YearChanges", async ({
       );
     }
   }
+});
+
+test("Sidebar_Should_ExcludeHiddenControls_If_Collapsed", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page);
+  const toggle = page.locator("#sidebarToggle");
+  const sidebar = page.locator("#sidebar");
+  const title = page.locator("#titleSearch");
+  await expect(sidebar).toHaveJSProperty("inert", true);
+  await title.focus();
+  await expect(title).not.toBeFocused();
+  await toggle.click();
+  await title.focus();
+  await expect(title).toBeFocused();
+  await toggle.dispatchEvent("click");
+  await expect(toggle).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(sidebar.locator(":focus")).toHaveCount(0);
+  await page.setViewportSize({ width: 1024, height: 844 });
+  await expect(sidebar).toHaveJSProperty("inert", false);
+  await title.focus();
+  await expect(title).toBeFocused();
 });
 
 test("Sidebar_Should_FollowResponsiveBreakpoints", async ({

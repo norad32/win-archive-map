@@ -1,6 +1,6 @@
 import { loadStreets } from "../core/streets.ts";
 import type { initDomRefs } from "../ui/dom-refs.ts";
-import type { Criteria } from "../core/domain.ts";
+import type { createController } from "./controller.ts";
 import type { createMap } from "./map.ts";
 import { readFilterFormValues } from "../ui/form.ts";
 import { loadBoundaryData } from "../core/boundary.ts";
@@ -12,8 +12,11 @@ import { updateNeighbourhoodOptions } from "../ui/neighbourhood-select.ts";
 
 export function bindFilters(
   refs: ReturnType<typeof initDomRefs>,
-  map: ReturnType<typeof createMap>,
-  filter: (criteria: Criteria) => void,
+  boundaryLayers: ReturnType<typeof createMap>["boundaryLayers"],
+  controller: Pick<
+    ReturnType<typeof createController>,
+    "filter" | "fitToResults"
+  >,
   optionalError: (reason: unknown) => void,
   signal: AbortSignal,
 ) {
@@ -27,18 +30,18 @@ export function bindFilters(
   let updateStreets: ReturnType<typeof createStreetOptions> | undefined;
 
   function apply() {
-    filter(readFilterFormValues(refs));
+    controller.filter(readFilterFormValues(refs));
   }
 
   function refreshStreetOptionsAndBoundaries() {
     updateStreets?.(district.value, neighbourhood.value);
-    map.boundaryLayers.render(district.value, neighbourhood.value);
+    boundaryLayers.render(district.value, neighbourhood.value);
   }
 
   function refreshNeighbourhoodOptions() {
     updateNeighbourhoodOptions(
       neighbourhood,
-      map.boundaryLayers.getDistrictToNeighbourhoods(),
+      boundaryLayers.getDistrictToNeighbourhoods(),
       district.value,
     );
     refreshStreetOptionsAndBoundaries();
@@ -61,7 +64,7 @@ export function bindFilters(
       return;
     }
 
-    map.boundaryLayers.setData(data);
+    boundaryLayers.setData(data);
     refreshNeighbourhoodOptions();
   })
     .then((data) => {
@@ -125,6 +128,8 @@ export function bindFilters(
     },
     { signal },
   );
-  refs.fitResultsBtnEl.addEventListener("click", map.fitToResults, { signal });
+  refs.fitResultsBtnEl.addEventListener("click", controller.fitToResults, {
+    signal,
+  });
   apply();
 }

@@ -26,6 +26,7 @@ export function mount() {
   }
 
   const controller = createController(archiveClient(), {
+    fitToResults: map.fitToResults,
     ready({ lastUpdated, partial, layerFailure }) {
       updateLastUpdated(refs.lastUpdatedEl, lastUpdated);
 
@@ -58,7 +59,7 @@ export function mount() {
     }
   }
 
-  bindFilters(refs, map, controller.filter, optionalError, signal);
+  bindFilters(refs, map.boundaryLayers, controller, optionalError, signal);
   const observer = new ResizeObserver(() => leaflet.invalidateSize());
   observer.observe(leaflet.getContainer());
 

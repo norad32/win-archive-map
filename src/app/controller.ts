@@ -13,6 +13,7 @@ type View = {
     isUnfiltered: boolean;
     signal: AbortSignal;
   }) => Promise<void>;
+  fitToResults: () => void;
   select: (entries: Entry[], locationId?: string) => void;
   error: (category: FailureCategory) => void;
 };
@@ -21,6 +22,8 @@ export function createController(archive: Archive, view: View) {
   let catalog: Catalog | undefined;
   let criteria: Criteria = {};
   let revision = 0;
+  let renderedRevision = -1;
+  let fitRequested = false;
   let selection = 0;
   let disposed = false;
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -58,10 +61,32 @@ export function createController(archive: Archive, view: View) {
         isUnfiltered: isUnfiltered(criteria),
         signal: rendering.signal,
       });
+
+      if (!disposed && version === revision) {
+        renderedRevision = version;
+
+        if (fitRequested) {
+          fitRequested = false;
+          view.fitToResults();
+        }
+      }
     } catch (error) {
       if (!disposed && revision === version) {
+        fitRequested = false;
         view.error(categorize(error, stage));
       }
+    }
+  }
+
+  function fitToResults() {
+    if (disposed) {
+      return;
+    }
+
+    if (renderedRevision === revision) {
+      view.fitToResults();
+    } else {
+      fitRequested = true;
     }
   }
 
@@ -117,5 +142,5 @@ export function createController(archive: Archive, view: View) {
     archive.dispose();
   }
 
-  return { load, filter, select, dispose };
+  return { load, filter, fitToResults, select, dispose };
 }
