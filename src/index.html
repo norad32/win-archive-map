@@ -414,8 +414,12 @@
             title="Hide boundaries"
           >
             <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-              <path d="M3 6l7-3 4 3 6-1 1 9-4 6-7-2-5 3-2-8z" stroke-width="2" stroke-dasharray="3 3"/>
-              <path d="M10 3l2 8-2 7m2-7 9 3" stroke-width="1.5"/>
+              <path
+                d="M3 6l7-3 4 3 6-1 1 9-4 6-7-2-5 3-2-8z"
+                stroke-width="2"
+                stroke-dasharray="3 3"
+              />
+              <path d="M10 3l2 8-2 7m2-7 9 3" stroke-width="1.5" />
             </svg>
           </button>
           <button
@@ -454,17 +458,25 @@
         </div>
 
         <div id="comparison" hidden>
+          <div class="divider-line" id="splitLine">
+            <span id="pastLabel"></span><span>Today</span>
+          </div>
           <input
             type="range"
             id="divide"
             min="0"
             max="100"
             value="50"
-            aria-label="Historical map width"
+            aria-label="Comparison divider"
           />
-          <span id="pastLabel"></span><span>Today</span>
         </div>
         <div id="layerSelectorPanel">
+          <select id="splitDirection" aria-label="Divider direction" hidden>
+            <option value="vertical">Vertical</option>
+            <option value="horizontal">Horizontal</option>
+            <option value="rising">Diagonal /</option>
+            <option value="falling">Diagonal \</option>
+          </select>
           <div class="edition">
             <div class="edition-date">
               <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">

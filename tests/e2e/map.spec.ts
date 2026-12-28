@@ -704,6 +704,26 @@ test("Timeline_Should_CompareAndRestoreEdition_If_TodayToggled", async ({
     2,
   );
   await expect(page.locator("#comparison")).toHaveCSS("--split", "65%");
+
+  for (const value of ["horizontal", "rising", "falling", "vertical"]) {
+    await page.locator("#splitDirection").selectOption(value);
+    await page.locator("#divide").fill("50");
+    const box = (await page.locator("#comparison").boundingBox())!;
+    const x = box.x + box.width / 2;
+    const y = box.y + box.height / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(
+      x + (value === "horizontal" ? 0 : 70),
+      y + (value === "vertical" ? 0 : value === "falling" ? -70 : 70),
+      { steps: 4 },
+    );
+    await page.mouse.up();
+    expect(Number(await page.locator("#divide").inputValue())).toBeGreaterThan(
+      50,
+    );
+  }
+
   await page.locator("#todayBtn").click();
   await expect(page.locator("#edition")).toHaveText("Today");
   await expect(page.locator("#comparison")).toBeHidden();

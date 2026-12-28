@@ -74,6 +74,8 @@ export function imagery(map: L.Map, signal: AbortSignal, initial?: Edition) {
   const today = control("todayBtn", "button");
   const compare = control("compareBtn", "button");
   const divider = control("divide", "input");
+  const direction = control("splitDirection", "select");
+  const line = getRequiredElement("splitLine");
   const comparison = getRequiredElement("comparison");
   const pastLabel = getRequiredElement("pastLabel");
   const start = initial ?? remembered();
@@ -120,29 +122,64 @@ export function imagery(map: L.Map, signal: AbortSignal, initial?: Edition) {
     }).addTo(map);
   }
 
+  function axis() {
+    const { x: w, y: h } = map.getSize();
+    const dx = direction.value === "horizontal" ? 0 : w;
+    const dy =
+      direction.value === "vertical"
+        ? 0
+        : direction.value === "falling"
+          ? -h
+          : h;
+    return { w, h, dx, dy, length: Math.hypot(dx, dy) };
+  }
+
   function split() {
     if (!modern || !current) {
       return;
     }
 
     const ratio = divider.valueAsNumber;
-    const x = map.containerPointToLayerPoint([
-      (map.getSize().x * ratio) / 100,
-      0,
-    ]).x;
+    const { w, h, dx, dy, length } = axis();
+
+    if (!length) {
+      return;
+    }
+
+    const offset = ratio / 100 - 0.5;
+    const cx = w / 2 + dx * offset;
+    const cy = h / 2 + dy * offset;
+    const origin = map.containerPointToLayerPoint([cx, cy]);
+    const angle = Math.atan2(dy, dx);
+    const nx = dx / length;
+    const ny = dy / length;
+
+    function corner(normal: number, along: number) {
+      return `${origin.x + length * (normal * nx - along * ny)}px ${origin.y + length * (normal * ny + along * nx)}px`;
+    }
+
+    function half(sign: number) {
+      return `polygon(${corner(0, -2)},${corner(0, 2)},${corner(sign, 2)},${corner(sign, -2)})`;
+    }
+
     const left = current.getContainer();
     const right = modern.getContainer();
     comparison.style.setProperty("--split", `${ratio}%`);
+    comparison.style.setProperty("--angle", `${angle}rad`);
+    comparison.style.setProperty("--travel", `${length}px`);
+    comparison.style.setProperty("--handle-x", `${cx}px`);
+    comparison.style.setProperty("--handle-y", `${cy}px`);
 
     if (left && right) {
-      left.style.clipPath = `polygon(-10000px -10000px,${x}px -10000px,${x}px 10000px,-10000px 10000px)`;
-      right.style.clipPath = `polygon(${x}px -10000px,10000px -10000px,10000px 10000px,${x}px 10000px)`;
+      left.style.clipPath = half(-2);
+      right.style.clipPath = half(2);
     }
   }
 
   function syncComparison() {
     const enabled = comparing && selection().year !== null && !preview;
     comparison.hidden = !enabled;
+    direction.hidden = !enabled;
     compare.setAttribute("aria-pressed", String(enabled));
 
     if (enabled) {
@@ -340,6 +377,32 @@ export function imagery(map: L.Map, signal: AbortSignal, initial?: Edition) {
   );
   map.on("move zoom resize", split);
   divider.addEventListener("input", split, { signal });
+  line.addEventListener(
+    "pointerdown",
+    (event) => {
+      line.setPointerCapture(event.pointerId);
+      divider.focus({ preventScroll: true });
+    },
+    { signal },
+  );
+  line.addEventListener(
+    "pointermove",
+    (event) => {
+      if (!line.hasPointerCapture(event.pointerId)) {
+        return;
+      }
+
+      const { left, top } = comparison.getBoundingClientRect();
+      const { dx, dy, length, w, h } = axis();
+      const projection =
+        (event.clientX - left - w / 2) * dx +
+        (event.clientY - top - h / 2) * dy;
+      divider.value = String(50 + (100 * projection) / (length * length));
+      split();
+    },
+    { signal },
+  );
+  direction.addEventListener("change", split, { signal });
 
   function release() {
     if (preview) {

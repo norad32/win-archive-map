@@ -1038,48 +1038,80 @@ input::-webkit-outer-spin-button {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  overflow: clip;
   --split: 50%;
 }
 
-#comparison::before {
-  content: "";
+.divider-line {
   position: absolute;
-  left: var(--split);
-  height: 100%;
-  border-left: 3px solid white;
-  box-shadow: 0 0 5px #0008;
+  left: var(--handle-x);
+  top: var(--handle-y);
+  height: calc(2 * var(--travel));
+  width: 16px;
+  cursor: grab;
+  touch-action: none;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) rotate(var(--angle));
+  background: linear-gradient(
+    to right,
+    transparent 6px,
+    white 6px 9px,
+    transparent 9px
+  );
+  filter: drop-shadow(0 0 2px #0008);
 }
 
 #comparison span {
   position: absolute;
-  top: calc(50% - 65px);
-  left: calc(var(--split) + 8px);
+  top: 50%;
+  left: 58px;
+  transform: translate(-50%, -50%) rotate(calc(-1 * var(--angle)));
   background: #151515cf;
   color: white;
   font-weight: 600;
-  padding: 4px 8px;
+  padding: 4px 6px;
+  font-size: 12px;
   border-radius: 6px;
 }
 
 #comparison #pastLabel {
-  left: auto;
-  right: calc(100% - var(--split) + 8px);
+  left: -42px;
+}
+
+#splitDirection {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  background: var(--surface);
+  color: var(--text);
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.layer-mode-toggle,
+.map-tools {
+  z-index: 1;
 }
 
 #divide {
   appearance: none;
   position: absolute;
   top: calc(50% - 22px);
-  left: -22px;
-  width: calc(100% + 44px);
+  left: 50%;
+  width: calc(var(--travel) + 44px);
+  transform: translateX(-50%) rotate(var(--angle));
   height: 44px;
   background: transparent;
-  pointer-events: auto;
   touch-action: none;
-  cursor: ew-resize;
+  cursor: grab;
 }
 
 #divide::-webkit-slider-thumb {
+  pointer-events: auto;
   appearance: none;
   width: 44px;
   height: 44px;
@@ -1092,6 +1124,7 @@ input::-webkit-outer-spin-button {
 }
 
 #divide::-moz-range-thumb {
+  pointer-events: auto;
   width: 38px;
   height: 38px;
   border-radius: 50%;
