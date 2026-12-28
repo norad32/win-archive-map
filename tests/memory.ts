@@ -55,7 +55,7 @@ async function workerHeap(browser: Browser) {
 
 async function measure(page: Page, browser: Browser) {
   await page.waitForFunction(
-    () => document.querySelectorAll(".entry-block").length === 542,
+    () => !document.querySelector(".entry-block"),
   );
   await page.waitForFunction(
     () => !document.querySelector(".leaflet-zoom-anim,.leaflet-cluster-anim"),
@@ -104,7 +104,7 @@ async function cycle(page: Page, initial: string) {
   await page.waitForFunction(
     () =>
       !window.lastRow?.isConnected &&
-      document.querySelectorAll(".entry-block").length === 542,
+      document.querySelectorAll(".entry-block").length === 25,
   );
   await page.evaluate(() => {
     delete window.lastRow;

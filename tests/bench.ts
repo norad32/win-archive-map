@@ -284,7 +284,10 @@ try {
         await change("resetRapid", clear);
         await change("title", () => input("titleSearch", "Mörsburg"));
         await change("clear", clear);
-        await change("year", () => input("yearFrom", "1900"));
+        await change("year", () => {
+          input("yearFrom", "1900");
+          input("yearTo", "1900");
+        });
         await change("clear", clear);
         await change("area", () =>
           input("districtSelect", "Winterthur-Stadt", "change"),
@@ -327,7 +330,8 @@ try {
       const first = performance.now() - start;
 
       while (
-        document.querySelectorAll(".entry-block").length !== 1171 ||
+        document.querySelectorAll(".entry-block").length !== 25 ||
+        document.querySelector("#entryCount")?.textContent !== "1171" ||
         !document.querySelector(".glossary-matches")
       ) {
         if (performance.now() - start > 30000) {
@@ -344,7 +348,7 @@ try {
       };
     });
     record("firstRow", details.first);
-    record("allRows", details.total);
+    record("firstPageWithGlossary", details.total);
     record("longestTask", details.longest);
     await page.close();
   }

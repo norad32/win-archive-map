@@ -8,10 +8,15 @@ import {
 } from "../core/link-builder.ts";
 import { matchGroup, type PreparedArticle } from "../core/glossary.ts";
 import type { Entry } from "../core/domain.ts";
+import { extractFirstYear } from "../core/parse.ts";
 
 type Related = PreparedArticle & { url: string };
-const FIRST_DETAIL_BATCH = 5;
-const DETAIL_BATCH = 20;
+const PAGE_SIZE = 25;
+type Navigation = {
+  position: number;
+  total: number;
+  move: (offset: number) => void;
+};
 const renders = new WeakMap<HTMLElement, object>();
 
 export function resetDetails(details: HTMLElement, placeholder: Node) {
@@ -38,6 +43,7 @@ export async function showDetails(
   entries: Entry[],
   signal?: AbortSignal,
   locationId?: string,
+  navigation?: Navigation,
 ) {
   const token = {};
   delete detailsEl.dataset.failure;
@@ -52,6 +58,30 @@ export async function showDetails(
     return;
   }
 
+  if (navigation && locationId) {
+    const place = locationId.replaceAll("_", " ");
+    const heading = el("div", { className: "location-heading" }, [
+      el("h2", {}, place.charAt(0).toUpperCase() + place.slice(1)),
+      el(
+        "span",
+        {},
+        `Location ${navigation.position + 1} of ${navigation.total}`,
+      ),
+    ]);
+    const header = el("div", { className: "location-nav" }, heading);
+
+    if (navigation.total > 1) {
+      header.append(
+        stepButton("Previous location", () => navigation.move(-1)),
+        stepButton("Next location", () => navigation.move(1)),
+      );
+    }
+
+    detailsEl.append(header);
+  }
+
+  const glossarySlot = el("div");
+  detailsEl.append(glossarySlot);
   const related = loadGlossary(signal)
     .then((glossary) => {
       if (!current()) {
@@ -61,19 +91,21 @@ export async function showDetails(
       const matches = collectGlossaryMatches(entries, glossary);
 
       if (matches.length) {
-        const first = detailsEl.scrollTop ? detailsEl.firstElementChild : null;
-        const top = first?.getBoundingClientRect().top ?? 0;
+        const anchor = detailsEl.scrollTop
+          ? glossarySlot.nextElementSibling
+          : null;
+        const top = anchor?.getBoundingClientRect().top ?? 0;
         const section = buildGlossarySection(matches);
-        detailsEl.prepend(section);
+        glossarySlot.append(section);
 
-        if (first) {
-          detailsEl.scrollTop += first.getBoundingClientRect().top - top;
+        if (anchor) {
+          detailsEl.scrollTop += anchor.getBoundingClientRect().top - top;
         }
       }
     })
     .catch(() => {
       if (current()) {
-        detailsEl.prepend(
+        glossarySlot.append(
           el(
             "p",
             { className: "error-inline" },
@@ -83,41 +115,125 @@ export async function showDetails(
       }
     });
 
-  const templates = new Map<string, HTMLDivElement>();
-  let index = 0;
+  renderRecords(detailsEl, entries, locationId);
+  await related;
+}
 
-  while (index < entries.length && current()) {
-    const immediate = index < 2 * FIRST_DETAIL_BATCH;
-    const end = Math.min(
-      index + (immediate ? FIRST_DETAIL_BATCH : DETAIL_BATCH),
-      entries.length,
-    );
-    const fragment = immediate
-      ? document.createDocumentFragment()
-      : el("div", {
-          className:
-            end - index === DETAIL_BATCH
-              ? "entry-batch entry-batch--full"
-              : "entry-batch",
-        });
+function stepButton(label: string, action: () => void) {
+  const button = el(
+    "button",
+    { "aria-label": label, title: label, className: "step" },
+    el(
+      "span",
+      { "aria-hidden": "true" },
+      label.startsWith("Previous") ? "‹" : "›",
+    ),
+  );
+  button.addEventListener("click", action);
+  return button;
+}
 
-    for (const row of entries.slice(index, end)) {
-      if (index) {
-        fragment.append(el("hr", { className: "entry-separator" }));
-      }
-
-      fragment.append(buildEntryBlock(templates, row, locationId));
-      index++;
-    }
-
-    detailsEl.append(fragment);
-
-    if (index < entries.length) {
-      await new Promise((resolve) => setTimeout(resolve, 0));
-    }
+function sortRecords(entries: Entry[], order: string) {
+  if (order === "archive") {
+    return entries;
   }
 
-  await related;
+  const direction = order === "oldest" ? 1 : -1;
+  return entries
+    .map((entry) => ({ entry, year: extractFirstYear(entry.year) }))
+    .sort((a, b) => {
+      if (Number.isNaN(a.year) || Number.isNaN(b.year)) {
+        return Number(Number.isNaN(a.year)) - Number(Number.isNaN(b.year));
+      }
+
+      return direction * (a.year - b.year);
+    })
+    .map(({ entry }) => entry);
+}
+
+function renderRecords(
+  container: HTMLElement,
+  entries: Entry[],
+  locationId?: string,
+) {
+  const templates = new Map<string, HTMLDivElement>();
+  const list = el("div", { className: "record-list" });
+  const count = Math.ceil(entries.length / PAGE_SIZE);
+  const sort = el("select", { "aria-label": "Sort records" }, [
+    el("option", { value: "archive" }, "Archive order"),
+    el("option", { value: "oldest" }, "Oldest first"),
+    el("option", { value: "newest" }, "Newest first"),
+  ]);
+  const page = el(
+    "select",
+    { "aria-label": "Record page" },
+    Array.from({ length: count }, (_, i) =>
+      el(
+        "option",
+        { value: String(i) },
+        `${i * PAGE_SIZE + 1}–${Math.min(entries.length, (i + 1) * PAGE_SIZE)}`,
+      ),
+    ),
+  );
+  const back = stepButton("Previous page", () =>
+    display(page.selectedIndex - 1),
+  );
+  const next = stepButton("Next page", () => display(page.selectedIndex + 1));
+  let rows = entries;
+
+  function display(index: number) {
+    page.selectedIndex = index;
+    back.disabled = index === 0;
+    next.disabled = index === count - 1;
+    const start = index * PAGE_SIZE;
+    list.replaceChildren(...rows.slice(start, start + PAGE_SIZE).map(record));
+    container.scrollTop = 0;
+  }
+
+  if (entries.length > 1) {
+    const toolbar = el("div", { className: "record-tools" }, sort);
+
+    if (count > 1) {
+      toolbar.append(back, page, next);
+    }
+
+    container.append(toolbar);
+  }
+
+  container.append(list);
+  page.addEventListener("change", () => display(page.selectedIndex));
+  display(0);
+
+  function record(row: Entry) {
+    const block = el(
+      "details",
+      { className: "entry-block" },
+      el("summary", {}, [
+        el("span", { className: "record-date" }, row.year || "Undated"),
+        el("h3", {}, row.title || "Untitled"),
+      ]),
+    );
+
+    if (entries.length <= 5) {
+      block.append(buildEntryBlock(templates, row, locationId));
+    } else {
+      block.addEventListener(
+        "toggle",
+        () => {
+          block.append(buildEntryBlock(templates, row, locationId));
+        },
+        { once: true },
+      );
+    }
+
+    block.open = entries.length === 1;
+    return block;
+  }
+
+  sort.addEventListener("change", () => {
+    rows = sortRecords(entries, sort.value);
+    display(0);
+  });
 }
 
 function collectGlossaryMatches(entries: Entry[], glossary: PreparedArticle[]) {
@@ -166,7 +282,6 @@ function buildEntryBlock(
   }
 
   const block = template.cloneNode(true) as HTMLDivElement;
-  block.querySelector("h3")!.textContent = props.title || "Untitled";
   const rows = block.getElementsByTagName("tr");
 
   for (const [index, [key]] of fields.entries()) {
@@ -233,8 +348,7 @@ function entryTemplate(labels: string[], hasSignature: boolean) {
     ),
   );
 
-  return el("div", { className: "entry-block" }, [
-    el("h3"),
+  return el("div", { className: "record-body" }, [
     el("table", {}, rows),
     el("div", { className: "entry-links" }, links),
   ]);

@@ -479,21 +479,120 @@ input::-webkit-outer-spin-button {
   margin-bottom: 16px;
 }
 
-.entry-batch,
-.entry-batch > .entry-block {
-  display: flow-root;
+.location-nav,
+.record-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
 }
 
-.entry-batch--full:not(:has(+ .entry-batch:focus-within)) {
-  content-visibility: auto;
-  contain-intrinsic-block-size: auto 8000px;
+.location-heading {
+  flex: 1;
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.location-heading h2 {
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.record-tools {
+  position: sticky;
+  top: calc(-1 * var(--gutter));
+  background: var(--surface);
+  padding-block: 8px;
+  margin-block: -8px 0;
+  z-index: 1;
+}
+
+.step,
+.record-tools select {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--field);
+  min-height: 36px;
+  padding-inline: 6px;
+  font-size: 13px;
+}
+
+.step {
+  width: 36px;
+  flex: none;
+  font: 24px/1 system-ui;
+}
+
+.step span {
+  transform: translateY(-1px);
+}
+
+.record-tools select {
+  min-width: 0;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+
+.record-tools select:first-child {
+  margin-right: auto;
+}
+
+.entry-block {
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 56px;
+}
+
+.entry-block summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 12px 24px 12px 0;
+  position: relative;
+}
+
+.entry-block summary::-webkit-details-marker {
+  display: none;
+}
+
+.entry-block summary::after {
+  content: "";
+  position: absolute;
+  right: 5px;
+  top: calc(50% - 5px);
+  width: 8px;
+  height: 8px;
+  border: solid var(--muted);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.entry-block[open] summary::after {
+  transform: rotate(225deg);
+}
+
+.record-date {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
 }
 
 .entry-block h3 {
-  font-size: 18px;
-  line-height: 1.4;
-  letter-spacing: -0.02em;
-  margin-bottom: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  margin-top: 3px;
+}
+
+.entry-block:not([open]) h3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.record-body {
+  padding-bottom: 16px;
 }
 
 .entry-block table {
@@ -511,12 +610,6 @@ input::-webkit-outer-spin-button {
 .entry-block .key {
   width: 42%;
   color: var(--muted);
-}
-
-.entry-separator {
-  border: 0;
-  border-top: 1px solid var(--line);
-  margin-block: 24px;
 }
 
 .entry-links {

@@ -156,6 +156,28 @@ export function createResults(map: L.Map, onClick: (pin: Pin) => void) {
   return {
     renderGroups,
     fitToResults,
+    locationNavigation(key: string) {
+      const pins = activeLayer.pins;
+      const position = pins.findIndex((pin) => pin.key === key);
+
+      if (position < 0) {
+        return;
+      }
+
+      return {
+        position,
+        total: pins.length,
+        move(offset: number) {
+          const pin = pins[(position + offset + pins.length) % pins.length];
+
+          if (pin && activeLayer.pins === pins) {
+            const [lon, lat] = pin.coordinates;
+            map.setView([lat, lon], Config.MAP_MAX_ZOOM, { animate: false });
+            onClick(pin);
+          }
+        },
+      };
+    },
     setSelected(key: string | null) {
       selected = key;
       activeLayer.pool.select(key);

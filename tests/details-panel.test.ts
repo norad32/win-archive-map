@@ -11,7 +11,7 @@ describe("showDetails", () => {
     globalThis.fetch = () => Promise.resolve(Response.json([]));
   });
 
-  it("showDetails_Should_KeepEntryOrder_If_RenderedInBatches", async () => {
+  it("showDetails_Should_KeepEntryOrder_If_Paged", async () => {
     const details = document.createElement("section");
     const entries = Array.from({ length: 53 }, (_, index) => ({
       id: String(index),
@@ -22,8 +22,17 @@ describe("showDetails", () => {
 
     await showDetails(details, entries);
 
+    const pages = details.querySelector<HTMLSelectElement>(
+      '[aria-label="Record page"]',
+    )!;
+    const titles = [...pages.options].flatMap((option) => {
+      pages.value = option.value;
+      pages.dispatchEvent(new Event("change"));
+      return [...details.querySelectorAll("h3")].map((h) => h.textContent);
+    });
+
     assert.deepEqual(
-      [...details.querySelectorAll("h3")].map((h) => h.textContent),
+      titles,
       entries.map((entry) => entry.title),
     );
   });
@@ -54,6 +63,27 @@ describe("showDetails", () => {
 
     assert.deepEqual(labels, ["District"]);
     assert.deepEqual(values, ["Winterthur-Stadt"]);
+  });
+
+  it("showDetails_Should_SortByParsedYearWithUndatedLast", async () => {
+    const details = document.createElement("section");
+    const entries = ["1945", "undatiert", "um 1910", "1980er"].map(
+      (year, i) => ({
+        id: String(i),
+        title: year,
+        year,
+        signature: "A",
+        loc: null,
+      }),
+    );
+    await showDetails(details, entries);
+    const sort = details.querySelector("select")!;
+    sort.value = "newest";
+    sort.dispatchEvent(new Event("change"));
+    assert.deepEqual(
+      [...details.querySelectorAll("h3")].map((h) => h.textContent),
+      ["1980er", "1945", "um 1910", "undatiert"],
+    );
   });
 
   it("showDetails_Should_FillEachTemplateWithItsOwnMetadata", async () => {

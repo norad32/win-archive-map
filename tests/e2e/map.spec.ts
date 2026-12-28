@@ -91,7 +91,9 @@ test("Search_Should_ApplyEarlyInput_If_ArchiveIsPending", async ({
   }
 
   await expect(page.locator("#stats")).toHaveText("Showing 1 of 2 entries");
-  await expect(page.locator("#coverage")).toContainText("1 without coordinates");
+  await expect(page.locator("#coverage")).toContainText(
+    "1 without coordinates",
+  );
   await expect(page.locator(".pin-marker")).toHaveCount(0);
 });
 
@@ -147,7 +149,7 @@ test("Details_Should_KeepLatestSelection_If_GlossaryArrivesLate", async ({
   ]);
 });
 
-test("Details_Should_RenderAllRows_If_GlossaryIsDelayed", async ({
+test("Details_Should_PageRecords_If_GlossaryIsDelayed", async ({
   page,
   context,
 }) => {
@@ -171,10 +173,7 @@ test("Details_Should_RenderAllRows_If_GlossaryIsDelayed", async ({
     await expect(titles.first()).toHaveText(
       "Kunstmuseum, Ansicht von Südosten",
     );
-    await expect(titles).toHaveCount(1171, { timeout: 15000 });
-    await expect(titles.last()).toHaveText(
-      "Kunst Museum Winterthur beim Stadthaus, Ausstellung Verena Loewensberg, Vernissage",
-    );
+    await expect(titles).toHaveCount(25);
   } finally {
     delay.resolve();
   }
@@ -182,19 +181,28 @@ test("Details_Should_RenderAllRows_If_GlossaryIsDelayed", async ({
   await expect(page.locator(".glossary-matches")).toBeVisible({
     timeout: 12000,
   });
-  await expect(
-    page.locator(".entry-block").first().locator("a").last(),
-  ).toHaveAttribute(
+  const blocks = page.locator(".entry-block");
+  await expect(page.locator(".entry-block:visible")).toHaveCount(25);
+  await expect(page.locator(".entry-block table")).toHaveCount(0);
+  await blocks.first().locator("summary").click();
+  await expect(blocks.first().locator("a").last()).toHaveAttribute(
     "href",
     /^https:\/\/github\.com\/norad32\/win-archive-map\/issues\/new\?/,
   );
-  const blocks = page.locator(".entry-block");
-  await blocks.nth(29).locator("a").last().focus();
+  await page.getByRole("button", { name: "Next page" }).click();
+  await expect(page.getByLabel("Record page")).toHaveValue("1");
+  await blocks.nth(4).locator("summary").focus();
   await page.keyboard.press("Tab");
-  const next = blocks.nth(30).locator("a").first();
+  const next = blocks.nth(5).locator("summary");
   await expect(next).toBeFocused();
   await expect(next).toBeInViewport();
+  await page.getByLabel("Record page").selectOption("46");
+  await expect(titles.last()).toHaveText(
+    "Kunst Museum Winterthur beim Stadthaus, Ausstellung Verena Loewensberg, Vernissage",
+  );
+  await blocks.last().locator("summary").click();
   const lastLinks = blocks.last().locator("a");
+  await expect(lastLinks.last()).toBeVisible();
   const report = new URL(
     await lastLinks.last().evaluate((link: HTMLAnchorElement) => link.href),
   );
@@ -205,6 +213,38 @@ test("Details_Should_RenderAllRows_If_GlossaryIsDelayed", async ({
   await page.keyboard.press("Tab");
   await expect(lastLinks.nth(1)).toBeFocused();
   await expect(lastLinks.nth(1)).toBeInViewport();
+});
+
+test("Details_Should_NavigateMatchingLocations_If_MultiplePinsMatch", async ({
+  page,
+  context,
+}) => {
+  await context.route("**/data/addresses.geojson", (route) =>
+    route.fulfill({
+      json: {
+        features: ["museumstrasse_52", "obertor_30"].map((id, i) => ({
+          properties: { id },
+          geometry: { type: "Point", coordinates: [8.71 + i * 0.03, 47.5] },
+        })),
+      },
+    }),
+  );
+  await context.route("**/data/archive.json", (route) =>
+    route.fulfill({
+      json: [
+        { id: "1", signature: "A", title: "First", loc: "museumstrasse_52" },
+        { id: "2", signature: "B", title: "Second", loc: "obertor_30" },
+      ],
+    }),
+  );
+  await open(page);
+  await page.locator(".pin-marker").first().click();
+  const title = page.locator(".entry-block h3");
+  const first = await title.innerText();
+  await page.getByRole("button", { name: "Next location" }).click();
+  await expect(title).not.toHaveText(first);
+  await page.getByRole("button", { name: "Previous location" }).click();
+  await expect(title).toHaveText(first);
 });
 
 test("Details_Should_ClearSelection_If_FiltersChange", async ({ page }) => {

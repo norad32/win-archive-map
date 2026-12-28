@@ -51,9 +51,13 @@ export function mount() {
       }
     },
     select(entries, locationId) {
-      void showDetails(detailsEl, entries, signal, locationId).catch(
-        optionalError,
-      );
+      void showDetails(
+        detailsEl,
+        entries,
+        signal,
+        locationId,
+        locationId ? map.locationNavigation(locationId) : undefined,
+      ).catch(optionalError);
       openDetails(entries.length);
     },
     error,
