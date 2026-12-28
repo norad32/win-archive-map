@@ -18,6 +18,75 @@ async function open(page) {
   await expect(page.locator(".pin-marker").first()).toBeVisible();
 }
 
+test("Search_Should_KeepInputLocal", async ({ page, context, baseURL }) => {
+  const secret = "private-search-277139";
+  const observations = [];
+  const origin = new URL(baseURL).origin;
+  const external = [];
+  const violations = [];
+  page.on("console", (message) => observations.push(message.text()));
+  await page.exposeFunction("reportViolation", (directive) =>
+    violations.push(directive),
+  );
+  await page.addInitScript(() => {
+    window.addEventListener("securitypolicyviolation", (event) =>
+      window.reportViolation(event.effectiveDirective),
+    );
+  });
+
+  context.on("request", (request) => {
+    observations.push(request.url(), request.postData() || "");
+    const url = new URL(request.url());
+
+    if (url.origin !== origin) {
+      external.push([url, request.headers()]);
+    }
+  });
+
+  await open(page);
+  await page.locator("#titleSearch").fill(secret);
+  await expect(page.locator("#stats")).toContainText("Showing 0 ");
+  observations.push(
+    await page.evaluate(() =>
+      JSON.stringify([
+        location.href,
+        localStorage,
+        sessionStorage,
+        document.cookie,
+      ]),
+    ),
+  );
+  expect(observations.join(" ")).not.toContain(secret);
+  expect(violations).toEqual([]);
+  expect(external.length).toBeGreaterThan(0);
+
+  for (const [url, headers] of external) {
+    expect(url.origin).toBe("https://wmts.geo.admin.ch");
+    expect(url.pathname).toMatch(
+      /^\/1\.0\.0\/ch\.swisstopo\.[\w.-]+\/default\/current\/3857\/\d+\/\d+\/\d+\.jpeg$/,
+    );
+    expect(headers.referer).toBeUndefined();
+    expect(headers.cookie).toBeUndefined();
+  }
+});
+
+test("Copy_Should_RespectClipboardDenial", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        writeText: () =>
+          Promise.reject(new DOMException("Denied", "NotAllowedError")),
+      },
+    });
+  });
+  await open(page);
+  await page
+    .locator("#map")
+    .click({ button: "right", position: { x: 250, y: 250 }, force: true });
+  await page.locator(".coord-popup-copy").click();
+  await expect(page.locator(".coord-popup-copy")).toHaveText("Copy failed");
+});
+
 test("Search_Should_RestoreMarkers_If_Cleared", async ({ page }) => {
   await open(page);
   const stats = await page.locator("#stats").textContent();

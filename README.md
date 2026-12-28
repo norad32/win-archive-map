@@ -20,6 +20,14 @@ Win Archive Map is an interactive map for exploring historical photographs from 
 - Right-click the map to copy coordinates.
 - Use **Report incorrect metadata** in a record's details to report incorrect information or a misplaced marker.
 
+## Privacy
+
+Search and filtering run on your device. The app uses no analytics, saves no search history and requests no device location. The static host receives requests for public files and your IP address. Your browser may cache those files.
+
+The map loads imagery directly from `wmts.geo.admin.ch`. The tile provider sees your IP address, the visible area, zoom level, imagery type and map edition. Zooming to results can reveal an area of interest. Tile requests omit credentials and the referring page.
+
+Following external links opens the selected destination. Bildarchiv receives a signature or a search based on the record. Opening a report sends the prefilled metadata to GitHub even before submission. Submitted issues are public. These URLs may appear in your browser history. Coordinates are written to your clipboard only when you select **Copy**.
+
 ## Contributing and reporting problems
 
 For a misplaced marker or incorrect archive information, open the record and select **Report incorrect metadata**. The pre-filled GitHub issue includes the record's metadata. Describe the problem and, if known, provide the correct location or coordinates. You can also [browse or open issues](https://github.com/norad32/win-archive-map/issues). Contributions to location research, metadata verification, code and documentation are welcome.

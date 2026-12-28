@@ -130,15 +130,24 @@ async function copyText(text) {
   try {
     await navigator.clipboard.writeText(text);
     return true;
-  } catch {
+  } catch (error) {
+    if (error?.name === "NotAllowedError") {
+      return false;
+    }
+
     const textarea = el("textarea", { value: text });
     textarea.style.position = "fixed";
     textarea.style.opacity = "0";
     document.body.append(textarea);
     textarea.select();
-    const ok = document.execCommand("copy");
-    textarea.remove();
-    return ok;
+
+    try {
+      return document.execCommand("copy");
+    } catch {
+      return false;
+    } finally {
+      textarea.remove();
+    }
   }
 }
 
@@ -154,6 +163,8 @@ function swisstopoWmts(
   return L.tileLayer(
     `https://wmts.geo.admin.ch/1.0.0/${layerId}/default/${timestamp}/3857/{z}/{x}/{y}.${format}`,
     {
+      crossOrigin: "anonymous",
+      referrerPolicy: "no-referrer",
       attribution:
         '&copy; <a href="https://www.swisstopo.admin.ch/">swisstopo</a>',
       maxZoom,

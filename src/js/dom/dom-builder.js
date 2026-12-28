@@ -12,10 +12,14 @@ export function el(tag, props = {}, children = []) {
       node.className = value;
     } else if (key === "dataset") {
       Object.assign(node.dataset, value);
-    } else if (key in node) {
+    } else if (
+      ["value", "href", "target", "rel", "title", "type", "role"].includes(key)
+    ) {
       node[key] = value;
-    } else {
+    } else if (/^(aria|data)-/.test(key)) {
       node.setAttribute(key, value);
+    } else {
+      throw new TypeError("Unsupported element property");
     }
   }
 

@@ -62,11 +62,11 @@ function init() {
     setTimeout(() => map.invalidateSize(), 300);
   }
 
-  function handleUnexpectedError(err) {
-    const message =
-      err instanceof Error ? err.message : "An unexpected error occurred.";
-    showError(domRefs.detailsEl, `Something went wrong: ${message}`);
-    console.error("Unhandled error:", err);
+  function handleUnexpectedError() {
+    showError(
+      domRefs.detailsEl,
+      "Something went wrong. Please try reloading the page.",
+    );
   }
 
   function handleUnhandledRejection(event) {

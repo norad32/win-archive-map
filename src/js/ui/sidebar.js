@@ -34,21 +34,18 @@ export function createSidebar({ domRefs, dataStore, map }) {
     updateLastUpdated(domRefs.lastUpdatedEl, lastUpdated);
   }
 
-  function handleError(err) {
+  function handleError() {
     showError(
       domRefs.detailsEl,
-      `Error loading data: ${err.message}. Please try reloading the page.`,
+      "Error loading data. Please try reloading the page.",
     );
-    console.error("Data load error:", err);
   }
 
-  function handleBoundaryPartialError(errors) {
-    const detail = errors.map((e) => e.message ?? String(e)).join(" ");
+  function handleBoundaryPartialError() {
     showError(
       domRefs.detailsEl,
-      `Some map boundaries could not be loaded: ${detail}`,
+      "Some map boundaries could not be loaded.",
     );
-    console.warn("Boundary partial load errors:", errors);
   }
 
   function handleDistrictChange(e) {

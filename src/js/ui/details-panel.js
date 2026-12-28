@@ -3,6 +3,7 @@ import {
   buildCustomLink,
   buildReportIssueUrl,
   buildSignatureLink,
+  glossaryUrl,
 } from "../utils/link-builder.js";
 import { loadGlossary, findGlossaryMatches } from "./glossary-matcher.js";
 
@@ -61,8 +62,10 @@ function collectGlossaryMatches(entries, glossary) {
 
   for (const props of entries) {
     for (const match of findGlossaryMatches(props, glossary)) {
-      if (!unique.has(match.url)) {
-        unique.set(match.url, match);
+      const url = glossaryUrl(match.url);
+
+      if (url && !unique.has(url)) {
+        unique.set(url, { ...match, url });
       }
     }
   }

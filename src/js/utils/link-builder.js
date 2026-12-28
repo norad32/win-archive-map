@@ -34,19 +34,48 @@ export function buildCustomLink(props) {
   return `https://bilddatenbank.winterthur.ch/ims_publisher/images?query=${encodeURIComponent(query)}`;
 }
 
+export function glossaryUrl(value) {
+  if (typeof value !== "string" || !URL.canParse(value)) {
+    return null;
+  }
+
+  const url = new URL(value);
+
+  if (
+    url.origin !== "https://www.winterthur-glossar.ch" ||
+    url.protocol !== "https:" ||
+    url.username ||
+    url.password
+  ) {
+    return null;
+  }
+
+  return url.href;
+}
+
+function singleLine(value) {
+  return String(value)
+    .replace(/[\r\n\u2028\u2029]+/gu, " ")
+    .slice(0, 300);
+}
+
+function metadata(value) {
+  return singleLine(value ?? "(none)").replace(/[\\`*_[\]<>@#!~|]/gu, "\\$&");
+}
+
 export function buildReportIssueUrl(props) {
-  const title = props.title || "Untitled entry";
+  const title = singleLine(props.title || "Untitled entry");
   const issueTitle = `Incorrect metadata: ${title}`;
 
   const bodyLines = [
     "## Reported entry metadata",
     "",
-    `- Title: ${props.title || "(none)"}`,
-    `- Year: ${props.year || "(none)"}`,
-    `- Street: ${props.street || "(none)"}`,
-    `- House number: ${props.housenumber || "(none)"}`,
-    `- District: ${props.district || "(none)"}`,
-    `- Neighbourhood: ${props.neighbourhood || "(none)"}`,
+    `- Title: ${metadata(props.title)}`,
+    `- Year: ${metadata(props.year)}`,
+    `- Street: ${metadata(props.street)}`,
+    `- House number: ${metadata(props.housenumber)}`,
+    `- District: ${metadata(props.district)}`,
+    `- Neighbourhood: ${metadata(props.neighbourhood)}`,
     "",
     "## What's incorrect?",
     "",

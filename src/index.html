@@ -2,6 +2,11 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'self'; img-src 'self' data: https://wmts.geo.admin.ch; style-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <meta
@@ -24,7 +29,6 @@
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://wmts.geo.admin.ch" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Win Archive Map" />
@@ -329,7 +333,7 @@
               <a
                 href="https://bilddatenbank.winterthur.ch"
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
               >
                 Bildarchiv Winterthur </a
               >.
@@ -339,7 +343,7 @@
               <a
                 href="https://www.geolion.zh.ch"
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
               >
                 Stadtkreise und Quartiere Zürich und Winterthur (OGD)</a
               >, provided by Geoinformation, Amt für Raumentwicklung, Kanton
@@ -347,7 +351,7 @@
               <a
                 href="https://creativecommons.org/publicdomain/zero/1.0/deed.de"
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
                 >CC0</a
               >.
             </p>
