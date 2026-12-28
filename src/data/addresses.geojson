@@ -4450,6 +4450,19 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
+        "coordinates": [8.599416023009473, 47.569295208440764]
+      },
+      "properties": {
+        "id": "berg_am_irchel_schlossgasse_10",
+        "street": "Schlossgasse",
+        "housenumber": "10",
+        "status": "manual"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
         "coordinates": [8.697940826416016, 47.481666564941406]
       },
       "properties": {
@@ -5204,19 +5217,6 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": [8.725851058959961, 47.50802230834961]
-      },
-      "properties": {
-        "id": "blatterstrasse_1",
-        "street": "Blatterstrasse",
-        "housenumber": "10",
-        "status": "auto"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
         "coordinates": [8.725390434265137, 47.50771713256836]
       },
       "properties": {
@@ -5262,6 +5262,19 @@
         "id": "blatterstrasse_7",
         "street": "Blatterstrasse",
         "housenumber": "1",
+        "status": "auto"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [8.725851058959961, 47.50802230834961]
+      },
+      "properties": {
+        "id": "blatterstrasse_10",
+        "street": "Blatterstrasse",
+        "housenumber": "10",
         "status": "auto"
       }
     },
@@ -6042,19 +6055,6 @@
         "id": "brauerstrasse_36",
         "street": "Brauerstrasse",
         "housenumber": "36",
-        "status": "auto"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [8.727224349975586, 47.508296966552734]
-      },
-      "properties": {
-        "id": "brauerstrasse_36",
-        "street": "Brauerstrasse",
-        "housenumber": "38",
         "status": "auto"
       }
     },
@@ -15279,6 +15279,84 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
+        "coordinates": [8.715861320495605, 47.49468231201172]
+      },
+      "properties": {
+        "id": "ernst_jung_gasse_1",
+        "street": "Ernst-Jung-Gasse",
+        "housenumber": "1",
+        "status": "auto"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [8.715683937072754, 47.49477767944336]
+      },
+      "properties": {
+        "id": "ernst_jung_gasse_3",
+        "street": "Ernst-Jung-Gasse",
+        "housenumber": "3",
+        "status": "auto"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [8.715496063232422, 47.494876861572266]
+      },
+      "properties": {
+        "id": "ernst_jung_gasse_5",
+        "street": "Ernst-Jung-Gasse",
+        "housenumber": "5",
+        "status": "auto"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [8.715312957763672, 47.49497604370117]
+      },
+      "properties": {
+        "id": "ernst_jung_gasse_7",
+        "street": "Ernst-Jung-Gasse",
+        "housenumber": "7",
+        "status": "auto"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [8.71513843536377, 47.49507141113281]
+      },
+      "properties": {
+        "id": "ernst_jung_gasse_9",
+        "street": "Ernst-Jung-Gasse",
+        "housenumber": "9",
+        "status": "auto"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [8.714969635009766, 47.49515914916992]
+      },
+      "properties": {
+        "id": "ernst_jung_gasse_11",
+        "street": "Ernst-Jung-Gasse",
+        "housenumber": "11",
+        "status": "auto"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
         "coordinates": [8.744698524475098, 47.47582244873047]
       },
       "properties": {
@@ -17392,6 +17470,32 @@
         "street": "Felsenhofstrasse",
         "housenumber": "16",
         "status": "auto"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [8.761719703674316, 47.535037994384766]
+      },
+      "properties": {
+        "street": "Flochenstrasse",
+        "housenumber": "8",
+        "status": "auto",
+        "id": "flochenstrasse_8"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [8.761786460876465, 47.534912109375]
+      },
+      "properties": {
+        "street": "Flochenstrasse",
+        "housenumber": "10",
+        "status": "auto",
+        "id": "flochenstrasse_10"
       }
     },
     {
@@ -23170,19 +23274,6 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": [8.754846572875977, 47.53731155395508]
-      },
-      "properties": {
-        "id": "haldenrainstrasse_67",
-        "street": "Haldenrainstrasse",
-        "housenumber": "67",
-        "status": "auto"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
         "coordinates": [8.708684921264648, 47.49175262451172]
       },
       "properties": {
@@ -23508,19 +23599,6 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": [8.599416023009473, 47.569295208440764]
-      },
-      "properties": {
-        "id": "berg_am_irchel_schlossgasse_10",
-        "street": "Schlossgasse",
-        "housenumber": "10",
-        "status": "manual"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
         "coordinates": [8.705368041992188, 47.49263000488281]
       },
       "properties": {
@@ -23644,32 +23722,6 @@
         "id": "gütlistrasse_15",
         "street": "Gütlistrasse",
         "housenumber": "15",
-        "status": "auto"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [8.737198829650879, 47.50883483886719]
-      },
-      "properties": {
-        "id": "oberes_alpgut_1",
-        "street": "Oberes Alpgut",
-        "housenumber": "1",
-        "status": "auto"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [8.737251281738281, 47.50901794433594]
-      },
-      "properties": {
-        "id": "oberes_alpgut_2",
-        "street": "Oberes Alpgut",
-        "housenumber": "2",
         "status": "auto"
       }
     },
@@ -23904,32 +23956,6 @@
         "id": "haldenrainstrasse_5",
         "street": "Haldenrainstrasse",
         "housenumber": "5",
-        "status": "auto"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [8.761719703674316, 47.535037994384766]
-      },
-      "properties": {
-        "loc": "flochenstrasse_8",
-        "street": "Flochenstrasse",
-        "housenumber": "8",
-        "status": "auto"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [8.761786460876465, 47.534912109375]
-      },
-      "properties": {
-        "loc": "flochenstrasse_10",
-        "street": "Flochenstrasse",
-        "housenumber": "10",
         "status": "auto"
       }
     },
@@ -30905,13 +30931,13 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": [8.696384, 47.511753]
+        "coordinates": [8.693851, 47.512434]
       },
       "properties": {
         "id": "holzlegistrasse_31",
         "street": "Holzlegistrasse",
         "housenumber": "31",
-        "status": "todo"
+        "status": "manual"
       }
     },
     {
@@ -32179,19 +32205,6 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": [8.746759414672852, 47.49148941040039]
-      },
-      "properties": {
-        "id": "hörnlistrase_38",
-        "street": "Hörnlistrasse",
-        "housenumber": "38",
-        "status": "auto"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
         "coordinates": [8.743169784545898, 47.494632720947266]
       },
       "properties": {
@@ -32680,6 +32693,19 @@
         "street": "Hündlerstrasse",
         "housenumber": "18b",
         "status": "auto"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [8.703484, 47.477108]
+      },
+      "properties": {
+        "id": "hündlerstrasse_20",
+        "street": "Steigstrasse",
+        "housenumber": "20",
+        "status": "todo"
       }
     },
     {
@@ -33381,7 +33407,7 @@
         "id": "im_bruni_8",
         "street": "Im Bruni",
         "housenumber": "8",
-        "status": "todo"
+        "status": "manual"
       }
     },
     {
@@ -35026,45 +35052,6 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": [8.757051, 47.520748]
-      },
-      "properties": {
-        "id": "im_langen_9",
-        "street": "Im Langen",
-        "housenumber": "9",
-        "status": "todo"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [8.757051, 47.520748]
-      },
-      "properties": {
-        "id": "im_langen_11",
-        "street": "Im Langen",
-        "housenumber": "11",
-        "status": "todo"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [8.757051, 47.520748]
-      },
-      "properties": {
-        "id": "im_langen_13",
-        "street": "Im Langen",
-        "housenumber": "13",
-        "status": "todo"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
         "coordinates": [8.75486946105957, 47.48267364501953]
       },
       "properties": {
@@ -35149,32 +35136,6 @@
         "id": "im_lerchenbüel_28",
         "street": "Im Lerchenbüel",
         "housenumber": "28",
-        "status": "auto"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [8.75628662109375, 47.482078552246094]
-      },
-      "properties": {
-        "id": "waldeggstrasse_31",
-        "street": "Waldeggstrasse",
-        "housenumber": "31",
-        "status": "auto"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [8.755912780761719, 47.482242584228516]
-      },
-      "properties": {
-        "id": "waldeggstrasse_33",
-        "street": "Waldeggstrasse",
-        "housenumber": "33",
         "status": "auto"
       }
     },
@@ -38055,84 +38016,6 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": [8.715861320495605, 47.49468231201172]
-      },
-      "properties": {
-        "id": "ernst_jung_gasse_1",
-        "street": "Ernst-Jung-Gasse",
-        "housenumber": "1",
-        "status": "auto"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [8.715683937072754, 47.49477767944336]
-      },
-      "properties": {
-        "id": "ernst_jung_gasse_3",
-        "street": "Ernst-Jung-Gasse",
-        "housenumber": "3",
-        "status": "auto"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [8.715496063232422, 47.494876861572266]
-      },
-      "properties": {
-        "id": "ernst_jung_gasse_5",
-        "street": "Ernst-Jung-Gasse",
-        "housenumber": "5",
-        "status": "auto"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [8.715312957763672, 47.49497604370117]
-      },
-      "properties": {
-        "id": "ernst_jung_gasse_7",
-        "street": "Ernst-Jung-Gasse",
-        "housenumber": "7",
-        "status": "auto"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [8.71513843536377, 47.49507141113281]
-      },
-      "properties": {
-        "id": "ernst_jung_gasse_9",
-        "street": "Ernst-Jung-Gasse",
-        "housenumber": "9",
-        "status": "auto"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [8.714969635009766, 47.49515914916992]
-      },
-      "properties": {
-        "id": "ernst_jung_gasse_11",
-        "street": "Ernst-Jung-Gasse",
-        "housenumber": "11",
-        "status": "auto"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
         "coordinates": [8.716084, 47.494125]
       },
       "properties": {
@@ -38510,19 +38393,6 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": null
-      },
-      "properties": {
-        "id": "kanzleistrasse_4",
-        "street": "Kanzleistrasse",
-        "housenumber": "4",
-        "status": "todo"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
         "coordinates": [8.76203441619873, 47.48332214355469]
       },
       "properties": {
@@ -38887,13 +38757,13 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": [8.762071, 47.483101]
+        "coordinates": [8.765671, 47.486315]
       },
       "properties": {
         "id": "kanzleistrasse_48",
         "street": "Kanzleistrasse",
         "housenumber": "48",
-        "status": "todo"
+        "status": "manual"
       }
     },
     {
@@ -40161,19 +40031,6 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": [8.703604, 47.489193]
-      },
-      "properties": {
-        "id": "klosterstrasse_3",
-        "street": "Klosterstrasse",
-        "housenumber": "3",
-        "status": "todo"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
         "coordinates": [8.70368480682373, 47.489131927490234]
       },
       "properties": {
@@ -40187,26 +40044,13 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": [8.703604, 47.489193]
-      },
-      "properties": {
-        "id": "klosterstrasse_10",
-        "street": "Klosterstrasse",
-        "housenumber": "10",
-        "status": "todo"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [8.703604, 47.489193]
+        "coordinates": [8.703143, 47.488417]
       },
       "properties": {
         "id": "klosterstrasse_12",
         "street": "Klosterstrasse",
         "housenumber": "12",
-        "status": "todo"
+        "status": "manual"
       }
     },
     {
@@ -40258,6 +40102,19 @@
         "id": "klosterstrasse_20",
         "street": "Klosterstrasse",
         "housenumber": "20",
+        "status": "auto"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [8.705096244812012, 47.48755645751953]
+      },
+      "properties": {
+        "id": "klosterstrasse_22",
+        "street": "Klosterstrasse",
+        "housenumber": "22",
         "status": "auto"
       }
     },
@@ -40406,39 +40263,39 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": [8.723394, 47.50145]
+        "coordinates": [8.722769, 47.501647]
       },
       "properties": {
         "id": "konradstrasse_11",
         "street": "Konradstrasse",
         "housenumber": "11",
-        "status": "todo"
+        "status": "manual"
       }
     },
     {
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": [8.723394, 47.50145]
+        "coordinates": [8.722368, 47.501785]
       },
       "properties": {
         "id": "konradstrasse_13",
         "street": "Konradstrasse",
         "housenumber": "13",
-        "status": "todo"
+        "status": "manual"
       }
     },
     {
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": [8.721666, 47.501514]
+        "coordinates": [8.722101, 47.50187]
       },
       "properties": {
         "id": "konradstrasse_15",
         "street": "Konradstrasse",
         "housenumber": "15",
-        "status": "todo"
+        "status": "manual"
       }
     },
     {
@@ -41010,19 +40867,6 @@
         "id": "lagerhausstrasse_17",
         "street": "Lagerhausstrasse",
         "housenumber": "17",
-        "status": "auto"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [8.72351360321045, 47.49775314331055]
-      },
-      "properties": {
-        "id": "lagerhausstrasse_18",
-        "street": "Lagerhausstrasse",
-        "housenumber": "18",
         "status": "auto"
       }
     },
@@ -43474,19 +43318,6 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": [8.7296, 47.501778]
-      },
-      "properties": {
-        "id": "liebestrasse_2",
-        "street": "Liebestrasse",
-        "housenumber": "2",
-        "status": "todo"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
         "coordinates": [8.729640007019043, 47.50234603881836]
       },
       "properties": {
@@ -43689,19 +43520,6 @@
         "street": "Lindbergstrasse",
         "housenumber": "13",
         "status": "auto"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [8.754271, 47.507862]
-      },
-      "properties": {
-        "id": "lindbergstrasse_14",
-        "street": "Lindbergstrasse",
-        "housenumber": "14",
-        "status": "todo"
       }
     },
     {
@@ -43994,13 +43812,13 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": [8.693895, 47.510712]
+        "coordinates": [8.693808, 47.511174]
       },
       "properties": {
         "id": "lindenplatz_28",
         "street": "Lindenplatz",
         "housenumber": "28",
-        "status": "todo"
+        "status": "manual"
       }
     },
     {
@@ -44020,13 +43838,13 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": [8.693895, 47.510712]
+        "coordinates": [8.693541, 47.5113]
       },
       "properties": {
         "id": "lindenplatz_34",
         "street": "Lindenplatz",
         "housenumber": "34",
-        "status": "todo"
+        "status": "manual"
       }
     },
     {
@@ -45155,19 +44973,6 @@
       },
       "properties": {
         "id": "malzstrasse_5",
-        "street": "Malzstrasse",
-        "housenumber": "5",
-        "status": "auto"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [8.72769832611084, 47.50835418701172]
-      },
-      "properties": {
-        "id": "malzstrasse_7",
         "street": "Malzstrasse",
         "housenumber": "5",
         "status": "auto"
@@ -47790,19 +47595,6 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": [8.742024, 47.497585]
-      },
-      "properties": {
-        "id": "mühlebrückestrasse_19",
-        "street": "Mühlebrückestrasse",
-        "housenumber": "19",
-        "status": "todo"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
         "coordinates": [8.74190616607666, 47.49752426147461]
       },
       "properties": {
@@ -47816,19 +47608,6 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": [8.742024, 47.497585]
-      },
-      "properties": {
-        "id": "mühlebrückestrasse_21",
-        "street": "Mühlebrückestrasse",
-        "housenumber": "21",
-        "status": "todo"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
         "coordinates": [8.741671562194824, 47.49748992919922]
       },
       "properties": {
@@ -47836,19 +47615,6 @@
         "street": "Mühlebrückestrasse",
         "housenumber": "22",
         "status": "auto"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [8.742024, 47.497585]
-      },
-      "properties": {
-        "id": "mühlebrückestrasse_23",
-        "street": "Mühlebrückestrasse",
-        "housenumber": "23",
-        "status": "todo"
       }
     },
     {
@@ -47907,13 +47673,13 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": null
+        "coordinates": [8.724861, 47.499345]
       },
       "properties": {
         "id": "münzgasse_1",
         "street": "Münzgasse",
         "housenumber": "1",
-        "status": "todo"
+        "status": "manual"
       }
     },
     {
@@ -47933,26 +47699,26 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": null
+        "coordinates": [8.724813, 47.49951]
       },
       "properties": {
         "id": "münzgasse_3",
         "street": "Münzgasse",
         "housenumber": "3",
-        "status": "todo"
+        "status": "manual"
       }
     },
     {
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": [8.724998, 47.49942]
+        "coordinates": [8.724998, 47.499464]
       },
       "properties": {
         "id": "münzgasse_4",
         "street": "Münzgasse",
         "housenumber": "4",
-        "status": "todo"
+        "status": "manual"
       }
     },
     {
@@ -51482,6 +51248,32 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
+        "coordinates": [8.737198829650879, 47.50883483886719]
+      },
+      "properties": {
+        "id": "oberes_alpgut_1",
+        "street": "Oberes Alpgut",
+        "housenumber": "1",
+        "status": "auto"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [8.737251281738281, 47.50901794433594]
+      },
+      "properties": {
+        "id": "oberes_alpgut_2",
+        "street": "Oberes Alpgut",
+        "housenumber": "2",
+        "status": "auto"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
         "coordinates": [8.707270622253418, 47.50580596923828]
       },
       "properties": {
@@ -54758,6 +54550,19 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
+        "coordinates": [8.775017, 47.478821]
+      },
+      "properties": {
+        "id": "oberseenerstrasse_128",
+        "street": "Oberseenerstrasse",
+        "housenumber": "128",
+        "status": "manual"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
         "coordinates": [8.775278091430664, 47.4785270690918]
       },
       "properties": {
@@ -54777,19 +54582,6 @@
         "id": "oberseenerstrasse_132",
         "street": "Oberseenerstrasse",
         "housenumber": "132",
-        "status": "manual"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [8.775017, 47.478821]
-      },
-      "properties": {
-        "id": "oberseenerstrasse_128",
-        "street": "Oberseenerstrasse",
-        "housenumber": "128",
         "status": "manual"
       }
     },
@@ -54953,13 +54745,13 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": [8.733382, 47.499977]
+        "coordinates": [8.732764, 47.50015]
       },
       "properties": {
         "id": "obertor_12",
         "street": "Obertor",
         "housenumber": "12",
-        "status": "todo"
+        "status": "manual"
       }
     },
     {
@@ -55044,13 +54836,13 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": [8.733382, 47.499977]
+        "coordinates": [8.732453, 47.500128]
       },
       "properties": {
         "id": "obertor_18",
         "street": "Obertor",
         "housenumber": "18",
-        "status": "todo"
+        "status": "manual"
       }
     },
     {
@@ -55070,13 +54862,13 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": [8.733382, 47.499977]
+        "coordinates": [8.732402, 47.500125]
       },
       "properties": {
         "id": "obertor_20",
         "street": "Obertor",
         "housenumber": "20",
-        "status": "todo"
+        "status": "manual"
       }
     },
     {
@@ -55122,13 +54914,13 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": [8.733382, 47.499977]
+        "coordinates": [8.732243, 47.500117]
       },
       "properties": {
         "id": "obertor_24",
         "street": "Obertor",
         "housenumber": "24",
-        "status": "todo"
+        "status": "manual"
       }
     },
     {
@@ -55174,13 +54966,13 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": [8.733382, 47.499977]
+        "coordinates": [8.731962, 47.500092]
       },
       "properties": {
         "id": "obertor_28",
         "street": "Obertor",
         "housenumber": "28",
-        "status": "todo"
+        "status": "manual"
       }
     },
     {
@@ -55200,13 +54992,13 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": [8.733382, 47.499977]
+        "coordinates": [47.500087, 8.731872]
       },
       "properties": {
         "id": "obertor_30",
         "street": "Obertor",
         "housenumber": "30",
-        "status": "todo"
+        "status": "manual"
       }
     },
     {
@@ -55252,13 +55044,13 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": [8.733382, 47.499977]
+        "coordinates": [8.73189, 47.500092]
       },
       "properties": {
         "id": "obertor_34",
         "street": "Obertor",
         "housenumber": "34",
-        "status": "todo"
+        "status": "manual"
       }
     },
     {
@@ -55278,13 +55070,13 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": [8.733382, 47.499977]
+        "coordinates": [8.731824, 47.500086]
       },
       "properties": {
         "id": "obertor_36",
         "street": "Obertor",
         "housenumber": "36",
-        "status": "todo"
+        "status": "manual"
       }
     },
     {
@@ -55369,26 +55161,13 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": null
+        "coordinates": [8.731277, 47.500028]
       },
       "properties": {
         "id": "obertor_48",
         "street": "Obertor",
         "housenumber": "48",
-        "status": "todo"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [8.733382, 47.499977]
-      },
-      "properties": {
-        "id": "obertor_162",
-        "street": "Obertor",
-        "housenumber": "162",
-        "status": "todo"
+        "status": "manual"
       }
     },
     {
@@ -58294,19 +58073,6 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": [8.716473579406738, 47.5026969909668]
-      },
-      "properties": {
-        "id": "wartstrasse_49",
-        "street": "Wartstrasse",
-        "housenumber": "49",
-        "status": "auto"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
         "coordinates": [8.717387199401855, 47.502349853515625]
       },
       "properties": {
@@ -58365,19 +58131,6 @@
         "id": "rennweg_14",
         "street": "Rennweg",
         "housenumber": "14",
-        "status": "auto"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [8.716353416442871, 47.50273895263672]
-      },
-      "properties": {
-        "id": "wartstrasse_51",
-        "street": "Wartstrasse",
-        "housenumber": "51",
         "status": "auto"
       }
     },
@@ -63513,19 +63266,6 @@
         "id": "rychenbergstrasse_61",
         "street": "Rychenbergstrasse",
         "housenumber": "55",
-        "status": "auto"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [8.730568885803223, 47.507774353027344]
-      },
-      "properties": {
-        "id": "rychenbergstrasse_67",
-        "street": "Rychenbergstrasse",
-        "housenumber": "68",
         "status": "auto"
       }
     },
@@ -77027,19 +76767,6 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": [8.703484, 47.477108]
-      },
-      "properties": {
-        "id": "hündlerstrasse_20",
-        "street": "Steigstrasse",
-        "housenumber": "20",
-        "status": "todo"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
         "coordinates": [8.702418327331543, 47.47664260864258]
       },
       "properties": {
@@ -78171,32 +77898,6 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": [8.750961, 47.492683]
-      },
-      "properties": {
-        "id": "strahleggweg_24",
-        "street": "Strahleggstrasse",
-        "housenumber": "24",
-        "status": "todo"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [8.750961, 47.492683]
-      },
-      "properties": {
-        "id": "strahleggweg_26",
-        "street": "Strahleggstrasse",
-        "housenumber": "26",
-        "status": "todo"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
         "coordinates": [8.750961303710938, 47.49268341064453]
       },
       "properties": {
@@ -78490,6 +78191,32 @@
         "street": "Strahleggweg",
         "housenumber": "20",
         "status": "auto"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [8.750961, 47.492683]
+      },
+      "properties": {
+        "id": "strahleggweg_24",
+        "street": "Strahleggstrasse",
+        "housenumber": "24",
+        "status": "todo"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [8.750961, 47.492683]
+      },
+      "properties": {
+        "id": "strahleggweg_26",
+        "street": "Strahleggstrasse",
+        "housenumber": "26",
+        "status": "todo"
       }
     },
     {
@@ -82188,6 +81915,32 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
+        "coordinates": [8.843431, 47.440094]
+      },
+      "properties": {
+        "id": "turbenthal_tösstalstrasse_46",
+        "street": "Tösstalstrasse",
+        "housenumber": "46",
+        "status": "manual"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [8.843171, 47.44095]
+      },
+      "properties": {
+        "id": "turbenthal_tösstalstrasse_65",
+        "street": "Tösstalstrasse",
+        "housenumber": "65",
+        "status": "manual"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
         "coordinates": [8.719038009643555, 47.49667739868164]
       },
       "properties": {
@@ -83098,19 +82851,6 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": [8.843431, 47.440094]
-      },
-      "properties": {
-        "id": "turbenthal_tösstalstrasse_46",
-        "street": "Tösstalstrasse",
-        "housenumber": "46",
-        "status": "manual"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
         "coordinates": [8.73599910736084, 47.49605178833008]
       },
       "properties": {
@@ -83196,19 +82936,6 @@
         "street": "Tösstalstrasse",
         "housenumber": "62",
         "status": "auto"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [8.843171, 47.44095]
-      },
-      "properties": {
-        "id": "turbenthal_tösstalstrasse_65",
-        "street": "Tösstalstrasse",
-        "housenumber": "65",
-        "status": "manual"
       }
     },
     {
@@ -87089,6 +86816,32 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
+        "coordinates": [8.75628662109375, 47.482078552246094]
+      },
+      "properties": {
+        "id": "waldeggstrasse_31",
+        "street": "Waldeggstrasse",
+        "housenumber": "31",
+        "status": "auto"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [8.755912780761719, 47.482242584228516]
+      },
+      "properties": {
+        "id": "waldeggstrasse_33",
+        "street": "Waldeggstrasse",
+        "housenumber": "33",
+        "status": "auto"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
         "coordinates": [8.755661964416504, 47.482666015625]
       },
       "properties": {
@@ -87869,12 +87622,38 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
+        "coordinates": [8.716473579406738, 47.5026969909668]
+      },
+      "properties": {
+        "id": "wartstrasse_49",
+        "street": "Wartstrasse",
+        "housenumber": "49",
+        "status": "auto"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
         "coordinates": [8.71834659576416, 47.50240707397461]
       },
       "properties": {
         "id": "wartstrasse_50",
         "street": "Wartstrasse",
         "housenumber": "50",
+        "status": "auto"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [8.716353416442871, 47.50273895263672]
+      },
+      "properties": {
+        "id": "wartstrasse_51",
+        "street": "Wartstrasse",
+        "housenumber": "51",
         "status": "auto"
       }
     },
@@ -93190,19 +92969,6 @@
         "id": "wurmbühlstrasse_9",
         "street": "Wurmbühlstrasse",
         "housenumber": "9",
-        "status": "auto"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [8.680987358093262, 47.50650405883789]
-      },
-      "properties": {
-        "id": "wydenweg_13",
-        "street": "Wydenweg",
-        "housenumber": "13",
         "status": "auto"
       }
     },

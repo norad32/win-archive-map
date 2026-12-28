@@ -2780,7 +2780,6 @@
       "brauerstrasse_34",
       "brauerstrasse_36",
       "brauerstrasse_38",
-      "brauerstrasse_38",
       "brunngasse_36",
       "brunngasse_38",
       "malzstrasse_5",
@@ -6542,7 +6541,7 @@
     "neighbourhood": "Büelwiesen",
     "street": "Kanzleistrasse",
     "housenumber": "2-6",
-    "loc": ["kanzleistrasse_2", "kanzleistrasse_4", "kanzleistrasse_6"]
+    "loc": ["kanzleistrasse_2", "kanzleistrasse_6"]
   },
   {
     "id": "816",
@@ -12940,8 +12939,8 @@
     "signature": "TAD 116",
     "title": "Münzgasse 1-3, Kantonalbank. Kolorierter Fassadenplan Technischer Arbeitsdienst TAD",
     "year": "1933-1934",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Altstadt",
     "street": "Münzgasse",
     "housenumber": "1-3",
     "loc": ["münzgasse_1", "münzgasse_3"]
@@ -13180,8 +13179,8 @@
     "signature": "TAD 134",
     "title": "Obertor 30-44, Glücksrad, Schicksal, Palmzweig, Falken, Granatapfel, Nachtigall, Steinfels, Wasserfels. Kolorierter Fassadenplan Technischer Arbeitsdienst TAD",
     "year": "1933-1934",
-    "district": "Winterthur-Stadt",
-    "neighbourhood": "Altstadt",
+    "district": null,
+    "neighbourhood": null,
     "street": "Obertor",
     "housenumber": "30-44",
     "loc": [
@@ -13193,6 +13192,28 @@
       "obertor_40",
       "obertor_42",
       "obertor_44"
+    ],
+    "locationParts": [
+      {
+        "district": "Other",
+        "neighbourhood": null,
+        "housenumbers": ["30"],
+        "loc": ["obertor_30"]
+      },
+      {
+        "district": "Winterthur-Stadt",
+        "neighbourhood": "Altstadt",
+        "housenumbers": ["32", "34", "36", "38", "40", "42", "44"],
+        "loc": [
+          "obertor_32",
+          "obertor_34",
+          "obertor_36",
+          "obertor_38",
+          "obertor_40",
+          "obertor_42",
+          "obertor_44"
+        ]
+      }
     ]
   },
   {
@@ -98821,9 +98842,10 @@
     "title": "Grosser Saal im Kulturzentrum Gaswerk",
     "year": "28.12.1999",
     "district": "Töss",
-    "neighbourhood": null,
+    "neighbourhood": "Schlosstal",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "19",
+    "loc": "untere_schöntalstrasse_19"
   },
   {
     "id": "10392",
@@ -166942,828 +166964,913 @@
     "signature": "064398",
     "title": "Gaswerk, Plan",
     "year": "um 1903",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
+    "district": "Winterthur-Stadt",
+    "street": "Untere Schöntalstrasse",
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12",
+    "neighbourhood": "Brühlberg"
   },
   {
     "id": "17341",
     "signature": "064399",
     "title": "Gaswerk, Situationsplan (Koffer XII)",
     "year": "um 1910",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
+    "street": "Untere Schöntalstrasse",
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17342",
     "signature": "064402",
     "title": "Gaswerk Schöntal, altes Ofenhaus mit aufsteigender Brower-Rinne und Koks-Sortieranlage",
     "year": "1898-1901",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17343",
     "signature": "064403",
     "title": "Gaswerk Schöntal, neues Retorenhaus, vordere Ansichten der Koksöfen",
     "year": "1898-1901",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17344",
     "signature": "064404",
     "title": "Gaswerk Schöntal, Ofenanlage im alten Ofenhaus, hintere Ansicht der Öfen mit der Vorrichtung zum Laden der Retorten",
     "year": "1898-1901",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17345",
     "signature": "064405",
     "title": "Gaswerk Schöntal, Einbau der Drehscheibe",
     "year": "13.09.1926",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17346",
     "signature": "064406",
     "title": "Gaswerk Schöntal, Blick nordwärts",
     "year": "03.03.1932",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17347",
     "signature": "064407",
     "title": "Gaswerk, Teilansicht mit Kaminen",
     "year": "1932",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17348",
     "signature": "064408",
     "title": "Gaswerk, Ofenhaus im Bau",
     "year": "1932",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17349",
     "signature": "064409",
     "title": "Gaswerk, Ofenhaus im Bau",
     "year": "1932",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17350",
     "signature": "064410",
     "title": "Gaswerk, Leitungen",
     "year": "1932",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17351",
     "signature": "064411",
     "title": "Gaswerk, Tansport mit Lastwagen im Hof",
     "year": "1932",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17352",
     "signature": "064412",
     "title": "Gaswerk, Kohletransport",
     "year": "1932",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17353",
     "signature": "064413",
     "title": "Gaswerk,Ofenhaus (?) im Bau, im Hintergrund Brühlberg Quartier",
     "year": "1930",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17354",
     "signature": "064414",
     "title": "Gaswerk, Gasometer",
     "year": "03.11.1932",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17355",
     "signature": "064415",
     "title": "Gaswerk, Ofenhaus im Bau",
     "year": "05.05.1933",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17356",
     "signature": "064416",
     "title": "Gaswerk, Ansicht von Süden",
     "year": "16.10.1934",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17357",
     "signature": "064417",
     "title": "Gaswerk, Koksaufbereitung im Bau",
     "year": "17.09.1935",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17358",
     "signature": "064418",
     "title": "Gaswerk, Koksverlad mit Lastwagen und Pferden",
     "year": "22.06.1935",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17359",
     "signature": "064419",
     "title": "Gaswerk, Koksverlad mit Lastwagen",
     "year": "28.06.1935",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17360",
     "signature": "064420",
     "title": "Gaswerk, Innenansicht Kohlenlager (?)",
     "year": "25.09.1936",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17362",
     "signature": "064422",
     "title": "Gaswerk Gesamtansicht, Luftbild",
     "year": "1960",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17363",
     "signature": "064423",
     "title": "Gaswerk, Ölvergasungsanlage",
     "year": "1960",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17364",
     "signature": "064424",
     "title": "Gaswerk, Gasentgiftungsanlage",
     "year": "1960",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17365",
     "signature": "064426",
     "title": "Gaswerk, Speiswasser-Lokomotive für den Transport der Eisenbahn-Waggon zwischen Bahnhof Winterthur und Gaswerk",
     "year": "um 1974",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17366",
     "signature": "064427",
     "title": "Gaswerk, Kokstransport auf Waage vor Waaghäuschen",
     "year": "um 1974",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17367",
     "signature": "064428",
     "title": "Gaswerk mit Gasometer, nach Stilllegung",
     "year": "17.06.1976",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17368",
     "signature": "064429",
     "title": "Gaswerk, Apparatehaus, nach Stilllegung",
     "year": "17.06.1976",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17369",
     "signature": "064430",
     "title": "Gaswerk, Apparatehaus, nach Stilllegung",
     "year": "17.06.1976",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17370",
     "signature": "064431",
     "title": "Gaswerk, Teilansicht Areal, nach Stillegung",
     "year": "17.06.1976",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17371",
     "signature": "064432",
     "title": "Gaswerk, Ofenhaus, nach Stilllegung",
     "year": "17.06.1976",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17372",
     "signature": "064433",
     "title": "Gaswerk, Treppe bei Gasometer, nach Stilllegung",
     "year": "17.06.1976",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17373",
     "signature": "064437",
     "title": "Gaswerk, Giftdepot, nach Stilllegung",
     "year": "17.06.1976",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17374",
     "signature": "064438",
     "title": "Gaswerk, Giftdepot, nach Stilllegung",
     "year": "17.06.1976",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17375",
     "signature": "064434",
     "title": "Gaswerk, Giftdepot, nach Stilllegung",
     "year": "17.06.1976",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17376",
     "signature": "064440",
     "title": "Gaswerk, Giftdepot, nach Stilllegung",
     "year": "17.06.1976",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17377",
     "signature": "064442",
     "title": "Gaswerk, Teilansicht aus Nordosten",
     "year": "14.05.1978",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17378",
     "signature": "064443",
     "title": "Gaswerk, Kamin und Ofenhaus",
     "year": "14.05.1978",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17379",
     "signature": "064444",
     "title": "Gaswerk, Gasometer",
     "year": "14.05.1978",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17380",
     "signature": "064445",
     "title": "Gaswerk, Gasometer",
     "year": "14.05.1978",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17381",
     "signature": "064446",
     "title": "Gaswerk, Kamin",
     "year": "14.05.1978",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17382",
     "signature": "064447",
     "title": "Gaswerk, Treppe bei Gasometer",
     "year": "14.05.1978",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17383",
     "signature": "064448",
     "title": "Gaswerk, Drehscheibe",
     "year": "14.05.1978",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17384",
     "signature": "064449",
     "title": "Gaswerk, Benzolgebäude und Schreinerei",
     "year": "14.05.1978",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17385",
     "signature": "064450",
     "title": "Gaswerk, Reinigergebäude",
     "year": "14.05.1978",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17386",
     "signature": "064451",
     "title": "Gaswerk, Kohlenaufbereitung (?), Innenansicht",
     "year": "14.05.1978",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17387",
     "signature": "064452",
     "title": "Gaswerk, Gasentgiftung",
     "year": "14.05.1978",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17388",
     "signature": "064453",
     "title": "Gaswerk, Apparatehaus",
     "year": "14.05.1978",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17389",
     "signature": "064454",
     "title": "Gaswerk, Werkstatt (?)",
     "year": "14.05.1978",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17390",
     "signature": "064455",
     "title": "Gaswerk, Portierhäuschen (?)",
     "year": "14.05.1978",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17391",
     "signature": "064456",
     "title": "Gaswerk, Gasometer, Innenansicht",
     "year": "14.05.1978",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17392",
     "signature": "064457",
     "title": "Gaswerk, Kohlenlagergebäude, Innenansicht",
     "year": "14.05.1978",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17393",
     "signature": "064458",
     "title": "Gaswerk, Gasometer",
     "year": "08.1979",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17394",
     "signature": "064459",
     "title": "Gaswerk, Gasometer",
     "year": "08.1979",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17395",
     "signature": "064460",
     "title": "Gaswerk, Gasometer",
     "year": "08.1979",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17396",
     "signature": "064461",
     "title": "Gaswerk, Treppe Gasometer",
     "year": "08.1979",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17397",
     "signature": "064462",
     "title": "Gaswerk, Treppe Gasometer",
     "year": "08.1979",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17398",
     "signature": "064464",
     "title": "Gaswerk, Treppe Gasometer",
     "year": "08.1979",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17399",
     "signature": "064465",
     "title": "Gaswerk, Kohlenlagergebäude, Innenansicht",
     "year": "08.1979",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17400",
     "signature": "064466",
     "title": "Gaswerk, Kohlenlagergebäude, Innenansicht",
     "year": "08.1979",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17401",
     "signature": "064467",
     "title": "Gaswerk, Kohlenlagergebäude, Innenansicht",
     "year": "08.1979",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17402",
     "signature": "064473",
     "title": "Gaswerk, Kohlenlagergebäude, Innenansicht",
     "year": "08.1979",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17403",
     "signature": "064474",
     "title": "Gaswerk, Gasometer (?), Detail",
     "year": "08.1979",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17404",
     "signature": "064475",
     "title": "Gaswerk, Gasometer (?), Detail",
     "year": "08.1979",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17405",
     "signature": "064476",
     "title": "Gaswerk, Gasometer, Befestigung Führungsgerüst",
     "year": "08.1979",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17406",
     "signature": "064477",
     "title": "Gaswerk, Teilansicht",
     "year": "1983",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17407",
     "signature": "064478",
     "title": "Gaswerk, Gasometer",
     "year": "28.09.1984",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17408",
     "signature": "064479",
     "title": "Gaswerk, nach Sprengung des Ofenhauses",
     "year": "07.11.1986",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17409",
     "signature": "064480",
     "title": "Gaswerk, nach Sprengung des Ofenhauses",
     "year": "07.11.1986",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17410",
     "signature": "064481",
     "title": "Gaswerk, nach Sprengung des Ofenhauses",
     "year": "07.11.1986",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17411",
     "signature": "064482",
     "title": "Gaswerk, nach Sprengung des Ofenhauses",
     "year": "07.11.1986",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17412",
     "signature": "064483",
     "title": "Gaswerk, nach Sprengung des Ofenhauses",
     "year": "07.11.1986",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17413",
     "signature": "064484",
     "title": "Gaswerk, nach Sprengung des Ofenhauses",
     "year": "07.11.1986",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17414",
     "signature": "064485",
     "title": "Gaswerk, nach Sprengung des Ofenhauses",
     "year": "07.11.1986",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17415",
     "signature": "064486",
     "title": "Gaswerk, nach Sprengung des Ofenhauses",
     "year": "07.11.1986",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17416",
     "signature": "064488",
     "title": "Sprengung des alten Gaswerks, Turm und Gebäude",
     "year": "07.11.1986",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "street": "Zürcherstrasse",
-    "loc": null
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
+    "street": "Untere Schöntalstrasse",
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17417",
     "signature": "064489",
     "title": "Sprengung des alten Gaswerks, Turm und Gebäude",
     "year": "07.11.1986",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "street": "Zürcherstrasse",
-    "loc": null
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
+    "street": "Untere Schöntalstrasse",
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17418",
     "signature": "064490",
     "title": "Sprengung des alten Gaswerks, Turm und Gebäude",
     "year": "07.11.1986",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "street": "Zürcherstrasse",
-    "loc": null
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
+    "street": "Untere Schöntalstrasse",
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17419",
     "signature": "064491",
     "title": "Sprengung des alten Gaswerks, Turm und Gebäude",
     "year": "07.11.1986",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "street": "Zürcherstrasse",
-    "loc": null
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
+    "street": "Untere Schöntalstrasse",
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17420",
     "signature": "064496",
     "title": "Altes Gaswerk, Grossbrand bei der Demontage des letzten Gasometers",
     "year": "23.07.1990",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17421",
     "signature": "064497",
     "title": "Gaswerkareal, Blick von der unteren Schöntalstrasse",
     "year": "10.1993",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17422",
     "signature": "064498",
     "title": "Gaswerkareal, Blick von der unteren Schöntalstrasse",
     "year": "10.1993",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17423",
     "signature": "064499",
     "title": "Gaswerkareal, Blick von der unteren Schöntalstrasse",
     "year": "10.1993",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17424",
@@ -167839,10 +167946,11 @@
     "signature": "064507",
     "title": "Gaswerk, gemalt von E. Egg (VORS 4.008, Hö 48a)",
     "year": "20.Jh.",
-    "district": "Altstadt",
-    "neighbourhood": null,
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Brühlberg",
     "street": "Untere Schöntalstrasse",
-    "loc": null
+    "housenumber": "12",
+    "loc": "untere_schöntalstrasse_12"
   },
   {
     "id": "17432",
@@ -193027,13 +193135,13 @@
   {
     "id": "19897",
     "signature": "067765",
-    "title": "Im Langen 9-13",
+    "title": "Reutlingerstrasse 15-17",
     "year": "19.04.2003",
     "district": "Oberwinterthur",
     "neighbourhood": "Zinzikon",
-    "street": "Im Langen",
-    "housenumber": "9-13",
-    "loc": ["im_langen_9", "im_langen_11", "im_langen_13"]
+    "street": "Reutlingerstrasse",
+    "housenumber": "15-17",
+    "loc": ["reutlingerstrasse_15", "reutlingerstrasse_17"]
   },
   {
     "id": "19898",
@@ -235264,9 +235372,11 @@
     "signature": "021451",
     "title": "Mädchenschulhaus, Entwurf anlässlich des Projektwettbewerbs",
     "year": "ca. 1848",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "loc": null
+    "district": "Winterthur-Stadt",
+    "neighbourhood": "Altstadt",
+    "street": "Obere Kirchgasse",
+    "housenumber": "14",
+    "loc": "obere_kirchgasse_14"
   },
   {
     "id": "24297",
@@ -241702,14 +241812,11 @@
     "district": "Mattenbach",
     "neighbourhood": "Deutweg",
     "street": "Mühlebrückestrasse",
-    "housenumber": "18-23",
+    "housenumber": "18-24",
     "loc": [
       "mühlebrückestrasse_18",
-      "mühlebrückestrasse_19",
       "mühlebrückestrasse_20",
-      "mühlebrückestrasse_21",
-      "mühlebrückestrasse_22",
-      "mühlebrückestrasse_23"
+      "mühlebrückestrasse_22"
     ]
   },
   {
@@ -261920,8 +262027,8 @@
     "signature": "024326",
     "title": "Obertor 30, \"Wasserfels\", abgebrochen",
     "year": "um 1900",
-    "district": "Winterthur-Stadt",
-    "neighbourhood": "Altstadt",
+    "district": "Other",
+    "neighbourhood": null,
     "street": "Obertor",
     "housenumber": "30",
     "loc": "obertor_30"
@@ -261931,8 +262038,8 @@
     "signature": "024329",
     "title": "Obertor 30, \"Wasserfels\", abgebrochen",
     "year": "1940",
-    "district": "Winterthur-Stadt",
-    "neighbourhood": "Altstadt",
+    "district": "Other",
+    "neighbourhood": null,
     "street": "Obertor",
     "housenumber": "30",
     "loc": "obertor_30"
@@ -261942,8 +262049,8 @@
     "signature": "024330",
     "title": "Obertor 30, \"Wasserfels\", abgebrochen",
     "year": "um 1930",
-    "district": "Winterthur-Stadt",
-    "neighbourhood": "Altstadt",
+    "district": "Other",
+    "neighbourhood": null,
     "street": "Obertor",
     "housenumber": "30",
     "loc": "obertor_30"
@@ -261953,8 +262060,8 @@
     "signature": "024333",
     "title": "Obertor 30-38, \"Wasserfels\", \"Steinfels\", \"Nachtigall\", \"Granatapfel\", \"Falken\"",
     "year": "1949",
-    "district": "Winterthur-Stadt",
-    "neighbourhood": "Altstadt",
+    "district": null,
+    "neighbourhood": null,
     "street": "Obertor",
     "housenumber": "30-38",
     "loc": [
@@ -261963,6 +262070,20 @@
       "obertor_34",
       "obertor_36",
       "obertor_38"
+    ],
+    "locationParts": [
+      {
+        "district": "Other",
+        "neighbourhood": null,
+        "housenumbers": ["30"],
+        "loc": ["obertor_30"]
+      },
+      {
+        "district": "Winterthur-Stadt",
+        "neighbourhood": "Altstadt",
+        "housenumbers": ["32", "34", "36", "38"],
+        "loc": ["obertor_32", "obertor_34", "obertor_36", "obertor_38"]
+      }
     ]
   },
   {
@@ -262010,11 +262131,25 @@
     "signature": "024340",
     "title": "Obertor 30-36, \"Wasserfels\", \"Steinfels\", \"Nachtigall\", \"Granatapfel\", abgebrochen",
     "year": "1949",
-    "district": "Winterthur-Stadt",
-    "neighbourhood": "Altstadt",
+    "district": null,
+    "neighbourhood": null,
     "street": "Obertor",
     "housenumber": "30-36",
-    "loc": ["obertor_30", "obertor_32", "obertor_34", "obertor_36"]
+    "loc": ["obertor_30", "obertor_32", "obertor_34", "obertor_36"],
+    "locationParts": [
+      {
+        "district": "Other",
+        "neighbourhood": null,
+        "housenumbers": ["30"],
+        "loc": ["obertor_30"]
+      },
+      {
+        "district": "Winterthur-Stadt",
+        "neighbourhood": "Altstadt",
+        "housenumbers": ["32", "34", "36"],
+        "loc": ["obertor_32", "obertor_34", "obertor_36"]
+      }
+    ]
   },
   {
     "id": "26929",
@@ -262042,8 +262177,8 @@
     "signature": "024343",
     "title": "Obertor 30, \"Wasserfels\", Hinterhof, abgebrochen",
     "year": "um 1948",
-    "district": "Winterthur-Stadt",
-    "neighbourhood": "Altstadt",
+    "district": "Other",
+    "neighbourhood": null,
     "street": "Obertor",
     "housenumber": "30",
     "loc": "obertor_30"
@@ -262053,11 +262188,25 @@
     "signature": "024344",
     "title": "Obertor 30-36, \"Wasserfels\", Steinfels\", \"Nachtigall\", \"Granatapfel\", vor Abbruch",
     "year": "um 1949",
-    "district": "Winterthur-Stadt",
-    "neighbourhood": "Altstadt",
+    "district": null,
+    "neighbourhood": null,
     "street": "Obertor",
     "housenumber": "30-36",
-    "loc": ["obertor_30", "obertor_32", "obertor_34", "obertor_36"]
+    "loc": ["obertor_30", "obertor_32", "obertor_34", "obertor_36"],
+    "locationParts": [
+      {
+        "district": "Other",
+        "neighbourhood": null,
+        "housenumbers": ["30"],
+        "loc": ["obertor_30"]
+      },
+      {
+        "district": "Winterthur-Stadt",
+        "neighbourhood": "Altstadt",
+        "housenumbers": ["32", "34", "36"],
+        "loc": ["obertor_32", "obertor_34", "obertor_36"]
+      }
+    ]
   },
   {
     "id": "26933",
@@ -262075,55 +262224,125 @@
     "signature": "024346",
     "title": "Obertor 30-36, \"Wasserfels\", Steinfels\", \"Nachtigall\", \"Granatapfel\", Abbruch für Neubau Post, Einwohnerkontrolle",
     "year": "05.1949",
-    "district": "Winterthur-Stadt",
-    "neighbourhood": "Altstadt",
+    "district": null,
+    "neighbourhood": null,
     "street": "Obertor",
     "housenumber": "30-36",
-    "loc": ["obertor_30", "obertor_32", "obertor_34", "obertor_36"]
+    "loc": ["obertor_30", "obertor_32", "obertor_34", "obertor_36"],
+    "locationParts": [
+      {
+        "district": "Other",
+        "neighbourhood": null,
+        "housenumbers": ["30"],
+        "loc": ["obertor_30"]
+      },
+      {
+        "district": "Winterthur-Stadt",
+        "neighbourhood": "Altstadt",
+        "housenumbers": ["32", "34", "36"],
+        "loc": ["obertor_32", "obertor_34", "obertor_36"]
+      }
+    ]
   },
   {
     "id": "26935",
     "signature": "024347",
     "title": "Obertor 30-36, \"Wasserfels\", Steinfels\", \"Nachtigall\", \"Granatapfel\", Abbruch für Neubau Post, Einwohnerkontrolle",
     "year": "05.1949",
-    "district": "Winterthur-Stadt",
-    "neighbourhood": "Altstadt",
+    "district": null,
+    "neighbourhood": null,
     "street": "Obertor",
     "housenumber": "30-36",
-    "loc": ["obertor_30", "obertor_32", "obertor_34", "obertor_36"]
+    "loc": ["obertor_30", "obertor_32", "obertor_34", "obertor_36"],
+    "locationParts": [
+      {
+        "district": "Other",
+        "neighbourhood": null,
+        "housenumbers": ["30"],
+        "loc": ["obertor_30"]
+      },
+      {
+        "district": "Winterthur-Stadt",
+        "neighbourhood": "Altstadt",
+        "housenumbers": ["32", "34", "36"],
+        "loc": ["obertor_32", "obertor_34", "obertor_36"]
+      }
+    ]
   },
   {
     "id": "26936",
     "signature": "024348",
     "title": "Obertor 30-36, \"Wasserfels\", Steinfels\", \"Nachtigall\", \"Granatapfel\", Abbruch für Neubau Post, Einwohnerkontrolle",
     "year": "05.1949",
-    "district": "Winterthur-Stadt",
-    "neighbourhood": "Altstadt",
+    "district": null,
+    "neighbourhood": null,
     "street": "Obertor",
     "housenumber": "30-36",
-    "loc": ["obertor_30", "obertor_32", "obertor_34", "obertor_36"]
+    "loc": ["obertor_30", "obertor_32", "obertor_34", "obertor_36"],
+    "locationParts": [
+      {
+        "district": "Other",
+        "neighbourhood": null,
+        "housenumbers": ["30"],
+        "loc": ["obertor_30"]
+      },
+      {
+        "district": "Winterthur-Stadt",
+        "neighbourhood": "Altstadt",
+        "housenumbers": ["32", "34", "36"],
+        "loc": ["obertor_32", "obertor_34", "obertor_36"]
+      }
+    ]
   },
   {
     "id": "26937",
     "signature": "024349",
     "title": "Obertor 30-36, \"Wasserfels\", Steinfels\", \"Nachtigall\", \"Granatapfel\", Abbruch für Neubau Post, Einwohnerkontrolle",
     "year": "05.1949",
-    "district": "Winterthur-Stadt",
-    "neighbourhood": "Altstadt",
+    "district": null,
+    "neighbourhood": null,
     "street": "Obertor",
     "housenumber": "30-36",
-    "loc": ["obertor_30", "obertor_32", "obertor_34", "obertor_36"]
+    "loc": ["obertor_30", "obertor_32", "obertor_34", "obertor_36"],
+    "locationParts": [
+      {
+        "district": "Other",
+        "neighbourhood": null,
+        "housenumbers": ["30"],
+        "loc": ["obertor_30"]
+      },
+      {
+        "district": "Winterthur-Stadt",
+        "neighbourhood": "Altstadt",
+        "housenumbers": ["32", "34", "36"],
+        "loc": ["obertor_32", "obertor_34", "obertor_36"]
+      }
+    ]
   },
   {
     "id": "26938",
     "signature": "024350",
     "title": "Obertor 30-36, \"Wasserfels\", Steinfels\", \"Nachtigall\", \"Granatapfel\", Abbruch für Neubau Post, Einwohnerkontrolle",
     "year": "05.1949",
-    "district": "Winterthur-Stadt",
-    "neighbourhood": "Altstadt",
+    "district": null,
+    "neighbourhood": null,
     "street": "Obertor",
     "housenumber": "30-36",
-    "loc": ["obertor_30", "obertor_32", "obertor_34", "obertor_36"]
+    "loc": ["obertor_30", "obertor_32", "obertor_34", "obertor_36"],
+    "locationParts": [
+      {
+        "district": "Other",
+        "neighbourhood": null,
+        "housenumbers": ["30"],
+        "loc": ["obertor_30"]
+      },
+      {
+        "district": "Winterthur-Stadt",
+        "neighbourhood": "Altstadt",
+        "housenumbers": ["32", "34", "36"],
+        "loc": ["obertor_32", "obertor_34", "obertor_36"]
+      }
+    ]
   },
   {
     "id": "26939",
@@ -263567,11 +263786,25 @@
     "signature": "024497",
     "title": "Obertor 26-32, \"Nachtkappe\", \"Elephant\", \"Wasserfels\", \"Steinfels\"",
     "year": "28.04.1972",
-    "district": "Winterthur-Stadt",
-    "neighbourhood": "Altstadt",
+    "district": null,
+    "neighbourhood": null,
     "street": "Obertor",
     "housenumber": "26-32",
-    "loc": ["obertor_26", "obertor_28", "obertor_30", "obertor_32"]
+    "loc": ["obertor_26", "obertor_28", "obertor_30", "obertor_32"],
+    "locationParts": [
+      {
+        "district": "Other",
+        "neighbourhood": null,
+        "housenumbers": ["30"],
+        "loc": ["obertor_30"]
+      },
+      {
+        "district": "Winterthur-Stadt",
+        "neighbourhood": "Altstadt",
+        "housenumbers": ["26", "28", "32"],
+        "loc": ["obertor_26", "obertor_28", "obertor_32"]
+      }
+    ]
   },
   {
     "id": "27065",
@@ -263589,8 +263822,8 @@
     "signature": "024499",
     "title": "Obertor 20-32",
     "year": "28.04.1972",
-    "district": "Winterthur-Stadt",
-    "neighbourhood": "Altstadt",
+    "district": null,
+    "neighbourhood": null,
     "street": "Obertor",
     "housenumber": "20-32",
     "loc": [
@@ -263601,6 +263834,27 @@
       "obertor_28",
       "obertor_30",
       "obertor_32"
+    ],
+    "locationParts": [
+      {
+        "district": "Other",
+        "neighbourhood": null,
+        "housenumbers": ["30"],
+        "loc": ["obertor_30"]
+      },
+      {
+        "district": "Winterthur-Stadt",
+        "neighbourhood": "Altstadt",
+        "housenumbers": ["20", "22", "24", "26", "28", "32"],
+        "loc": [
+          "obertor_20",
+          "obertor_22",
+          "obertor_24",
+          "obertor_26",
+          "obertor_28",
+          "obertor_32"
+        ]
+      }
     ]
   },
   {
@@ -266336,8 +266590,8 @@
     "signature": "024502_O",
     "title": "Obertor 30, \"Wasserfels\" (ALTS 0.001)",
     "year": "1949",
-    "district": "Winterthur-Stadt",
-    "neighbourhood": "Altstadt",
+    "district": "Other",
+    "neighbourhood": null,
     "street": "Obertor",
     "housenumber": "30",
     "loc": "obertor_30"
@@ -266347,8 +266601,8 @@
     "signature": "024503_O",
     "title": "Obertor 30, \"Wasserfels\" (ALTS 0.002)",
     "year": "1949",
-    "district": "Winterthur-Stadt",
-    "neighbourhood": "Altstadt",
+    "district": "Other",
+    "neighbourhood": null,
     "street": "Obertor",
     "housenumber": "30",
     "loc": "obertor_30"
@@ -300627,7 +300881,7 @@
     "neighbourhood": "Eichliacker",
     "street": "Klosterstrasse",
     "housenumber": "1-5",
-    "loc": ["klosterstrasse_1", "klosterstrasse_3", "klosterstrasse_5"]
+    "loc": ["klosterstrasse_1", "klosterstrasse_5"]
   },
   {
     "id": "30499",
@@ -300638,7 +300892,7 @@
     "neighbourhood": "Eichliacker",
     "street": "Klosterstrasse",
     "housenumber": "1-5",
-    "loc": ["klosterstrasse_1", "klosterstrasse_3", "klosterstrasse_5"]
+    "loc": ["klosterstrasse_1", "klosterstrasse_5"]
   },
   {
     "id": "30500",
@@ -470409,12 +470663,7 @@
     "neighbourhood": "Talacker",
     "street": "Lindbergstrasse",
     "housenumber": "8-14",
-    "loc": [
-      "lindbergstrasse_8",
-      "lindbergstrasse_10",
-      "lindbergstrasse_12",
-      "lindbergstrasse_14"
-    ]
+    "loc": ["lindbergstrasse_8", "lindbergstrasse_10", "lindbergstrasse_12"]
   },
   {
     "id": "56281",
@@ -470425,12 +470674,7 @@
     "neighbourhood": "Talacker",
     "street": "Lindbergstrasse",
     "housenumber": "8-14",
-    "loc": [
-      "lindbergstrasse_8",
-      "lindbergstrasse_10",
-      "lindbergstrasse_12",
-      "lindbergstrasse_14"
-    ]
+    "loc": ["lindbergstrasse_8", "lindbergstrasse_10", "lindbergstrasse_12"]
   },
   {
     "id": "56282",
@@ -547705,92 +547949,6 @@
     "loc": ["rosenstrasse_9", "rosenstrasse_11", "rosenstrasse_14"]
   },
   {
-    "id": "66214",
-    "signature": "Raths_037-V",
-    "title": "Werbepostkarte C. Buchmann & Co. Parfumerie Savonnerie, Rückseite",
-    "year": "ca. 1900-1914",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "66215",
-    "signature": "Raths_038",
-    "title": "Werbepostkarte \"Eduard Bryner Mechaniker Winterthur\", mit Abbildung Pumpe",
-    "year": "um 1910",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "66216",
-    "signature": "Raths_039",
-    "title": "Werbepostkarte \"Meyer & Co. Winterthur Manufacture de Tissus de Coton\", mit Abbildung Frau steht auf Fracht am Hafen",
-    "year": "ca. 1913-1927",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "66217",
-    "signature": "Raths_040-R",
-    "title": "Werbepostkarte Betten- u. Möbelgeschäft Julius Ott, Vorder- und Rückseite, mit handschriftlichem Text",
-    "year": "1897",
-    "district": "Winterthur-Stadt",
-    "neighbourhood": "Altstadt",
-    "street": "Obertor",
-    "housenumber": "162",
-    "loc": "obertor_162"
-  },
-  {
-    "id": "66218",
-    "signature": "Raths_040-V",
-    "title": "Werbepostkarte Betten- u. Möbelgeschäft Julius Ott, Innenseite, div. Werbeanzeigen",
-    "year": "1897",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "66219",
-    "signature": "Raths_041-R",
-    "title": "Werbepostkarte Möblierungshaus Jos. Schrimpf-Bucher, Vorderseite, mit Abbildung Schlafzimmer",
-    "year": "ca. 1904-1911",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
-    "id": "66220",
-    "signature": "Raths_041-V",
-    "title": "Werbepostkarte Möblierungshaus Jos. Schrimpf-Bucher, Rückseite, mit Abbildung Ladengeschäft u. Werkstätten",
-    "year": "ca. 1904-1911",
-    "district": "Altstadt",
-    "neighbourhood": null,
-    "street": "Archstrasse/Bahnhofplatz",
-    "loc": null
-  },
-  {
-    "id": "66221",
-    "signature": "Raths_042-R",
-    "title": "Werbepostkarte Kürschnerei J. Hämmerli-Diggelmann, Vorderseite, mit Abbildung Raubkatzenkopf u. Blumen",
-    "year": "ca. 1904-1908",
-    "district": "Winterthur-Stadt",
-    "neighbourhood": "Altstadt",
-    "street": "Untertor",
-    "housenumber": "19",
-    "loc": "untertor_19"
-  },
-  {
-    "id": "66222",
-    "signature": "Raths_042-V",
-    "title": "Werbepostkarte Kürschnerei J. Hämmerli-Diggelmann, Rückseite, mit handschriftlichem Text",
-    "year": "ca. 1904-1908",
-    "district": null,
-    "neighbourhood": null,
-    "loc": null
-  },
-  {
     "id": "66223",
     "signature": "Raths_043-R",
     "title": "Werbepostkarte Gebrüder Hungerbühler Schuhwarenhaus, Vorderseite",
@@ -597468,18 +597626,15 @@
   {
     "id": "71483",
     "signature": "FotLb_003198",
-    "title": "Obere Kirchgasse 1-8, Tuch reform, Mulde",
+    "title": "Obere Kirchgasse 2-8, Tuch reform, Mulde",
     "year": "17.05.1999",
     "district": "Winterthur-Stadt",
     "neighbourhood": "Altstadt",
     "street": "Obere Kirchgasse",
-    "housenumber": "1-8",
+    "housenumber": "2-8",
     "loc": [
-      "obere_kirchgasse_1",
       "obere_kirchgasse_2",
-      "obere_kirchgasse_3",
       "obere_kirchgasse_4",
-      "obere_kirchgasse_5",
       "obere_kirchgasse_6",
       "obere_kirchgasse_8"
     ]
@@ -759279,8 +759434,8 @@
     "district": "Töss",
     "neighbourhood": "Eichliacker",
     "street": "Klosterstrasse",
-    "housenumber": "10",
-    "loc": "klosterstrasse_10"
+    "housenumber": "22",
+    "loc": "klosterstrasse_22"
   },
   {
     "id": "89644",
@@ -759290,8 +759445,8 @@
     "district": "Töss",
     "neighbourhood": "Eichliacker",
     "street": "Klosterstrasse",
-    "housenumber": "10",
-    "loc": "klosterstrasse_10"
+    "housenumber": "22",
+    "loc": "klosterstrasse_22"
   },
   {
     "id": "89645",
@@ -768968,8 +769123,8 @@
     "district": "Winterthur-Stadt",
     "neighbourhood": "Lind",
     "street": "Liebestrasse",
-    "housenumber": "2",
-    "loc": "liebestrasse_2"
+    "housenumber": "3",
+    "loc": "liebestrasse_3"
   },
   {
     "id": "90653",
@@ -768979,8 +769134,8 @@
     "district": "Winterthur-Stadt",
     "neighbourhood": "Lind",
     "street": "Liebestrasse",
-    "housenumber": "2",
-    "loc": "liebestrasse_2"
+    "housenumber": "3",
+    "loc": "liebestrasse_3"
   },
   {
     "id": "90654",
@@ -768990,8 +769145,8 @@
     "district": "Winterthur-Stadt",
     "neighbourhood": "Lind",
     "street": "Liebestrasse",
-    "housenumber": "2",
-    "loc": "liebestrasse_2"
+    "housenumber": "3",
+    "loc": "liebestrasse_3"
   },
   {
     "id": "90655",

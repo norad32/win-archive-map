@@ -113,7 +113,7 @@ A GeoJSON `FeatureCollection` of points that are not ordinary house addresses, s
 
 - `streets.json`: an object with `districts` and `neighbourhoods` maps. Each area maps to a list of streets, a street may belong to multiple areas.
 - `districts.geojson`, `neighbourhoods.geojson`: polygon FeatureCollections used to draw boundaries and derive area assignments. Neighbourhood properties include their parent district and area number.
-- `glossary.json`: an array of Winterthur-Glossar records with `title`, `subtitle`, `category`, `url`, and optional matching fields `street`, `address`, `district`, `neighbourhood` and `tags`.
+- `glossary.json`: an array of Winterthur-Glossar records with `title`, `subtitle`, `category`, `url`, and optional matching arrays `loc` (archive location IDs), `street`, and `tags`, plus optional `district` and `neighbourhood`.
 
 ## Data maintenance
 
@@ -126,7 +126,8 @@ venv/bin/python scripts/update-archive.py --apply             # scrape, apply, g
 venv/bin/python scripts/update-archive.py --apply-only        # apply next master batch without scraping
 venv/bin/python scripts/update-archive.py --apply-only --ids 1200-1299
 venv/bin/python scripts/update-archive.py --apply-only --dry-run
-venv/bin/python scripts/update-archive.py --diff-report      # compare master with archive.json
+venv/bin/python scripts/update-archive.py --diff-report     # detailed scrape/apply report
+venv/bin/python scripts/diff-archive.py                   # aggregate property mismatches; lists every missing id and full year changes (writes archive-property-diff.md)
 ```
 
 Apply merges by `(id, signature)`, adds missing address features, geocodes newly added addresses, updates archive and curated-location area labels, splits ranges crossing areas into `locationParts`, rebuilds `streets.json`, and refreshes the full spell-check report. Follow-up steps can be skipped with `--skip-geocode`, `--skip-districts` or `--skip-spellcheck`. Geocoding enforces the map bounds, unresolved and out-of-bounds results remain `todo`.
@@ -136,9 +137,10 @@ Apply merges by `(id, signature)`, adds missing address features, geocodes newly
 ```bash
 venv/bin/python scripts/update-districts.py [--dry-run]
 venv/bin/python scripts/update-glossary.py [--dry-run]
+venv/bin/python scripts/convert-glossary.py [--dry-run]
 ```
 
-`update-districts.py` checks address and curated-place coordinates against boundary polygons, updates archive and POI area labels, creates `locationParts` for ranges crossing areas, and rebuilds `streets.json`.
+`update-districts.py` checks address and curated-place coordinates against boundary polygons, updates archive and POI area labels, creates `locationParts` for ranges crossing areas, and rebuilds `streets.json`. `convert-glossary.py` converts legacy address/street/tag strings into `loc`, `street` and `tags` arrays, address IDs are generated from street names and house numbers, and unparsable values are reported for manual review.
 
 ### Spell-checking titles
 
