@@ -30,9 +30,21 @@ describe("loadGlossary", () => {
     globalThis.fetch = successfulFetch;
   });
 
-  // Runs first: the module caches the glossary after a successful load, so a
-  // fetch failure can only be observed before any successful call.
+  it("loadGlossary_Should_CancelPendingRequest_If_Disposed", async () => {
+    const lifetime = new AbortController();
+    globalThis.fetch = async (_, { signal }) =>
+      new Promise((resolve, reject) => {
+        signal.addEventListener("abort", () => reject(signal.reason), {
+          once: true,
+        });
+      });
+    const pending = loadGlossary(lifetime.signal);
+    lifetime.abort();
+    await assert.rejects(pending, { name: "AbortError" });
+  });
+
   it("loadGlossary_Should_AllowRetry_If_FetchFailed", async () => {
+    const { signal } = new AbortController();
     const payload = successfulFetch().json();
     let fail = true;
     globalThis.fetch = async () => ({
@@ -40,10 +52,10 @@ describe("loadGlossary", () => {
       json: async () => (fail ? [] : payload),
     });
 
-    await assert.rejects(() => loadGlossary());
+    await assert.rejects(() => loadGlossary(signal));
 
     fail = false;
-    const glossary = await loadGlossary();
+    const glossary = await loadGlossary(signal);
 
     assert.equal(glossary.length, 2);
   });

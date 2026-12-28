@@ -242,6 +242,7 @@ export function createMap(
     for (let i = 0; i < active.pins.length; i++) {
       if (pins[i].count !== previous[i].count) {
         changed.push(pool.get(pins[i]));
+        previous[i] = pins[i];
       }
     }
 

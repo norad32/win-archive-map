@@ -78,6 +78,14 @@ export function createMarkerPool(onMarkerClick, map) {
           Math.max(map.getZoom() + 2, 15),
           Config.MAP_MAX_ZOOM,
         );
+
+        if (
+          targetZoom === map.getZoom() &&
+          map.getCenter().equals([lat, lon])
+        ) {
+          return;
+        }
+
         map.flyTo([lat, lon], targetZoom, {
           animate: true,
           duration: 0.5,

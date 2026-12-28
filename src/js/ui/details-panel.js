@@ -34,7 +34,7 @@ export async function showDetails(detailsEl, entries, signal) {
     return;
   }
 
-  const related = loadGlossary()
+  const related = loadGlossary(signal)
     .then((glossary) => {
       if (!current()) {
         return;

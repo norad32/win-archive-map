@@ -42,7 +42,7 @@ export function populateDistrictOptions(districtSelectEl, streetsData) {
     a.localeCompare(b, "de", { numeric: true }),
   );
 
-  populateSelect(districtSelectEl, sorted, { allLabel: "All", allValue: "" });
+  populateSelect(districtSelectEl, sorted, { selected: districtSelectEl.value });
 }
 
 export function populateStreetOptions(

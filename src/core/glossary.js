@@ -1,22 +1,18 @@
 import { Config } from "../js/config.js";
 
-let glossaryData = null;
-let glossaryLoadPromise = null;
+const loads = new WeakMap();
+const defaultLifetime = new AbortController().signal;
 
-export async function loadGlossary() {
-  if (glossaryData) {
-    return glossaryData;
+export function loadGlossary(signal = defaultLifetime) {
+  if (loads.has(signal)) {
+    return loads.get(signal);
   }
 
-  if (glossaryLoadPromise) {
-    return glossaryLoadPromise;
-  }
-
-  glossaryLoadPromise = (async () => {
+  const request = (async () => {
     const res = await fetch(Config.GLOSSARY_URL, {
       redirect: "error",
       credentials: "omit",
-      signal: AbortSignal.timeout(15000),
+      signal: AbortSignal.any([signal, AbortSignal.timeout(15000)]),
     });
 
     if (!res.ok) {
@@ -25,7 +21,7 @@ export async function loadGlossary() {
 
     const data = await res.json();
 
-    glossaryData = data.map((entry) => ({
+    return data.map((entry) => ({
       ...entry,
       _locs: toArray(entry.loc)
         .map((loc) => String(loc).trim())
@@ -37,14 +33,13 @@ export async function loadGlossary() {
       _streets: splitCommaSeparatedString(entry.street).map(normalize),
       _tags: splitCommaSeparatedString(entry.tags).map(normalize),
     }));
-
-    return glossaryData;
   })().catch((err) => {
-    glossaryLoadPromise = null;
+    loads.delete(signal);
     throw err;
   });
 
-  return glossaryLoadPromise;
+  loads.set(signal, request);
+  return request;
 }
 
 export function normalize(text) {
