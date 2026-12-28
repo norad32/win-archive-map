@@ -3,8 +3,8 @@ import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { loadRecords } from "../src/core/archive.ts";
 import { createSearch } from "../src/core/search.ts";
-import { loadBoundaryData } from "../src/js/data/boundary.js";
-import { loadStreets } from "../src/js/data/districts.js";
+import { loadBoundaryData } from "../src/core/boundary.ts";
+import { loadStreets } from "../src/ui/districts.ts";
 import { matchGroup, loadGlossary } from "../src/core/glossary.ts";
 import {
   buildSignatureLink,

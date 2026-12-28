@@ -9,6 +9,10 @@ export type Request =
 let archive: Archive;
 
 async function handle({ data, ports: [reply] }: MessageEvent<Request>) {
+  if (!reply) {
+    return;
+  }
+
   try {
     switch (data.type) {
       case "load": {

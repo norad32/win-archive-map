@@ -23,11 +23,13 @@ globalThis.L = {
 };
 
 const { makePinIcon, makeClusterIcon, createMarkerPool } =
-  await import("../src/js/map/markers.js");
+  await import("../src/map/markers.ts");
 
 function buildMarkersForGroups(groups, click, map, key) {
   const pool = createMarkerPool(click, map);
-  const markers = groups.map(pool.get);
+  const markers = groups.map((group, index) =>
+    pool.get({ ...group, index, count: group.entries.length }),
+  );
   pool.select(key);
   return markers;
 }

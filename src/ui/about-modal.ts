@@ -1,34 +1,26 @@
+import { getRequiredElement } from "./dom-refs.ts";
+
 export function initAboutModal() {
-  const aboutBtnEl = document.getElementById("aboutBtn");
-  const aboutModalOverlayEl = document.getElementById("aboutModalOverlay");
-  const aboutModalEl = document.getElementById("aboutModal");
-  const aboutModalCloseEl = document.getElementById("aboutModalClose");
+  const aboutBtnEl = getRequiredElement("aboutBtn");
+  const aboutModalOverlayEl = getRequiredElement("aboutModalOverlay");
+  const aboutModalEl = getRequiredElement("aboutModal");
+  const aboutModalCloseEl = getRequiredElement("aboutModalClose");
+  let previousFocus: HTMLElement | null = null;
 
-  if (
-    !aboutBtnEl ||
-    !aboutModalOverlayEl ||
-    !aboutModalEl ||
-    !aboutModalCloseEl
-  ) {
-    console.warn("Modal DOM elements not found; modal will be unavailable");
-    return null;
-  }
-
-  let previousFocus = null;
-
-  function handleTabKey(e) {
+  function handleTabKey(e: KeyboardEvent) {
     if (e.key !== "Tab") {
       return;
     }
 
     const focusable = getModalFocusableElements(aboutModalEl);
 
-    if (focusable.length === 0) {
+    const first = focusable[0];
+    const last = focusable.at(-1);
+
+    if (!first || !last) {
       return;
     }
 
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
     const current = document.activeElement;
 
     if (e.shiftKey && current === first) {
@@ -40,20 +32,23 @@ export function initAboutModal() {
     }
   }
 
-  function handleEscapeKey(e) {
+  function handleEscapeKey(e: KeyboardEvent) {
     if (e.key === "Escape" && !aboutModalOverlayEl.hidden) {
       close();
     }
   }
 
-  function handleBackdropClick(e) {
+  function handleBackdropClick(e: MouseEvent) {
     if (e.target === aboutModalOverlayEl) {
       close();
     }
   }
 
   function open() {
-    previousFocus = document.activeElement;
+    previousFocus =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
     aboutModalOverlayEl.hidden = false;
     aboutModalCloseEl.focus();
 
@@ -84,9 +79,9 @@ export function initAboutModal() {
   return { open, close, destroy };
 }
 
-function getModalFocusableElements(modalEl) {
+function getModalFocusableElements(modalEl: HTMLElement) {
   return Array.from(
-    modalEl.querySelectorAll(
+    modalEl.querySelectorAll<HTMLElement>(
       'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])',
     ),
   );

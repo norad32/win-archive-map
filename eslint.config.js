@@ -7,15 +7,14 @@ export default [
     ignores: ["**/vendor/**", "dist/**"],
   },
   js.configs.recommended,
+  ...tseslint.configs.recommendedTypeChecked.map((config) => ({
+    ...config,
+    files: ["src/**/*.ts"],
+  })),
   {
     files: ["src/**/*.ts"],
-    languageOptions: { parser: tseslint.parser },
-    plugins: { "@typescript-eslint": tseslint.plugin },
-    rules: {
-      "no-undef": "off",
-      "no-unused-vars": "off",
-      "@typescript-eslint/no-unused-vars": "error",
-      "@typescript-eslint/no-explicit-any": "error",
+    languageOptions: {
+      parserOptions: { project: ["./tsconfig.json", "./tsconfig.worker.json"] },
     },
   },
   {
@@ -36,17 +35,8 @@ export default [
     },
   },
   {
-    files: ["src/**/*.js"],
-    languageOptions: {
-      ecmaVersion: 2022,
-      sourceType: "module",
-      globals: {
-        ...globals.browser,
-        L: "readonly",
-      },
-    },
+    files: ["src/**/*.ts"],
     rules: {
-      "no-unused-vars": ["warn", { argsIgnorePattern: "^_" }],
       "no-console": "off",
       eqeqeq: ["error", "always", { null: "ignore" }],
       "prefer-const": "error",

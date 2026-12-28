@@ -6,11 +6,17 @@
     "module": "ESNext",
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
-    "allowJs": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
     "allowUmdGlobalAccess": true,
     "erasableSyntaxOnly": true,
     "types": ["leaflet", "leaflet.markercluster"],
     "lib": ["ES2023", "DOM", "DOM.Iterable"]
   },
-  "include": ["src/app/**/*.ts", "src/core/**/*.ts"]
+  "include": [
+    "src/app/**/*.ts",
+    "src/core/**/*.ts",
+    "src/map/**/*.ts",
+    "src/ui/**/*.ts"
+  ]
 }

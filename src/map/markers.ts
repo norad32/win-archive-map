@@ -1,34 +1,52 @@
-import { Config } from "../../core/config.ts";
+import { Config } from "../core/config.ts";
+import type { Pin } from "../core/search.ts";
 
-export function makeClusterIcon(cluster) {
+declare module "leaflet" {
+  interface MarkerOptions {
+    entryCount?: number;
+  }
+}
+
+export function makeClusterIcon(cluster: {
+  getAllChildMarkers(): { options: { entryCount?: number } }[];
+}) {
   const total = cluster
     .getAllChildMarkers()
     .reduce((sum, marker) => sum + (marker.options.entryCount || 1), 0);
   const icon = makePinIcon(total);
-  icon.options.html = icon.options.html.replace(
-    "</svg>",
-    `<title>${total} entries</title></svg>`,
-  );
+
+  if (typeof icon.options.html === "string") {
+    icon.options.html = icon.options.html.replace(
+      "</svg>",
+      `<title>${total} entries</title></svg>`,
+    );
+  }
+
   return icon;
 }
 
-export function createMarkerPool(onMarkerClick, map) {
-  const markers = new Map();
-  let selectedMarker = null;
+export function createMarkerPool(
+  onMarkerClick: (group: Pin) => void,
+  map: L.Map,
+) {
+  const markers = new Map<string, { marker: L.Marker; group: Pin }>();
+  let selectedMarker: L.Marker | null = null;
 
-  function selectMarker(marker) {
+  function selectMarker(marker: L.Marker | null) {
     if (selectedMarker === marker) {
       return;
     }
 
     if (selectedMarker) {
-      selectedMarker.setIcon(makePinIcon(selectedMarker.options.entryCount));
+      selectedMarker.setIcon(
+        makePinIcon(selectedMarker.options.entryCount ?? 1),
+      );
       selectedMarker.setZIndexOffset(0);
     }
 
     if (marker) {
       marker.setIcon(
-        makePinIcon(marker.options.entryCount, { selected: true }),
+        makePinIcon(marker.options.entryCount ?? 1, { selected: true }),
       );
       marker.setZIndexOffset(1000);
     }
@@ -36,13 +54,14 @@ export function createMarkerPool(onMarkerClick, map) {
     selectedMarker = marker;
   }
 
-  function get(group) {
+  function get(group: Pin) {
     const [lon, lat] = group.repCoord;
-    const count = group.count ?? group.entries.length;
-    const existing = markers.get(group.key);
+    const count = group.count;
+    const cached = markers.get(group.key);
 
-    if (existing) {
-      existing.options.group = group;
+    if (cached) {
+      cached.group = group;
+      const existing = cached.marker;
 
       if (existing.options.entryCount !== count) {
         existing.options.entryCount = count;
@@ -62,16 +81,16 @@ export function createMarkerPool(onMarkerClick, map) {
 
     const marker = L.marker([lat, lon], {
       icon: makePinIcon(count),
-      group,
       entryCount: count,
       title: `${count} entries`,
       zIndexOffset: 0,
     });
-    markers.set(group.key, marker);
+    const item = { marker, group };
+    markers.set(group.key, item);
 
     marker.on("click", () => {
       selectMarker(marker);
-      onMarkerClick(marker.options.group);
+      onMarkerClick(item.group);
 
       if (map) {
         const targetZoom = Math.min(
@@ -96,10 +115,14 @@ export function createMarkerPool(onMarkerClick, map) {
     return marker;
   }
 
-  return { get, select: (key) => selectMarker(markers.get(key) ?? null) };
+  return {
+    get,
+    select: (key: string | null) =>
+      selectMarker(key ? (markers.get(key)?.marker ?? null) : null),
+  };
 }
 
-function sizeForCount(count) {
+function sizeForCount(count: number) {
   const clamped = Math.min(Math.max(count, 1), Config.PIN_MAX_COUNT);
   const ratio = Math.log10(clamped) / Math.log10(Config.PIN_MAX_COUNT);
   return Math.round(
@@ -118,7 +141,7 @@ const GEOLEO =
   '<path class="pin-eye" d="M29.3 31.3 L34.7 31.3 L32 34.6 Z"/>' +
   '<path class="pin-whiskers" d="M32 34.6 V36.6 M32 36.6 Q29.5 39.2 26.8 37.4 M32 36.6 Q34.5 39.2 37.2 37.4"/>';
 
-export function makePinIcon(count, { selected = false } = {}) {
+export function makePinIcon(count: number, { selected = false } = {}) {
   const size = selected ? Config.LION_PIN_SIZE : sizeForCount(count);
   const body = selected
     ? PIN_TAIL + PIN_HEAD + GEOLEO

@@ -1,4 +1,5 @@
-import { Config } from "../../core/config.ts";
+import { Config } from "../core/config.ts";
+import type { Boundary, BoundaryData } from "../core/boundary.ts";
 
 const DISTRICT_STYLE = { color: Config.OUTLINE_COLOR, weight: 5, fill: false };
 const NEIGHBOURHOOD_STYLE = {
@@ -7,16 +8,18 @@ const NEIGHBOURHOOD_STYLE = {
   fill: false,
 };
 
-export function createBoundaryLayers(map) {
-  let districtFeatures = [];
-  let neighbourhoodFeatures = [];
-  let districtToNeighbourhoods = new Map();
+type Outline = { layer: L.GeoJSON; bounds: L.LatLngBounds };
 
-  const cache = new WeakMap();
-  const visible = new Set();
-  let candidates = [];
+export function createBoundaryLayers(map: L.Map) {
+  let districtFeatures: Boundary[] = [];
+  let neighbourhoodFeatures: Boundary[] = [];
+  let districtToNeighbourhoods = new Map<string, string[]>();
 
-  function setData(data) {
+  const cache = new WeakMap<Boundary, Outline>();
+  const visible = new Set<Outline>();
+  let candidates: Outline[] = [];
+
+  function setData(data: BoundaryData) {
     ({ districtFeatures, neighbourhoodFeatures, districtToNeighbourhoods } =
       data);
   }
@@ -31,17 +34,22 @@ export function createBoundaryLayers(map) {
       selectedNeighbourhood,
     );
 
-    candidates = [...districtsToShow, ...neighbourhoodsToShow];
+    candidates = [...districtsToShow, ...neighbourhoodsToShow].map(
+      (feature) => {
+        let outline = cache.get(feature);
 
-    for (const feature of candidates) {
-      if (!cache.has(feature)) {
-        const style = feature.properties.neighbourhood
-          ? NEIGHBOURHOOD_STYLE
-          : DISTRICT_STYLE;
-        const layer = L.geoJSON(feature, { style });
-        cache.set(feature, { layer, bounds: layer.getBounds() });
-      }
-    }
+        if (!outline) {
+          const style = feature.properties.neighbourhood
+            ? NEIGHBOURHOOD_STYLE
+            : DISTRICT_STYLE;
+          const layer = L.geoJSON(feature, { style });
+          outline = { layer, bounds: layer.getBounds() };
+          cache.set(feature, outline);
+        }
+
+        return outline;
+      },
+    );
 
     updateViewport();
   }
@@ -49,14 +57,12 @@ export function createBoundaryLayers(map) {
   function updateViewport() {
     const viewport = map.getBounds().pad(0.15);
     const next = new Set(
-      candidates.filter((feature) =>
-        viewport.intersects(cache.get(feature).bounds),
-      ),
+      candidates.filter(({ bounds }) => viewport.intersects(bounds)),
     );
 
     for (const feature of visible) {
       if (!next.has(feature)) {
-        map.removeLayer(cache.get(feature).layer);
+        map.removeLayer(feature.layer);
         visible.delete(feature);
       }
     }
@@ -66,12 +72,15 @@ export function createBoundaryLayers(map) {
         continue;
       }
 
-      cache.get(feature).layer.addTo(map);
+      feature.layer.addTo(map);
       visible.add(feature);
     }
   }
 
-  function selectVisibleFeatures(selectedDistrict, selectedNeighbourhood) {
+  function selectVisibleFeatures(
+    selectedDistrict: string,
+    selectedNeighbourhood: string,
+  ) {
     if (selectedNeighbourhood) {
       const neighbourhoodsToShow = neighbourhoodFeatures.filter(
         (f) => f.properties.neighbourhood === selectedNeighbourhood,

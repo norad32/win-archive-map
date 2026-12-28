@@ -1,4 +1,23 @@
-export function el(tag, props = {}, children = []) {
+type Child = Node | string | number | null | undefined | false;
+type Props = {
+  className?: string;
+  dataset?: Record<string, string>;
+  onClick?: EventListener;
+  value?: string;
+  href?: string;
+  target?: string;
+  rel?: string;
+  title?: string | null;
+  type?: string;
+  role?: string;
+  [key: `aria-${string}` | `data-${string}`]: string;
+};
+
+export function el<T extends keyof HTMLElementTagNameMap>(
+  tag: T,
+  props: Props = {},
+  children: Child | Child[] = [],
+) {
   const node = document.createElement(tag);
 
   for (const [key, value] of Object.entries(props)) {
@@ -8,15 +27,17 @@ export function el(tag, props = {}, children = []) {
 
     if (key.startsWith("on") && typeof value === "function") {
       node.addEventListener(key.slice(2).toLowerCase(), value);
-    } else if (key === "className") {
+    } else if (key === "className" && typeof value === "string") {
       node.className = value;
     } else if (key === "dataset") {
       Object.assign(node.dataset, value);
     } else if (
-      ["value", "href", "target", "rel", "title", "type", "role"].includes(key)
+      typeof value === "string" &&
+      (["value", "href", "target", "rel", "title", "type", "role"].includes(
+        key,
+      ) ||
+        /^(aria|data)-/.test(key))
     ) {
-      node[key] = value;
-    } else if (/^(aria|data)-/.test(key)) {
       node.setAttribute(key, value);
     } else {
       throw new TypeError("Unsupported element property");
@@ -27,7 +48,7 @@ export function el(tag, props = {}, children = []) {
   return node;
 }
 
-function appendChildren(node, children) {
+function appendChildren(node: HTMLElement, children: Child | Child[]) {
   const list = Array.isArray(children) ? children : [children];
 
   for (const child of list) {
@@ -41,16 +62,20 @@ function appendChildren(node, children) {
   }
 }
 
-export function setChildren(node, children) {
+export function setChildren(node: HTMLElement, children: Child[]) {
   node.replaceChildren();
   appendChildren(node, children);
 }
 
-function option(text, value = text, selected = false) {
+function option(text: string, value = text, selected = false) {
   return new Option(text, value, false, selected);
 }
 
-export function populateSelect(selectEl, items, opts = {}) {
+export function populateSelect(
+  selectEl: HTMLSelectElement,
+  items: string[],
+  opts: { allLabel?: string; allValue?: string; selected?: string } = {},
+) {
   const { allLabel = "All", allValue = "", selected } = opts;
   const options = [
     option(allLabel, allValue, selected === allValue),

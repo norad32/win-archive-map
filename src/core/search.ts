@@ -125,11 +125,15 @@ export function* buildSearch(groups: Group[], unplaced: Entry[]) {
     }
 
     for (const [i, rows] of placed.entries()) {
+      let count = 0;
+
       for (const item of rows) {
         if (include(item)) {
-          counts[i]++;
+          count++;
         }
       }
+
+      counts[i] = count;
     }
 
     missing.forEach(include);

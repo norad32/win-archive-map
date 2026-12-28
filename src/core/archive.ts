@@ -137,11 +137,11 @@ export function createArchive(base: string, cooperative = false): Archive {
         partial,
       };
     },
-    async query(criteria) {
-      return engine.query(criteria);
+    query(criteria) {
+      return Promise.resolve(engine.query(criteria));
     },
-    async details(index) {
-      return engine.details(index);
+    details(index) {
+      return Promise.resolve(engine.details(index));
     },
     dispose() {
       lifetime.abort();

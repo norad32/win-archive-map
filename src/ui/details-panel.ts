@@ -1,15 +1,21 @@
-import { el } from "../dom/dom-builder.js";
+import { el } from "./dom-builder.ts";
 import {
   buildCustomLink,
   buildReportIssueUrl,
   buildSignatureLink,
   glossaryUrl,
-} from "../../core/link-builder.ts";
-import { loadGlossary, matchGroup } from "../../core/glossary.ts";
+} from "../core/link-builder.ts";
+import {
+  loadGlossary,
+  matchGroup,
+  type PreparedArticle,
+} from "../core/glossary.ts";
+import type { Entry } from "../core/search.ts";
 
-const renders = new WeakMap();
+type Related = PreparedArticle & { url: string };
+const renders = new WeakMap<HTMLElement, object>();
 
-export function showError(detailsEl, message) {
+export function showError(detailsEl: HTMLElement, message: string) {
   renders.delete(detailsEl);
   detailsEl.replaceChildren();
   detailsEl.append(
@@ -21,7 +27,11 @@ export function showError(detailsEl, message) {
   );
 }
 
-export async function showDetails(detailsEl, entries, signal) {
+export async function showDetails(
+  detailsEl: HTMLElement,
+  entries: Entry[],
+  signal?: AbortSignal,
+) {
   const token = {};
   renders.set(detailsEl, token);
   const current = () => !signal?.aborted && renders.get(detailsEl) === token;
@@ -48,7 +58,7 @@ export async function showDetails(detailsEl, entries, signal) {
         const section = buildGlossarySection(matches);
         detailsEl.prepend(section);
 
-        if (offset && detailsEl.getBoundingClientRect().top < 0) {
+        if (sidebar && offset && detailsEl.getBoundingClientRect().top < 0) {
           sidebar.scrollTop = offset + section.offsetHeight;
         }
       }
@@ -71,12 +81,12 @@ export async function showDetails(detailsEl, entries, signal) {
     const fragment = document.createDocumentFragment();
     const end = Math.min(index + (index === 0 ? 5 : 20), entries.length);
 
-    while (index < end) {
+    for (const row of entries.slice(index, end)) {
       if (index) {
         fragment.append(el("hr", { className: "entry-separator" }));
       }
 
-      fragment.append(buildEntryBlock(entries[index]));
+      fragment.append(buildEntryBlock(row));
       index++;
     }
 
@@ -90,8 +100,8 @@ export async function showDetails(detailsEl, entries, signal) {
   await related;
 }
 
-function collectGlossaryMatches(entries, glossary) {
-  const unique = new Map();
+function collectGlossaryMatches(entries: Entry[], glossary: PreparedArticle[]) {
+  const unique = new Map<string, Related>();
 
   for (const match of matchGroup(entries, glossary)) {
     const url = glossaryUrl(match.url);
@@ -104,11 +114,11 @@ function collectGlossaryMatches(entries, glossary) {
   return [...unique.values()];
 }
 
-function hasDisplayValue(value) {
+function hasDisplayValue(value: string | number | null | undefined) {
   return value != null && String(value).trim() !== "";
 }
 
-function buildEntryBlock(props) {
+function buildEntryBlock(props: Entry) {
   const rows = [
     ["Year", props.year],
     ["Street", props.street],
@@ -175,7 +185,7 @@ function buildEntryBlock(props) {
   ]);
 }
 
-function buildGlossarySection(matches) {
+function buildGlossarySection(matches: Related[]) {
   return el("div", { className: "glossary-matches" }, [
     el("h3", {}, "Related Articles from the 'Winterthur Glossar'"),
     el(

@@ -34,9 +34,12 @@ export function createController(archive: Archive, view: View) {
       }
 
       const pins: Pin[] = [];
+      const { points } = catalog;
       counts.forEach((count, index) => {
-        if (count) {
-          pins.push({ ...catalog!.points[index], index, count });
+        const point = points[index];
+
+        if (count && point) {
+          pins.push({ ...point, index, count });
         }
       });
       await view.render(pins, shown, catalog.total, isUnfiltered(criteria));

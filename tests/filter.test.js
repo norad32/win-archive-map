@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { readFilterFormValues } from "../src/js/ui/form.js";
+import { readFilterFormValues } from "../src/ui/form.ts";
 import { createSearch } from "../src/core/search.ts";
 import { createController } from "../src/app/controller.ts";
 

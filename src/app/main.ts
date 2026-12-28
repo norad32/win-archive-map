@@ -1,40 +1,26 @@
 import type { Map as LeafletMap } from "leaflet";
 import { Config } from "../core/config.ts";
-import { initDomRefs } from "../js/dom/dom-refs.js";
-import { loadBoundaryData } from "../js/data/boundary.js";
+import { initDomRefs } from "../ui/dom-refs.ts";
+import { loadBoundaryData } from "../core/boundary.ts";
 import {
   populateDistrictOptions,
   loadStreets,
   populateStreetOptions,
-} from "../js/data/districts.js";
-import { updateNeighbourhoodOptions } from "../js/ui/neighbourhood-select.js";
-import { showDetails, showError } from "../js/ui/details-panel.js";
-import { updateStats, updateLastUpdated } from "../js/ui/status.js";
+} from "../ui/districts.ts";
+import { updateNeighbourhoodOptions } from "../ui/neighbourhood-select.ts";
+import { showDetails, showError } from "../ui/details-panel.ts";
+import { updateStats, updateLastUpdated } from "../ui/status.ts";
 import { createMap } from "./map.ts";
-import { initAboutModal } from "../js/ui/about-modal.js";
-import { readFilterFormValues } from "../js/ui/form.js";
+import { initAboutModal } from "../ui/about-modal.ts";
+import { readFilterFormValues } from "../ui/form.ts";
 import type { Pin } from "../core/search.ts";
 import { createController } from "./controller.ts";
 import { archiveClient } from "./client.ts";
 
-type Form = {
-  [K in keyof ReturnType<typeof initDomRefs>]: K extends `${string}SelectEl`
-    ? HTMLSelectElement
-    : K extends
-          | "titleSearchEl"
-          | "yearFromEl"
-          | "yearToEl"
-          | "streetInputEl"
-          | "streetFromEl"
-          | "streetToEl"
-      ? HTMLInputElement
-      : HTMLElement;
-};
-
 export function mount() {
   const lifetime = new AbortController();
   const { signal } = lifetime;
-  const refs = initDomRefs() as Form;
+  const refs = initDomRefs();
   const {
     sidebarEl,
     sidebarToggleEl,
@@ -42,6 +28,16 @@ export function mount() {
     districtSelectEl: district,
     neighbourhoodSelectEl: area,
   } = refs;
+
+  if (
+    !sidebarEl ||
+    !sidebarToggleEl ||
+    !refs.clearFiltersBtnEl ||
+    !refs.fitResultsBtnEl
+  ) {
+    throw new Error("Missing sidebar controls");
+  }
+
   const mobile = window.matchMedia(
     `(max-width: ${Config.MOBILE_BREAKPOINT}px)`,
   );
@@ -72,10 +68,10 @@ export function mount() {
     error,
   });
 
-  function sidebar(open: boolean) {
+  const sidebar = (open: boolean) => {
     sidebarEl.classList.toggle("open", open);
     sidebarToggleEl.setAttribute("aria-expanded", String(open));
-  }
+  };
 
   function clickPin(pin: Pin) {
     map.setSelected(pin.key);
@@ -135,7 +131,7 @@ export function mount() {
     })
     .catch(optionalError);
 
-  void loadBoundaryData(signal, (data: unknown) => {
+  void loadBoundaryData(signal, (data) => {
     if (signal.aborted) {
       return;
     }
@@ -232,7 +228,7 @@ export function mount() {
     lifetime.abort();
     observer.disconnect();
     controller.dispose();
-    modal?.destroy();
+    modal.destroy();
     leaflet.remove();
   }
 

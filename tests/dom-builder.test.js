@@ -3,7 +3,7 @@ import { describe, it, beforeEach } from "node:test";
 
 import { setupDom } from "./dom.js";
 
-import { el, setChildren, populateSelect } from "../src/js/dom/dom-builder.js";
+import { el, setChildren, populateSelect } from "../src/ui/dom-builder.ts";
 
 beforeEach(setupDom);
 

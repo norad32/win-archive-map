@@ -7,7 +7,7 @@ import {
   loadStreets,
   populateStreetOptions,
   populateDistrictOptions,
-} from "../src/js/data/districts.js";
+} from "../src/ui/districts.ts";
 
 const streetsData = {
   districts: {

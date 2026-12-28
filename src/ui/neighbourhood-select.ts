@@ -1,9 +1,9 @@
-import { populateSelect } from "../dom/dom-builder.js";
+import { populateSelect } from "./dom-builder.ts";
 
 export function updateNeighbourhoodOptions(
-  selectElement,
-  districtToNeighbourhoods,
-  selectedDistrict,
+  selectElement: HTMLSelectElement,
+  districtToNeighbourhoods: ReadonlyMap<string, string[]>,
+  selectedDistrict: string,
 ) {
   const previousValue = selectElement.value;
 

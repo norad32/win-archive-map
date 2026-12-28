@@ -3,7 +3,7 @@ import { describe, it, beforeEach } from "node:test";
 
 import { Window } from "happy-dom";
 
-import { showDetails } from "../src/js/ui/details-panel.js";
+import { showDetails } from "../src/ui/details-panel.ts";
 
 function setupDom() {
   const window = new Window();

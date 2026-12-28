@@ -3,7 +3,7 @@ import { describe, it, beforeEach } from "node:test";
 
 import { setupDom } from "./dom.js";
 
-import { updateNeighbourhoodOptions } from "../src/js/ui/neighbourhood-select.js";
+import { updateNeighbourhoodOptions } from "../src/ui/neighbourhood-select.ts";
 
 describe("updateNeighbourhoodOptions", () => {
   let select;

@@ -1,7 +1,8 @@
 import { Config } from "../core/config.ts";
-import { el } from "../js/dom/dom-builder.js";
-import { makeClusterIcon, createMarkerPool } from "../js/map/markers.js";
-import { createBoundaryLayers } from "../js/map/boundary-layers.js";
+import { el } from "../ui/dom-builder.ts";
+import { control, getRequiredElement } from "../ui/dom-refs.ts";
+import { makeClusterIcon, createMarkerPool } from "../map/markers.ts";
+import { createBoundaryLayers } from "../map/boundary-layers.ts";
 import type { Pin } from "../core/search.ts";
 
 const catalog = {
@@ -29,8 +30,8 @@ export function tilePath(mode: Mode, year: number | null) {
 }
 
 function imagery(map: L.Map, signal: AbortSignal) {
-  const slider = document.querySelector<HTMLInputElement>("#yearSlider")!;
-  const ticks = document.getElementById("yearRangeLabels")!;
+  const slider = control("yearSlider", "input");
+  const ticks = getRequiredElement("yearRangeLabels");
   const buttons = document.querySelectorAll<HTMLButtonElement>(".mode-btn");
   let mode: Mode = "digitalMap";
   let current: L.TileLayer | undefined;
@@ -39,7 +40,7 @@ function imagery(map: L.Map, signal: AbortSignal) {
 
   function show() {
     const { name, years } = catalog[mode];
-    const year = years[Number(slider.value)];
+    const year = years[Number(slider.value)] ?? null;
     const label = `${name} ${year ?? "current"}`;
 
     if (label === attribution) {
@@ -98,7 +99,10 @@ function imagery(map: L.Map, signal: AbortSignal) {
   for (const button of buttons) {
     button.addEventListener(
       "click",
-      () => activate(button.dataset.mode as Mode),
+      () =>
+        activate(
+          button.dataset.mode === "aerialImage" ? "aerialImage" : "digitalMap",
+        ),
       { signal },
     );
   }
@@ -187,16 +191,13 @@ export function createMap(
 ) {
   const map = L.map(id, {
     minZoom: Config.MAP_MIN_ZOOM,
-    maxBounds: Config.MAP_MAX_BOUNDS as L.LatLngBoundsLiteral,
+    maxBounds: Config.MAP_MAX_BOUNDS,
     maxBoundsViscosity: 1,
     zoomControl: false,
-  }).setView(
-    Config.MAP_INITIAL_CENTER as L.LatLngTuple,
-    Config.MAP_INITIAL_ZOOM,
-  );
+  }).setView(Config.MAP_INITIAL_CENTER, Config.MAP_INITIAL_ZOOM);
   imagery(map, signal);
   coordinates(map, signal);
-  const fit = document.getElementById("fitResultsBtn")!;
+  const fit = control("fitResultsBtn", "button");
   let selected: string | null = null;
   let revision = 0;
 
@@ -230,7 +231,7 @@ export function createMap(
     const previous = active.pins;
     const prefix =
       previous.length <= pins.length &&
-      previous.every((p, i) => p.key === pins[i].key);
+      previous.every((p, i) => p.key === pins[i]?.key);
 
     if (!prefix) {
       cluster.clearLayers();
@@ -239,10 +240,12 @@ export function createMap(
 
     const changed: L.Marker[] = [];
 
-    for (let i = 0; i < active.pins.length; i++) {
-      if (pins[i].count !== previous[i].count) {
-        changed.push(pool.get(pins[i]));
-        previous[i] = pins[i];
+    for (const [i, prior] of active.pins.entries()) {
+      const pin = pins[i];
+
+      if (pin && pin.count !== prior.count) {
+        changed.push(pool.get(pin));
+        previous[i] = pin;
       }
     }
 

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { updateStats, updateLastUpdated } from "../src/js/ui/status.js";
+import { updateStats, updateLastUpdated } from "../src/ui/status.ts";
 
 describe("updateStats", () => {
   it("updateStats_Should_WriteShownAndTotalCount", () => {

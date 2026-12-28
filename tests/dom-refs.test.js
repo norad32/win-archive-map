@@ -3,7 +3,7 @@ import { describe, it, beforeEach } from "node:test";
 
 import { setupDom } from "./dom.js";
 
-import { getRequiredElement, initDomRefs } from "../src/js/dom/dom-refs.js";
+import { getRequiredElement, initDomRefs } from "../src/ui/dom-refs.ts";
 
 describe("getRequiredElement", () => {
   beforeEach(setupDom);
@@ -89,7 +89,14 @@ describe("initDomRefs", () => {
 });
 
 function el_with_id(id) {
-  const node = document.createElement("div");
+  const tag = id.endsWith("Select")
+    ? "select"
+    : id === "streetOptions"
+      ? "datalist"
+      : /^(year|street|title)/.test(id)
+        ? "input"
+        : "div";
+  const node = document.createElement(tag);
   node.id = id;
   return node;
 }

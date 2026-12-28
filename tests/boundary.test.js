@@ -1,10 +1,25 @@
 import assert from "node:assert/strict";
 import { describe, it, beforeEach } from "node:test";
 
-import { loadBoundaryData } from "../src/js/data/boundary.js";
+import { loadBoundaryData } from "../src/core/boundary.ts";
+
+const shape = {
+  type: "Feature",
+  geometry: {
+    type: "Polygon",
+    coordinates: [
+      [
+        [8, 47],
+        [9, 47],
+        [9, 48],
+        [8, 47],
+      ],
+    ],
+  },
+};
 
 const districtGeojson = {
-  features: [{ properties: { district: "Winterthur-Stadt" } }],
+  features: [{ ...shape, properties: { district: "Winterthur-Stadt" } }],
 };
 const neighbourhoodGeojson = {
   features: [
@@ -14,7 +29,7 @@ const neighbourhoodGeojson = {
     },
     { properties: { district: "Töss", neighbourhood: "Schlosstal" } },
     { properties: { district: "Töss" } },
-  ],
+  ].map((feature) => ({ ...shape, ...feature })),
 };
 
 function mockFetch(handler) {
