@@ -11,6 +11,7 @@ const types: Record<string, string> = {
   ".geojson": "application/geo+json",
   ".css": "text/css",
   ".html": "text/html",
+  ".xml": "application/xml",
   ".svg": "image/svg+xml",
   ".png": "image/png",
 };

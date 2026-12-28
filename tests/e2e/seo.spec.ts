@@ -34,5 +34,6 @@ test("Metadata_Should_UseOneCanonicalMapUrl", async ({ page, request }) => {
     url: canonical,
   });
   const sitemap = await request.get("./sitemap.xml");
+  await expect(sitemap).toBeOK();
   expect(await sitemap.text()).toContain(`<loc>${canonical}</loc>`);
 });
