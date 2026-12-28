@@ -1,8 +1,6 @@
 type Child = Node | string | number | null | undefined | false;
 type Props = {
   className?: string;
-  dataset?: Record<string, string>;
-  onClick?: EventListener;
   value?: string;
   href?: string;
   target?: string;
@@ -25,12 +23,8 @@ export function el<T extends keyof HTMLElementTagNameMap>(
       continue;
     }
 
-    if (key.startsWith("on") && typeof value === "function") {
-      node.addEventListener(key.slice(2).toLowerCase(), value);
-    } else if (key === "className" && typeof value === "string") {
+    if (key === "className" && typeof value === "string") {
       node.className = value;
-    } else if (key === "dataset") {
-      Object.assign(node.dataset, value);
     } else if (
       typeof value === "string" &&
       (["value", "href", "target", "rel", "title", "type", "role"].includes(

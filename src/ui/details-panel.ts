@@ -1,3 +1,4 @@
+import { loadGlossary } from "../core/glossary-loader.ts";
 import { el } from "./dom-builder.ts";
 import {
   buildCustomLink,
@@ -5,14 +6,12 @@ import {
   buildSignatureLink,
   glossaryUrl,
 } from "../core/link-builder.ts";
-import {
-  loadGlossary,
-  matchGroup,
-  type PreparedArticle,
-} from "../core/glossary.ts";
-import type { Entry } from "../core/search.ts";
+import { matchGroup, type PreparedArticle } from "../core/glossary.ts";
+import type { Entry } from "../core/domain.ts";
 
 type Related = PreparedArticle & { url: string };
+const FIRST_DETAIL_BATCH = 5;
+const DETAIL_BATCH = 20;
 const renders = new WeakMap<HTMLElement, object>();
 
 export function showError(detailsEl: HTMLElement, message: string) {
@@ -34,6 +33,7 @@ export async function showDetails(
   locationId?: string,
 ) {
   const token = {};
+  delete detailsEl.dataset.failure;
   renders.set(detailsEl, token);
   const current = () => !signal?.aborted && renders.get(detailsEl) === token;
   detailsEl.replaceChildren();
@@ -80,7 +80,10 @@ export async function showDetails(
 
   while (index < entries.length && current()) {
     const fragment = document.createDocumentFragment();
-    const end = Math.min(index + (index === 0 ? 5 : 20), entries.length);
+    const end = Math.min(
+      index + (index === 0 ? FIRST_DETAIL_BATCH : DETAIL_BATCH),
+      entries.length,
+    );
 
     for (const row of entries.slice(index, end)) {
       if (index) {

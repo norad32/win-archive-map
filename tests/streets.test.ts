@@ -1,10 +1,10 @@
+import { loadStreets } from "../src/core/streets.ts";
 import assert from "node:assert/strict";
 import { describe, it, beforeEach } from "node:test";
 
 import { setupDom } from "./dom.ts";
 
 import {
-  loadStreets,
   populateStreetOptions,
   populateDistrictOptions,
 } from "../src/ui/districts.ts";

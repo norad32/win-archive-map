@@ -1,10 +1,13 @@
-import type { Entry, Group, Point } from "./search.ts";
+import type { Entry, Group, Point } from "./domain.ts";
 
 export function groupFeatures(
   entries: Entry[],
-  locationsById: ReadonlyMap<string, Point["repCoord"]>,
+  locationsById: ReadonlyMap<string, Point["coordinates"]>,
 ) {
-  const groups = new Map<string, { group: Group; members: Set<string> }>();
+  const groups = new Map<
+    string,
+    { locationGroup: Group; members: Set<string> }
+  >();
 
   for (const entry of entries) {
     const parts = entry.locationParts?.length ? entry.locationParts : [null];
@@ -39,7 +42,7 @@ export function groupFeatures(
 
         if (!target) {
           target = {
-            group: { key: locId, repCoord: coord, entries: [] },
+            locationGroup: { key: locId, coordinates: coord, entries: [] },
             members: new Set(),
           };
           groups.set(locId, target);
@@ -51,11 +54,11 @@ export function groupFeatures(
           locationEntry.district,
           locationEntry.neighbourhood,
         ]);
-        const { group, members: seen } = target;
+        const { locationGroup, members: seen } = target;
 
         if (!seen.has(key)) {
           seen.add(key);
-          group.entries.push(locationEntry);
+          locationGroup.entries.push(locationEntry);
         }
       }
     }
@@ -63,13 +66,13 @@ export function groupFeatures(
 
   const result: Group[] = [];
 
-  for (const { group } of groups.values()) {
-    group.entries.sort((a, b) => {
+  for (const { locationGroup } of groups.values()) {
+    locationGroup.entries.sort((a, b) => {
       const ya = Number.parseInt(a.year ?? "", 10) || 0;
       const yb = Number.parseInt(b.year ?? "", 10) || 0;
       return ya - yb;
     });
-    result.push(group);
+    result.push(locationGroup);
   }
 
   return result;

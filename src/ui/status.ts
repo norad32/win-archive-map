@@ -1,9 +1,9 @@
 export function updateStats(
   statsEl: Pick<HTMLElement, "textContent">,
-  shown: number,
+  matchingRecordCount: number,
   total: number,
 ) {
-  statsEl.textContent = `Showing ${shown} of ${total} entries`;
+  statsEl.textContent = `Showing ${matchingRecordCount} of ${total} entries`;
 }
 
 export function updateLastUpdated(

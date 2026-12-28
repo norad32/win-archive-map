@@ -7,7 +7,7 @@ import {
   createMarkerPool,
 } from "../src/map/markers.ts";
 import { Config } from "../src/core/config.ts";
-import type { Pin } from "../src/core/search.ts";
+import type { Pin } from "../src/core/domain.ts";
 
 setupDom();
 await import(new URL("../src/vendor/leaflet.js", import.meta.url).href);
@@ -64,7 +64,7 @@ function fakeMap(onFly: (target: L.LatLngExpression) => void = () => {}) {
 
 it("get_Should_ReuseMarker_If_CountChanges", () => {
   const pool = createMarkerPool(() => {}, fakeMap());
-  const group: Pin = { key: "a", repCoord: [8.7, 47.5], count: 1, index: 0 };
+  const group: Pin = { key: "a", coordinates: [8.7, 47.5], count: 1, index: 0 };
   const marker = pool.get(group);
   assert.equal(pool.get({ ...group, count: 2 }), marker);
 });
@@ -74,7 +74,7 @@ it("get_Should_UseCurrentCount_If_ExistingMarkerClicked", () => {
   const pool = createMarkerPool((item) => {
     count = item.count;
   }, fakeMap());
-  const group: Pin = { key: "a", repCoord: [8.7, 47.5], count: 1, index: 0 };
+  const group: Pin = { key: "a", coordinates: [8.7, 47.5], count: 1, index: 0 };
   const marker = pool.get(group);
   pool.get({ ...group, count: 3 });
   marker.fire("click");
@@ -140,8 +140,8 @@ describe("makeClusterIcon", () => {
 
 describe("buildMarkersForGroups", () => {
   const groups: Pin[] = [
-    { key: "a", repCoord: [8.7, 47.5], count: 2, index: 0 },
-    { key: "b", repCoord: [8.71, 47.51], count: 1, index: 1 },
+    { key: "a", coordinates: [8.7, 47.5], count: 2, index: 0 },
+    { key: "b", coordinates: [8.71, 47.51], count: 1, index: 1 },
   ];
 
   it("buildMarkersForGroups_Should_CreateOneMarkerPerGroup_If_Called", () => {

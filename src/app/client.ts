@@ -1,11 +1,14 @@
-import type { Archive, Catalog, Entry, Summary } from "../core/search.ts";
+import type { Archive, Catalog, Entry, Summary } from "../core/domain.ts";
 import type { Request } from "../worker/archive.worker.ts";
+import { AppFailure, type FailureCategory } from "../core/failure.ts";
 
 declare const ARCHIVE_WORKER_PATH: string;
+const WORKER_STARTUP_TIMEOUT_MS = 5_000;
+const REQUEST_TIMEOUT_MS = 45_000;
 
 function connect(worker: Worker, signal: AbortSignal) {
   return new Promise<void>((resolve, reject) => {
-    const timeout = setTimeout(fail, 5000);
+    const timeout = setTimeout(fail, WORKER_STARTUP_TIMEOUT_MS);
 
     function finish() {
       clearTimeout(timeout);
@@ -16,7 +19,7 @@ function connect(worker: Worker, signal: AbortSignal) {
 
     function fail() {
       finish();
-      reject(new Error("Worker unavailable"));
+      reject(new AppFailure("worker"));
     }
 
     worker.onerror = fail;
@@ -37,11 +40,11 @@ export function archiveClient(): Archive {
   let worker: Worker | undefined;
   let fallback: Archive | undefined;
 
-  function request<T>(message: Request) {
+  function request<T extends object>(message: Request) {
     return new Promise<T>((resolve, reject) => {
       signal.throwIfAborted();
       const { port1, port2 } = new MessageChannel();
-      const timeout = setTimeout(fail, 45000);
+      const timeout = setTimeout(fail, REQUEST_TIMEOUT_MS);
 
       function finish() {
         clearTimeout(timeout);
@@ -51,19 +54,22 @@ export function archiveClient(): Archive {
 
       function fail() {
         finish();
-        reject(new Error("Archive request failed"));
+        reject(new AppFailure("worker"));
       }
 
       signal.addEventListener("abort", fail, { once: true });
       port1.onmessageerror = fail;
 
-      port1.onmessage = ({ data }: MessageEvent<T | null>) => {
-        if (data === null) {
-          fail();
+      port1.onmessage = ({
+        data,
+      }: MessageEvent<T | { failure: FailureCategory }>) => {
+        finish();
+
+        if ("failure" in data) {
+          reject(new AppFailure(data.failure));
           return;
         }
 
-        finish();
         resolve(data);
       };
 
@@ -83,7 +89,7 @@ export function archiveClient(): Archive {
         signal.throwIfAborted();
         const { createArchive } = await import("../core/archive.ts");
         signal.throwIfAborted();
-        fallback = createArchive(base, true);
+        fallback = createArchive(base, { cooperative: true });
         return fallback.load();
       }
 

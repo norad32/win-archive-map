@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { tilePath } from "../src/app/map.ts";
+import { tilePath } from "../src/map/imagery.ts";
 
 test("tilePath_Should_UseDecemberEdition_If_HistoricalMap", () => {
   assert.match(

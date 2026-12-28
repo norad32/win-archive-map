@@ -1,5 +1,5 @@
 import { Config } from "../core/config.ts";
-import type { Pin } from "../core/search.ts";
+import type { Pin } from "../core/domain.ts";
 
 declare module "leaflet" {
   interface MarkerOptions {
@@ -26,10 +26,10 @@ export function makeClusterIcon(cluster: {
 }
 
 export function createMarkerPool(
-  onMarkerClick: (group: Pin) => void,
+  onMarkerClick: (locationGroup: Pin) => void,
   map: L.Map,
 ) {
-  const markers = new Map<string, { marker: L.Marker; group: Pin }>();
+  const markers = new Map<string, { marker: L.Marker; locationGroup: Pin }>();
   let selectedMarker: L.Marker | null = null;
 
   function selectMarker(marker: L.Marker | null) {
@@ -54,13 +54,13 @@ export function createMarkerPool(
     selectedMarker = marker;
   }
 
-  function get(group: Pin) {
-    const [lon, lat] = group.repCoord;
-    const count = group.count;
-    const cached = markers.get(group.key);
+  function get(locationGroup: Pin) {
+    const [lon, lat] = locationGroup.coordinates;
+    const count = locationGroup.count;
+    const cached = markers.get(locationGroup.key);
 
     if (cached) {
-      cached.group = group;
+      cached.locationGroup = locationGroup;
       const existing = cached.marker;
 
       if (existing.options.entryCount !== count) {
@@ -85,12 +85,12 @@ export function createMarkerPool(
       title: `${count} entries`,
       zIndexOffset: 0,
     });
-    const item = { marker, group };
-    markers.set(group.key, item);
+    const item = { marker, locationGroup };
+    markers.set(locationGroup.key, item);
 
     marker.on("click", () => {
       selectMarker(marker);
-      onMarkerClick(item.group);
+      onMarkerClick(item.locationGroup);
 
       if (map) {
         const targetZoom = Math.min(

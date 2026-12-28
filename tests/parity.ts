@@ -1,11 +1,13 @@
+import { loadGlossary } from "../src/core/glossary-loader.ts";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { loadRecords } from "../src/core/archive.ts";
-import { createSearch, type Criteria, type Entry } from "../src/core/search.ts";
+import { createSearch } from "./search.ts";
+import type { Criteria, Entry } from "../src/core/domain.ts";
 import { loadBoundaryData } from "../src/core/boundary.ts";
-import { loadStreets } from "../src/ui/districts.ts";
-import { matchGroup, loadGlossary } from "../src/core/glossary.ts";
+import { loadStreets } from "../src/core/streets.ts";
+import { matchGroup } from "../src/core/glossary.ts";
 import {
   buildSignatureLink,
   buildCustomLink,
@@ -50,10 +52,11 @@ for (let i = 0; i < 12; i++) {
 }
 
 const results = queries.map((criteria) => {
-  const { counts, shown } = engine.query(criteria);
+  const { counts, matchingRecordCount: shown } = engine.query(criteria);
   const visible = groups
     .map(
-      (g, i) => [g.key, g.repCoord, engine.details(i).map(identity)] as const,
+      (g, i) =>
+        [g.key, g.coordinates, engine.details(i).map(identity)] as const,
     )
     .filter((g) => g[2].length);
   assert.deepEqual(

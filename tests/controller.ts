@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createController } from "../src/app/controller.ts";
-import type { Archive, Catalog } from "../src/core/search.ts";
+import type { Archive, Catalog } from "../src/core/domain.ts";
 
 export const emptyCatalog: Catalog = {
   points: [],
@@ -16,7 +16,8 @@ export function controllerFixture(
   return createController(
     {
       load: () => Promise.resolve(emptyCatalog),
-      query: () => Promise.resolve({ counts: new Uint32Array(), shown: 0 }),
+      query: () =>
+        Promise.resolve({ counts: new Uint32Array(), matchingRecordCount: 0 }),
       details: () => Promise.resolve([]),
       dispose() {},
       ...archive,

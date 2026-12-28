@@ -1,7 +1,31 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { controllerFixture, emptyCatalog } from "./controller.ts";
-import type { Entry, Catalog, Criteria } from "../src/core/search.ts";
+import { AppFailure } from "../src/core/failure.ts";
+import type { Entry, Catalog, Criteria } from "../src/core/domain.ts";
+
+test("load_Should_ForwardCategoryOnly_If_ValidationFails", async () => {
+  const errors: unknown[] = [];
+  const controller = controllerFixture(
+    { load: () => Promise.reject(new AppFailure("validation")) },
+    { error: (category) => errors.push(category) },
+  );
+  await controller.load();
+  assert.deepEqual(errors, ["validation"]);
+});
+
+test("load_Should_OmitPrivateValues_If_RenderingFails", async () => {
+  const errors: unknown[] = [];
+  const controller = controllerFixture(
+    {},
+    {
+      render: () => Promise.reject(new Error("sensitive query")),
+      error: (category) => errors.push(category),
+    },
+  );
+  await controller.load();
+  assert.deepEqual(errors, ["rendering"]);
+});
 
 test("select_Should_DiscardOlderReply_If_SelectionChanged", async () => {
   const first = Promise.withResolvers<Entry[]>();
@@ -28,7 +52,10 @@ test("load_Should_ApplyLatestInput_If_SearchPrecedesLoad", async () => {
     {
       query: (criteria) => {
         query = criteria;
-        return Promise.resolve({ shown: 0, counts: new Uint32Array() });
+        return Promise.resolve({
+          matchingRecordCount: 0,
+          counts: new Uint32Array(),
+        });
       },
     },
     {},

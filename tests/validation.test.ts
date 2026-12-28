@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { validate } from "../scripts/validate-data.ts";
-import type { Entry } from "../src/core/search.ts";
+import { boundary } from "../src/core/validation.ts";
+import type { Entry } from "../src/core/domain.ts";
 
 function fixture(
   coordinates: number[] | null = null,
@@ -34,6 +35,41 @@ function fixture(
     "glossary.json": [],
   };
 }
+
+test("validate_Should_RejectGlossaryEntry_If_SubtitleIsNull", () => {
+  const data = {
+    ...fixture(),
+    "glossary.json": [
+      {
+        title: "Haus",
+        url: "https://www.winterthur-glossar.ch/haus",
+        subtitle: null,
+      },
+    ],
+  };
+  assert.throws(() => validate(data), /glossary.json row 0/);
+});
+
+test("boundary_Should_RejectPolygon_If_RingIsOpen", () => {
+  assert.equal(
+    boundary({
+      type: "Feature",
+      properties: { district: "West" },
+      geometry: {
+        type: "Polygon",
+        coordinates: [
+          [
+            [8, 47],
+            [9, 47],
+            [9, 48],
+            [8, 48],
+          ],
+        ],
+      },
+    }),
+    false,
+  );
+});
 
 test("validate_Should_ReportUnplacedPoints_If_CoordinatesAreNull", () => {
   assert.equal(validate(fixture()).unplacedPoints, 1);

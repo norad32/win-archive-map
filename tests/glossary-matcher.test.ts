@@ -1,11 +1,15 @@
+import { loadGlossary } from "../src/core/glossary-loader.ts";
 import assert from "node:assert/strict";
 import { describe, it, beforeEach } from "node:test";
 
-import {
-  loadGlossary,
-  normalize,
-  findGlossaryMatches,
-} from "../src/core/glossary.ts";
+import { normalize, matchGroup } from "../src/core/glossary.ts";
+
+function findGlossaryMatches(
+  row: Parameters<typeof matchGroup>[0][number],
+  glossary: Parameters<typeof matchGroup>[1],
+) {
+  return matchGroup([row], glossary);
+}
 
 describe("loadGlossary", () => {
   const successfulFetch = () =>
@@ -13,6 +17,7 @@ describe("loadGlossary", () => {
       Response.json([
         {
           title: "Lindengut",
+          url: "https://www.winterthur-glossar.ch/lindengut",
           district: "Winterthur-Stadt",
           neighbourhood: "Altstadt",
           loc: ["romerstrasse_8"],
@@ -21,6 +26,7 @@ describe("loadGlossary", () => {
         },
         {
           title: "Fotofabrik",
+          url: "https://www.winterthur-glossar.ch/fotofabrik",
           tags: ["Fotografie"],
         },
       ]),

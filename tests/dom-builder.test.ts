@@ -34,17 +34,13 @@ describe("el", () => {
     assert.equal(node.textContent, "42");
   });
 
-  it("el_Should_RegisterListener_If_OnHandlerGiven", () => {
-    let clicked = false;
-    const node = el("button", { onClick: () => (clicked = true) });
-
-    node.dispatchEvent(new window.Event("click"));
-
-    assert.equal(clicked, true);
+  it("el_Should_RejectInlineEventAttributes", () => {
+    const props = { className: "button", onclick: "untrusted" };
+    assert.throws(() => el("button", props), TypeError);
   });
 
-  it("el_Should_AssignDataset_If_DatasetGiven", () => {
-    const node = el("div", { dataset: { id: "7" } });
+  it("el_Should_AssignDataset_If_DataAttributeGiven", () => {
+    const node = el("div", { "data-id": "7" });
 
     assert.equal(node.dataset.id, "7");
   });

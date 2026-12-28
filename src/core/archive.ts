@@ -1,26 +1,13 @@
 import { Config } from "./config.ts";
 import { coordinate, entry, features, object } from "./validation.ts";
 import { groupFeatures } from "./grouping.ts";
-import { buildSearch, type createSearch, type Archive } from "./search.ts";
+import { buildSearch } from "./search.ts";
+import type { Archive, Criteria, Summary, Entry } from "./domain.ts";
+import { AppFailure, categorize } from "./failure.ts";
+import { requestJson } from "./request.ts";
 
-async function read(path: string, base: string, signal: AbortSignal) {
-  const url = base ? new URL(path, base).href : path;
-  const response = await fetch(url, {
-    mode: "same-origin",
-    credentials: "omit",
-    redirect: "error",
-    signal: AbortSignal.any([signal, AbortSignal.timeout(30000)]),
-  });
-
-  if (!response.ok) {
-    throw new Error("Data unavailable");
-  }
-
-  const modified = response.headers.get("Last-Modified");
-  return {
-    data: (await response.json()) as unknown,
-    lastUpdated: modified ? new Date(modified) : null,
-  };
+function read(path: string, base: string, signal: AbortSignal) {
+  return requestJson(base ? new URL(path, base).href : path, signal);
 }
 
 async function points(path: string, base: string, signal: AbortSignal) {
@@ -35,7 +22,7 @@ async function points(path: string, base: string, signal: AbortSignal) {
       !object(feature.geometry) ||
       feature.geometry.type !== "Point"
     ) {
-      throw new Error("Invalid point");
+      throw new AppFailure("validation");
     }
 
     const { id } = feature.properties;
@@ -46,7 +33,7 @@ async function points(path: string, base: string, signal: AbortSignal) {
     }
 
     if (typeof id !== "string" || !coordinate(pair)) {
-      throw new Error("Invalid coordinates");
+      throw new AppFailure("validation");
     }
 
     result.set(id, [pair[0], pair[1]]);
@@ -73,7 +60,7 @@ export async function loadRecords(
   const { data, lastUpdated } = archive.value;
 
   if (!Array.isArray(data) || !data.every(entry)) {
-    throw new Error("Invalid archive");
+    throw new AppFailure("validation");
   }
 
   const entries = data;
@@ -100,22 +87,30 @@ export async function loadRecords(
       : !row.loc || !coordinates.has(row.loc);
   });
 
+  const failed = layers.find((layer) => layer.status === "rejected");
   return {
     entries,
     groups,
     unplaced,
     lastUpdated,
-    partial: layers.some((layer) => layer.status === "rejected"),
+    partial: !!failed,
+    layerFailure: failed ? categorize(failed.reason, "validation") : undefined,
   };
 }
 
-export function createArchive(base: string, cooperative = false): Archive {
+export function createArchive(
+  base: string,
+  { cooperative = false } = {},
+): Archive {
   const lifetime = new AbortController();
-  let engine: ReturnType<typeof createSearch>;
+  let engine: {
+    query: (criteria: Criteria) => Summary;
+    details: (index: number) => Entry[];
+  };
 
   return {
     async load() {
-      const { groups, unplaced, entries, lastUpdated, partial } =
+      const { groups, unplaced, entries, lastUpdated, partial, layerFailure } =
         await loadRecords(base, lifetime.signal);
       const builder = buildSearch(groups, unplaced);
       let step = builder.next();
@@ -131,10 +126,11 @@ export function createArchive(base: string, cooperative = false): Archive {
 
       engine = step.value;
       return {
-        points: groups.map(({ key, repCoord }) => ({ key, repCoord })),
+        points: groups.map(({ key, coordinates }) => ({ key, coordinates })),
         total: entries.length,
         lastUpdated,
         partial,
+        ...(layerFailure && { layerFailure }),
       };
     },
     query(criteria) {

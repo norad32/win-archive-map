@@ -2,13 +2,13 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { readFilterFormValues } from "../src/ui/form.ts";
+import { createSearch } from "./search.ts";
 import {
-  createSearch,
   type Entry,
   type Group,
   type Pin,
   type Point,
-} from "../src/core/search.ts";
+} from "../src/core/domain.ts";
 import { controllerFixture } from "./controller.ts";
 
 type Row = Pick<Entry, "id"> & Partial<Entry>;
@@ -49,11 +49,13 @@ function buildSetup({
     unlocated.map((row) => record(row, null)),
   );
   let rendered: Group[] = [];
-  let stats = { shown: 0, total: 0 };
+  let stats = { matchingRecordCount: 0, total: 0 };
 
   function runFilterNow() {
-    const { counts, shown } = engine.query(readFilterFormValues(domRefs));
-    stats = { shown, total: entries.length };
+    const { counts, matchingRecordCount } = engine.query(
+      readFilterFormValues(domRefs),
+    );
+    stats = { matchingRecordCount, total: entries.length };
     rendered = groups
       .map((group, index) => ({ ...group, entries: engine.details(index) }))
       .filter((_, index) => counts[index]);
@@ -70,7 +72,7 @@ function buildSetup({
 const GROUPS: FilterGroup[] = [
   {
     key: "römerstrasse_8",
-    repCoord: [8.735, 47.5],
+    coordinates: [8.735, 47.5],
     entries: [
       {
         id: "1",
@@ -92,7 +94,7 @@ const GROUPS: FilterGroup[] = [
   },
   {
     key: "marktgasse_1",
-    repCoord: [8.72, 47.499],
+    coordinates: [8.72, 47.499],
     entries: [
       {
         id: "3",
@@ -126,7 +128,7 @@ describe("createFilters", () => {
 
     runFilterNow();
 
-    assert.equal(getStats().shown, 4);
+    assert.equal(getStats().matchingRecordCount, 4);
     assert.equal(getStats().total, 3);
     assert.equal(getRendered().length, 2);
   });
@@ -141,9 +143,9 @@ describe("createFilters", () => {
 
     runFilterNow();
 
-    const shown = getRendered().flatMap((g) => g.entries);
+    const matchingRecordCount = getRendered().flatMap((g) => g.entries);
     assert.deepEqual(
-      shown.map((e) => e.id),
+      matchingRecordCount.map((e) => e.id),
       ["1"],
     );
   });
@@ -182,7 +184,7 @@ describe("createFilters", () => {
     const groups: FilterGroup[] = [
       {
         key: "decade",
-        repCoord: [8.7, 47.5],
+        coordinates: [8.7, 47.5],
         entries: [
           { id: "1", title: "Nineties", year: "90er" },
           { id: "2", title: "Eighties", year: "1980er-Jahre" },
@@ -208,7 +210,7 @@ describe("createFilters", () => {
     const groups: FilterGroup[] = [
       {
         key: "decade",
-        repCoord: [8.7, 47.5],
+        coordinates: [8.7, 47.5],
         entries: [{ id: "1", title: "Eighties", year: "1980er-Jahre" }],
       },
     ];
@@ -231,7 +233,7 @@ describe("createFilters", () => {
     const groups: FilterGroup[] = [
       {
         key: "years",
-        repCoord: [8.7, 47.5],
+        coordinates: [8.7, 47.5],
         entries: [
           { id: "year", title: "Year", year: "um 1956" },
           { id: "missing", title: "No year", year: null },
@@ -255,7 +257,7 @@ describe("createFilters", () => {
       getRendered().flatMap((group) => group.entries.map((entry) => entry.id)),
       ["year"],
     );
-    assert.equal(getStats().shown, 1);
+    assert.equal(getStats().matchingRecordCount, 1);
   });
 
   it("createFilters_Should_FilterByStreet_If_StreetSet", () => {
@@ -277,7 +279,7 @@ describe("createFilters", () => {
     const groups: FilterGroup[] = [
       {
         key: "numbered-streets",
-        repCoord: [8.7, 47.5],
+        coordinates: [8.7, 47.5],
         entries: [
           { id: "plain", street: "18" },
           { id: "lettered", street: "18c" },
@@ -304,7 +306,7 @@ describe("createFilters", () => {
     const groups: FilterGroup[] = [
       {
         key: "tösstalstrasse",
-        repCoord: [8.7, 47.5],
+        coordinates: [8.7, 47.5],
         entries: [
           { id: "low", street: "Tösstalstrasse", housenumber: "1" },
           { id: "inside", street: "Tösstalstrasse", housenumber: "18c" },
@@ -334,7 +336,7 @@ describe("createFilters", () => {
     const groups: FilterGroup[] = [
       {
         key: "numbered-street",
-        repCoord: [8.7, 47.5],
+        coordinates: [8.7, 47.5],
         entries: [
           { id: "below", street: "Street", housenumber: "9" },
           { id: "at", street: "Street", housenumber: "10" },
@@ -361,7 +363,7 @@ describe("createFilters", () => {
     const groups: FilterGroup[] = [
       {
         key: "numbered-street",
-        repCoord: [8.7, 47.5],
+        coordinates: [8.7, 47.5],
         entries: [
           { id: "exact", street: "Street", housenumber: "10" },
           { id: "higher", street: "Street", housenumber: "11" },
@@ -387,7 +389,7 @@ describe("createFilters", () => {
     const groups: FilterGroup[] = [
       {
         key: "street",
-        repCoord: [8.7, 47.5],
+        coordinates: [8.7, 47.5],
         entries: [
           { id: "overlap", street: "Street", housenumber: "190-210" },
           { id: "outside", street: "Street", housenumber: "201-220" },
@@ -414,7 +416,7 @@ describe("createFilters", () => {
     const groups: FilterGroup[] = [
       {
         key: "combined-street",
-        repCoord: [8.7, 47.5],
+        coordinates: [8.7, 47.5],
         entries: [
           {
             id: "combined",
@@ -477,7 +479,7 @@ describe("createFilters", () => {
     };
     const multiGroups: FilterGroup[] = ["31", "33", "35"].map((number) => ({
       key: `street_${number}`,
-      repCoord: [8.7, 47.5],
+      coordinates: [8.7, 47.5],
       entries: [{ ...entry }],
     }));
     const { runFilterNow, getStats, getRendered } = buildSetup({
@@ -488,7 +490,7 @@ describe("createFilters", () => {
     runFilterNow();
 
     assert.equal(getRendered().length, 3);
-    assert.equal(getStats().shown, 1);
+    assert.equal(getStats().matchingRecordCount, 1);
   });
 
   it("createFilters_Should_CountOneArchiveEntryOnce_If_LocationIsSplitByBoundaries", () => {
@@ -502,7 +504,7 @@ describe("createFilters", () => {
     const splitGroups: FilterGroup[] = [
       {
         key: "bahnhofstrasse_1",
-        repCoord: [8.7, 47.5],
+        coordinates: [8.7, 47.5],
         entries: [
           {
             ...base,
@@ -514,7 +516,7 @@ describe("createFilters", () => {
       },
       {
         key: "bahnhofstrasse_5",
-        repCoord: [8.702, 47.502],
+        coordinates: [8.702, 47.502],
         entries: [
           {
             ...base,
@@ -533,7 +535,7 @@ describe("createFilters", () => {
     runFilterNow();
 
     assert.equal(getRendered().length, 2);
-    assert.equal(getStats().shown, 1);
+    assert.equal(getStats().matchingRecordCount, 1);
   });
 
   it("createFilters_Should_FilterSplitEntryByPartDistrict_If_DistrictSelected", () => {
@@ -547,7 +549,7 @@ describe("createFilters", () => {
     const groups: FilterGroup[] = [
       {
         key: "bahnhofstrasse_1",
-        repCoord: [8.7, 47.5],
+        coordinates: [8.7, 47.5],
         entries: [
           {
             ...base,
@@ -559,7 +561,7 @@ describe("createFilters", () => {
       },
       {
         key: "bahnhofstrasse_5",
-        repCoord: [8.702, 47.502],
+        coordinates: [8.702, 47.502],
         entries: [
           {
             ...base,
@@ -583,7 +585,7 @@ describe("createFilters", () => {
       ["bahnhofstrasse_5"],
     );
     assert.equal(getRendered()[0]?.entries[0]?.housenumber, "5");
-    assert.equal(getStats().shown, 1);
+    assert.equal(getStats().matchingRecordCount, 1);
   });
 
   it("createFilters_Should_CountSeparateSignaturesSeparately_If_IdsAreShared", () => {
@@ -600,12 +602,12 @@ describe("createFilters", () => {
     const groups: FilterGroup[] = [
       {
         key: "street_1",
-        repCoord: [8.7, 47.5],
+        coordinates: [8.7, 47.5],
         entries: entries.map((entry) => ({ ...entry })),
       },
       {
         key: "street_2",
-        repCoord: [8.71, 47.51],
+        coordinates: [8.71, 47.51],
         entries: entries.map((entry) => ({ ...entry })),
       },
     ];
@@ -613,7 +615,7 @@ describe("createFilters", () => {
 
     runFilterNow();
 
-    assert.equal(getStats().shown, 2);
+    assert.equal(getStats().matchingRecordCount, 2);
   });
 
   it("createFilters_Should_CountMatchingUnlocatedEntries_If_UnlocatedPresent", () => {
@@ -624,7 +626,7 @@ describe("createFilters", () => {
     });
     runFilterNow();
 
-    assert.equal(getStats().shown, 4);
+    assert.equal(getStats().matchingRecordCount, 4);
   });
 
   it("createFilters_Should_CountMatchingUnlocatedEntries_If_TitleFilterMatches", () => {
@@ -637,7 +639,7 @@ describe("createFilters", () => {
 
     runFilterNow();
 
-    assert.equal(getStats().shown, 1);
+    assert.equal(getStats().matchingRecordCount, 1);
   });
 
   it("createFilters_Should_SkipEmptyGroups_If_NoEntryMatches", () => {
@@ -666,7 +668,7 @@ describe("createFilters", () => {
     const [group] = getRendered();
     assert.ok(group);
     assert.equal(group.key, "römerstrasse_8");
-    assert.deepEqual(group.repCoord, [8.735, 47.5]);
+    assert.deepEqual(group.coordinates, [8.735, 47.5]);
   });
 
   it("createFilters_Should_NotRun_If_DataNotLoaded", () => {
@@ -684,8 +686,8 @@ describe("createFilters", () => {
     const controller = controllerFixture(
       {},
       {
-        render: (groups) => {
-          rendered = groups;
+        render: ({ pins }) => {
+          rendered = pins;
           return Promise.resolve();
         },
       },

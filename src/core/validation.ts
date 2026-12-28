@@ -1,4 +1,6 @@
-import type { Area, Entry, Part } from "./search.ts";
+import type { Feature, Polygon, MultiPolygon } from "geojson";
+import { AppFailure } from "./failure.ts";
+import type { Area, Entry, Part } from "./domain.ts";
 
 export function object(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -62,8 +64,87 @@ export function entry(value: unknown): value is Entry {
 
 export function features(data: unknown): unknown[] {
   if (!object(data) || !Array.isArray(data.features)) {
-    throw new Error("Invalid feature collection");
+    throw new AppFailure("validation");
   }
 
   return data.features;
+}
+
+export type Boundary = Feature<
+  Polygon | MultiPolygon,
+  { district: string; neighbourhood?: string }
+>;
+
+function polygon(rings: unknown) {
+  return (
+    Array.isArray(rings) &&
+    rings.length > 0 &&
+    rings.every(
+      (ring: unknown) =>
+        Array.isArray(ring) &&
+        ring.length >= 4 &&
+        ring.every(coordinate) &&
+        ring[0]?.length === ring.at(-1)?.length &&
+        ring[0]?.every((v, i) => v === ring.at(-1)?.[i]),
+    )
+  );
+}
+
+export function boundary(value: unknown): value is Boundary {
+  if (
+    !object(value) ||
+    value.type !== "Feature" ||
+    !object(value.properties) ||
+    !object(value.geometry)
+  ) {
+    return false;
+  }
+
+  const { neighbourhood, district } = value.properties;
+  const { type, coordinates } = value.geometry;
+  return (
+    typeof district === "string" &&
+    (neighbourhood === undefined || typeof neighbourhood === "string") &&
+    (type === "Polygon"
+      ? polygon(coordinates)
+      : type === "MultiPolygon" &&
+        Array.isArray(coordinates) &&
+        coordinates.length > 0 &&
+        coordinates.every(polygon))
+  );
+}
+
+export type Terms = string | string[] | null | undefined;
+export type Article = {
+  title: string;
+  url?: string;
+  category?: string;
+  subtitle?: string;
+  loc?: Terms;
+  street?: Terms;
+  district?: Terms;
+  neighbourhood?: Terms;
+  tags?: Terms;
+};
+
+export function article(value: unknown): value is Article {
+  if (
+    !object(value) ||
+    typeof value.title !== "string" ||
+    typeof value.url !== "string"
+  ) {
+    return false;
+  }
+
+  return (
+    ["category", "subtitle"].every(
+      (key) => value[key] === undefined || typeof value[key] === "string",
+    ) &&
+    ["loc", "street", "district", "neighbourhood", "tags"].every(
+      (key) =>
+        value[key] == null ||
+        typeof value[key] === "string" ||
+        strings(value[key]),
+    )
+  );
 }

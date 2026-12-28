@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it, beforeEach } from "node:test";
 
 import { loadRecords, createArchive } from "../src/core/archive.ts";
-import type { Entry } from "../src/core/search.ts";
+import type { Entry } from "../src/core/domain.ts";
 
 const entries = [
   { id: "1", signature: "A", loc: "römerstrasse_8", year: "1956" },

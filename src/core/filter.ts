@@ -1,11 +1,11 @@
 import { extractYearRange } from "./parse.ts";
-import type { Criteria, Entry } from "./search.ts";
+import type { Criteria, Entry } from "./domain.ts";
 
 const normalize = (value?: string | null) =>
   (value ?? "").trim().toLocaleLowerCase();
 
 function ranges(value: string) {
-  return [...value.matchAll(/(\d+)(?:\s*-\s*(\d+))?/gu)].map(
+  return [...value.matchAll(/(\d+)(?:\s*[a-zäöü]?\s*[-–]\s*(\d+))?/giu)].map(
     ([, first, last]) => {
       const a = Number(first);
       const b = Number(last ?? first);
@@ -26,30 +26,30 @@ function memoize<T>(convert: (text: string) => T) {
   };
 }
 
-export function indexer() {
+export function createRecordIndexer() {
   const years = memoize(extractYearRange);
   const numbers = memoize(ranges);
   const streets = memoize((value) => value.split("/").map(normalize));
-  const area = memoize(normalize);
+  const normalizeArea = memoize(normalize);
 
   return (row: Entry, id: number) => ({
     row,
     id,
     title: normalize(row.title),
-    district: area(row.district ?? ""),
-    neighbourhood: area(row.neighbourhood ?? ""),
+    district: normalizeArea(row.district ?? ""),
+    neighbourhood: normalizeArea(row.neighbourhood ?? ""),
     streets: streets(row.street ?? ""),
     years: years(row.year ?? ""),
     numbers: numbers(String(row.housenumber || "")),
   });
 }
 
-export type Indexed = ReturnType<ReturnType<typeof indexer>>;
+export type Indexed = ReturnType<ReturnType<typeof createRecordIndexer>>;
 
-export function predicate(criteria: Criteria) {
+export function createFilterPredicate(criteria: Criteria) {
   const words = normalize(criteria.title).split(/\s+/).filter(Boolean);
   const district = normalize(criteria.district);
-  const area = normalize(criteria.neighbourhood);
+  const neighbourhood = normalize(criteria.neighbourhood);
   const street = normalize(criteria.street);
   const numeric = /^\d+$/u.test(street);
   const start = Number.isFinite(criteria.yearFrom)
@@ -66,7 +66,7 @@ export function predicate(criteria: Criteria) {
   return (row: Indexed) => {
     if (
       (district && district !== row.district) ||
-      (area && area !== row.neighbourhood)
+      (neighbourhood && neighbourhood !== row.neighbourhood)
     ) {
       return false;
     }
@@ -92,10 +92,11 @@ export function predicate(criteria: Criteria) {
 
     if (
       (from || to) &&
-      !row.numbers.some((n) =>
-        from && to
-          ? n.start <= hi && n.end >= lo
-          : n.start === lo && n.end === lo,
+      !row.numbers.some(
+        (n) =>
+          n.start <= hi &&
+          n.end >= lo &&
+          (lo !== hi || n.start % 2 !== n.end % 2 || n.start % 2 === lo % 2),
       )
     ) {
       return false;

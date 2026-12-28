@@ -1,5 +1,6 @@
 import { Config } from "../core/config.ts";
-import type { Boundary, BoundaryData } from "../core/boundary.ts";
+import type { BoundaryData } from "../core/boundary.ts";
+import type { Boundary } from "../core/validation.ts";
 
 const DISTRICT_STYLE = { color: Config.OUTLINE_COLOR, weight: 5, fill: false };
 const NEIGHBOURHOOD_STYLE = {

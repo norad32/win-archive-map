@@ -96,7 +96,7 @@ describe("groupFeatures", () => {
     assert.ok(group);
 
     assert.equal(group.key, "marktgasse_1");
-    assert.deepEqual(group.repCoord, [8.72, 47.499]);
+    assert.deepEqual(group.coordinates, [8.72, 47.499]);
   });
 
   it("groupFeatures_Should_SplitEntryByLocationPart_If_RangeCrossesBoundaries", () => {

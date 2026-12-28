@@ -1,51 +1,12 @@
 import { Config } from "./config.ts";
-import { coordinate, features, object } from "./validation.ts";
-import type { Feature, Polygon, MultiPolygon } from "geojson";
-
-export type Boundary = Feature<
-  Polygon | MultiPolygon,
-  { district: string; neighbourhood?: string }
->;
+import { boundary, features, type Boundary } from "./validation.ts";
+import { requestJson } from "./request.ts";
+import { AppFailure, categorize } from "./failure.ts";
 type LayerKey = "districtFeatures" | "neighbourhoodFeatures";
 export type BoundaryData = Record<LayerKey, Boundary[]> & {
   districtToNeighbourhoods: Map<string, string[]>;
-  errors: LayerKey[];
+  errors: AppFailure[];
 };
-
-function polygon(rings: unknown) {
-  return (
-    Array.isArray(rings) &&
-    rings.length > 0 &&
-    rings.every(
-      (ring: unknown) =>
-        Array.isArray(ring) && ring.length >= 4 && ring.every(coordinate),
-    )
-  );
-}
-
-function boundary(value: unknown): value is Boundary {
-  if (
-    !object(value) ||
-    value.type !== "Feature" ||
-    !object(value.properties) ||
-    !object(value.geometry)
-  ) {
-    return false;
-  }
-
-  const { neighbourhood, district } = value.properties;
-  const { type, coordinates } = value.geometry;
-  return (
-    typeof district === "string" &&
-    (neighbourhood === undefined || typeof neighbourhood === "string") &&
-    (type === "Polygon"
-      ? polygon(coordinates)
-      : type === "MultiPolygon" &&
-        Array.isArray(coordinates) &&
-        coordinates.length > 0 &&
-        coordinates.every(polygon))
-  );
-}
 
 export async function loadBoundaryData(
   signal?: AbortSignal,
@@ -66,7 +27,7 @@ export async function loadBoundaryData(
         throw error;
       }
 
-      state.errors.push(key);
+      state.errors.push(new AppFailure(categorize(error, "validation")));
     }
 
     state.districtToNeighbourhoods = buildDistrictToNeighbourhoodsMap(
@@ -83,22 +44,11 @@ export async function loadBoundaryData(
 }
 
 async function fetchBoundaryFeatures(url: string, signal?: AbortSignal) {
-  const response = await fetch(url, {
-    signal: signal
-      ? AbortSignal.any([signal, AbortSignal.timeout(30000)])
-      : AbortSignal.timeout(30000),
-    redirect: "error",
-    credentials: "omit",
-  });
-
-  if (!response.ok) {
-    throw new Error("Boundary unavailable");
-  }
-
-  const data = features(await response.json());
+  const response = await requestJson(url, signal);
+  const data = features(response.data);
 
   if (!data.every(boundary)) {
-    throw new Error("Invalid boundary");
+    throw new AppFailure("validation");
   }
 
   return data;

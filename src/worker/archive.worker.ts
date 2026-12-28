@@ -1,5 +1,6 @@
 import { createArchive } from "../core/archive.ts";
-import type { Archive, Criteria } from "../core/search.ts";
+import { AppFailure, categorize } from "../core/failure.ts";
+import type { Archive, Criteria } from "../core/domain.ts";
 
 export type Request =
   | { type: "load"; base: string }
@@ -17,7 +18,7 @@ async function handle({ data, ports: [reply] }: MessageEvent<Request>) {
     switch (data.type) {
       case "load": {
         if (new URL(data.base).origin !== self.location.origin) {
-          throw new Error("Invalid origin");
+          throw new AppFailure("validation");
         }
 
         archive = createArchive(data.base);
@@ -36,8 +37,10 @@ async function handle({ data, ports: [reply] }: MessageEvent<Request>) {
         break;
       }
     }
-  } catch {
-    reply.postMessage(null);
+  } catch (error) {
+    reply.postMessage({
+      failure: categorize(error, data.type === "load" ? "worker" : "search"),
+    });
   } finally {
     reply.close();
   }

@@ -1,6 +1,6 @@
 import { Config } from "./config.ts";
 import { extractFirstYear } from "./parse.ts";
-import type { Entry } from "./search.ts";
+import type { Entry } from "./domain.ts";
 
 export function buildSignatureLink(props: { signature?: string }) {
   const signature = (props.signature || "").trim();

@@ -1,16 +1,19 @@
-import type { Archive, Catalog, Criteria, Entry, Pin } from "../core/search.ts";
+import type { Archive, Catalog, Criteria, Entry, Pin } from "../core/domain.ts";
 import { isUnfiltered } from "../core/search.ts";
+import { categorize, type FailureCategory } from "../core/failure.ts";
+
+const FILTER_DEBOUNCE_MS = 25;
 
 type View = {
   ready: (catalog: Catalog) => void;
-  render: (
-    pins: Pin[],
-    shown: number,
-    total: number,
-    complete: boolean,
-  ) => Promise<void>;
+  render: (result: {
+    pins: Pin[];
+    matchingRecordCount: number;
+    total: number;
+    isUnfiltered: boolean;
+  }) => Promise<void>;
   select: (entries: Entry[], locationId?: string) => void;
-  error: () => void;
+  error: (category: FailureCategory) => void;
 };
 
 export function createController(archive: Archive, view: View) {
@@ -26,8 +29,10 @@ export function createController(archive: Archive, view: View) {
       return;
     }
 
+    let stage: FailureCategory = "search";
+
     try {
-      const { counts, shown } = await archive.query(criteria);
+      const { counts, matchingRecordCount } = await archive.query(criteria);
 
       if (disposed || version !== revision) {
         return;
@@ -42,10 +47,16 @@ export function createController(archive: Archive, view: View) {
           pins.push({ ...point, index, count });
         }
       });
-      await view.render(pins, shown, catalog.total, isUnfiltered(criteria));
-    } catch {
+      stage = "rendering";
+      await view.render({
+        pins,
+        matchingRecordCount,
+        total: catalog.total,
+        isUnfiltered: isUnfiltered(criteria),
+      });
+    } catch (error) {
       if (!disposed && revision === version) {
-        view.error();
+        view.error(categorize(error, stage));
       }
     }
   }
@@ -58,9 +69,9 @@ export function createController(archive: Archive, view: View) {
         view.ready(catalog);
         await query(revision);
       }
-    } catch {
+    } catch (error) {
       if (!disposed) {
-        view.error();
+        view.error(categorize(error, catalog ? "rendering" : "network"));
       }
     }
   }
@@ -72,7 +83,7 @@ export function createController(archive: Archive, view: View) {
     clearTimeout(timer);
 
     if (catalog && !disposed) {
-      timer = window.setTimeout(() => query(version), 25);
+      timer = window.setTimeout(() => query(version), FILTER_DEBOUNCE_MS);
     }
   }
 
@@ -87,9 +98,9 @@ export function createController(archive: Archive, view: View) {
       if (!disposed && selection === id && revision === version) {
         view.select(entries, catalog?.points[index]?.key);
       }
-    } catch {
-      if (!disposed && selection === id) {
-        view.error();
+    } catch (error) {
+      if (!disposed && selection === id && revision === version) {
+        view.error(categorize(error, "rendering"));
       }
     }
   }

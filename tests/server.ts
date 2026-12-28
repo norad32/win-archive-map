@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { extname, resolve, sep } from "node:path";
 import { gzipSync } from "node:zlib";
 
-export const prefix = "/win-archive-map/";
+const prefix = "/win-archive-map/";
 const types: Record<string, string> = {
   ".js": "text/javascript",
   ".json": "application/json",

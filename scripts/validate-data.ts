@@ -3,6 +3,8 @@ import { join } from "node:path";
 import { Config } from "../src/core/config.ts";
 import {
   coordinate,
+  article,
+  boundary,
   entry,
   object,
   strings as list,
@@ -25,20 +27,6 @@ function check(valid: unknown, context: string): asserts valid {
 }
 
 const text = (value: unknown) => typeof value === "string";
-
-function polygon(rings: unknown) {
-  return (
-    Array.isArray(rings) &&
-    rings.length &&
-    rings.every(
-      (ring: unknown) =>
-        Array.isArray(ring) &&
-        ring.length >= 4 &&
-        ring.every(coordinate) &&
-        ring[0]?.every((v, i) => v === ring.at(-1)?.[i]),
-    )
-  );
-}
 
 function array(value: unknown): value is unknown[] {
   return Array.isArray(value);
@@ -98,21 +86,11 @@ export function validate(files: Record<string, unknown>) {
           report.outsideBounds++;
         }
       } else {
-        check(text(props.district), context);
+        check(boundary(feature), context);
 
         if (file === "neighbourhoods.geojson") {
           check(text(props.neighbourhood), context);
         }
-
-        check(
-          shape?.type === "Polygon"
-            ? polygon(shape.coordinates)
-            : shape?.type === "MultiPolygon" &&
-                Array.isArray(shape.coordinates) &&
-                shape.coordinates.length &&
-                shape.coordinates.every(polygon),
-          context,
-        );
       }
     }
   }
@@ -155,15 +133,7 @@ export function validate(files: Record<string, unknown>) {
   check(array(files["glossary.json"]), "glossary.json");
 
   for (const [index, row] of files["glossary.json"].entries()) {
-    check(
-      object(row) &&
-        text(row.title) &&
-        text(row.url) &&
-        ["loc", "street", "tags"].every(
-          (k) => row[k] == null || list(row[k]) || text(row[k]),
-        ),
-      `glossary.json row ${index}`,
-    );
+    check(article(row), `glossary.json row ${index}`);
   }
 
   return report;
