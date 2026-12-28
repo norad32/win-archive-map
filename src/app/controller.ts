@@ -11,6 +11,7 @@ type View = {
     matchingRecordCount: number;
     total: number;
     isUnfiltered: boolean;
+    signal: AbortSignal;
   }) => Promise<void>;
   select: (entries: Entry[], locationId?: string) => void;
   error: (category: FailureCategory) => void;
@@ -22,7 +23,8 @@ export function createController(archive: Archive, view: View) {
   let revision = 0;
   let selection = 0;
   let disposed = false;
-  let timer: number | undefined;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let rendering: AbortController | undefined;
 
   async function query(version: number) {
     if (!catalog || disposed) {
@@ -48,11 +50,13 @@ export function createController(archive: Archive, view: View) {
         }
       });
       stage = "rendering";
+      rendering = new AbortController();
       await view.render({
         pins,
         matchingRecordCount,
         total: catalog.total,
         isUnfiltered: isUnfiltered(criteria),
+        signal: rendering.signal,
       });
     } catch (error) {
       if (!disposed && revision === version) {
@@ -79,11 +83,12 @@ export function createController(archive: Archive, view: View) {
   function filter(values: Criteria) {
     criteria = values;
     revision++;
+    rendering?.abort();
     const version = revision;
     clearTimeout(timer);
 
     if (catalog && !disposed) {
-      timer = window.setTimeout(() => query(version), FILTER_DEBOUNCE_MS);
+      timer = setTimeout(() => query(version), FILTER_DEBOUNCE_MS);
     }
   }
 
@@ -107,6 +112,7 @@ export function createController(archive: Archive, view: View) {
 
   function dispose() {
     disposed = true;
+    rendering?.abort();
     clearTimeout(timer);
     archive.dispose();
   }

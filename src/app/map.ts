@@ -20,7 +20,7 @@ export function createMap(
   coordinates(map, signal);
   return {
     map,
-    ...createResults(map, onClick, signal),
+    ...createResults(map, onClick),
     boundaryLayers: createBoundaryLayers(map),
   };
 }

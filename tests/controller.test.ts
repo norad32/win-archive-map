@@ -66,6 +66,31 @@ test("load_Should_ApplyLatestInput_If_SearchPrecedesLoad", async () => {
   assert.deepEqual(query, { title: "second" });
 });
 
+test("filter_Should_CancelRenderingBeforeDebounce_If_RenderPending", async () => {
+  const started = Promise.withResolvers<AbortSignal>();
+  const pending = Promise.withResolvers<void>();
+  const controller = controllerFixture(
+    {},
+    {
+      render({ signal }) {
+        started.resolve(signal);
+        return pending.promise;
+      },
+    },
+  );
+  const load = controller.load();
+  const signal = await started.promise;
+
+  try {
+    controller.filter({ title: "next" });
+    assert.equal(signal.aborted, true);
+  } finally {
+    controller.dispose();
+    pending.resolve();
+    await load;
+  }
+});
+
 test("dispose_Should_PreventRendering_If_LoadIsPending", async () => {
   const pending = Promise.withResolvers<Catalog>();
   let rendered = false;

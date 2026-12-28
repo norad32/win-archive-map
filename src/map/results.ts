@@ -6,14 +6,9 @@ import { makeClusterIcon, createMarkerPool } from "./markers.ts";
 const ALL_MARKER_BATCH = 700;
 const FILTERED_MARKER_BATCH = 400;
 
-export function createResults(
-  map: L.Map,
-  onClick: (pin: Pin) => void,
-  signal: AbortSignal,
-) {
+export function createResults(map: L.Map, onClick: (pin: Pin) => void) {
   const fit = control("fitResultsBtn", "button");
   let selected: string | null = null;
-  let revision = 0;
 
   function layer() {
     return {
@@ -34,12 +29,12 @@ export function createResults(
   async function renderGroups({
     pins,
     isUnfiltered,
+    signal,
   }: {
     pins: Pin[];
     isUnfiltered: boolean;
+    signal: AbortSignal;
   }) {
-    revision++;
-    const version = revision;
     const next = isUnfiltered ? all : filtered;
 
     if (active !== next) {
@@ -89,7 +84,7 @@ export function createResults(
       if (active.pins.length < pins.length) {
         await new Promise((resolve) => setTimeout(resolve, 0));
 
-        if (signal.aborted || version !== revision) {
+        if (signal.aborted) {
           return false;
         }
       }
