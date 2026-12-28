@@ -1,9 +1,17 @@
 import { context } from "esbuild";
-import { spawn } from "node:child_process";
-import { execFileSync } from "node:child_process";
+import { spawn, execFileSync } from "node:child_process";
+import { copyFileSync, watch } from "node:fs";
 
-execFileSync(process.execPath, ["scripts/build.js"], { stdio: "inherit" });
+execFileSync(process.execPath, ["scripts/build.js", "--dev"], {
+  stdio: "inherit",
+});
+const html = watch("src", (_, name) => {
+  if (name === "index.html") {
+    copyFileSync("src/index.html", "dist/index.html");
+  }
+});
 const app = await context({
+  define: { ARCHIVE_WORKER_PATH: JSON.stringify("./archive.worker.js") },
   entryPoints: {
     "js/main": "src/app/main.ts",
     "js/archive.worker": "src/worker/archive.worker.ts",
@@ -21,5 +29,6 @@ const server = spawn(
   { stdio: "inherit" },
 );
 server.once("exit", async () => {
+  html.close();
   await app.dispose();
 });

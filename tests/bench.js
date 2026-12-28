@@ -15,6 +15,11 @@ try {
     const page = await browser.newPage({
       viewport: { width: 390, height: 844 },
     });
+
+    if (process.env.BENCH_TRACE) {
+      page.on("console", (message) => console.log(message.text()));
+    }
+
     const session = await page.context().newCDPSession(page);
     await session.send("Emulation.setCPUThrottlingRate", { rate: 4 });
     await session.send("Network.enable");
@@ -25,6 +30,19 @@ try {
       uploadThroughput: 1250000,
     });
     await page.addInitScript(() => {
+      const boundaries = new MutationObserver(() => {
+        if (
+          document.querySelector(
+            '.leaflet-overlay-pane path[stroke-width="5"]',
+          ) &&
+          document.querySelector('.leaflet-overlay-pane path[stroke-width="3"]')
+        ) {
+          window.boundariesReady = performance.now();
+          boundaries.disconnect();
+        }
+      });
+      boundaries.observe(document, { subtree: true, childList: true });
+
       const descriptor = Object.getOwnPropertyDescriptor(
         HTMLImageElement.prototype,
         "src",
@@ -58,6 +76,36 @@ try {
           document.querySelector(".pin-marker"),
       );
       record(`${kind}Markers`, await page.evaluate(() => performance.now()));
+      await page.waitForFunction(() => window.boundariesReady);
+      record(
+        `${kind}Boundaries`,
+        await page.evaluate(() => window.boundariesReady),
+      );
+    }
+
+    if (process.env.BENCH_TRACE) {
+      await page.evaluate(() => {
+        new PerformanceObserver((list) => {
+          for (const frame of list.getEntries()) {
+            if (frame.duration >= 80) {
+              console.log(
+                JSON.stringify({
+                  phase: window.phase,
+                  ms: Math.round(frame.duration),
+                  render: Math.round(
+                    frame.startTime + frame.duration - frame.renderStart,
+                  ),
+                  scripts: frame.scripts.map((s) => [
+                    s.invoker,
+                    Math.round(s.duration),
+                    Math.round(s.forcedStyleAndLayoutDuration),
+                  ]),
+                }),
+              );
+            }
+          }
+        }).observe({ type: "long-animation-frame" });
+      });
     }
 
     const times = await page.evaluate(async () => {
@@ -73,6 +121,7 @@ try {
         new Promise((resolve) => requestAnimationFrame(resolve));
 
       const change = async (name, action) => {
+        window.phase = name;
         const previous = stats.textContent;
         const start = performance.now();
         action();
@@ -120,10 +169,11 @@ try {
       record(...item);
     }
 
-    await page.waitForSelector(".pin-marker[title]");
+    await page.locator('.pin-marker[title="1171 entries"]').waitFor();
     const details = await page.evaluate(async () => {
+      window.phase = "details";
       const start = performance.now();
-      document.querySelector(".pin-marker[title]").click();
+      document.querySelector('.pin-marker[title="1171 entries"]').click();
 
       while (!document.querySelector(".entry-block")) {
         if (performance.now() - start > 20000) {
@@ -134,13 +184,9 @@ try {
       }
 
       const first = performance.now() - start;
-      const expected = Number.parseInt(
-        document.querySelector(".pin-marker[title]").title,
-        10,
-      );
 
       while (
-        document.querySelectorAll(".entry-block").length !== expected ||
+        document.querySelectorAll(".entry-block").length !== 1171 ||
         !document.querySelector(".glossary-matches")
       ) {
         if (performance.now() - start > 30000) {

@@ -28,6 +28,12 @@ test("validate_Should_ReportUnplacedPoints_If_CoordinatesAreNull", () => {
   assert.equal(validate(fixture()).unplacedPoints, 1);
 });
 
+test("validate_Should_ReportTodoPoints_If_CoordinatesArePresent", () => {
+  const files = fixture();
+  files["addresses.geojson"].features[0].geometry.coordinates = [8.7, 47.5];
+  assert.equal(validate(files).todoPoints, 1);
+});
+
 test("validate_Should_RejectDuplicates_If_RecordPairRepeats", () => {
   const files = fixture();
   files["archive.json"].push(files["archive.json"][0]);

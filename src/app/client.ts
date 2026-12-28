@@ -1,6 +1,8 @@
 import type { Archive, Catalog, Entry, Summary } from "../core/search.ts";
 import type { Request } from "../worker/archive.worker.ts";
 
+declare const ARCHIVE_WORKER_PATH: string;
+
 function connect(worker: Worker, signal: AbortSignal) {
   return new Promise<void>((resolve, reject) => {
     const timeout = setTimeout(fail, 5000);
@@ -72,7 +74,7 @@ export function archiveClient(): Archive {
   return {
     async load() {
       try {
-        worker = new Worker(new URL("./archive.worker.js", import.meta.url), {
+        worker = new Worker(new URL(ARCHIVE_WORKER_PATH, import.meta.url), {
           type: "module",
         });
         await connect(worker, signal);

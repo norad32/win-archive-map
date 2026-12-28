@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { mkdir } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 
 test.beforeEach(async ({ page }) => {
   await page.clock.setFixedTime(new Date("2026-06-01T12:00:00Z"));
@@ -29,6 +29,93 @@ test("Mount_Should_OwnOneMap_If_Remounted", async ({ page }) => {
   });
   await expect(page.locator(".pin-marker").first()).toBeVisible();
   await expect(page.locator(".leaflet-map-pane")).toHaveCount(1);
+});
+
+test("Mount_Should_RespondOnce_If_RestoredFromHistory", async ({ page }) => {
+  await open(page);
+  await page.goto("about:blank");
+  await page.goBack();
+  await page.locator("#titleSearch").fill("Mörsburg");
+  await expect(page.locator("#stats")).toContainText("Showing 326 ");
+  await expect(page.locator(".leaflet-map-pane")).toHaveCount(1);
+});
+
+test("Search_Should_ApplyEarlyInput_If_ArchiveIsPending", async ({
+  page,
+  context,
+}) => {
+  const delay = Promise.withResolvers();
+  await context.route("**/data/archive.json", async (route) => {
+    await delay.promise;
+    await route.fulfill({
+      json: [
+        { id: "1", signature: "A", title: "Park", loc: null },
+        { id: "2", signature: "B", title: "Museum", loc: "museumstrasse_52" },
+      ],
+    });
+  });
+
+  try {
+    await page.goto("./", { waitUntil: "domcontentloaded" });
+    await page.locator("#titleSearch").fill("park");
+  } finally {
+    delay.resolve();
+  }
+
+  await expect(page.locator("#stats")).toHaveText("Showing 1 of 2 entries");
+  await expect(page.locator(".pin-marker")).toHaveCount(0);
+});
+
+test("Details_Should_KeepLatestSelection_If_GlossaryArrivesLate", async ({
+  page,
+  context,
+}) => {
+  const delay = Promise.withResolvers();
+  const rows = [
+    { id: "1", signature: "A", title: "First", loc: "a" },
+    { id: "2", signature: "B", title: "Second", loc: "b" },
+    { id: "3", signature: "C", title: "Third", loc: "b" },
+  ];
+  await context.route("**/data/archive.json", (route) =>
+    route.fulfill({ json: rows }),
+  );
+  await context.route("**/data/addresses.geojson", (route) =>
+    route.fulfill({
+      json: {
+        features: ["a", "b"].map((id, i) => ({
+          properties: { id },
+          geometry: { type: "Point", coordinates: [8.71 + i * 0.03, 47.5] },
+        })),
+      },
+    }),
+  );
+  await context.route("**/data/glossary.json", async (route) => {
+    await delay.promise;
+    await route.fulfill({
+      json: rows.map((row) => ({
+        ...row,
+        url: `https://www.winterthur-glossar.ch/${row.id}`,
+      })),
+    });
+  });
+  await open(page);
+
+  try {
+    await page.locator('.pin-marker[title="1 entries"]').dispatchEvent("click");
+    await expect(page.locator(".entry-block h3")).toHaveText("First");
+    await page.locator('.pin-marker[title="2 entries"]').dispatchEvent("click");
+    await expect(page.locator(".entry-block h3")).toHaveText([
+      "Second",
+      "Third",
+    ]);
+  } finally {
+    delay.resolve();
+  }
+
+  await expect(page.locator(".glossary-matches a")).toHaveText([
+    "Second",
+    "Third",
+  ]);
 });
 
 test("Details_Should_RenderAllRows_If_GlossaryIsDelayed", async ({
@@ -72,6 +159,11 @@ test("Details_Should_RenderAllRows_If_GlossaryIsDelayed", async ({
     "href",
     /^https:\/\/github\.com\/norad32\/win-archive-map\/issues\/new\?/,
   );
+  const lastLinks = page.locator(".entry-block").last().locator("a");
+  await lastLinks.first().focus();
+  await page.keyboard.press("Tab");
+  await expect(lastLinks.nth(1)).toBeFocused();
+  await expect(lastLinks.nth(1)).toBeInViewport();
 });
 
 test("Search_Should_KeepLastResult_If_InputChangesRapidly", async ({
@@ -166,6 +258,7 @@ test("Load_Should_ShowError_If_ArchiveIsMalformed", async ({
 test("Search_Should_KeepInputLocal", async ({ page, context, baseURL }) => {
   const secret = "private-search-277139";
   const observations = [];
+  const datasets = [];
   const origin = new URL(baseURL).origin;
   const external = [];
   const violations = [];
@@ -185,6 +278,8 @@ test("Search_Should_KeepInputLocal", async ({ page, context, baseURL }) => {
 
     if (url.origin !== origin) {
       external.push([url, request.headers()]);
+    } else if (url.pathname.includes("/data/")) {
+      datasets.push(url.pathname.split("/").at(-1));
     }
   });
 
@@ -202,6 +297,15 @@ test("Search_Should_KeepInputLocal", async ({ page, context, baseURL }) => {
     ),
   );
   expect(observations.join(" ")).not.toContain(secret);
+  expect(page.workers()).toHaveLength(1);
+  expect(datasets.sort()).toEqual([
+    "addresses.geojson",
+    "archive.json",
+    "districts.geojson",
+    "locations.geojson",
+    "neighbourhoods.geojson",
+    "streets.json",
+  ]);
   expect(violations).toEqual([]);
   expect(external.length).toBeGreaterThan(0);
 
@@ -235,12 +339,25 @@ test("Copy_Should_RespectClipboardDenial", async ({ page }) => {
 test("Search_Should_RestoreMarkers_If_Cleared", async ({ page }) => {
   await open(page);
   const stats = await page.locator("#stats").textContent();
+  const layout = () =>
+    page
+      .locator(".pin-marker")
+      .evaluateAll((markers) =>
+        markers
+          .map((marker) => [
+            marker.style.transform,
+            marker.title || marker.querySelector("title").textContent,
+          ])
+          .sort(),
+      );
+  const initial = await layout();
   await page.locator("#titleSearch").fill("absent-example-680832");
   await expect(page.locator("#stats")).toContainText("Showing 0 ");
   await expect(page.locator("#fitResultsBtn")).toHaveAttribute("hidden", "");
   await page.locator("#clearFiltersBtn").click();
   await expect(page.locator("#stats")).toHaveText(stats);
   await expect(page.locator(".pin-marker").first()).toBeVisible();
+  expect(await layout()).toEqual(initial);
 });
 
 test("About_Should_ReturnFocus_If_EscapePressed", async ({ page }) => {
@@ -315,10 +432,21 @@ test("Sidebar_Should_FollowResponsiveBreakpoints", async ({
               .map((a) => a.finished.catch(() => {})),
           ),
         );
-        await page.screenshot({
-          path: `${dir}/${width}-${colorScheme}.png`,
+        const name = `${width}-${colorScheme}.png`;
+        const image = await page.screenshot({
+          path: `${dir}/${name}`,
           animations: "disabled",
         });
+
+        if (process.env.MAP_REFERENCE) {
+          const reference = await readFile(
+            `${process.env.MAP_REFERENCE}/${name}`,
+          );
+          expect(
+            image.equals(reference),
+            `Unexpected screenshot change in ${name}`,
+          ).toBe(true);
+        }
       }
     }
 

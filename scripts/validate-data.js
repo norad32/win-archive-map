@@ -50,7 +50,12 @@ function polygon(rings) {
 export function validate(files) {
   const points = new Set();
   const pairs = new Set();
-  const report = { missingReferences: 0, unplacedPoints: 0, outsideBounds: 0 };
+  const report = {
+    missingReferences: 0,
+    todoPoints: 0,
+    unplacedPoints: 0,
+    outsideBounds: 0,
+  };
   const [[south, west], [north, east]] = Config.MAP_MAX_BOUNDS;
 
   for (const file of publicFiles.filter((name) => name.endsWith(".geojson"))) {
@@ -71,6 +76,10 @@ export function validate(files) {
         points.add(props.id);
         check(["manual", "auto", "todo"].includes(props.status), context);
         check(shape?.type === "Point", context);
+
+        if (props.status === "todo") {
+          report.todoPoints++;
+        }
 
         if (shape.coordinates === null) {
           report.unplacedPoints++;

@@ -12,12 +12,12 @@ Win Archive Map is an interactive map for exploring historical photographs from 
 
 - Search words in a title, or filter by year, district, neighbourhood or street.
 - Choose **Digital Map** or **Aerial Image**, then use the year slider to browse available historic editions and aerial surveys.
-- Click a marker to view its archive record. Marker size reflects the number of records at a location, the exact number of entries at a location are available by tooltip.
-- **View in Bildarchiv** searches by archive signature, which gives and exact match of this entry.
+- Click a marker to view the matching records at that location. Hover over a marker or cluster for its entry count. A record with several locations can appear on multiple markers and counts once in the search total. Records without a known location count toward the total too.
+- **View in Bildarchiv** searches by archive signature for the exact entry.
 - **Search in Bildarchiv** searches by street, house number and year, and also matches similar entries.
 - **Zoom to results** fits filtered markers.
 - **Clear Filters** resets all filters.
-- Right-click the map to copy coordinates.
+- Right-click the map to show coordinates, then choose **Copy**.
 - Use **Report incorrect metadata** in a record's details to report incorrect information or a misplaced marker.
 
 ## Privacy
@@ -38,16 +38,16 @@ Keep in mind this will have no bearing on the metadata of the actual Bildarchiv.
 
 Source data lives in `src/data/`.
 
-### `archive.json` — application archive
+### `archive.json` application archive
 
-A JSON array containing one record per Bildarchiv record. `id` and `signature` identify the source record; `loc` joins it to map points.
+A JSON array containing one record per Bildarchiv record. `id` and `signature` identify the source record. `loc` joins it to map points.
 
 | Field                       | Meaning                                                                                                                                                                  |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `id`                        | Bildarchiv record id, stored as a string.                                                                                                                                |
 | `signature`                 | Bildarchiv signature. Together with `id`, identifies a scraped record when applying updates.                                                                             |
 | `title`, `year`             | Archive title and date text.                                                                                                                                             |
-| `street`, `housenumber`     | Street and house-number text when provided.                                                                                                                              |
+| `street`, `housenumber`     | Street and house number when provided. House numbers can be strings or numbers.                                                                                           |
 | `district`, `neighbourhood` | Derived area labels. Can be `null`. For a range spanning areas, these are `null` on the parent record.                                                                   |
 | `loc`                       | Address/POI id, an array of ids for a range, or `null` when no map point is assigned.                                                                                    |
 | `locationParts`             | Optional array when a range crosses areas. Each part has `district`, `neighbourhood`, `housenumbers` and that segment's `loc` ids. The archive record is not duplicated. |
@@ -87,11 +87,11 @@ Example of one archive record split across two neighbourhoods:
 }
 ```
 
-### `archive-master.json` — scrape master
+### `archive-master.json` scrape master
 
 A JSON array of records scraped from the Bildarchiv before locations are assigned. Each record has `id`, `signature`, `title`, `year`, `district`, `street`, and `housenumber`. The scraper sets `neighbourhood` and `loc` to `null`. The apply workflow fills or derives location metadata. Records are applied to `archive.json` by `(id, signature)`.
 
-### `addresses.geojson` — street addresses
+### `addresses.geojson` street addresses
 
 A GeoJSON `FeatureCollection` with one Point feature per individual house number. Ranges and lists are expanded (`31-35` becomes `31`, `33`, `35`, `18c` remains `18c`).
 
@@ -113,7 +113,7 @@ A GeoJSON `FeatureCollection` with one Point feature per individual house number
 - `properties.status` is `auto` (assigned automatically), `manual` (placed by hand), or `todo` (not yet located).
 - District and neighbourhood labels are stored on archive entries, not address features.
 
-### `locations.geojson` — curated places
+### `locations.geojson` curated places
 
 A GeoJSON `FeatureCollection` of points that are not ordinary house addresses, such as parks, buildings and historic sites. Properties include a stable `id`, `status`, optional `street` and `housenumber`, and derived `district` and `neighbourhood` values when coordinates are available.
 
@@ -135,7 +135,7 @@ venv/bin/python scripts/update-archive.py --apply-only        # apply next maste
 venv/bin/python scripts/update-archive.py --apply-only --ids 1200-1299
 venv/bin/python scripts/update-archive.py --apply-only --dry-run
 venv/bin/python scripts/update-archive.py --diff-report     # detailed scrape/apply report
-venv/bin/python scripts/diff-archive.py                   # aggregate property mismatches; lists every missing id and full year changes (writes archive-property-diff.md)
+venv/bin/python scripts/diff-archive.py
 ```
 
 Apply merges by `(id, signature)`, adds missing address features, geocodes newly added addresses, updates archive and curated-location area labels, splits ranges crossing areas into `locationParts`, rebuilds `streets.json`, and refreshes the full spell-check report. Follow-up steps can be skipped with `--skip-geocode`, `--skip-districts` or `--skip-spellcheck`. Geocoding enforces the map bounds, unresolved and out-of-bounds results remain `todo`.
@@ -157,15 +157,15 @@ venv/bin/python scripts/spell-check.py
 venv/bin/python scripts/spell-check.py --accept "Wort1,Wort2"
 ```
 
-Titles are German (Swiss spelling). Street names, glossary vocabulary and `scripts/spellcheck-whitelist.json` are excluded; LanguageTool (`de-CH`) reports likely misspellings in `spellcheck-report.md`. The script reports but does not edit archive titles. Swiss `ß` spellings are reported separately.
+Titles are German (Swiss spelling). Street names, glossary vocabulary and `scripts/spellcheck-whitelist.json` are excluded. LanguageTool (`de-CH`) reports likely misspellings in `spellcheck-report.md`. The script reports but does not edit archive titles. Swiss `ß` spellings are reported separately.
 
 ## Technology and credits
 
-- **Frontend:** vanilla JavaScript ES modules, HTML and CSS.
-- **Mapping:** Leaflet 1.9.4 and the vendored Leaflet.markercluster plugin.
+- **Frontend:** TypeScript and JavaScript ES modules, HTML and CSS. A dedicated worker loads, groups and searches archive records. It returns location counts and supplies detail rows on request. If worker startup fails, the same search engine runs locally on the main thread.
+- **Mapping:** [Leaflet 1.9.4](src/vendor/leaflet.LICENSE.txt) and [Leaflet.markercluster 1.5.3](src/vendor/markercluster.LICENSE.txt). Both are served locally.
 - **Build:** esbuild bundles the app.
-- **Tests and code quality:** Node.js built-in `node:test` runner with coverage, ESLint, Prettier and Black.
-- **Python data tools:** Playwright and BeautifulSoup scrape the dynamic Bildarchiv, Requests handles HTTP, Shapely performs point-in-polygon matching; `language_tool_python` provides German spell-checking.
+- **Tests and code quality:** Node.js built-in `node:test` runner with coverage, Playwright, TypeScript, ESLint, Prettier and Black.
+- **Python data tools:** Playwright and BeautifulSoup scrape the dynamic Bildarchiv. Requests handles HTTP, Shapely performs point-in-polygon matching and `language_tool_python` provides German spell-checking.
 - **Photographs and metadata:** [Bildarchiv Winterthur](https://bilddatenbank.winterthur.ch).
 - **Related articles:** [Winterthur-Glossar](https://www.winterthur-glossar.ch).
 - **Boundaries:** [Kanton Zürich open geodata](https://www.geolion.zh.ch), licensed under [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.de).
@@ -173,18 +173,28 @@ Titles are German (Swiss spelling). Street names, glossary vocabulary and `scrip
 - **Map tiles and historical aerial imagery:** [swisstopo](https://www.swisstopo.admin.ch).
 - **Map library and clustering:** [Leaflet](https://leafletjs.com) and [Leaflet.markercluster](https://github.com/Leaflet/Leaflet.markercluster).
 
-## Development and deployment
+## Local development
+
+Use Node 24 and Python 3.14 on Linux. Set up the local environment:
 
 ```bash
-npm install
+npm ci
+python -m venv venv
+venv/bin/python -m pip install -r requirements.txt
+npx playwright install chromium firefox webkit
 npm run dev
-npm test
-npm run lint
-npm run build
-npm run deploy
 ```
 
-GitHub Actions runs lint, tests and build on pushes and pull requests to `main`, and deploys successful pushes to GitHub Pages.
+Open `http://127.0.0.1:8000/`. The dev server watches the app, worker, HTML and CSS. Restart it after data or asset changes. Stop it before verifying a release because both commands write `dist/`.
+
+## Verification and recovery
+
+- `npm run verify` runs lint, strict browser and worker type checks, unit tests, offline Python fixtures, the production build, full archive comparisons and Playwright tests on three browser engines. On Linux the browsers may require system packages listed by `npx playwright install-deps --dry-run`.
+- `npm run validate:data` checks the seven published datasets. It reports missing joins, points marked `todo`, missing coordinates and viewport outliers separately. The build verifies vendor checksums, exact artifact membership, JSON round trips and the compressed script budget. It never publishes the scrape master.
+- `npm run test:parity` compares query results and detail ordering with `tests/fixtures/archive-baseline.json`. After an intentional data update, inspect changed counts, joins and sample details first. Use `npm run test:parity -- --record` to refresh the fixture, review the diff and check related browser expectations. Keep this separate from search logic changes.
+- `npm run bench` measures ten cold and warm loads and interactive searches on the production build. It uses a phone viewport, local tile fixtures, 4× CPU slowdown, 10 Mbit/s and 100 ms latency. `npm run bench:memory` compares page and worker heaps across 20 cycles. Run each on an idle machine.
+- For visual comparisons, set `MAP_SCREENSHOTS` to a new output directory when running `npm run test:e2e`. Set `MAP_REFERENCE` to the previous screenshot directory for a byte comparison on the same system. `MAP_DIST` selects an alternate local build.
+- GitHub Actions verifies the build and deploys only successful updates to `main`. For recovery, record the previous good revision, revert only the faulty commits locally and repeat verification. Check search, marker selection, both imagery modes and external destinations under `/win-archive-map/`. Preserve unrelated changes and keep code and data from the same verified build together.
 
 ## License and author
 
