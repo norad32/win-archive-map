@@ -22,8 +22,7 @@ Modes:
 - --list-pending           show pending count + next ids, no fetching
 - --diff-report [PATH]     write a Markdown diff report master vs archive.json
 
-Detail pages that yield no data after the full retry chain (including
-session re-init) are considered non-existent and blacklisted.
+Only a direct HTTP 410 Gone response excludes an ID. Unverified IDs stay pending.
 
 Usage:
     venv/bin/python scripts/update-archive.py [--batch-size 100] [--apply]
@@ -34,6 +33,8 @@ Usage:
 """
 
 import argparse
+import math
+import re
 import sys
 from pathlib import Path
 
@@ -48,21 +49,24 @@ from archive_scrape import (
     pending_ids,
     scrape_batch,
 )
-from jsonio import load_json
-from records import Record
+from archive_validation import read_records
 
 
 def parse_ids_arg(raw: str) -> list[int]:
     ids: list[int] = []
     for part in raw.split(","):
         part = part.strip()
-        if not part:
-            continue
-        if "-" in part:
-            start, end = part.split("-", 1)
-            ids.extend(range(int(start), int(end) + 1))
-        else:
-            ids.append(int(part))
+        if not re.fullmatch(r"[0-9]+(?:\s*-\s*[0-9]+)?", part):
+            raise argparse.ArgumentTypeError("Expected nonnegative IDs or ranges")
+        first, _, last = part.partition("-")
+        start, end = int(first), int(last or first)
+        if end < start:
+            raise argparse.ArgumentTypeError(f"Reversed ID range: {part}")
+        if end - start > 1_000_000:
+            raise argparse.ArgumentTypeError(
+                "Split large ID ranges into smaller batches"
+            )
+        ids.extend(range(start, end + 1))
     return sorted(set(ids))
 
 
@@ -72,12 +76,14 @@ def main() -> int:
     )
     parser.add_argument("--batch-size", type=int, default=DEFAULT_BATCH_SIZE)
     parser.add_argument("--max-id", type=int, default=DEFAULT_MAX_ID)
-    parser.add_argument("--list-pending", action="store_true")
+    modes = parser.add_mutually_exclusive_group()
+    selection = parser.add_mutually_exclusive_group()
+    modes.add_argument("--list-pending", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
-    parser.add_argument("--ids", type=parse_ids_arg, default=None)
-    parser.add_argument("--apply", action="store_true")
-    parser.add_argument("--apply-only", action="store_true")
-    parser.add_argument(
+    selection.add_argument("--ids", type=parse_ids_arg, default=None)
+    modes.add_argument("--apply", action="store_true")
+    modes.add_argument("--apply-only", action="store_true")
+    selection.add_argument(
         "--all",
         action="store_true",
         help="with --apply/--apply-only: apply all pending master records, not just one batch",
@@ -91,33 +97,45 @@ def main() -> int:
         action="store_true",
         help="skip the spell-check report after apply",
     )
-    parser.add_argument(
+    modes.add_argument(
         "--blacklist-groups",
         action="store_true",
         help="blacklist street-less unplaced entries per "
         "scripts/unlocated-blacklist-groups.json",
     )
-    parser.add_argument(
+    modes.add_argument(
         "--diff-report", nargs="?", const="archive-diff.md", default=None
     )
     args = parser.parse_args(namespace=Options())
 
+    if args.batch_size <= 0 or args.max_id < 0:
+        parser.error("Expected a positive batch size and a nonnegative maximum ID")
+    if not math.isfinite(args.page_delay) or args.page_delay < 0:
+        parser.error("Expected a finite nonnegative page delay")
+    if args.all and not (args.apply or args.apply_only):
+        parser.error("--all requires --apply or --apply-only")
+    if args.ids is not None and (
+        args.blacklist_groups or args.diff_report is not None or args.list_pending
+    ):
+        parser.error("--ids requires a scrape or apply operation")
+    if args.diff_report is not None and (args.dry_run or not args.diff_report.strip()):
+        parser.error(
+            "--diff-report needs a report path and cannot be combined with --dry-run"
+        )
+
+    return execute(args)
+
+
+def execute(args: Options) -> int:
     if args.blacklist_groups:
         return run_blacklist_groups(args)
 
     if args.diff_report:
         return write_diff_report(Path(args.diff_report))
 
-    if args.list_pending or (args.dry_run and not args.apply_only):
-        master = load_json(MASTER_PATH, list[Record]) if MASTER_PATH.exists() else []
+    if args.list_pending:
+        master = read_records(MASTER_PATH) if MASTER_PATH.exists() else []
         blacklist = load_blacklist()
-        if not args.list_pending:
-            selection = (
-                args.ids
-                or pending_ids(master, blacklist, args.max_id)[: args.batch_size]
-            )
-            print(f"Dry run: would scrape {len(selection)} ids: {selection}")
-            return 0
 
         pending = pending_ids(master, blacklist, args.max_id)
         print(
@@ -129,14 +147,10 @@ def main() -> int:
         )
         return 0
 
-    if args.apply_only:
-        load_blacklist()
-        run_apply_pipeline(args)
-        return 0
+    if not args.apply_only and scrape_batch(args):
+        return 1
 
-    scrape_batch(args)
-
-    if args.apply:
+    if args.apply or args.apply_only:
         run_apply_pipeline(args)
     return 0
 

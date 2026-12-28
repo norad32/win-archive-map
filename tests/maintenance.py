@@ -1,9 +1,11 @@
+import argparse
 import importlib
+import importlib.util
 import io
 import json
 import sys
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -19,9 +21,11 @@ import geocode
 import housenumbers
 import jsonio
 from archive_common import Options
+from archive_scrape import FetchResult, FetchStatus
 from records import Record
 
 areas = importlib.import_module("update-districts")
+update = importlib.import_module("update-archive")
 glossary = importlib.import_module("convert-glossary")
 articles = importlib.import_module("update-glossary")
 comparison = importlib.import_module("diff-archive")
@@ -125,7 +129,7 @@ class Maintenance(unittest.TestCase):
             archive_blacklist.run_blacklist_groups(self.args)
         self.assertEqual(archive.load_blacklist(), set())
 
-    def scrape(self, count: int, fields: Mock) -> None:
+    def scrape(self, count: int, fields: Mock) -> int:
         args = Options(
             ids=list(range(2, count + 2)),
             no_headless=False,
@@ -136,11 +140,16 @@ class Maintenance(unittest.TestCase):
             patch("playwright.sync_api.sync_playwright"),
             patch.object(archive_scrape, "fetch_fields", fields),
         ):
-            archive_scrape.scrape_batch(args)
+            return archive_scrape.scrape_batch(args)
+
+    def fetched(self, page: object, key: int) -> FetchResult:
+        return FetchResult(
+            FetchStatus.FOUND, archive_scrape.build_record(key, {"Signatur": "ABC"})
+        )
 
     def scrape_batch_Should_FormatOnlyOnce_If_BatchEndsOnCheckpoint(self) -> None:
         with patch.object(archive_scrape, "save_json", wraps=jsonio.save_json) as save:
-            self.scrape(100, Mock(return_value={"Signatur": "ABC"}))
+            self.scrape(100, Mock(side_effect=self.fetched))
         self.assertEqual(
             [call.kwargs["checkpoint"] for call in save.call_args_list],
             [True, True, True, False],
@@ -149,14 +158,94 @@ class Maintenance(unittest.TestCase):
     def scrape_batch_Should_KeepCheckpoint_If_Interrupted(self) -> None:
         with self.assertRaises(KeyboardInterrupt):
             self.scrape(
-                26, Mock(side_effect=[{"Signatur": "ABC"}] * 25 + [KeyboardInterrupt])
+                26,
+                Mock(
+                    side_effect=[self.fetched(None, i) for i in range(2, 27)]
+                    + [KeyboardInterrupt]
+                ),
             )
         self.assertEqual(len(jsonio.load_json(archive.MASTER_PATH, list[Record])), 26)
 
     def scrape_batch_Should_LeaveMasterAlone_If_AllExcluded(self) -> None:
         with patch.object(archive_scrape, "save_json") as save:
-            self.scrape(30, Mock(return_value=None))
+            self.scrape(30, Mock(return_value=FetchResult(FetchStatus.MISSING)))
         save.assert_not_called()
+
+    def scrape_batch_Should_KeepIdPending_If_FetchTimesOut(self) -> None:
+        page = Mock()
+        page.goto.side_effect = TimeoutError
+        with patch("time.sleep"):
+            result = archive_scrape.fetch_fields(page, 2)
+        self.assertEqual(self.scrape(1, Mock(return_value=result)), 1)
+        self.assertNotIn(2, archive.load_blacklist())
+
+    def scrape_batch_Should_Stop_If_FailuresRepeat(self) -> None:
+        fetch = Mock(return_value=FetchResult(FetchStatus.INVALID_RESPONSE))
+        self.scrape(10, fetch)
+        self.assertEqual(fetch.call_count, 3)
+
+    def scrape_batch_Should_PersistSuccesses_If_CircuitOpens(self) -> None:
+        self.scrape(
+            10,
+            Mock(
+                side_effect=[self.fetched(None, 2)]
+                + [FetchResult(FetchStatus.RETRYABLE_FAILURE)] * 3
+            ),
+        )
+        self.assertEqual(len(jsonio.load_json(archive.MASTER_PATH, list[Record])), 2)
+
+    def parse_ids_arg_Should_RejectReversedRange(self) -> None:
+        with self.assertRaises(argparse.ArgumentTypeError):
+            update.parse_ids_arg("50-49")
+
+    @unittest.skipUnless(
+        importlib.util.find_spec("dedupe-archive"), "Local deduplication tool"
+    )
+    def dedupe_Should_PreserveCandidates_If_NoSignatureMatches(self) -> None:
+        dedupe = importlib.import_module("dedupe-archive")
+        candidates = [dict(id="2", signature=sig) for sig in ("A", "B")]
+        jsonio.save_json(archive.ARCHIVE_PATH, candidates)
+        report = self.root / "dedupe.md"
+        with (
+            patch.object(dedupe, "ARCHIVE_PATH", archive.ARCHIVE_PATH),
+            patch.object(dedupe, "fetch_fields", return_value=self.fetched(None, 2)),
+            patch("playwright.sync_api.sync_playwright"),
+            patch.object(
+                sys,
+                "argv",
+                ["dedupe", "--apply", "--page-delay", "0", "--output", str(report)],
+            ),
+        ):
+            dedupe.main()
+        self.assertEqual(self.records(), candidates)
+        self.assertIn("Manual reconciliation", report.read_text())
+
+    def main_Should_RejectInvalidOptionsBeforeProcessing(self) -> None:
+        for args in (
+            ["--ids", ""],
+            ["--ids", "2,,3"],
+            ["--batch-size", "0"],
+            ["--max-id", "-1"],
+            ["--page-delay", "nan"],
+            ["--apply", "--apply-only"],
+            ["--blacklist-groups", "--ids", "1"],
+        ):
+            with (
+                self.subTest(args=args),
+                patch.object(sys, "argv", ["update", *args]),
+                redirect_stderr(io.StringIO()),
+                self.assertRaises(SystemExit) as error,
+            ):
+                update.main()
+            self.assertEqual(error.exception.code, 2)
+
+    def main_Should_PreviewMerge_If_ApplyIsDryRun(self) -> None:
+        with patch.object(
+            sys, "argv", ["update", "--apply", "--ids", "1", "--dry-run"]
+        ):
+            update.main()
+        self.assertIn("would scrape 0 ids", self.output.getvalue())
+        self.assertIn("would merge 1 records", self.output.getvalue())
 
     def save_json_Should_BypassFormatter_If_Checkpoint(self) -> None:
         with (
@@ -237,13 +326,41 @@ class Maintenance(unittest.TestCase):
             jsonio.save_json(archive.ARCHIVE_PATH, [1])
         self.assertEqual(jsonio.load_json(archive.ARCHIVE_PATH), [])
 
-    def fetch_fields_Should_ReopenSession_If_Expired(self) -> None:
+    def detail_page(self, status: int = 200) -> Mock:
         page = Mock()
+        response = page.goto.return_value
+        response.status = status
+        response.url = f"{archive_scrape.DETAIL_URL}?id=1"
+        response.request.redirected_from = None
+        page.content.return_value = "<html></html>"
+        return page
+
+    def fetch_fields_Should_RejectUnexpectedMarkup(self) -> None:
+        self.assertEqual(
+            archive_scrape.fetch_fields(self.detail_page(), 1).status,
+            FetchStatus.INVALID_RESPONSE,
+        )
+
+    def fetch_fields_Should_IdentifyMissingRecord_If_DirectResponseIsGone(self) -> None:
+        self.assertEqual(
+            archive_scrape.fetch_fields(self.detail_page(410), 1).status,
+            FetchStatus.MISSING,
+        )
+
+    def fetch_fields_Should_RejectExclusion_If_Redirected(self) -> None:
+        page = self.detail_page(410)
+        page.goto.return_value.url = archive_scrape.START_URL
+        self.assertEqual(
+            archive_scrape.fetch_fields(page, 1).status, FetchStatus.INVALID_RESPONSE
+        )
+
+    def fetch_fields_Should_ReopenSession_If_Expired(self) -> None:
+        page = self.detail_page()
         page.content.side_effect = [
             "Session timeout",
-            "<tr><td>Titel</td><td>Haus</td></tr>",
+            "<tr><td>Signatur</td><td>ABC</td></tr>",
         ]
-        self.assertEqual(archive_scrape.fetch_fields(page, 1), {"Titel": "Haus"})
+        self.assertEqual(archive_scrape.fetch_fields(page, 1), self.fetched(page, 1))
 
     def build_record_Should_RejectMissingSignature(self) -> None:
         with self.assertRaises(ValueError):

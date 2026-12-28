@@ -23,7 +23,7 @@ def run_apply_pipeline(args: Options) -> None:
 
     existing_pairs = {(record["id"], record.get("signature")) for record in archive}
 
-    if args.ids:
+    if args.ids is not None:
         id_set = {str(i) for i in args.ids}
         candidates = [record for record in master if record["id"] in id_set]
     else:
