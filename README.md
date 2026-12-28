@@ -162,7 +162,7 @@ Titles are German (Swiss spelling). Street names, glossary vocabulary and `scrip
 ## Technology and credits
 
 - **Frontend:** TypeScript and JavaScript ES modules, HTML and CSS. A dedicated worker loads, groups and searches archive records. It returns location counts and supplies detail rows on request. If worker startup fails, the same search engine runs locally on the main thread.
-- **Mapping:** [Leaflet 1.9.4](src/vendor/leaflet.LICENSE.txt) and [Leaflet.markercluster 1.5.3](src/vendor/markercluster.LICENSE.txt). Both are served locally.
+- **Mapping:** [Leaflet 1.9.4](src/vendor/leaflet.LICENSE.txt) and [Leaflet.markercluster 2.0.0](src/vendor/markercluster.LICENSE.txt). Both are served locally.
 - **Build:** esbuild bundles the app.
 - **Tests and code quality:** Node.js built-in `node:test` runner with coverage, Playwright, TypeScript, ESLint, Prettier and Black.
 - **Python data tools:** Playwright and BeautifulSoup scrape the dynamic Bildarchiv. Requests handles HTTP, Shapely performs point-in-polygon matching and `language_tool_python` provides German spell-checking.

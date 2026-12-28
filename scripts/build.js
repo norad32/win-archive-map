@@ -19,7 +19,7 @@ const checksums = {
   "leaflet.js":
     "f7b4eaa14ccaebf9f043e408f033a7e682140be9ef153202e4d9271104c1088e",
   "leaflet.markercluster.js":
-    "c8eda44eeaca55957db7b07bb281b90fe987b4baee00951bd2f6ea4af0154e87",
+    "5dc281c102a340c368aeb80efabe7023a7777c7105ec31757552253c81198d5e",
 };
 
 for (const [name, checksum] of Object.entries(checksums)) {
@@ -55,7 +55,6 @@ const resources = [
   "vendor/markercluster.LICENSE.txt",
   "vendor/leaflet.css",
   "vendor/leaflet.markercluster.js",
-  "vendor/MarkerCluster.css",
   "vendor/MarkerCluster.Default.css",
   "vendor/images/marker-icon.png",
   "vendor/images/marker-icon-2x.png",
