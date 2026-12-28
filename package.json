@@ -9,6 +9,8 @@
     "test:parity": "node tests/parity.js",
     "test:e2e": "playwright test",
     "bench": "node tests/bench.js",
+    "validate:data": "node scripts/validate-data.js",
+    "test:maintenance": "venv/bin/python -B tests/maintenance.py",
     "deploy": "npm run build && gh-pages -d dist",
     "lint": "eslint src --max-warnings=0",
     "test": "node --test --experimental-test-coverage \"tests/*.test.js\"",

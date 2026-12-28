@@ -3,6 +3,8 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { spawnSync } from "child_process";
 import * as esbuild from "esbuild";
+import assert from "node:assert/strict";
+import { publicFiles, readData, validate } from "./validate-data.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const srcDir = path.join(__dirname, "../src");
@@ -20,17 +22,21 @@ function runTests() {
       stdio: "inherit",
     },
   );
+
   if (result.status !== 0) {
-    console.error("Tests failed — aborting build.");
+    console.error("Tests failed. Aborting build.");
     process.exit(result.status ?? 1);
   }
 }
 
 runTests();
+const files = readData(path.join(srcDir, "data"));
+console.log(validate(files));
 
 if (fs.existsSync(distDir)) {
   fs.rmSync(distDir, { recursive: true });
 }
+
 fs.mkdirSync(distDir, { recursive: true });
 
 fs.copyFileSync(
@@ -45,13 +51,26 @@ fs.copyFileSync(
   path.join(srcDir, "sitemap.xml"),
   path.join(distDir, "sitemap.xml"),
 );
-fs.cpSync(path.join(srcDir, "assets"), path.join(distDir, "assets"), {
-  recursive: true,
-});
-fs.copyFileSync(
-  path.join(srcDir, "sitemap.xml"),
-  path.join(distDir, "sitemap.xml"),
-);
+const resources = [
+  "assets/favicon.png",
+  "assets/favicon.svg",
+  "assets/apple-touch-icon.png",
+  "assets/og-image.png",
+  "vendor/leaflet.js",
+  "vendor/leaflet.css",
+  "vendor/leaflet.markercluster.js",
+  "vendor/MarkerCluster.css",
+  "vendor/MarkerCluster.Default.css",
+  "vendor/images/marker-icon.png",
+  "vendor/images/marker-icon-2x.png",
+  "vendor/images/marker-shadow.png",
+];
+
+for (const file of resources) {
+  const out = path.join(distDir, file);
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  fs.copyFileSync(path.join(srcDir, file), out);
+}
 
 await esbuild.build({
   entryPoints: [path.join(srcDir, "style.css")],
@@ -69,50 +88,24 @@ await esbuild.build({
   target: "es2022",
 });
 
-function copyRecursive(src, dest, { minifyJson = false, exclude = [] } = {}) {
-  if (!fs.existsSync(dest)) {
-    fs.mkdirSync(dest, { recursive: true });
-  }
+const outData = path.join(distDir, "data");
+fs.mkdirSync(outData);
 
-  const files = fs.readdirSync(src);
-
-  files.forEach((file) => {
-    if (exclude.includes(file)) return;
-
-    const srcPath = path.join(src, file);
-    const destPath = path.join(dest, file);
-
-    if (fs.statSync(srcPath).isDirectory()) {
-      copyRecursive(srcPath, destPath, { minifyJson, exclude });
-    } else if (minifyJson && /\.(json|geojson)$/i.test(file)) {
-      minifyJsonFile(srcPath, destPath);
-    } else {
-      fs.copyFileSync(srcPath, destPath);
-    }
-  });
+for (const name of publicFiles) {
+  fs.writeFileSync(path.join(outData, name), JSON.stringify(files[name]));
 }
 
-function minifyJsonFile(srcPath, destPath) {
-  try {
-    const raw = fs.readFileSync(srcPath, "utf8");
-    const parsed = JSON.parse(raw);
-    fs.writeFileSync(destPath, JSON.stringify(parsed));
-
-    const before = Buffer.byteLength(raw, "utf8");
-    const after = fs.statSync(destPath).size;
-    const saved = (((before - after) / before) * 100).toFixed(1);
-    console.log(
-      `  minified ${path.basename(srcPath)}: ${before}B -> ${after}B (-${saved}%)`,
-    );
-  } catch (err) {
-    console.error(`Failed to minify ${srcPath}, copying as-is:`, err.message);
-    fs.copyFileSync(srcPath, destPath);
-  }
-}
-
-copyRecursive(path.join(srcDir, "vendor"), path.join(distDir, "vendor"));
-copyRecursive(path.join(srcDir, "data"), path.join(distDir, "data"), {
-  minifyJson: true,
-  // Master archive source, the app consumes archive.json + addresses.geojson.
-  exclude: ["archive-master.json"],
-});
+assert.deepEqual(readData(outData), files);
+const expected = [
+  ...resources,
+  ...publicFiles.map((name) => `data/${name}`),
+  "index.html",
+  "sitemap.xml",
+  "robots.txt",
+  "style.css",
+  "js/main.js",
+];
+const built = fs
+  .readdirSync(distDir, { recursive: true })
+  .filter((file) => fs.statSync(path.join(distDir, file)).isFile());
+assert.deepEqual(built.sort(), expected.sort());
