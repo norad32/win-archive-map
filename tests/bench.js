@@ -5,9 +5,11 @@ const server = await serve();
 const browser = await chromium.launch();
 const samples = {};
 const count = Number(process.env.BENCH_RUNS || 10);
+
 function record(name, value) {
   (samples[name] ??= []).push(Math.round(value));
 }
+
 try {
   for (let i = 0; i < count; i++) {
     const page = await browser.newPage({
@@ -39,6 +41,7 @@ try {
         },
       });
     });
+
     for (const kind of ["cold", "warm"]) {
       await page.goto(`http://127.0.0.1:${server.address().port}${prefix}`, {
         waitUntil: "commit",
@@ -56,29 +59,38 @@ try {
       );
       record(`${kind}Markers`, await page.evaluate(() => performance.now()));
     }
+
     const times = await page.evaluate(async () => {
       const results = [];
       const stats = document.querySelector("#stats");
       const frame = () =>
         new Promise((resolve) => requestAnimationFrame(resolve));
+
       const change = async (name, action) => {
         const previous = stats.textContent;
         const start = performance.now();
         action();
+
         while (stats.textContent === previous) {
-          if (performance.now() - start > 15000)
+          if (performance.now() - start > 15000) {
             throw Error(`No response for ${name}`);
+          }
+
           await frame();
         }
+
         await frame();
         results.push([name, performance.now() - start]);
       };
+
       function input(id, value, event = "input") {
         const el = document.getElementById(id);
         el.value = value;
         el.dispatchEvent(new Event(event, { bubbles: true }));
       }
+
       const clear = () => document.getElementById("clearFiltersBtn").click();
+
       for (let i = 0; i < 3; i++) {
         await change("title", () => input("titleSearch", "Mörsburg"));
         await change("clear", clear);
@@ -89,6 +101,7 @@ try {
         );
         await change("clear", clear);
       }
+
       await change("museum", () => {
         input("streetInput", "Museumstrasse", "change");
         input("streetFrom", "52");
@@ -96,24 +109,34 @@ try {
       document.getElementById("fitResultsBtn").click();
       return results;
     });
-    for (const item of times) record(...item);
+
+    for (const item of times) {
+      record(...item);
+    }
+
     await page.waitForSelector(".pin-marker[title]");
     record(
       "firstRow",
       await page.evaluate(async () => {
         const start = performance.now();
         document.querySelector(".pin-marker[title]").click();
+
         while (!document.querySelector(".entry-block")) {
-          if (performance.now() - start > 20000)
+          if (performance.now() - start > 20000) {
             throw Error("Missing detail rows");
+          }
+
           await new Promise((resolve) => requestAnimationFrame(resolve));
         }
+
         return performance.now() - start;
       }),
     );
     await page.close();
   }
+
   console.log(browser.version());
+
   for (const [name, values] of Object.entries(samples)) {
     const sorted = values.toSorted((a, b) => a - b);
     console.log(

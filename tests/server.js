@@ -20,14 +20,20 @@ export function serve(port = 0) {
   const server = createServer((req, res) => {
     const path = new URL(req.url, "http://localhost").pathname;
     const file = resolve(root, path.slice(prefix.length) || "index.html");
+
     if (
       !path.startsWith(prefix) ||
       !file.startsWith(root + sep) ||
       !types[extname(file)]
-    )
+    ) {
       return res.writeHead(404).end();
+    }
+
     try {
-      if (!cache.has(file)) cache.set(file, gzipSync(readFileSync(file)));
+      if (!cache.has(file)) {
+        cache.set(file, gzipSync(readFileSync(file)));
+      }
+
       const bytes = cache.get(file);
       res.writeHead(200, {
         "Content-Type": types[extname(file)],
@@ -46,4 +52,6 @@ export function serve(port = 0) {
   );
 }
 
-if (import.meta.main) await serve(8129);
+if (import.meta.main) {
+  await serve(8129);
+}

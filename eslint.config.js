@@ -7,6 +7,23 @@ export default [
   },
   js.configs.recommended,
   {
+    files: ["tests/**/*.js"],
+    languageOptions: {
+      globals: { ...globals.node, ...globals.browser },
+    },
+  },
+  {
+    files: ["src/**/*.{js,ts}", "scripts/*.js", "tests/**/*.js"],
+    rules: {
+      curly: "error",
+      "padding-line-between-statements": [
+        "error",
+        { blankLine: "always", prev: "block-like", next: "*" },
+        { blankLine: "always", prev: "*", next: "block-like" },
+      ],
+    },
+  },
+  {
     files: ["src/**/*.js"],
     languageOptions: {
       ecmaVersion: 2022,

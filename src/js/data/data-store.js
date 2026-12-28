@@ -7,7 +7,10 @@ function createEmitter() {
   const listeners = new Map();
 
   function on(event, handler) {
-    if (!listeners.has(event)) listeners.set(event, new Set());
+    if (!listeners.has(event)) {
+      listeners.set(event, new Set());
+    }
+
     listeners.get(event).add(handler);
     return () => listeners.get(event)?.delete(handler);
   }
@@ -21,7 +24,10 @@ function createEmitter() {
 
 async function fetchWithLastModified(url, signal) {
   const res = await fetch(url, { signal });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status}`);
+  }
 
   const lastUpdatedHeader = res.headers.get("Last-Modified");
   const lastUpdated = lastUpdatedHeader ? new Date(lastUpdatedHeader) : null;
@@ -46,7 +52,11 @@ function buildLocationsById(addressFeatures, locationFeatures) {
   for (const feature of [...addressFeatures, ...locationFeatures]) {
     const { id } = feature.properties ?? {};
     const coordinates = feature.geometry?.coordinates;
-    if (!id || !coordinates) continue;
+
+    if (!id || !coordinates) {
+      continue;
+    }
+
     locationsById.set(id, coordinates);
   }
 
@@ -67,7 +77,9 @@ export function createDataStore() {
   let abortController = null;
 
   async function load() {
-    if (dataLoaded || loadInProgress) return;
+    if (dataLoaded || loadInProgress) {
+      return;
+    }
 
     loadInProgress = true;
     abortController = new AbortController();
@@ -95,6 +107,7 @@ export function createDataStore() {
     const aborted = results.some(
       (r) => r.status === "rejected" && r.reason?.name === "AbortError",
     );
+
     if (aborted) {
       loadInProgress = false;
       emitter.emit("load-end");
@@ -110,6 +123,7 @@ export function createDataStore() {
 
     if (boundaryResult.status === "fulfilled") {
       emitter.emit("boundary-loaded", boundaryResult.value);
+
       if (boundaryResult.value.errors?.length) {
         emitter.emit("boundary-partial-error", boundaryResult.value.errors);
       }
@@ -128,6 +142,7 @@ export function createDataStore() {
       if (addressesResult.status === "rejected") {
         emitter.emit("error", addressesResult.reason);
       }
+
       if (locationsResult.status === "rejected") {
         emitter.emit("error", locationsResult.reason);
       }
@@ -141,9 +156,13 @@ export function createDataStore() {
       // coordinates such entries appear on no marker and must stay reachable via search/filter.
       const entryKey = (entry) => `${entry.id}\u0000${entry.signature ?? ""}`;
       const placedIds = new Set();
+
       for (const group of precomputedGroups) {
-        for (const entry of group.entries) placedIds.add(entryKey(entry));
+        for (const entry of group.entries) {
+          placedIds.add(entryKey(entry));
+        }
       }
+
       unlocatedEntries = allEntries.filter(
         (entry) =>
           !(entry.locationParts?.length || entry.loc) ||

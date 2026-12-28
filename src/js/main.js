@@ -27,6 +27,7 @@ function init() {
   function handleMarkerClick(group) {
     map.setSelected(group.key);
     showDetails(domRefs.detailsEl, group.entries);
+
     if (isMobileViewport() && domRefs.sidebarEl) {
       domRefs.sidebarEl.classList.add("open");
       domRefs.sidebarToggleEl?.setAttribute("aria-expanded", "true");
@@ -34,9 +35,17 @@ function init() {
   }
 
   function handleOutsideClick(event) {
-    if (!isMobileViewport()) return;
-    if (!domRefs.sidebarEl.classList.contains("open")) return;
-    if (!(event.target instanceof Element)) return;
+    if (!isMobileViewport()) {
+      return;
+    }
+
+    if (!domRefs.sidebarEl.classList.contains("open")) {
+      return;
+    }
+
+    if (!(event.target instanceof Element)) {
+      return;
+    }
 
     const clickedInsideSidebar = domRefs.sidebarEl.contains(event.target);
     const clickedToggle = domRefs.sidebarToggleEl?.contains(event.target);
@@ -62,7 +71,11 @@ function init() {
 
   function handleUnhandledRejection(event) {
     const reason = event.reason;
-    if (reason?.name === "AbortError") return;
+
+    if (reason?.name === "AbortError") {
+      return;
+    }
+
     handleUnexpectedError(reason);
   }
 

@@ -15,11 +15,13 @@ import {
 const fingerprint = (value) =>
   createHash("sha256").update(JSON.stringify(value)).digest("hex");
 const sources = {};
+
 globalThis.fetch = async (path) => {
   const bytes = readFileSync(`src/${path}`);
   sources[path] = createHash("sha256").update(bytes).digest("hex");
   return new Response(bytes);
 };
+
 const store = createDataStore();
 await store.load();
 const groups = store.getGroups();
@@ -34,6 +36,7 @@ const queries = [
   { title: "bahnhof winterthur", yearFrom: 1920, yearTo: 1970 },
 ];
 let seed = 1900;
+
 for (let i = 0; i < 12; i++) {
   seed = (seed * 16807) % 2147483647;
   const row = store.getEntries()[seed % store.getTotalCount()];
@@ -44,6 +47,7 @@ for (let i = 0; i < 12; i++) {
     yearTo: 2000,
   });
 }
+
 const results = queries.map((criteria) => {
   const matches = createFilterPredicate(criteria);
   const visible = groups
@@ -85,8 +89,11 @@ const snapshot = {
   articles: fingerprint(articles),
 };
 const path = new URL("fixtures/archive-baseline.json", import.meta.url);
-if (process.argv.includes("--record"))
+
+if (process.argv.includes("--record")) {
   writeFileSync(path, JSON.stringify(snapshot, null, 2) + "\n");
+}
+
 const expected = JSON.parse(readFileSync(path));
 assert.deepEqual(snapshot, expected);
 console.log(

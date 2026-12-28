@@ -17,10 +17,15 @@ export function initAboutModal() {
   let previousFocus = null;
 
   function handleTabKey(e) {
-    if (e.key !== "Tab") return;
+    if (e.key !== "Tab") {
+      return;
+    }
 
     const focusable = getModalFocusableElements(aboutModalEl);
-    if (focusable.length === 0) return;
+
+    if (focusable.length === 0) {
+      return;
+    }
 
     const first = focusable[0];
     const last = focusable[focusable.length - 1];

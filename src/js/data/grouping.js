@@ -22,15 +22,20 @@ export function groupFeatures(entries, locationsById) {
   for (const entry of entries) {
     const parts = entry.locationParts?.length
       ? entry.locationParts
-      : [{
-          loc: entry.loc,
-          district: entry.district,
-          neighbourhood: entry.neighbourhood,
-          housenumbers: entry.housenumber ? [entry.housenumber] : [],
-        }];
+      : [
+          {
+            loc: entry.loc,
+            district: entry.district,
+            neighbourhood: entry.neighbourhood,
+            housenumbers: entry.housenumber ? [entry.housenumber] : [],
+          },
+        ];
 
     for (const part of parts) {
-      if (!part.loc) continue;
+      if (!part.loc) {
+        continue;
+      }
+
       const locIds = Array.isArray(part.loc) ? part.loc : [part.loc];
       const locationEntry = entry.locationParts?.length
         ? {
@@ -44,18 +49,26 @@ export function groupFeatures(entries, locationsById) {
 
       for (const locId of locIds) {
         const coord = locationsById.get(locId);
-        if (!coord) continue;
+
+        if (!coord) {
+          continue;
+        }
 
         if (!groups.has(locId)) {
           groups.set(locId, { key: locId, repCoord: coord, entries: [] });
         }
+
         const group = groups.get(locId);
-        if (!group.entries.some((existing) =>
-          existing.id === locationEntry.id &&
-          existing.signature === locationEntry.signature &&
-          existing.district === locationEntry.district &&
-          existing.neighbourhood === locationEntry.neighbourhood
-        )) {
+
+        if (
+          !group.entries.some(
+            (existing) =>
+              existing.id === locationEntry.id &&
+              existing.signature === locationEntry.signature &&
+              existing.district === locationEntry.district &&
+              existing.neighbourhood === locationEntry.neighbourhood,
+          )
+        ) {
           group.entries.push(locationEntry);
         }
       }

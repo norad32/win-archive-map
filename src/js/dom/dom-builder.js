@@ -2,7 +2,9 @@ export function el(tag, props = {}, children = []) {
   const node = document.createElement(tag);
 
   for (const [key, value] of Object.entries(props)) {
-    if (value == null) continue;
+    if (value == null) {
+      continue;
+    }
 
     if (key.startsWith("on") && typeof value === "function") {
       node.addEventListener(key.slice(2).toLowerCase(), value);
@@ -23,8 +25,12 @@ export function el(tag, props = {}, children = []) {
 
 function appendChildren(node, children) {
   const list = Array.isArray(children) ? children : [children];
+
   for (const child of list) {
-    if (child == null || child === false) continue;
+    if (child == null || child === false) {
+      continue;
+    }
+
     node.append(
       child instanceof Node ? child : document.createTextNode(String(child)),
     );

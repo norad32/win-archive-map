@@ -10,7 +10,10 @@ import { populateSelect, setChildren, el } from "../dom/dom-builder.js";
 
 export async function loadStreets(signal) {
   const res = await fetch(Config.STREETS_URL, { signal });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status}`);
+  }
 
   const data = await res.json();
   return {
@@ -43,6 +46,7 @@ export function populateStreetOptions(
   neighbourhoodVal,
 ) {
   let streets;
+
   if (neighbourhoodVal) {
     streets = streetsData.neighbourhoods.get(neighbourhoodVal) ?? [];
   } else if (districtVal) {
@@ -51,9 +55,9 @@ export function populateStreetOptions(
     streets = [...new Set([...streetsData.districts.values()].flat())];
   }
 
-  const sorted = [
-    ...new Set(streets.flatMap(splitStreetListing)),
-  ].sort((a, b) => a.localeCompare(b, "de"));
+  const sorted = [...new Set(streets.flatMap(splitStreetListing))].sort(
+    (a, b) => a.localeCompare(b, "de"),
+  );
 
   const options = sorted.map((s) => el("option", { value: s }));
 

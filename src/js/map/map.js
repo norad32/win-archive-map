@@ -17,7 +17,9 @@ export function createMap(elId, onMarkerClick) {
   });
 
   function ensureGeoLayer() {
-    if (geoLayer) return geoLayer;
+    if (geoLayer) {
+      return geoLayer;
+    }
 
     geoLayer = L.markerClusterGroup({
       iconCreateFunction: makeClusterIcon,
@@ -37,7 +39,9 @@ export function createMap(elId, onMarkerClick) {
     const isInitialLoad = !hasFitInitialBounds;
     const bounds = layer.getBounds();
 
-    if (!bounds.isValid()) return;
+    if (!bounds.isValid()) {
+      return;
+    }
 
     map.fitBounds(bounds, {
       maxZoom: Config.MAP_MAX_ZOOM,
@@ -50,6 +54,7 @@ export function createMap(elId, onMarkerClick) {
     if (selectedKey !== undefined) {
       selectedGroupKey = selectedKey;
     }
+
     const markers = buildMarkersForGroups(
       groups,
       onMarkerClick,
@@ -66,6 +71,7 @@ export function createMap(elId, onMarkerClick) {
 
   function updateFitResultsButton(hasResults) {
     const button = document.getElementById("fitResultsBtn");
+
     if (button) {
       button.hidden = !hasResults;
     }
@@ -300,9 +306,11 @@ function createLeafletMap(elId) {
       const span = document.createElement("span");
       span.textContent = formatYearLabel(year);
       span.className = "year-tick-label";
+
       if (years.length > 7 && i % 2 !== 0 && i !== years.length - 1) {
         span.classList.add("year-tick-hidden");
       }
+
       yearRangeLabels.appendChild(span);
     });
   }
@@ -312,7 +320,10 @@ function createLeafletMap(elId) {
     const index = Number(yearSlider.value);
     const layerKey = layerKeys[index];
 
-    if (currentLayer) map.removeLayer(currentLayer);
+    if (currentLayer) {
+      map.removeLayer(currentLayer);
+    }
+
     currentLayer = layerMap[layerKey];
     map.addLayer(currentLayer);
 

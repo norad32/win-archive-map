@@ -28,6 +28,7 @@ export async function showDetails(detailsEl, entries) {
   }
 
   let glossary = [];
+
   try {
     glossary = await loadGlossary();
   } catch {
@@ -41,12 +42,14 @@ export async function showDetails(detailsEl, entries) {
   }
 
   const matches = collectGlossaryMatches(entries, glossary);
+
   if (matches.length > 0) {
     detailsEl.append(buildGlossarySection(matches));
   }
 
   entries.forEach((props, idx) => {
     detailsEl.append(buildEntryBlock(props));
+
     if (idx < entries.length - 1) {
       detailsEl.append(el("hr", { className: "entry-separator" }));
     }
@@ -91,9 +94,9 @@ function buildEntryBlock(props) {
       ]),
     );
 
-
   const links = [];
   const signatureLink = buildSignatureLink(props);
+
   if (signatureLink) {
     links.push(
       el(
@@ -103,13 +106,13 @@ function buildEntryBlock(props) {
           href: signatureLink,
           target: "_blank",
           rel: "noopener noreferrer",
-          title:
-            "View this exact record in the Bildarchiv Winterthur",
+          title: "View this exact record in the Bildarchiv Winterthur",
         },
         "View in Bildarchiv",
       ),
     );
   }
+
   links.push(
     el(
       "a",
@@ -118,7 +121,8 @@ function buildEntryBlock(props) {
         href: buildCustomLink(props),
         target: "_blank",
         rel: "noopener noreferrer",
-        title: "Search fot this and similar records in the Bildarchiv Winterthur",
+        title:
+          "Search fot this and similar records in the Bildarchiv Winterthur",
       },
       "Search in Bildarchiv",
     ),
@@ -160,10 +164,10 @@ function buildGlossarySection(matches) {
           ),
           match.category
             ? el(
-              "span",
-              { className: "glossary-category" },
-              ` (${match.category})`,
-            )
+                "span",
+                { className: "glossary-category" },
+                ` (${match.category})`,
+              )
             : null,
         ]),
       ),

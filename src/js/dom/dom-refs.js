@@ -1,8 +1,10 @@
 export function getRequiredElement(id) {
   const el = document.getElementById(id);
+
   if (!el) {
     throw new Error(`Required element #${id} not found in the DOM.`);
   }
+
   return el;
 }
 

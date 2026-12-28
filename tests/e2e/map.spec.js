@@ -42,6 +42,7 @@ test("Layers_Should_DisplaySelectedEdition_If_YearChanges", async ({
   page,
 }) => {
   await open(page);
+
   for (const [mode, years] of [
     ["aerialImage", [1931, 1945, 1970, 1990, 2000, 2011]],
     [
@@ -53,6 +54,7 @@ test("Layers_Should_DisplaySelectedEdition_If_YearChanges", async ({
     await expect(page.locator(".leaflet-control-attribution")).toContainText(
       "current",
     );
+
     for (const [i, year] of years.entries()) {
       await page.locator("#yearSlider").fill(String(i));
       await expect(page.locator(".leaflet-control-attribution")).toContainText(
@@ -69,16 +71,26 @@ test("Sidebar_Should_FollowResponsiveBreakpoints", async ({
   test.skip(browserName !== "chromium");
   test.setTimeout(60000);
   const dir = process.env.MAP_SCREENSHOTS;
-  if (dir) await mkdir(dir, { recursive: true });
+
+  if (dir) {
+    await mkdir(dir, { recursive: true });
+  }
+
   await open(page);
+
   for (const width of [1440, 933, 932, 390, 381, 380]) {
     await page.setViewportSize({ width, height: 844 });
     await expect(page.locator("#sidebarToggle")).toBeVisible({
       visible: width <= 932,
     });
-    if (width <= 932) await page.locator("#sidebarToggle").click();
+
+    if (width <= 932) {
+      await page.locator("#sidebarToggle").click();
+    }
+
     await expect(page.locator("#sidebar")).toBeInViewport();
-    if (dir)
+
+    if (dir) {
       for (const colorScheme of ["light", "dark"]) {
         await page.emulateMedia({ colorScheme });
         await page.evaluate(() =>
@@ -94,6 +106,10 @@ test("Sidebar_Should_FollowResponsiveBreakpoints", async ({
           animations: "disabled",
         });
       }
-    if (width <= 932) await page.locator("#sidebarToggle").click();
+    }
+
+    if (width <= 932) {
+      await page.locator("#sidebarToggle").click();
+    }
   }
 });

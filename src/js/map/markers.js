@@ -41,7 +41,10 @@ export function buildMarkersForGroups(
       title: `${count} entries`,
       zIndexOffset: isSelected ? 1000 : 0,
     });
-    if (isSelected) selectedMarker = marker;
+
+    if (isSelected) {
+      selectedMarker = marker;
+    }
 
     marker.on("click", () => {
       selectMarker(marker);
@@ -64,11 +67,15 @@ export function buildMarkersForGroups(
 }
 
 function selectMarker(marker) {
-  if (selectedMarker === marker) return;
+  if (selectedMarker === marker) {
+    return;
+  }
+
   if (selectedMarker) {
     selectedMarker.setIcon(makePinIcon(selectedMarker.options.entryCount));
     selectedMarker.setZIndexOffset(0);
   }
+
   marker.setIcon(makePinIcon(marker.options.entryCount, { selected: true }));
   marker.setZIndexOffset(1000);
   selectedMarker = marker;

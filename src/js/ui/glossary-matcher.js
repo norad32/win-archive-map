@@ -4,17 +4,28 @@ let glossaryData = null;
 let glossaryLoadPromise = null;
 
 export async function loadGlossary() {
-  if (glossaryData) return glossaryData;
-  if (glossaryLoadPromise) return glossaryLoadPromise;
+  if (glossaryData) {
+    return glossaryData;
+  }
+
+  if (glossaryLoadPromise) {
+    return glossaryLoadPromise;
+  }
 
   glossaryLoadPromise = (async () => {
     const res = await fetch(Config.GLOSSARY_URL);
-    if (!res.ok) throw new Error(`Failed to load glossary: ${res.status}`);
+
+    if (!res.ok) {
+      throw new Error(`Failed to load glossary: ${res.status}`);
+    }
+
     const data = await res.json();
 
     glossaryData = data.map((entry) => ({
       ...entry,
-      _locs: toArray(entry.loc).map((loc) => String(loc).trim()).filter(Boolean),
+      _locs: toArray(entry.loc)
+        .map((loc) => String(loc).trim())
+        .filter(Boolean),
       _districts: splitCommaSeparatedString(entry.district).map(normalize),
       _neighbourhoods: splitCommaSeparatedString(entry.neighbourhood).map(
         normalize,
@@ -33,7 +44,10 @@ export async function loadGlossary() {
 }
 
 export function normalize(text) {
-  if (!text) return "";
+  if (!text) {
+    return "";
+  }
+
   return text
     .toLowerCase()
     .normalize("NFD")
@@ -44,8 +58,14 @@ export function normalize(text) {
 }
 
 function toArray(value) {
-  if (Array.isArray(value)) return value;
-  if (value == null || value === "") return [];
+  if (Array.isArray(value)) {
+    return value;
+  }
+
+  if (value == null || value === "") {
+    return [];
+  }
+
   return [value];
 }
 
@@ -61,12 +81,18 @@ function matchesLocation(entry, locations) {
 }
 
 function matchesStreet(entry, street) {
-  if (!street) return false;
+  if (!street) {
+    return false;
+  }
+
   return entry._streets.includes(street);
 }
 
 function matchesTags(entry, normTitle) {
-  if (!normTitle) return false;
+  if (!normTitle) {
+    return false;
+  }
+
   return entry._tags.some((tag) => tag && normTitle.includes(tag));
 }
 
@@ -87,7 +113,9 @@ function compareAlphabetically(a, b) {
 }
 
 export function findGlossaryMatches(props, glossary) {
-  if (!glossary || glossary.length === 0) return [];
+  if (!glossary || glossary.length === 0) {
+    return [];
+  }
 
   const normTitle = normalize(props.title);
   const locations = toArray(props.loc).map((loc) => String(loc).trim());

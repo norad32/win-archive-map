@@ -3,7 +3,10 @@ import { extractFirstYear } from "./parse.js";
 
 export function buildSignatureLink(props) {
   const signature = (props.signature || "").trim();
-  if (!signature) return null;
+
+  if (!signature) {
+    return null;
+  }
 
   return `https://bilddatenbank.winterthur.ch/ims_publisher/images?query=${encodeURIComponent(signature)}`;
 }
@@ -14,9 +17,18 @@ export function buildCustomLink(props) {
   const housenumber = extractFirstHouseNumber(props.housenumber);
 
   const parts = [];
-  if (housenumber !== "") parts.push(`HAUSNUMMER=${housenumber}`);
-  if (!Number.isNaN(year)) parts.push(`JAHR=${year}`);
-  if (street !== "") parts.push(`STRASSE=${street}`);
+
+  if (housenumber !== "") {
+    parts.push(`HAUSNUMMER=${housenumber}`);
+  }
+
+  if (!Number.isNaN(year)) {
+    parts.push(`JAHR=${year}`);
+  }
+
+  if (street !== "") {
+    parts.push(`STRASSE=${street}`);
+  }
 
   const query = parts.join(" ");
   return `https://bilddatenbank.winterthur.ch/ims_publisher/images?query=${encodeURIComponent(query)}`;
@@ -51,7 +63,10 @@ export function buildReportIssueUrl(props) {
 }
 
 function extractFirstHouseNumber(housenumber) {
-  if (!housenumber) return "";
+  if (!housenumber) {
+    return "";
+  }
+
   const match = String(housenumber).match(/\d+/);
   return match ? match[0] : "";
 }

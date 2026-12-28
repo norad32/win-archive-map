@@ -13,13 +13,17 @@ export function createFilters({ domRefs, dataStore, map, onStatsUpdate }) {
 
     for (const group of dataStore.getGroups()) {
       const matchingEntries = group.entries.filter(predicate);
-      if (matchingEntries.length === 0) continue;
+
+      if (matchingEntries.length === 0) {
+        continue;
+      }
 
       filteredGroups.push({
         key: group.key,
         repCoord: group.repCoord,
         entries: matchingEntries,
       });
+
       // An entry spanning several houses or location parts appears in multiple
       // groups, count each archive record once.
       for (const entry of matchingEntries) {
@@ -41,7 +45,9 @@ export function createFilters({ domRefs, dataStore, map, onStatsUpdate }) {
   }
 
   function applyFilters() {
-    if (!dataStore.isLoaded()) return;
+    if (!dataStore.isLoaded()) {
+      return;
+    }
 
     clearTimeout(filterTimeout);
     filterTimeout = setTimeout(runFilter, FILTER_DEBOUNCE_MS);
@@ -82,7 +88,11 @@ export function createFilterPredicate(criteria) {
   return (props) =>
     yearInRange(props, yearFrom, yearTo) &&
     streetIncludes(props, normalizedStreet) &&
-    houseNumberInRange(props, normalizedHouseNumberFrom, normalizedHouseNumberTo) &&
+    houseNumberInRange(
+      props,
+      normalizedHouseNumberFrom,
+      normalizedHouseNumberTo,
+    ) &&
     districtEquals(props, normalizedDistrict) &&
     neighbourhoodEquals(props, normalizedNeighbourhood) &&
     titleIncludesAllWords(props, titleWords);
@@ -91,29 +101,43 @@ export function createFilterPredicate(criteria) {
 function yearInRange(props, from, to) {
   const hasFrom = Number.isFinite(from);
   const hasTo = Number.isFinite(to);
-  if (!hasFrom && !hasTo) return true;
+
+  if (!hasFrom && !hasTo) {
+    return true;
+  }
 
   const yearRange = extractYearRange(props.year);
-  if (!yearRange) return false;
+
+  if (!yearRange) {
+    return false;
+  }
 
   if (hasFrom && !hasTo) {
     return from >= yearRange.start && from <= yearRange.end;
   }
+
   if (!hasFrom && hasTo) {
     return to >= yearRange.start && to <= yearRange.end;
   }
+
   return yearRange.start <= to && yearRange.end >= from;
 }
 
 function streetIncludes(props, street) {
-  if (!street) return true;
+  if (!street) {
+    return true;
+  }
+
   return String(props.street ?? "")
     .split("/")
     .some((part) => streetMatches(part.trim().toLocaleLowerCase(), street));
 }
 
 function streetMatches(candidate, street) {
-  if (candidate === street) return true;
+  if (candidate === street) {
+    return true;
+  }
+
   return (
     /^\d+$/u.test(street) &&
     /^\d+\p{L}$/u.test(candidate) &&
@@ -122,13 +146,21 @@ function streetMatches(candidate, street) {
 }
 
 function houseNumberInRange(props, from, to) {
-  if (!from && !to) return true;
-  if (!props.housenumber) return false;
+  if (!from && !to) {
+    return true;
+  }
+
+  if (!props.housenumber) {
+    return false;
+  }
 
   const hasFrom = from !== "";
   const hasTo = to !== "";
   const ranges = extractHouseNumberRanges(props.housenumber);
-  if (ranges.length === 0) return false;
+
+  if (ranges.length === 0) {
+    return false;
+  }
 
   const fromNumber = Number.parseInt(from, 10);
   const toNumber = Number.parseInt(to, 10);
@@ -141,6 +173,7 @@ function houseNumberInRange(props, from, to) {
       )
     );
   }
+
   if (!hasFrom && hasTo) {
     return (
       Number.isFinite(toNumber) &&
@@ -164,7 +197,10 @@ function extractHouseNumberRanges(value) {
 }
 
 function districtEquals(props, district) {
-  if (!district) return true;
+  if (!district) {
+    return true;
+  }
+
   return (
     String(props.district ?? "")
       .trim()
@@ -173,7 +209,10 @@ function districtEquals(props, district) {
 }
 
 function neighbourhoodEquals(props, neighbourhood) {
-  if (!neighbourhood) return true;
+  if (!neighbourhood) {
+    return true;
+  }
+
   return (
     String(props.neighbourhood ?? "")
       .trim()
@@ -182,13 +221,19 @@ function neighbourhoodEquals(props, neighbourhood) {
 }
 
 function titleIncludesAllWords(props, words) {
-  if (words.length === 0) return true;
+  if (words.length === 0) {
+    return true;
+  }
+
   const title = String(props.title ?? "").toLocaleLowerCase();
   return words.every((word) => title.includes(word));
 }
 
 function parseYearBound(rawValue, fallback) {
-  if (rawValue === "") return fallback;
+  if (rawValue === "") {
+    return fallback;
+  }
+
   const parsed = Number.parseInt(rawValue, 10);
   return Number.isNaN(parsed) ? fallback : parsed;
 }

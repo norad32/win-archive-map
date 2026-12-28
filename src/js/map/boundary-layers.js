@@ -51,7 +51,10 @@ export function createBoundaryLayers(map) {
   }
 
   function removeLayers() {
-    if (!layers) return;
+    if (!layers) {
+      return;
+    }
+
     Object.values(layers).forEach((group) => map.removeLayer(group));
   }
 

@@ -3,13 +3,19 @@ export function updateStats(statsEl, shown, total) {
 }
 
 export function updateLastUpdated(lastUpdatedEl, lastUpdated) {
-  if (!lastUpdatedEl) return;
+  if (!lastUpdatedEl) {
+    return;
+  }
+
   const formatted = formatLastUpdated(lastUpdated);
   lastUpdatedEl.textContent = formatted ? `Last updated: ${formatted}` : "";
 }
 
 function formatLastUpdated(date) {
-  if (!date || Number.isNaN(date.getTime())) return "";
+  if (!date || Number.isNaN(date.getTime())) {
+    return "";
+  }
+
   return date.toLocaleString(undefined, {
     year: "numeric",
     month: "short",
