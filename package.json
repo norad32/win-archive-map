@@ -19,13 +19,19 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@playwright/test": "1.65.0",
+    "dependency-cruiser": "^18.9.1",
     "esbuild": "^0.28.2",
     "eslint": "^10.9.1",
     "gh-pages": "^6.3.0",
     "globals": "^17.12.0",
     "happy-dom": "^20.14.5",
     "http-server": "^14.1.1",
-    "prettier": "^3.9.6"
+    "knip": "^6.59.0",
+    "prettier": "^3.9.6",
+    "ts-morph": "^29.1.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
   },
   "repository": {
     "type": "git",
