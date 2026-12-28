@@ -70,7 +70,7 @@ def save_json(path: Path, data: object) -> None:
                 check=True,
             )
             text = result.stdout
-        except (subprocess.CalledProcessError, OSError):
+        except subprocess.CalledProcessError, OSError:
             pass
 
     tmp = path.with_name(path.name + ".tmp")

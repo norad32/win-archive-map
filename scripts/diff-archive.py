@@ -183,10 +183,6 @@ def compare(master: list[Row], archive: list[Row]) -> Comparison:
     )
 
 
-def create_report(master: list[Row], archive: list[Row]) -> str:
-    return compare(master, archive).report
-
-
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--master", type=Path, default=MASTER_PATH)

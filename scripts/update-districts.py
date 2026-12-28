@@ -37,6 +37,11 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Protocol
 
+from shapely import prepare
+from shapely.geometry import Point, shape
+from shapely.geometry.base import BaseGeometry
+from shapely.strtree import STRtree
+
 from housenumbers import housenumber_sort_key
 from jsonio import load_json, save_json
 from records import (
@@ -48,10 +53,6 @@ from records import (
     Locations,
     Record,
 )
-from shapely import prepare
-from shapely.geometry import Point, shape
-from shapely.geometry.base import BaseGeometry
-from shapely.strtree import STRtree
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "src" / "data"
 

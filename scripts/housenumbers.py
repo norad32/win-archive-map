@@ -56,12 +56,6 @@ def normalize_housenumber(raw: HouseNumber) -> str:
     return re.sub(r"\s+", "", text)
 
 
-def first_number(raw: HouseNumber) -> int | None:
-    """Return the first plain integer in a housenumber string, or None."""
-    match = _FIRST_NUMBER_RE.search(str(raw or ""))
-    return int(match.group(0)) if match else None
-
-
 def unroll_housenumber(raw: HouseNumber) -> tuple[list[str], list[str]]:
     """Unroll a composite housenumber into individual house strings.
 
@@ -138,23 +132,26 @@ def _expand_chunk(chunk: str) -> list[str]:
 
     match = _RANGE_RE.match(chunk)
     if match:
-        a, la, b, lb = (
+        start, start_suffix, end, end_suffix = (
             int(match.group(1)),
             match.group(2),
             int(match.group(3)),
             match.group(4),
         )
-        if a == b:
-            # "116-116c": same number, pure letter expansion.
-            return [f"{a}{letter}" for letter in _letter_span(la, lb)]
-        if a > b:
-            a, b = b, a
-        step = 2 if (a % 2) == (b % 2) else 1
-        result = [str(n) for n in range(a, b + 1, step)]
-        if la:
-            result[0] += la
-        if lb:
-            result[-1] += lb
+        if start == end:
+            return [
+                f"{start}{letter}" for letter in _letter_span(start_suffix, end_suffix)
+            ]
+
+        if start > end:
+            start, end = end, start
+
+        step = 2 if start % 2 == end % 2 else 1
+        result = [str(n) for n in range(start, end + 1, step)]
+        if start_suffix:
+            result[0] += start_suffix
+        if end_suffix:
+            result[-1] += end_suffix
         return result
 
     match = _FF_RE.match(chunk)

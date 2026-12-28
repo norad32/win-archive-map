@@ -24,6 +24,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from archive_blacklist import signature_prefix
 from jsonio import load_json
 from records import Addresses, Article, Locations, Record, Terms
 
@@ -57,13 +58,6 @@ PORTRAIT_RE = re.compile(
     re.IGNORECASE,
 )
 ALBUM_RE = re.compile(r"\bAlbum\b", re.IGNORECASE)
-
-
-def signature_prefix(signature: str | None) -> str:
-    """Group key: everything before the first digit ('ALBU_1-101-046' -> 'ALBU')."""
-    match = re.match(r"^(\D+)", str(signature or "").strip())
-    prefix = (match.group(1) if match else "").strip(" _-.")
-    return prefix or "numeric"
 
 
 def classify_unplaced(entries: list[Record]) -> str:

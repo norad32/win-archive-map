@@ -1,36 +1,49 @@
 import importlib
 import io
+import json
 import sys
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import archive_apply
+import archive_blacklist
+import archive_common as archive
+import archive_report
+import archive_scrape
+import geocode
+import housenumbers
 import jsonio
+from archive_common import Options
+from records import Record
 
-archive = importlib.import_module("update-archive")
 areas = importlib.import_module("update-districts")
 glossary = importlib.import_module("convert-glossary")
+articles = importlib.import_module("update-glossary")
+comparison = importlib.import_module("diff-archive")
+spelling = importlib.import_module("spell-check")
+fixture = Path(__file__).parent / "fixtures" / "maintenance.json"
 
 
 class Maintenance(unittest.TestCase):
-    def setUp(self):
+    def setUp(self) -> None:
         self.root = Path(self.enterContext(TemporaryDirectory()))
         self.enterContext(redirect_stdout(io.StringIO()))
         self.enterContext(patch.object(jsonio, "PRETTIER_BIN", self.root / "absent"))
-        for module in (archive, areas):
+        for module in (archive, archive_apply, areas):
             for name, value in vars(module).items():
                 if name.endswith("_PATH") and isinstance(value, Path):
                     self.enterContext(
                         patch.object(module, name, self.root / value.name)
                     )
         self.enterContext(
-            patch.object(archive, "run_script", side_effect=AssertionError)
+            patch.object(archive_apply, "run_script", side_effect=AssertionError)
         )
-        self.args = SimpleNamespace(
+        self.args = Options(
             ids=None,
             all=True,
             dry_run=False,
@@ -61,23 +74,26 @@ class Maintenance(unittest.TestCase):
             },
         )
 
-    def run_apply_pipeline_Should_SkipExistingPairs_If_Resumed(self):
-        archive.run_apply_pipeline(self.args)
-        archive.run_apply_pipeline(self.args)
-        self.assertEqual(len(jsonio.load_json(archive.ARCHIVE_PATH)), 1)
+    def records(self) -> list[Record]:
+        return jsonio.load_json(archive.ARCHIVE_PATH, list[Record])
 
-    def run_apply_pipeline_Should_ReuseManualPlacements(self):
-        archive.run_apply_pipeline(self.args)
-        self.assertEqual(jsonio.load_json(archive.ARCHIVE_PATH)[0]["loc"], ["m1", "m3"])
+    def run_apply_pipeline_Should_SkipExistingPairs_If_Resumed(self) -> None:
+        archive_apply.run_apply_pipeline(self.args)
+        archive_apply.run_apply_pipeline(self.args)
+        self.assertEqual(len(self.records()), 1)
 
-    def run_apply_pipeline_Should_PreserveFiles_If_DryRun(self):
+    def run_apply_pipeline_Should_ReuseManualPlacements(self) -> None:
+        archive_apply.run_apply_pipeline(self.args)
+        self.assertEqual(self.records()[0]["loc"], ["m1", "m3"])
+
+    def run_apply_pipeline_Should_PreserveFiles_If_DryRun(self) -> None:
         self.args.dry_run = True
         snapshot = {p: p.read_bytes() for p in self.root.iterdir()}
-        archive.run_apply_pipeline(self.args)
+        archive_apply.run_apply_pipeline(self.args)
         self.assertEqual(snapshot, {p: p.read_bytes() for p in self.root.iterdir()})
 
-    def assign_areas(self):
-        archive.run_apply_pipeline(self.args)
+    def assign_areas(self) -> None:
+        archive_apply.run_apply_pipeline(self.args)
         jsonio.save_json(areas.LOCATIONS_PATH, {"features": []})
         borders = {
             "features": [
@@ -92,32 +108,105 @@ class Maintenance(unittest.TestCase):
             ]
         }
         for path in [areas.DISTRICTS_PATH, areas.NEIGHBOURHOODS_PATH]:
-            path.write_text(jsonio.json.dumps(borders))
+            path.write_text(json.dumps(borders))
         with patch.object(sys, "argv", ["update-districts.py"]):
             areas.main()
 
-    def main_Should_SplitRange_If_AreasDiffer(self):
+    def main_Should_SplitRange_If_AreasDiffer(self) -> None:
         self.assign_areas()
-        parts = jsonio.load_json(areas.ARCHIVE_PATH)[0]["locationParts"]
+        parts = self.records()[0]["locationParts"] or []
         self.assertEqual(
             {p["district"]: p["loc"] for p in parts}, {"East": ["m3"], "West": ["m1"]}
         )
 
-    def main_Should_RebuildStreetLists(self):
+    def main_Should_RebuildStreetLists(self) -> None:
         self.assign_areas()
         self.assertEqual(
-            jsonio.load_json(areas.STREETS_PATH)["districts"],
+            jsonio.load_json(areas.STREETS_PATH, dict[str, dict[str, list[str]]])[
+                "districts"
+            ],
             {"West": ["Marktgasse"], "East": ["Marktgasse"]},
         )
 
-    def convert_entries_Should_ExpandAddresses(self):
+    def convert_entries_Should_ExpandAddresses(self) -> None:
         result, _ = glossary.convert_entries([{"address": "Marktgasse 1-3"}])
         self.assertEqual(result[0]["loc"], ["marktgasse_1", "marktgasse_3"])
 
-    def save_json_Should_KeepOriginal_If_ReplacementFails(self):
+    def save_json_Should_KeepOriginal_If_ReplacementFails(self) -> None:
         with patch("os.replace", side_effect=OSError), self.assertRaises(OSError):
             jsonio.save_json(archive.ARCHIVE_PATH, [1])
         self.assertEqual(jsonio.load_json(archive.ARCHIVE_PATH), [])
+
+    def fetch_fields_Should_ReopenSession_If_Expired(self) -> None:
+        page = Mock()
+        page.content.side_effect = [
+            "Session timeout",
+            "<tr><td>Titel</td><td>Haus</td></tr>",
+        ]
+        self.assertEqual(archive_scrape.fetch_fields(page, 1), {"Titel": "Haus"})
+
+    def build_record_Should_RejectMissingSignature(self) -> None:
+        with self.assertRaises(ValueError):
+            archive_scrape.build_record(1, {"Titel": "Haus"})
+
+    def build_record_Should_RejectOversizedField(self) -> None:
+        with self.assertRaises(ValueError):
+            archive_scrape.build_record(
+                1, {"Signatur": "A" * (archive_scrape.MAX_FIELD_LENGTH + 1)}
+            )
+
+    def pending_ids_Should_ExcludeKnownAndBlacklistedIds(self) -> None:
+        self.assertEqual(archive_scrape.pending_ids([{"id": "2"}], {1}, 3), [0, 3])
+
+    def signature_prefix_Should_TrimDelimiters(self) -> None:
+        self.assertEqual(archive_blacklist.signature_prefix("ALBU_1-101-046"), "ALBU")
+
+    def diff_record_Should_IgnoreDerivedDistrict(self) -> None:
+        self.assertEqual(
+            archive_report.diff_record({"id": "1"}, {"id": "1", "district": "Other"}),
+            [],
+        )
+
+    def pair_records_Should_PreferMatchingSignature_If_IdRepeats(self) -> None:
+        first = {"id": "1", "signature": "A"}
+        second = {"id": "1", "signature": "B"}
+        pairs, *_ = comparison.pair_records([second], [first, second])
+        self.assertEqual(pairs, [(second, second)])
+
+    def parse_entries_Should_ExcludeSubtitleFromTitle(self) -> None:
+        data = articles.parse_entries(
+            '<div class="featured-item"><a href="/t"><div class="featured-item__heading">Haus<span>Ort</span></div></a></div>'
+        )
+        self.assertEqual(data[0]["title"], "Haus")
+
+    def check_batched_Should_IgnoreSpacesBetweenWords(self) -> None:
+        tool = Mock()
+        tool.check.return_value = [
+            SimpleNamespace(rule_id="SPELL", offset=offset, error_length=1)
+            for offset in (4, 5)
+        ]
+        self.assertEqual(spelling._check_batched(tool, ["Haus", "Dach"]), {"dach"})
+
+    def unroll_housenumber_Should_MatchSharedAddressExamples(self) -> None:
+        examples: dict[str, list[str]] = json.loads(fixture.read_text())["houses"]
+        for raw, expected in examples.items():
+            with self.subTest(raw=raw):
+                self.assertEqual(housenumbers.unroll_housenumber(raw), (expected, []))
+
+    def geocode_Should_UseMapBounds(self) -> None:
+        bounds = geocode.MAP_MAX_BOUNDS
+        self.assertEqual(
+            [
+                [bounds["lat_min"], bounds["lon_min"]],
+                [bounds["lat_max"], bounds["lon_max"]],
+            ],
+            json.loads(fixture.read_text())["bounds"],
+        )
+
+    def sort_file_Should_OrderIdsNaturally(self) -> None:
+        archive.ARCHIVE_PATH.write_text('[{"id":"10"},{"id":"2"}]')
+        jsonio.sort_file(archive.ARCHIVE_PATH)
+        self.assertEqual([row["id"] for row in self.records()], ["2", "10"])
 
 
 if __name__ == "__main__":

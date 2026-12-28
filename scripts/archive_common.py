@@ -1,0 +1,51 @@
+"""File locations and options shared by the archive commands."""
+
+import argparse
+import subprocess
+import sys
+from pathlib import Path
+
+from jsonio import load_json, save_json
+
+
+class Options(argparse.Namespace):
+    ids: list[int] | None
+    max_id: int
+    batch_size: int
+    all: bool
+    apply: bool
+    apply_only: bool
+    dry_run: bool
+    list_pending: bool
+    no_headless: bool
+    page_delay: float
+    skip_districts: bool
+    skip_geocode: bool
+    skip_spellcheck: bool
+    blacklist_groups: bool
+    diff_report: str | None
+
+
+DATA_DIR = Path(__file__).resolve().parent.parent / "src" / "data"
+SCRIPTS_DIR = Path(__file__).resolve().parent
+MASTER_PATH = DATA_DIR / "archive-master.json"
+BLACKLIST_PATH = SCRIPTS_DIR / "archive-blacklist.json"
+ARCHIVE_PATH = DATA_DIR / "archive.json"
+ADDRESSES_PATH = DATA_DIR / "addresses.geojson"
+
+
+def load_blacklist() -> set[int]:
+    if not BLACKLIST_PATH.exists():
+        return set()
+    return {int(x) for x in load_json(BLACKLIST_PATH, list[int | str])}
+
+
+def save_blacklist(blacklist: set[int]) -> None:
+    save_json(BLACKLIST_PATH, sorted(blacklist))
+
+
+def run_script(name: str, extra_args: list[str] | None = None) -> None:
+    print(f"Running {name} ...")
+    result = subprocess.run([sys.executable, SCRIPTS_DIR / name, *(extra_args or [])])
+    if result.returncode != 0:
+        print(f"WARNING: {name} exited with code {result.returncode}")

@@ -27,6 +27,7 @@ from pathlib import Path
 from typing import TypedDict, cast
 
 import requests
+
 from jsonio import load_json, save_json
 from records import Address, Addresses, Feature
 
@@ -37,7 +38,6 @@ SEARCH_URL = "https://api3.geo.admin.ch/rest/services/api/SearchServer"
 CITY = "Winterthur"
 BATCH_SIZE = 25
 DEFAULT_DELAY = 0.2
-STATUS_TODO = "todo"
 STATUS_AUTO = "auto"
 STATUS_MANUAL = "manual"
 
