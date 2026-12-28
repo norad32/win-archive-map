@@ -109,7 +109,6 @@
     h3 {
       font-size: 16px;
       margin: 8px 0 4px;
-      color: var(--color-text-heading-muted);
     }
 
     h2 {
@@ -395,7 +394,6 @@
       margin-block: 0 14px;
       font-size: 16px;
       font-weight: 600;
-      color: var(--color-text-heading-muted);
     }
 
     p,
@@ -667,7 +665,6 @@
     h4 {
       font-size: 13px;
       margin: 0 0 6px;
-      color: var(--color-text-heading-muted);
     }
 
     ul {
@@ -751,9 +748,6 @@
     #fitResultsBtn {
       inset-inline-start: auto;
       inset-inline-end: 10px;
-    }
-
-    #fitResultsBtn {
       top: 54px;
     }
 

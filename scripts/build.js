@@ -20,6 +20,18 @@ const checksums = {
     "f7b4eaa14ccaebf9f043e408f033a7e682140be9ef153202e4d9271104c1088e",
   "leaflet.markercluster.js":
     "5dc281c102a340c368aeb80efabe7023a7777c7105ec31757552253c81198d5e",
+  "leaflet.css":
+    "c0ff3573011d44735cc6331df97c7cf6ce3b1171316cf57efa357d2b9d8201ee",
+  "leaflet.LICENSE.txt":
+    "bbc959aaef7488b38942e7f05cfd1244351f8bce54261951ea17dd7cf60f894b",
+  "markercluster.LICENSE.txt":
+    "c828b9b0397ae77a9f0b81ff0af4c2fec51165e86c8dbd613ee62744378b38a4",
+  "images/marker-icon.png":
+    "574c3a5cca85f4114085b6841596d62f00d7c892c7b03f28cbfa301deb1dc437",
+  "images/marker-icon-2x.png":
+    "00179c4c1ee830d3a108412ae0d294f55776cfeb085c60129a39aa6fc4ae2528",
+  "images/marker-shadow.png":
+    "264f5c640339f042dd729062cfc04c17f8ea0f29882b538e3848ed8f10edb4da",
 };
 
 for (const [name, checksum] of Object.entries(checksums)) {
@@ -50,15 +62,7 @@ const resources = [
   "assets/favicon.svg",
   "assets/apple-touch-icon.png",
   "assets/og-image.png",
-  "vendor/leaflet.js",
-  "vendor/leaflet.LICENSE.txt",
-  "vendor/markercluster.LICENSE.txt",
-  "vendor/leaflet.css",
-  "vendor/leaflet.markercluster.js",
-  "vendor/MarkerCluster.Default.css",
-  "vendor/images/marker-icon.png",
-  "vendor/images/marker-icon-2x.png",
-  "vendor/images/marker-shadow.png",
+  ...Object.keys(checksums).map((name) => `vendor/${name}`),
 ];
 
 for (const file of resources) {

@@ -82,7 +82,6 @@
 
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="vendor/leaflet.css" />
-    <link rel="stylesheet" href="vendor/MarkerCluster.Default.css" />
   </head>
 
   <body>
@@ -192,10 +191,10 @@
         <div id="lastUpdated"></div>
       </aside>
 
-      <div id="layerSelectorPanel" class="layer-selector-panel">
+      <div id="layerSelectorPanel">
         <div class="layer-mode-toggle">
           <button
-            class="mode-btn btn-primary active"
+            class="mode-btn btn-primary"
             data-mode="digitalMap"
             title="Historical and current maps of Winterthur. Use the year slider below to switch between map editions from 1850 to today."
           >
@@ -220,9 +219,7 @@
             max="9"
             step="1"
             value="9"
-            list="yearTicks"
           />
-          <datalist id="yearTicks"></datalist>
           <div class="year-range-labels" id="yearRangeLabels"></div>
         </div>
       </div>
