@@ -3,20 +3,51 @@ import type { Pin } from "../core/domain.ts";
 import { control } from "../ui/dom-refs.ts";
 import { makeClusterIcon, createMarkerPool } from "./markers.ts";
 
-const ALL_MARKER_BATCH = 700;
-const FILTERED_MARKER_BATCH = 400;
+const MARKER_BATCH = 800;
+const CLUSTER_INTERVAL_MS = 24;
 
 export function createResults(map: L.Map, onClick: (pin: Pin) => void) {
   const fit = control("fitResultsBtn", "button");
   let selected: string | null = null;
 
   function layer() {
+    let complete: (() => void) | undefined;
+    const cluster = L.markerClusterGroup({
+      iconCreateFunction: makeClusterIcon,
+      maxClusterRadius: 40,
+      showCoverageOnHover: false,
+      chunkedLoading: true,
+      chunkInterval: CLUSTER_INTERVAL_MS,
+      chunkDelay: 0,
+      chunkProgress(processed, total) {
+        if (total && processed === total) {
+          complete?.();
+        }
+      },
+    });
+
+    async function addMarkers(markers: L.Marker[], signal: AbortSignal) {
+      function cancel() {
+        cluster.clearLayers();
+        complete?.();
+      }
+
+      signal.addEventListener("abort", cancel, { once: true });
+
+      try {
+        await new Promise<void>((resolve) => {
+          complete = resolve;
+          cluster.addLayers(markers);
+        });
+      } finally {
+        signal.removeEventListener("abort", cancel);
+        complete = undefined;
+      }
+    }
+
     return {
-      cluster: L.markerClusterGroup({
-        iconCreateFunction: makeClusterIcon,
-        maxClusterRadius: 40,
-        showCoverageOnHover: false,
-      }),
+      cluster,
+      addMarkers,
       pool: createMarkerPool(onClick, map),
       pins: [] as Pin[],
     };
@@ -72,21 +103,30 @@ export function createResults(map: L.Map, onClick: (pin: Pin) => void) {
       cluster.addTo(map);
     }
 
-    while (active.pins.length < pins.length) {
-      const start = active.pins.length;
-      const batch = pins.slice(
-        start,
-        start + (isUnfiltered ? ALL_MARKER_BATCH : FILTERED_MARKER_BATCH),
-      );
-      cluster.addLayers(batch.map(pool.get));
-      active.pins.push(...batch);
+    const markers: L.Marker[] = [];
 
-      if (active.pins.length < pins.length) {
+    for (
+      let start = active.pins.length;
+      start < pins.length;
+      start += MARKER_BATCH
+    ) {
+      markers.push(...pins.slice(start, start + MARKER_BATCH).map(pool.get));
+
+      if (pins.length - active.pins.length > MARKER_BATCH) {
         await new Promise((resolve) => setTimeout(resolve, 0));
 
         if (signal.aborted) {
           return false;
         }
+      }
+    }
+
+    if (markers.length) {
+      await active.addMarkers(markers, signal);
+
+      if (signal.aborted) {
+        active.pins = [];
+        return false;
       }
     }
 

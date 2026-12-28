@@ -218,6 +218,45 @@ test("Search_Should_KeepLastResult_If_InputChangesRapidly", async ({
   await expect(page.locator("#stats")).toContainText("Showing 326 ");
 });
 
+function markerLayout(page: Page) {
+  return page
+    .locator(".pin-marker")
+    .evaluateAll((markers) =>
+      markers.map((marker) => [
+        marker.style.transform,
+        marker.getAttribute("title") ||
+          marker.querySelector("title")?.textContent,
+      ]),
+    );
+}
+
+test("Search_Should_PreserveClusterLayout_If_BroadSearchIsRefinedAndRestored", async ({
+  page,
+}) => {
+  await open(page);
+  const title = page.locator("#titleSearch");
+  await title.fill("a");
+  await expect(page.locator("#stats")).toContainText("Showing 70611 ");
+  const broad = await markerLayout(page);
+  await title.fill("al");
+  await expect(page.locator("#stats")).toContainText("Showing 21481 ");
+  await title.fill("a");
+  await expect(page.locator("#stats")).toContainText("Showing 70611 ");
+  expect(await markerLayout(page)).toEqual(broad);
+});
+
+test("Search_Should_AllowTabNavigation_If_BroadSearchCompletes", async ({
+  page,
+}) => {
+  await open(page);
+  await page.locator("#titleSearch").fill("a");
+  await expect(page.locator("#stats")).toContainText("Showing 70611 ");
+  const pins = page.locator(".pin-marker");
+  await pins.first().focus();
+  await page.keyboard.press("Tab");
+  await expect(pins.nth(1)).toBeFocused();
+});
+
 test("Details_Should_IgnoreUntrustedLinks_If_MetadataContainsMarkup", async ({
   context,
   page,
@@ -406,26 +445,14 @@ test("Clear_Should_KeepNeighbourhoodOptions_If_DistrictUnchanged", async ({
 test("Search_Should_RestoreMarkers_If_Cleared", async ({ page }) => {
   await open(page);
   const stats = await page.locator("#stats").innerText();
-  const layout = () =>
-    page
-      .locator(".pin-marker")
-      .evaluateAll((markers) =>
-        markers
-          .map((marker) => [
-            marker.style.transform,
-            marker.getAttribute("title") ||
-              marker.querySelector("title")?.textContent,
-          ])
-          .sort(),
-      );
-  const initial = await layout();
+  const initial = await markerLayout(page);
   await page.locator("#titleSearch").fill("absent-example-680832");
   await expect(page.locator("#stats")).toContainText("Showing 0 ");
   await expect(page.locator("#fitResultsBtn")).toHaveAttribute("hidden", "");
   await page.locator("#clearFiltersBtn").click();
   await expect(page.locator("#stats")).toHaveText(stats);
   await expect(page.locator(".pin-marker").first()).toBeVisible();
-  expect(await layout()).toEqual(initial);
+  expect((await markerLayout(page)).sort()).toEqual(initial.sort());
 });
 
 test("About_Should_ReturnFocus_If_EscapePressed", async ({ page }) => {

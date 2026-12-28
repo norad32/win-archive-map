@@ -69,6 +69,13 @@ it("get_Should_ReuseMarker_If_CountChanges", () => {
   assert.equal(pool.get({ ...group, count: 2 }), marker);
 });
 
+it("get_Should_ShareIcon_If_MarkersHaveSameSize", () => {
+  const pool = createMarkerPool(() => {}, fakeMap());
+  const first: Pin = { key: "a", coordinates: [8.7, 47.5], count: 1, index: 0 };
+  const second = { ...first, key: "b", index: 1 };
+  assert.equal(pool.get(first).options.icon, pool.get(second).options.icon);
+});
+
 it("get_Should_UseCurrentCount_If_ExistingMarkerClicked", () => {
   let count;
   const pool = createMarkerPool((item) => {

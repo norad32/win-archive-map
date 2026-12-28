@@ -30,7 +30,20 @@ export function createMarkerPool(
   map: L.Map,
 ) {
   const markers = new Map<string, { marker: L.Marker; locationGroup: Pin }>();
+  const icons = new Map<number, L.DivIcon>();
   let selectedMarker: L.Marker | null = null;
+
+  function iconFor(count: number) {
+    const size = sizeForCount(count);
+    let icon = icons.get(size);
+
+    if (!icon) {
+      icon = makePinIcon(count);
+      icons.set(size, icon);
+    }
+
+    return icon;
+  }
 
   function selectMarker(marker: L.Marker | null) {
     if (selectedMarker === marker) {
@@ -38,9 +51,7 @@ export function createMarkerPool(
     }
 
     if (selectedMarker) {
-      selectedMarker.setIcon(
-        makePinIcon(selectedMarker.options.entryCount ?? 1),
-      );
+      selectedMarker.setIcon(iconFor(selectedMarker.options.entryCount ?? 1));
       selectedMarker.setZIndexOffset(0);
     }
 
@@ -66,9 +77,14 @@ export function createMarkerPool(
       if (existing.options.entryCount !== count) {
         existing.options.entryCount = count;
         existing.options.title = `${count} entries`;
-        existing.setIcon(
-          makePinIcon(count, { selected: existing === selectedMarker }),
-        );
+
+        if (
+          existing !== selectedMarker &&
+          existing.options.icon !== iconFor(count)
+        ) {
+          existing.setIcon(iconFor(count));
+        }
+
         const element = existing.getElement?.();
 
         if (element) {
@@ -80,7 +96,7 @@ export function createMarkerPool(
     }
 
     const marker = L.marker([lat, lon], {
-      icon: makePinIcon(count),
+      icon: iconFor(count),
       entryCount: count,
       title: `${count} entries`,
       zIndexOffset: 0,
