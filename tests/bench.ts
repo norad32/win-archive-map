@@ -1,4 +1,5 @@
 import { chromium } from "@playwright/test";
+import assert from "node:assert/strict";
 import { serve } from "./server.ts";
 
 declare global {
@@ -6,10 +7,22 @@ declare global {
     boundariesReady: number;
     phase: string;
     longTasks: number[];
+    queryTiming?: { roundTrip: number; received: number; render: number };
   }
 }
 
-const server = await serve();
+const bytesPerSecond = 1_250_000;
+const latencyMs = 100;
+const transfers: { size: number; elapsed: number }[] = [];
+const server = await serve(0, {
+  bytesPerSecond,
+  latencyMs,
+  transferred(path, size, elapsed) {
+    if (path.endsWith("/archive.json")) {
+      transfers.push({ size, elapsed });
+    }
+  },
+});
 const browser = await chromium.launch();
 const samples: Record<string, number[]> = {};
 const count = Number(process.env.BENCH_RUNS || 10);
@@ -30,14 +43,42 @@ try {
 
     const session = await page.context().newCDPSession(page);
     await session.send("Emulation.setCPUThrottlingRate", { rate: 4 });
-    await session.send("Network.enable");
-    await session.send("Network.emulateNetworkConditions", {
-      offline: false,
-      latency: 100,
-      downloadThroughput: 1250000,
-      uploadThroughput: 1250000,
-    });
     await page.addInitScript(() => {
+      window.MessageChannel = class extends MessageChannel {
+        constructor() {
+          super();
+          const start = performance.now();
+          this.port1.addEventListener(
+            "message",
+            ({ data }: MessageEvent<{ counts?: Uint32Array }>) => {
+              if (data.counts instanceof Uint32Array) {
+                const received = performance.now();
+                window.queryTiming = {
+                  roundTrip: received - start,
+                  received,
+                  render: 0,
+                };
+              }
+            },
+            { once: true },
+          );
+        }
+      };
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const stats = document.getElementById("stats");
+
+        if (stats) {
+          new MutationObserver(() => {
+            const timing = window.queryTiming;
+
+            if (timing) {
+              timing.render = performance.now() - timing.received;
+            }
+          }).observe(stats, { childList: true });
+        }
+      });
+
       const boundaries = new MutationObserver(() => {
         if (
           document.querySelector(
@@ -90,6 +131,27 @@ try {
           document.querySelector(".pin-marker"),
       );
       record(`${kind}Markers`, await page.evaluate(() => performance.now()));
+      const timing = await page.evaluate(() => window.queryTiming);
+      assert.ok(timing?.render, "Missing worker or marker timings");
+      record(`${kind}WorkerRoundTrip`, timing.roundTrip);
+      record(`${kind}Render`, timing.render);
+
+      if (kind === "cold") {
+        const transfer = transfers[i];
+        assert.ok(
+          transfer &&
+            transfer.elapsed >=
+              latencyMs + (transfer.size * 1000) / bytesPerSecond - 2,
+          "Archive bypassed network limit",
+        );
+        record("archiveTransfer", transfer.elapsed);
+      }
+
+      assert.equal(
+        transfers.length,
+        i + 1,
+        "Expected one archive transfer per cold/warm pair",
+      );
       await page.waitForFunction(() => window.boundariesReady);
       record(
         `${kind}Boundaries`,
@@ -151,13 +213,21 @@ try {
       const frame = () =>
         new Promise((resolve) => requestAnimationFrame(resolve));
 
-      const change = async (name: string, action: () => void) => {
+      const change = async (
+        name: string,
+        action: () => void,
+        expected?: string,
+      ) => {
         window.phase = name;
         const previous = stats.textContent;
         const start = performance.now();
         action();
 
-        while (stats.textContent === previous) {
+        while (
+          expected
+            ? !stats.textContent?.startsWith(expected)
+            : stats.textContent === previous
+        ) {
           if (performance.now() - start > 15000) {
             throw Error(`No response for ${name}`);
           }
@@ -167,6 +237,16 @@ try {
 
         await frame();
         results.push([name, performance.now() - start]);
+        const timing = window.queryTiming;
+
+        if (!timing?.render || timing.received < start) {
+          throw Error(`Missing worker or render timing for ${name}`);
+        }
+
+        results.push(
+          [`${name}WorkerRoundTrip`, timing.roundTrip],
+          [`${name}Render`, timing.render],
+        );
       };
 
       function input(id: string, value: string, event = "input") {
@@ -185,6 +265,23 @@ try {
       const clear = () => document.getElementById("clearFiltersBtn")?.click();
 
       for (let i = 0; i < 3; i++) {
+        for (const value of ["a", "al", "alt", "alte"]) {
+          await change(`broad:${value}`, () => input("titleSearch", value));
+        }
+
+        await change("resetBroad", clear);
+
+        for (const value of ["a", "al", "alt"]) {
+          input("titleSearch", value);
+          await new Promise((resolve) => setTimeout(resolve, 60));
+        }
+
+        await change(
+          "rapid",
+          () => input("titleSearch", "alte"),
+          "Showing 2482 ",
+        );
+        await change("resetRapid", clear);
         await change("title", () => input("titleSearch", "Mörsburg"));
         await change("clear", clear);
         await change("year", () => input("yearFrom", "1900"));
@@ -192,7 +289,11 @@ try {
         await change("area", () =>
           input("districtSelect", "Winterthur-Stadt", "change"),
         );
-        await change("clear", clear);
+        await change("clear", () => {
+          const start = performance.now();
+          clear();
+          results.push(["clearAreaSync", performance.now() - start]);
+        });
       }
 
       await change("museum", () => {
