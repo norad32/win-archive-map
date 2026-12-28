@@ -41,6 +41,8 @@ export function* buildSearch(groups: Group[], unplaced: Entry[]) {
     }
   }
 
+  const mappedTotal = identities.size;
+
   for (const [i, row] of unplaced.entries()) {
     unplacedRecords.push(index(row));
 
@@ -60,6 +62,7 @@ export function* buildSearch(groups: Group[], unplaced: Entry[]) {
       return {
         counts: Uint32Array.from(placed, (rows) => rows.length),
         matchingRecordCount: total,
+        mappedRecordCount: mappedTotal,
       };
     }
 
@@ -94,8 +97,9 @@ export function* buildSearch(groups: Group[], unplaced: Entry[]) {
       counts[i] = count;
     }
 
+    const mappedRecordCount = matchingRecordCount;
     unplacedRecords.forEach(include);
-    return { counts, matchingRecordCount };
+    return { counts, matchingRecordCount, mappedRecordCount };
   }
 
   function details(index: number) {

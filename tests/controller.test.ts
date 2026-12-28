@@ -54,6 +54,7 @@ test("load_Should_ApplyLatestInput_If_SearchPrecedesLoad", async () => {
         query = criteria;
         return Promise.resolve({
           matchingRecordCount: 0,
+          mappedRecordCount: 0,
           counts: new Uint32Array(),
         });
       },

@@ -14,6 +14,13 @@ const FIRST_DETAIL_BATCH = 5;
 const DETAIL_BATCH = 20;
 const renders = new WeakMap<HTMLElement, object>();
 
+export function resetDetails(details: HTMLElement, placeholder: Node) {
+  renders.delete(details);
+  delete details.dataset.failure;
+  details.replaceChildren(placeholder);
+  details.scrollTop = 0;
+}
+
 export function showError(detailsEl: HTMLElement, message: string) {
   renders.delete(detailsEl);
   detailsEl.replaceChildren();

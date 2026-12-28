@@ -76,8 +76,6 @@ export function createFilterPredicate(criteria: Criteria) {
     ? criteria.yearFrom
     : undefined;
   const end = Number.isFinite(criteria.yearTo) ? criteria.yearTo : undefined;
-  const lower = start ?? end;
-  const upper = end ?? start;
   const from = criteria.houseNumberFrom?.trim();
   const to = criteria.houseNumberTo?.trim();
   const houseNumberFrom = Number.parseInt(from || to || "", 10);
@@ -92,9 +90,10 @@ export function createFilterPredicate(criteria: Criteria) {
     }
 
     if (
-      lower !== undefined &&
-      upper !== undefined &&
-      (!row.years || row.years.start > upper || row.years.end < lower)
+      (start !== undefined || end !== undefined) &&
+      (!row.years ||
+        (end !== undefined && row.years.start > end) ||
+        (start !== undefined && row.years.end < start))
     ) {
       return false;
     }

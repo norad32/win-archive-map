@@ -32,7 +32,7 @@ const identity = ({ id, signature }: Entry) => [id, signature];
 const queries: Criteria[] = [
   {},
   { title: "Mörsburg" },
-  { yearFrom: 1900 },
+  { yearFrom: 1900, yearTo: 1900 },
   { street: "Technikumstrasse", houseNumberFrom: "81", houseNumberTo: "84" },
   { district: "Winterthur-Stadt", neighbourhood: "Altstadt" },
   { title: "bahnhof winterthur", yearFrom: 1920, yearTo: 1970 },

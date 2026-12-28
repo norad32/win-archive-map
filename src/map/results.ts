@@ -156,8 +156,9 @@ export function createResults(map: L.Map, onClick: (pin: Pin) => void) {
   return {
     renderGroups,
     fitToResults,
-    setSelected(key: string) {
+    setSelected(key: string | null) {
       selected = key;
+      activeLayer.pool.select(key);
     },
   };
 }

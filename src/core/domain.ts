@@ -32,7 +32,11 @@ export type Criteria = {
 export type Point = { key: string; coordinates: [number, number] };
 export type Group = Point & { entries: Entry[] };
 export type Pin = Point & { index: number; count: number };
-export type Summary = { counts: Uint32Array; matchingRecordCount: number };
+export type Summary = {
+  counts: Uint32Array;
+  matchingRecordCount: number;
+  mappedRecordCount: number;
+};
 export type Catalog = {
   points: Point[];
   total: number;

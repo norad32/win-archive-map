@@ -9,6 +9,7 @@ type View = {
   render: (result: {
     pins: Pin[];
     matchingRecordCount: number;
+    mappedRecordCount: number;
     total: number;
     isUnfiltered: boolean;
     signal: AbortSignal;
@@ -37,7 +38,8 @@ export function createController(archive: Archive, view: View) {
     let stage: FailureCategory = "search";
 
     try {
-      const { counts, matchingRecordCount } = await archive.query(criteria);
+      const { counts, matchingRecordCount, mappedRecordCount } =
+        await archive.query(criteria);
 
       if (disposed || version !== revision) {
         return;
@@ -57,6 +59,7 @@ export function createController(archive: Archive, view: View) {
       await view.render({
         pins,
         matchingRecordCount,
+        mappedRecordCount,
         total: catalog.total,
         isUnfiltered: isUnfiltered(criteria),
         signal: rendering.signal,
@@ -118,6 +121,10 @@ export function createController(archive: Archive, view: View) {
   }
 
   async function select(index: number) {
+    if (disposed || (catalog && renderedRevision !== revision)) {
+      return;
+    }
+
     selection++;
     const id = selection;
     const version = revision;

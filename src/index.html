@@ -152,7 +152,7 @@
           <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
             <use href="#filtersIcon" />
           </svg>
-          Filters
+          Filters <span id="filterCount"></span>
         </button>
         <button id="detailsBtn" aria-controls="details" aria-pressed="false">
           <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
@@ -262,14 +262,14 @@
           </div>
 
           <div class="filter-group" role="group" aria-labelledby="yearsLabel">
-            <span id="yearsLabel">Year range</span>
+            <span id="yearsLabel">Photo year range</span>
             <div class="number-input">
               <input
                 type="number"
                 inputmode="numeric"
                 id="yearFrom"
                 placeholder="From"
-                aria-label="From year"
+                aria-label="From photo year, inclusive"
               />
               <span aria-hidden="true">–</span>
               <input
@@ -277,7 +277,7 @@
                 inputmode="numeric"
                 id="yearTo"
                 placeholder="To"
-                aria-label="To year"
+                aria-label="To photo year, inclusive"
               />
             </div>
           </div>
@@ -295,6 +295,10 @@
         </section>
 
         <footer class="results">
+          <div id="emptyResults" role="status" hidden>
+            <strong>No matching records</strong>
+            Try a wider year range or remove a filter.
+          </div>
           <div class="summary">
             <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
               <rect x="6" y="3" width="15" height="15" rx="2" />
@@ -303,6 +307,7 @@
             </svg>
             <span id="stats" role="status">Loading archive…</span>
           </div>
+          <div id="coverage"></div>
           <div class="actions">
             <button
               id="clearFiltersBtn"

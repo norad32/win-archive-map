@@ -17,7 +17,11 @@ export function controllerFixture(
     {
       load: () => Promise.resolve(emptyCatalog),
       query: () =>
-        Promise.resolve({ counts: new Uint32Array(), matchingRecordCount: 0 }),
+        Promise.resolve({
+          counts: new Uint32Array(),
+          matchingRecordCount: 0,
+          mappedRecordCount: 0,
+        }),
       details: () => Promise.resolve([]),
       dispose() {},
       ...archive,

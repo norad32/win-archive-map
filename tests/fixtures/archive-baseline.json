@@ -27,7 +27,8 @@
     },
     {
       "criteria": {
-        "yearFrom": 1900
+        "yearFrom": 1900,
+        "yearTo": 1900
       },
       "shown": 1098,
       "groups": 259,

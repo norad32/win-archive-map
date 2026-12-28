@@ -230,7 +230,7 @@ h1 {
   border-color: var(--brand);
 }
 
-#entryCount:not(:empty) {
+.view-switch span:is(#entryCount, #filterCount):not(:empty) {
   padding: 2px 6px;
   border-radius: 6px;
   font-size: 12px;
@@ -407,6 +407,24 @@ input::-webkit-outer-spin-button {
 
 .summary .icon {
   color: var(--muted);
+}
+
+#coverage:not(:empty) {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 4px 0 0 27px;
+}
+
+#emptyResults {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+#emptyResults strong {
+  display: block;
+  font-size: 15px;
+  color: var(--text);
 }
 
 .actions {

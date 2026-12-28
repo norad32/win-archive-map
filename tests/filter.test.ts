@@ -150,7 +150,7 @@ describe("createFilters", () => {
     );
   });
 
-  it("createFilters_Should_MatchExactYear_If_OnlyFromBoundIsSet", () => {
+  it("createFilters_Should_IncludeLaterYears_If_OnlyFromBoundIsSet", () => {
     const { domRefs, runFilterNow, getRendered } = buildSetup({
       entries: [],
       groups: GROUPS,
@@ -161,11 +161,11 @@ describe("createFilters", () => {
 
     assert.deepEqual(
       getRendered().flatMap((group) => group.entries.map((entry) => entry.id)),
-      ["1"],
+      ["1", "2"],
     );
   });
 
-  it("createFilters_Should_MatchExactYear_If_OnlyToBoundIsSet", () => {
+  it("createFilters_Should_IncludeEarlierYears_If_OnlyToBoundIsSet", () => {
     const { domRefs, runFilterNow, getRendered } = buildSetup({
       entries: [],
       groups: GROUPS,
@@ -176,7 +176,7 @@ describe("createFilters", () => {
 
     assert.deepEqual(
       getRendered().flatMap((group) => group.entries.map((entry) => entry.id)),
-      ["1"],
+      ["1", "3"],
     );
   });
 

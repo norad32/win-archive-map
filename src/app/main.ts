@@ -1,7 +1,7 @@
-import { initDomRefs } from "../ui/dom-refs.ts";
+import { getRequiredElement, initDomRefs } from "../ui/dom-refs.ts";
 import { bindFilters } from "./filters.ts";
 import { bindSidebar } from "./sidebar.ts";
-import { showDetails, showError } from "../ui/details-panel.ts";
+import { resetDetails, showDetails, showError } from "../ui/details-panel.ts";
 import { updateStats, updateLastUpdated } from "../ui/status.ts";
 import { createMap } from "./map.ts";
 import { initAboutModal } from "../ui/about-modal.ts";
@@ -15,6 +15,11 @@ export function mount() {
   const { signal } = lifetime;
   const refs = initDomRefs();
   const { detailsEl } = refs;
+  const placeholder = detailsEl.querySelector(".placeholder")!;
+  const coverage = getRequiredElement("coverage");
+  const empty = getRequiredElement("emptyResults");
+  const filterCount = getRequiredElement("filterCount");
+  const entryCount = getRequiredElement("entryCount");
   const openDetails = bindSidebar(refs, signal);
   const modal = initAboutModal();
   const map = createMap("map", clickPin, signal);
@@ -38,6 +43,11 @@ export function mount() {
     async render(result) {
       if (await map.renderGroups(result)) {
         updateStats(refs.statsEl, result.matchingRecordCount, result.total);
+        empty.hidden = result.matchingRecordCount !== 0;
+        const unmapped = result.matchingRecordCount - result.mappedRecordCount;
+        coverage.textContent = unmapped
+          ? `${result.mappedRecordCount} on map · ${unmapped} without coordinates`
+          : "";
       }
     },
     select(entries, locationId) {
@@ -60,7 +70,35 @@ export function mount() {
     }
   }
 
-  bindFilters(refs, map.boundaryLayers, controller, optionalError, signal);
+  bindFilters(
+    refs,
+    map.boundaryLayers,
+    {
+      fitToResults: controller.fitToResults,
+      filter(criteria) {
+        const count = [
+          criteria.title,
+          criteria.street,
+          criteria.district,
+          criteria.neighbourhood,
+          criteria.houseNumberFrom || criteria.houseNumberTo,
+          Number.isFinite(criteria.yearFrom) ||
+            Number.isFinite(criteria.yearTo),
+        ].filter(Boolean).length;
+        filterCount.textContent = count ? String(count) : "";
+
+        if (entryCount.textContent) {
+          entryCount.textContent = "";
+          resetDetails(detailsEl, placeholder);
+        }
+
+        map.setSelected(null);
+        controller.filter(criteria);
+      },
+    },
+    optionalError,
+    signal,
+  );
   const observer = new ResizeObserver(() => leaflet.invalidateSize());
   observer.observe(leaflet.getContainer());
 
@@ -70,6 +108,8 @@ export function mount() {
     }
 
     lifetime.abort();
+    resetDetails(detailsEl, placeholder);
+    entryCount.textContent = "";
     observer.disconnect();
     controller.dispose();
     modal.destroy();

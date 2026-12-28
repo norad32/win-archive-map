@@ -91,6 +91,7 @@ test("Search_Should_ApplyEarlyInput_If_ArchiveIsPending", async ({
   }
 
   await expect(page.locator("#stats")).toHaveText("Showing 1 of 2 entries");
+  await expect(page.locator("#coverage")).toContainText("1 without coordinates");
   await expect(page.locator(".pin-marker")).toHaveCount(0);
 });
 
@@ -204,6 +205,24 @@ test("Details_Should_RenderAllRows_If_GlossaryIsDelayed", async ({
   await page.keyboard.press("Tab");
   await expect(lastLinks.nth(1)).toBeFocused();
   await expect(lastLinks.nth(1)).toBeInViewport();
+});
+
+test("Details_Should_ClearSelection_If_FiltersChange", async ({ page }) => {
+  await open(page);
+  await page.locator("#streetInput").fill("Museumstrasse");
+  await page.locator("#streetFrom").fill("52");
+  await expect(page.locator("#stats")).toContainText("Showing 1171 ");
+  await page.locator("#fitResultsBtn").click();
+  await page.locator('.pin-marker[title="1171 entries"]').click();
+  await expect(page.locator("#entryCount")).toHaveText("1171");
+  await page.locator("#filtersBtn").click();
+  await page.locator("#titleSearch").fill("absent-example-680832");
+  await expect(page.locator("#emptyResults")).toBeVisible();
+  await expect(page.locator("#entryCount")).toBeEmpty();
+  await expect(page.locator("#filterCount")).toHaveText("3");
+  await page.locator("#detailsBtn").click();
+  await expect(page.locator("#details .placeholder")).toBeVisible();
+  await expect(page.locator(".entry-block")).toHaveCount(0);
 });
 
 test("Search_Should_KeepLastResult_If_InputChangesRapidly", async ({
