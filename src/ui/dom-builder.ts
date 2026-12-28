@@ -56,11 +56,6 @@ function appendChildren(node: HTMLElement, children: Child | Child[]) {
   }
 }
 
-export function setChildren(node: HTMLElement, children: Child[]) {
-  node.replaceChildren();
-  appendChildren(node, children);
-}
-
 function option(text: string, value = text, selected = false) {
   return new Option(text, value, false, selected);
 }

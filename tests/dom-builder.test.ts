@@ -3,7 +3,7 @@ import { describe, it, beforeEach } from "node:test";
 
 import { setupDom } from "./dom.ts";
 
-import { el, setChildren, populateSelect } from "../src/ui/dom-builder.ts";
+import { el, populateSelect } from "../src/ui/dom-builder.ts";
 
 beforeEach(setupDom);
 
@@ -55,15 +55,6 @@ describe("el", () => {
     const node = el("div", { title: null });
 
     assert.equal(node.hasAttribute("title"), false);
-  });
-});
-
-describe("setChildren", () => {
-  it("setChildren_Should_ReplaceExistingChildren", () => {
-    const node = el("div", {}, ["old"]);
-    setChildren(node, ["new"]);
-
-    assert.equal(node.textContent, "new");
   });
 });
 

@@ -1,5 +1,5 @@
 import type { StreetsData } from "../core/streets.ts";
-import { populateSelect, setChildren, el } from "./dom-builder.ts";
+import { populateSelect, el } from "./dom-builder.ts";
 
 export function populateDistrictOptions(
   districtSelectEl: HTMLSelectElement,
@@ -14,29 +14,38 @@ export function populateDistrictOptions(
   });
 }
 
-export function populateStreetOptions(
+export function createStreetOptions(
   streetOptionsEl: HTMLDataListElement,
-  streetsData: StreetsData,
-  districtVal = "",
-  neighbourhoodVal = "",
+  { districts, neighbourhoods }: StreetsData,
 ) {
-  let streets;
+  const all = [...districts.values()].flat();
+  const empty: string[] = [];
+  const cache = new Map<string[], HTMLOptionElement[]>();
+  let current: string[] | undefined;
 
-  if (neighbourhoodVal) {
-    streets = streetsData.neighbourhoods.get(neighbourhoodVal) ?? [];
-  } else if (districtVal) {
-    streets = streetsData.districts.get(districtVal) ?? [];
-  } else {
-    streets = [...new Set([...streetsData.districts.values()].flat())];
-  }
+  return function populateStreetOptions(district = "", neighbourhood = "") {
+    const streets = neighbourhood
+      ? (neighbourhoods.get(neighbourhood) ?? empty)
+      : district
+        ? (districts.get(district) ?? empty)
+        : all;
 
-  const sorted = [...new Set(streets.flatMap(splitStreetListing))].sort(
-    (a, b) => a.localeCompare(b, "de"),
-  );
+    if (current === streets) {
+      return;
+    }
 
-  const options = sorted.map((s) => el("option", { value: s }));
+    let options = cache.get(streets);
 
-  setChildren(streetOptionsEl, options);
+    if (!options) {
+      options = [...new Set(streets.flatMap(splitStreetListing))]
+        .sort((a, b) => a.localeCompare(b, "de"))
+        .map((value) => el("option", { value }));
+      cache.set(streets, options);
+    }
+
+    streetOptionsEl.replaceChildren(...options);
+    current = streets;
+  };
 }
 
 function splitStreetListing(street: string) {

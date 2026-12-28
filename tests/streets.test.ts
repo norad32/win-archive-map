@@ -5,7 +5,7 @@ import { describe, it, beforeEach } from "node:test";
 import { setupDom } from "./dom.ts";
 
 import {
-  populateStreetOptions,
+  createStreetOptions,
   populateDistrictOptions,
 } from "../src/ui/districts.ts";
 
@@ -81,10 +81,12 @@ describe("populateDistrictOptions", () => {
 
 describe("populateStreetOptions", () => {
   let datalist: HTMLDataListElement;
+  let populateStreetOptions: ReturnType<typeof createStreetOptions>;
 
   beforeEach(() => {
     setupDom();
     datalist = document.createElement("datalist");
+    populateStreetOptions = createStreetOptions(datalist, dataAsMaps());
   });
 
   function streetValues() {
@@ -92,7 +94,7 @@ describe("populateStreetOptions", () => {
   }
 
   it("populateStreetOptions_Should_ListAllStreets_If_NoSelection", () => {
-    populateStreetOptions(datalist, dataAsMaps(), "", "");
+    populateStreetOptions();
 
     assert.deepEqual(streetValues(), [
       "Bahnhofplatz",
@@ -106,7 +108,7 @@ describe("populateStreetOptions", () => {
   });
 
   it("populateStreetOptions_Should_ListDistrictStreets_If_DistrictSelected", () => {
-    populateStreetOptions(datalist, dataAsMaps(), "Töss", "");
+    populateStreetOptions("Töss");
 
     assert.deepEqual(streetValues(), [
       "Bahnhofplatz",
@@ -118,12 +120,7 @@ describe("populateStreetOptions", () => {
   });
 
   it("populateStreetOptions_Should_ListNeighbourhoodStreets_If_NeighbourhoodSelected", () => {
-    populateStreetOptions(
-      datalist,
-      dataAsMaps(),
-      "Winterthur-Stadt",
-      "Altstadt",
-    );
+    populateStreetOptions("Winterthur-Stadt", "Altstadt");
 
     assert.deepEqual(streetValues(), [
       "Bahnhofplatz",
@@ -134,15 +131,24 @@ describe("populateStreetOptions", () => {
   });
 
   it("populateStreetOptions_Should_ListNeighbourhoodStreets_If_OnlyNeighbourhoodSelected", () => {
-    populateStreetOptions(datalist, dataAsMaps(), "", "Schlosstal");
+    populateStreetOptions("", "Schlosstal");
 
     assert.deepEqual(streetValues(), ["Bahnstrasse"]);
   });
 
   it("populateStreetOptions_Should_ListEmpty_If_NeighbourhoodUnknown", () => {
-    populateStreetOptions(datalist, dataAsMaps(), "", "Nowhere");
+    populateStreetOptions("", "Nowhere");
 
     assert.deepEqual(streetValues(), []);
+  });
+
+  it("populateStreetOptions_Should_ReuseOptions_If_DistrictCleared", () => {
+    populateStreetOptions();
+    const first = datalist.options[0];
+    populateStreetOptions("Töss");
+    populateStreetOptions();
+
+    assert.ok(first && datalist.options[0] === first);
   });
 });
 

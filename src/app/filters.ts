@@ -1,4 +1,4 @@
-import { loadStreets, type StreetsData } from "../core/streets.ts";
+import { loadStreets } from "../core/streets.ts";
 import type { initDomRefs } from "../ui/dom-refs.ts";
 import type { Criteria } from "../core/domain.ts";
 import type { createMap } from "./map.ts";
@@ -6,7 +6,7 @@ import { readFilterFormValues } from "../ui/form.ts";
 import { loadBoundaryData } from "../core/boundary.ts";
 import {
   populateDistrictOptions,
-  populateStreetOptions,
+  createStreetOptions,
 } from "../ui/districts.ts";
 import { updateNeighbourhoodOptions } from "../ui/neighbourhood-select.ts";
 
@@ -24,27 +24,14 @@ export function bindFilters(
     throw new Error("Missing filter controls");
   }
 
-  let streets: StreetsData | undefined;
+  let updateStreets: ReturnType<typeof createStreetOptions> | undefined;
 
   function apply() {
     filter(readFilterFormValues(refs));
   }
 
-  let streetScope: string | undefined;
-
   function refreshStreetOptionsAndBoundaries() {
-    const scope = JSON.stringify([district.value, neighbourhood.value]);
-
-    if (streets && scope !== streetScope) {
-      streetScope = scope;
-      populateStreetOptions(
-        refs.streetOptionsEl,
-        streets,
-        district.value,
-        neighbourhood.value,
-      );
-    }
-
+    updateStreets?.(district.value, neighbourhood.value);
     map.boundaryLayers.render(district.value, neighbourhood.value);
   }
 
@@ -63,8 +50,8 @@ export function bindFilters(
         return;
       }
 
-      streets = data;
-      populateDistrictOptions(district, streets);
+      updateStreets = createStreetOptions(refs.streetOptionsEl, data);
+      populateDistrictOptions(district, data);
       refreshStreetOptionsAndBoundaries();
     })
     .catch(optionalError);
